@@ -1586,4 +1586,19 @@
   <data name="SettingsSectionMaintenance" xml:space="preserve">
     <value>Wartung</value>
   </data>
+  <data name="ScheduleNextRun" xml:space="preserve">
+    <value>Nächste Ausführung: {0}</value>
+  </data>
+  <data name="ScheduleToday" xml:space="preserve">
+    <value>heute</value>
+  </data>
+  <data name="ScheduleTomorrow" xml:space="preserve">
+    <value>morgen</value>
+  </data>
+  <data name="SchedulePaused" xml:space="preserve">
+    <value>Pausiert — wird nicht ausgeführt</value>
+  </data>
+  <data name="ScheduleLastRan" xml:space="preserve">
+    <value>Zuletzt ausgeführt {0}</value>
+  </data>
 </root>

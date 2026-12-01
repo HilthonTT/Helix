@@ -54,6 +54,14 @@
                                                 <Label Style="{StaticResource Caption}"
                                                        FontSize="11"
                                                        Text="{Binding When}"/>
+                                                <Label Style="{StaticResource Caption}"
+                                                       FontSize="11"
+                                                       TextColor="{DynamicResource Accent}"
+                                                       Text="{Binding Status}"/>
+                                                <Label Style="{StaticResource Caption}"
+                                                       FontSize="11"
+                                                       IsVisible="{Binding HasRun}"
+                                                       Text="{Binding LastRan}"/>
                                             </VerticalStackLayout>
 
                                             <Switch Grid.Column="1"

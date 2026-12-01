@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using Helix.App.Messaging.Schedules;
 using Helix.App.Models;
 using Helix.App.Resources.Languages;
+using Helix.Application.Abstractions.Time;
 using Helix.Application.Features.DriveGroups.Queries;
 using Helix.Application.Features.Schedules.Commands;
 using Helix.Application.Features.Schedules.Queries;
@@ -255,9 +256,14 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
             return;
         }
 
+        DateTime utcNow = App.ServiceProvider.GetRequiredService<IDateTimeProvider>().UtcNow;
+        TimeZoneInfo zone = App.ServiceProvider.GetRequiredService<ILocalTimeZone>().Current;
+
         Schedules = [.. result.Value.Select(schedule => new ScheduleDisplay(
             schedule,
             schedule.DriveGroupId is Guid id ? _groupNames.GetValueOrDefault(id) : null,
+            utcNow,
+            zone,
             ToggleEnabledAsync))];
     }
 

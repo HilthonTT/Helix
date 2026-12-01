@@ -225,6 +225,65 @@ public class ScheduleTests
     }
 
     [Fact]
+    public void NextOccurrence_Should_BeLaterToday_BeforeTheTime()
+    {
+        Schedule schedule = GivenSchedule("08:00");
+
+        schedule.NextOccurrence(MondayMorning.AddMinutes(-1), Brussels).Should().Be(MondayMorning);
+    }
+
+    [Fact]
+    public void NextOccurrence_Should_BeTheNextSelectedDay_OnceTheTimeHasPassed()
+    {
+        Schedule schedule = GivenSchedule("08:00");
+
+        schedule.NextOccurrence(MondayMorning, Brussels).Should().Be(MondayMorning.AddDays(1));
+    }
+
+    [Fact]
+    public void NextOccurrence_Should_SkipDaysThatAreNotSelected()
+    {
+        Schedule schedule = GivenSchedule("08:00", ScheduleDays.Weekend);
+
+        schedule.NextOccurrence(MondayMorning, Brussels).Should().Be(MondayMorning.AddDays(5));
+    }
+
+    [Fact]
+    public void NextOccurrence_Should_BeNextWeek_ForASingleDayWhoseTimeHasPassed()
+    {
+        Schedule schedule = GivenSchedule("08:00", ScheduleDays.Monday);
+
+        schedule.NextOccurrence(MondayMorning.AddHours(1), Brussels).Should().Be(MondayMorning.AddDays(7));
+    }
+
+    [Fact]
+    public void NextOccurrence_Should_BeNothing_WithoutDays()
+    {
+        Schedule schedule = GivenSchedule("08:00", ScheduleDays.None);
+
+        schedule.NextOccurrence(MondayMorning, Brussels).Should().BeNull();
+    }
+
+    [Fact]
+    public void NextOccurrence_Should_BeNextWeek_DuringTheSecondPass_OfATimeTheClocksRepeat()
+    {
+        Schedule schedule = GivenSchedule("02:30", ScheduleDays.Sunday);
+
+        DateTime secondPassAtQuarterPastTwo = FirstHalfPastTwo.AddMinutes(45);
+
+        schedule.NextOccurrence(secondPassAtQuarterPastTwo, CentralEurope)
+            .Should().Be(new DateTime(2026, 11, 1, 1, 30, 0, DateTimeKind.Utc));
+    }
+
+    [Fact]
+    public void NextOccurrence_Should_BeTheEndOfTheGap_ForATimeTheClocksSkip()
+    {
+        Schedule schedule = GivenSchedule("02:45", ScheduleDays.Sunday);
+
+        schedule.NextOccurrence(EndOfSpringGap.AddHours(-2), CentralEurope).Should().Be(EndOfSpringGap);
+    }
+
+    [Fact]
     public async Task Run_Should_ConnectEveryDrive_AndStampTheSchedule()
     {
         Schedule schedule = GivenSchedule("08:00");

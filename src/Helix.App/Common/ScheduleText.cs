@@ -25,6 +25,27 @@ internal static class ScheduleText
     public static string When(ScheduleDays days, TimeOnly time) =>
         string.Format(AppResources.ScheduleWhen, Days(days), time.ToString("t", CultureInfo.CurrentCulture));
 
+    public static string NextRun(DateTime occurrenceUtc, DateTime utcNow, TimeZoneInfo zone)
+    {
+        DateTime local = ToLocal(occurrenceUtc, zone);
+        int daysAhead = (local.Date - ToLocal(utcNow, zone).Date).Days;
+
+        string day = daysAhead switch
+        {
+            0 => AppResources.ScheduleToday,
+            1 => AppResources.ScheduleTomorrow,
+            < 7 => Culture.DateTimeFormat.GetDayName(local.DayOfWeek),
+            _ => local.ToString("d", CultureInfo.CurrentCulture),
+        };
+
+        string when = string.Format(AppResources.ScheduleWhen, day, local.ToString("t", CultureInfo.CurrentCulture));
+
+        return string.Format(AppResources.ScheduleNextRun, when);
+    }
+
+    public static string LastRan(DateTime occurrenceUtc, TimeZoneInfo zone) =>
+        string.Format(AppResources.ScheduleLastRan, ToLocal(occurrenceUtc, zone).ToString("g", CultureInfo.CurrentCulture));
+
     public static string Days(ScheduleDays days) => (days & ScheduleDays.Everyday) switch
     {
         ScheduleDays.Everyday => AppResources.ScheduleEveryDay,
@@ -44,6 +65,9 @@ internal static class ScheduleText
 
     public static string ShortName(DayOfWeek day) =>
         Culture.DateTimeFormat.GetAbbreviatedDayName(day);
+
+    private static DateTime ToLocal(DateTime utc, TimeZoneInfo zone) =>
+        TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), zone);
 
     private static CultureInfo Culture => AppResources.Culture ?? CultureInfo.CurrentUICulture;
 }

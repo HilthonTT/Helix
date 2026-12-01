@@ -69,6 +69,19 @@ with `DriveGroupErrors.NoMembers`. It used to succeed with nothing to do, so a 0
 pinned group whose members are all filtered out as away, which still succeeds quietly:
 there the drives exist and were deliberately skipped.
 
+Each row in the sheet says **when the schedule next runs** and **when it last ran**. Without
+that, a schedule could only be trusted by waiting for it: a wrong weekday, an AM/PM slip in the
+time picker or a switch left off showed up the next morning as drives that did not come up.
+`Schedule.NextOccurrence` is the forward twin of `LatestOccurrence` and applies the same
+clock-change rules through `ToUtc`, so the sheet cannot promise a time the runner would not use:
+a time the spring-forward skips shows the end of the gap, and during the second pass of a
+fall-back hour a time already taken in the first pass shows next week. It is pure calendar and
+ignores `IsEnabled` — the row says **Paused** instead, so flipping the switch updates the line
+without a reload. It ignores the ten-minute grace too: a run missed because the computer slept
+is not the next run. The day reads as today, tomorrow, a weekday name inside the week, and a
+date a full week out, where a weekday name alone would read as today. "Last ran" is
+`LastRunOnUtc`, which is the occurrence, not the moment the drives finished.
+
 Each run says what it did, through the tray balloon when the icon is up and the banner
 otherwise — the `HotkeyService` rule. A scheduled disconnect that just happens, with nothing
 said, reads as the NAS falling over. Schedules and groups travel in the vault with the drives

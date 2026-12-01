@@ -128,6 +128,39 @@ public sealed class Schedule : Entity, IAuditable
         return null;
     }
 
+    public DateTime? NextOccurrence(DateTime utcNow, TimeZoneInfo zone)
+    {
+        DateTime utc = DateTime.SpecifyKind(utcNow, DateTimeKind.Utc);
+        DateTime localNow = DateTime.SpecifyKind(
+            TimeZoneInfo.ConvertTimeFromUtc(utc, zone),
+            DateTimeKind.Unspecified);
+
+        for (int daysAhead = 0; daysAhead <= 7; daysAhead++)
+        {
+            DateTime date = localNow.Date.AddDays(daysAhead);
+            if (!Days.Includes(date.DayOfWeek))
+            {
+                continue;
+            }
+
+            DateTime local = date + TimeOfDay.ToTimeSpan();
+            if (local <= localNow)
+            {
+                continue;
+            }
+
+            DateTime occurrence = ToUtc(local, zone);
+            if (occurrence <= utc)
+            {
+                continue;
+            }
+
+            return occurrence;
+        }
+
+        return null;
+    }
+
     private static DateTime ToUtc(DateTime local, TimeZoneInfo zone)
     {
         while (zone.IsInvalidTime(local))

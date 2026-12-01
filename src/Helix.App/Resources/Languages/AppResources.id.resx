@@ -1586,4 +1586,19 @@
   <data name="SettingsSectionMaintenance" xml:space="preserve">
     <value>Pemeliharaan</value>
   </data>
+  <data name="ScheduleNextRun" xml:space="preserve">
+    <value>Berikutnya: {0}</value>
+  </data>
+  <data name="ScheduleToday" xml:space="preserve">
+    <value>hari ini</value>
+  </data>
+  <data name="ScheduleTomorrow" xml:space="preserve">
+    <value>besok</value>
+  </data>
+  <data name="SchedulePaused" xml:space="preserve">
+    <value>Dijeda — tidak akan berjalan</value>
+  </data>
+  <data name="ScheduleLastRan" xml:space="preserve">
+    <value>Terakhir berjalan {0}</value>
+  </data>
 </root>

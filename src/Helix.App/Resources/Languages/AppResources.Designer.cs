@@ -2894,6 +2894,51 @@ namespace Helix.App.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Next run: {0}.
+        /// </summary>
+        internal static string ScheduleNextRun {
+            get {
+                return ResourceManager.GetString("ScheduleNextRun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to today.
+        /// </summary>
+        internal static string ScheduleToday {
+            get {
+                return ResourceManager.GetString("ScheduleToday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to tomorrow.
+        /// </summary>
+        internal static string ScheduleTomorrow {
+            get {
+                return ResourceManager.GetString("ScheduleTomorrow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paused — will not run.
+        /// </summary>
+        internal static string SchedulePaused {
+            get {
+                return ResourceManager.GetString("SchedulePaused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last ran {0}.
+        /// </summary>
+        internal static string ScheduleLastRan {
+            get {
+                return ResourceManager.GetString("ScheduleLastRan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} at {1}.
         /// </summary>
         internal static string ScheduleWhen {
