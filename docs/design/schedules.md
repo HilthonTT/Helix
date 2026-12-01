@@ -87,6 +87,10 @@ every thirty seconds (only while the sheet is shown), and `ScheduleService` send
 `SchedulesRanMessage` after a scheduled run so the sheet reloads and "last ran" moves. Without
 that, a sheet left open past 07:00 still promised "today at 07:00".
 
+A reload replaces every row, so it also re-points `Editing` at the new row with the same id. The
+editor saves `Editing.IsEnabled`; left on the old row, a schedule paused from its switch after the
+reload would be silently re-enabled by saving the edit.
+
 **Run now** runs one schedule immediately through `RunSchedule`, which shares `ScheduleRunner`
 with `RunDueSchedules`: the same group lookup, empty-group failure, home-network pin and
 `DriveMountBatch`, so a test run behaves like the real one. It exists so a schedule can be

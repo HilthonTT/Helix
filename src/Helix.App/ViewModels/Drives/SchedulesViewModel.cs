@@ -418,6 +418,12 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
             utcNow,
             zone,
             ToggleEnabledAsync))];
+
+        if (Editing is ScheduleDisplay editing &&
+            Schedules.FirstOrDefault(display => display.Id == editing.Id) is ScheduleDisplay reloaded)
+        {
+            Editing = reloaded;
+        }
     }
 
     private void SetDays(ScheduleDays days)
