@@ -9,7 +9,7 @@
   </ItemGroup>
   <ItemGroup Label="Charts">
     <PackageVersion Include="Microcharts.Maui" Version="2.0.0.3" />
-    <PackageVersion Include="SkiaSharp.Views.Maui.Controls" Version="4.157.0" />
+    <PackageVersion Include="SkiaSharp.Views.Maui.Controls" Version="4.158.0" />
   </ItemGroup>
   <ItemGroup Label="Data">
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
