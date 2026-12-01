@@ -82,6 +82,28 @@ is not the next run. The day reads as today, tomorrow, a weekday name inside the
 date a full week out, where a weekday name alone would read as today. "Last ran" is
 `LastRunOnUtc`, which is the occurrence, not the moment the drives finished.
 
+The sheet keeps those lines current while it is open: a dispatcher timer re-reads the next run
+every thirty seconds (only while the sheet is shown), and `ScheduleService` sends
+`SchedulesRanMessage` after a scheduled run so the sheet reloads and "last ran" moves. Without
+that, a sheet left open past 07:00 still promised "today at 07:00".
+
+**Run now** runs one schedule immediately through `RunSchedule`, which shares `ScheduleRunner`
+with `RunDueSchedules`: the same group lookup, empty-group failure, home-network pin and
+`DriveMountBatch`, so a test run behaves like the real one. It exists so a schedule can be
+checked when it is written instead of the next morning. It does **not** stamp `LastRunOnUtc`:
+that stamp means "this occurrence has been handled", and a manual run at 06:55 must not stop the
+07:00 run or claim it happened. A disconnect asks through `DisconnectConfirmation`, as a group's
+disconnect button does. The result goes to the banner, not the tray: the user is looking at the
+sheet. The post-run poll runs on a background thread, as the timed path's does.
+
+The editor warns when the schedule being written **clashes** with another: enabled, the opposite
+action, the same minute, at least one shared day, and targets that overlap ("every drive" overlaps
+everything; two groups overlap when they share a drive). `Core/Schedules/ScheduleClashes` is the
+rule. It is a warning, not a refusal: "disconnect everything at 23:00, then connect Backups at
+23:00" is a legitimate way to leave only Backups up, and the run order above makes it
+deterministic. The warning says which one wins rather than calling it wrong. Toggling a row's
+switch updates the loaded snapshot so the warning follows it without a reload.
+
 Each run says what it did, through the tray balloon when the icon is up and the banner
 otherwise — the `HotkeyService` rule. A scheduled disconnect that just happens, with nothing
 said, reads as the NAS falling over. Schedules and groups travel in the vault with the drives

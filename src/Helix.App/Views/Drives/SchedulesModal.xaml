@@ -45,7 +45,7 @@
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="models:ScheduleDisplay">
                                     <Border Style="{StaticResource Row}" Padding="12,10">
-                                        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10">
+                                        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="10">
                                             <VerticalStackLayout Spacing="1" VerticalOptions="Center">
                                                 <Label Text="{Binding Title}"
                                                        Style="{StaticResource BodyStrong}"
@@ -72,6 +72,27 @@
 
                                             <Border Grid.Column="2"
                                                     Style="{StaticResource IconChip}"
+                                                    IsEnabled="{Binding IsRunning, Converter={StaticResource InvertedBoolConverter}}"
+                                                    ToolTipProperties.Text="{l10n:Translate ScheduleRunNow}">
+                                                <Border.GestureRecognizers>
+                                                    <TapGestureRecognizer
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SchedulesViewModel}}, Path=RunNowCommand, x:DataType=vm:SchedulesViewModel}"
+                                                        CommandParameter="{Binding .}"/>
+                                                </Border.GestureRecognizers>
+                                                <Grid InputTransparent="True">
+                                                    <Label Text="{x:Static icons:IconFont.Play}"
+                                                           Style="{StaticResource IconSm}"
+                                                           IsVisible="{Binding IsRunning, Converter={StaticResource InvertedBoolConverter}}"
+                                                           TextColor="{DynamicResource TextMuted}"/>
+                                                    <ActivityIndicator IsRunning="{Binding IsRunning}"
+                                                                       IsVisible="{Binding IsRunning}"
+                                                                       WidthRequest="14"
+                                                                       HeightRequest="14"/>
+                                                </Grid>
+                                            </Border>
+
+                                            <Border Grid.Column="3"
+                                                    Style="{StaticResource IconChip}"
                                                     ToolTipProperties.Text="{l10n:Translate EditSchedule}">
                                                 <Border.GestureRecognizers>
                                                     <TapGestureRecognizer
@@ -84,7 +105,7 @@
                                                        TextColor="{DynamicResource TextMuted}"/>
                                             </Border>
 
-                                            <Border Grid.Column="3"
+                                            <Border Grid.Column="4"
                                                     Style="{StaticResource IconChip}"
                                                     ToolTipProperties.Text="{l10n:Translate DeleteSchedule}">
                                                 <Border.GestureRecognizers>
@@ -171,6 +192,11 @@
                             </BindableLayout.ItemTemplate>
                         </HorizontalStackLayout>
                     </VerticalStackLayout>
+
+                    <Label Text="{Binding ClashWarning}"
+                           Style="{StaticResource Caption}"
+                           TextColor="{DynamicResource Warning}"
+                           IsVisible="{Binding HasClash}"/>
 
                     <Label Text="{l10n:Translate ScheduleHint}" Style="{StaticResource Caption}"/>
 

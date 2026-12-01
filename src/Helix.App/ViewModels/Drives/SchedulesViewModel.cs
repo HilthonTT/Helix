@@ -3,13 +3,19 @@ using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using Helix.App.Messaging.Schedules;
 using Helix.App.Models;
+using Helix.App.Services;
 using Helix.App.Resources.Languages;
+using Helix.Application.Abstractions.Connector;
 using Helix.Application.Abstractions.Time;
+using Helix.Application.Core.Schedules;
 using Helix.Application.Features.DriveGroups.Queries;
+using Helix.Application.Features.Drives.Queries;
 using Helix.Application.Features.Schedules.Commands;
 using Helix.Application.Features.Schedules.Queries;
 using Helix.Domain.DriveGroups;
+using Helix.Domain.Drives;
 using Helix.Domain.Schedules;
+using Microsoft.Extensions.Logging;
 using System.Collections.ObjectModel;
 
 namespace Helix.App.ViewModels.Drives;
@@ -18,7 +24,15 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
 {
     private static readonly TimeSpan DefaultTime = new(8, 0, 0);
 
+    private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(30);
+
     private Dictionary<Guid, string> _groupNames = [];
+
+    private Dictionary<Guid, IReadOnlyCollection<Guid>> _groupMembers = [];
+
+    private IDispatcherTimer? _refreshTimer;
+
+    private bool _visible;
 
     public SchedulesViewModel()
     {
@@ -27,6 +41,7 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
         Days = [];
         Actions = [AppResources.ScheduleActionConnect, AppResources.ScheduleActionDisconnect];
         Time = DefaultTime;
+        ClashWarning = string.Empty;
 
         RegisterMessages();
     }
@@ -63,6 +78,12 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
         ? AppResources.NewSchedule
         : AppResources.EditSchedule;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasClash))]
+    public partial string ClashWarning { get; set; }
+
+    public bool HasClash => ClashWarning.Length != 0;
+
     [RelayCommand]
     private async Task LoadAsync()
     {
@@ -87,6 +108,9 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
             }
 
             _groupNames = groups.Value.ToDictionary(group => group.Id, group => group.Name);
+            _groupMembers = groups.Value.ToDictionary(
+                group => group.Id,
+                group => (IReadOnlyCollection<Guid>)group.DriveIds.ToArray());
 
             Targets =
             [
@@ -221,9 +245,132 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
     }
 
     [RelayCommand]
+    private async Task RunNowAsync(ScheduleDisplay? schedule)
+    {
+        if (schedule is null || schedule.IsRunning)
+        {
+            return;
+        }
+
+        try
+        {
+            if (schedule.Action == ScheduleAction.Disconnect &&
+                !await DisconnectConfirmation.ConfirmAsync(await MountedLettersAsync(schedule)))
+            {
+                return;
+            }
+
+            schedule.IsRunning = true;
+
+            await App.ServiceProvider.GetRequiredService<ScheduleService>().RunNowAsync(schedule.Id);
+        }
+        catch (Exception ex)
+        {
+            AppLog.For<SchedulesViewModel>().LogError(ex, "Running a schedule by hand failed.");
+        }
+        finally
+        {
+            schedule.IsRunning = false;
+        }
+    }
+
+    [RelayCommand]
     private static void Close()
     {
         WeakReferenceMessenger.Default.Send(new SchedulesMessage(false));
+    }
+
+    partial void OnSelectedActionIndexChanged(int value) => UpdateClashWarning();
+
+    partial void OnSelectedTargetChanged(ScheduleTargetOption? value) => UpdateClashWarning();
+
+    partial void OnTimeChanged(TimeSpan? value) => UpdateClashWarning();
+
+    partial void OnEditingChanged(ScheduleDisplay? value) => UpdateClashWarning();
+
+    partial void OnSchedulesChanged(ObservableCollection<ScheduleDisplay> value) => UpdateClashWarning();
+
+    private void UpdateClashWarning()
+    {
+        if (Editing is { IsEnabled: false } || Schedules is null || Days is null)
+        {
+            ClashWarning = string.Empty;
+            return;
+        }
+
+        IReadOnlyList<Schedule> clashes = ScheduleClashes.Find(
+            Schedules.Select(display => display.Schedule),
+            Editing?.Id,
+            SelectedTarget?.DriveGroupId,
+            SelectedActionIndex == 1 ? ScheduleAction.Disconnect : ScheduleAction.Connect,
+            TimeOnly.FromTimeSpan(Time ?? DefaultTime),
+            SelectedDays(),
+            _groupMembers);
+
+        if (clashes.Count == 0)
+        {
+            ClashWarning = string.Empty;
+            return;
+        }
+
+        HashSet<Guid> ids = [.. clashes.Select(schedule => schedule.Id)];
+
+        string titles = string.Join(", ", Schedules
+            .Where(display => ids.Contains(display.Id))
+            .Select(display => display.Title));
+
+        ClashWarning = string.Format(AppResources.ScheduleClash, titles);
+    }
+
+    private async Task<IReadOnlyCollection<string>> MountedLettersAsync(ScheduleDisplay schedule)
+    {
+        Result<List<Drive>> drives = await Task.Run(() => ScopedHandler.HandleAsync((GetDrives h) => h.Handle()));
+        if (drives.IsFailure)
+        {
+            return [];
+        }
+
+        HashSet<Guid>? members = schedule.DriveGroupId is Guid groupId
+            ? [.. _groupMembers.GetValueOrDefault(groupId) ?? []]
+            : null;
+
+        INasConnector nasConnector = App.ServiceProvider.GetRequiredService<INasConnector>();
+
+        return await Task.Run<IReadOnlyCollection<string>>(() => drives.Value
+            .Where(drive => (members is null || members.Contains(drive.Id)) && nasConnector.IsMountedFrom(drive))
+            .Select(drive => drive.Letter)
+            .ToList());
+    }
+
+    private void StartRefreshing()
+    {
+        if (_refreshTimer is not null || Microsoft.Maui.Controls.Application.Current?.Dispatcher is not IDispatcher dispatcher)
+        {
+            return;
+        }
+
+        _refreshTimer = dispatcher.CreateTimer();
+        _refreshTimer.Interval = RefreshInterval;
+        _refreshTimer.IsRepeating = true;
+        _refreshTimer.Tick += (_, _) => RefreshNextRuns();
+        _refreshTimer.Start();
+    }
+
+    private void StopRefreshing()
+    {
+        _refreshTimer?.Stop();
+        _refreshTimer = null;
+    }
+
+    private void RefreshNextRuns()
+    {
+        DateTime utcNow = App.ServiceProvider.GetRequiredService<IDateTimeProvider>().UtcNow;
+        TimeZoneInfo zone = App.ServiceProvider.GetRequiredService<ILocalTimeZone>().Current;
+
+        foreach (ScheduleDisplay schedule in Schedules)
+        {
+            schedule.Refresh(utcNow, zone);
+        }
     }
 
     private async Task ToggleEnabledAsync(ScheduleDisplay schedule)
@@ -244,7 +391,13 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
             schedule.SetEnabledQuietly(!wanted);
 
             await DisplayErrorAsync(result.Error);
+
+            return;
         }
+
+        schedule.Schedule.Update(schedule.DriveGroupId, schedule.Action, schedule.TimeOfDay, schedule.Days, wanted);
+
+        UpdateClashWarning();
     }
 
     private async Task ReloadSchedulesAsync()
@@ -270,6 +423,13 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
     private void SetDays(ScheduleDays days)
     {
         Days = [.. ScheduleText.WeekInCultureOrder().Select(day => new ScheduleDayOption(day, days.Includes(day)))];
+
+        foreach (ScheduleDayOption option in Days)
+        {
+            option.PropertyChanged += (_, _) => UpdateClashWarning();
+        }
+
+        UpdateClashWarning();
     }
 
     private ScheduleDays SelectedDays() => Days
@@ -280,9 +440,25 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
     {
         WeakReferenceMessenger.Default.Register<SchedulesMessage>(this, (r, m) =>
         {
+            _visible = m.Show;
+
             if (m.Show)
             {
+                StartRefreshing();
+
                 _ = LoadAsync();
+            }
+            else
+            {
+                StopRefreshing();
+            }
+        });
+
+        WeakReferenceMessenger.Default.Register<SchedulesRanMessage>(this, (r, m) =>
+        {
+            if (_visible && !IsBusy)
+            {
+                _ = ReloadSchedulesAsync();
             }
         });
     }

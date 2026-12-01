@@ -1601,4 +1601,25 @@
   <data name="ScheduleLastRan" xml:space="preserve">
     <value>Laatst uitgevoerd {0}</value>
   </data>
+  <data name="ScheduleRunNow" xml:space="preserve">
+    <value>Nu uitvoeren</value>
+  </data>
+  <data name="ScheduleRanNow" xml:space="preserve">
+    <value>“{0}” uitgevoerd.</value>
+  </data>
+  <data name="ScheduleRunNowFailed" xml:space="preserve">
+    <value>“{0}” uitgevoerd — niet elk station was bereikbaar.</value>
+  </data>
+  <data name="ScheduleClash" xml:space="preserve">
+    <value>Botst met {0} in dezelfde minuut. Beide worden uitgevoerd, de oudste eerst, dus de nieuwste planning bepaalt het resultaat.</value>
+  </data>
+  <data name="StorageFillingSoon" xml:space="preserve">
+    <value>Opslag raakt vol</value>
+  </data>
+  <data name="StorageFillingSoonMessage" xml:space="preserve">
+    <value>{0}: {1}.</value>
+  </data>
+  <data name="StorageForecastMore" xml:space="preserve">
+    <value>{0} (+{1} meer)</value>
+  </data>
 </root>

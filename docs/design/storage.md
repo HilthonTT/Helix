@@ -34,11 +34,23 @@ A volume is its `VolumeId` — the total size, as the probe already keys it — 
 grown starts a new history, which is the honest answer.
 
 `GetStorageForecasts` fits a least-squares line through the last 30 days of each volume
-(`Core/Storage/StorageTrend`) and turns a falling one into days until full. It answers nothing
+(`Core/Storage/StorageTrend`, via `Core/Storage/StorageForecaster`) and turns a falling one into days until full. It answers nothing
 from fewer than three samples or less than a week of span, for a volume not measured in three
 days, or past ten years. The dashboard's storage tile shows the **soonest** volume within a year
-as one caption, with the volume's drives and its daily rate in the tooltip, and refreshes on
-`StorageSamplesRecordedMessage`. It is a straight line on purpose: free space on a NAS moves in
+as one caption, with "(+N more)" when other volumes are also filling within the year. The tooltip lists every one
+of them with its drives and daily rate. It used to name only the soonest, so a second pool
+filling up was invisible until the first was dealt with. The tile refreshes on
+`StorageSamplesRecordedMessage`.
+
+**Filling soon.** The percentage warning fires when a volume is already low; on a large pool
+10% can still be weeks of headroom or a single backup's worth. `GetFillingVolumes` reports volumes
+the forecast puts **within 14 days** of full, and `StorageAlertService` warns about each once
+(tray, falling back to the banner), after it has recorded the day's sample. It obeys the same
+switch as the percentage warning: a threshold of 0 turns both off, since one setting for "tell me
+about storage" is what users expect. A volume already warned about as low is not warned about
+again as filling. It is forgotten by the same rule as the low-space warning — only when it
+has a current forecast that no longer says two weeks — so a volume whose samples went stale
+does not re-fire when they come back. It is a straight line on purpose: free space on a NAS moves in
 steps (a backup, a deleted folder), and anything cleverer than a trend over a month would be
 claiming a precision the data does not have.
 

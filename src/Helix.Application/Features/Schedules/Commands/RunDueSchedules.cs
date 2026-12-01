@@ -3,7 +3,7 @@ using Helix.Application.Abstractions.Connector;
 using Helix.Application.Abstractions.Data;
 using Helix.Application.Abstractions.Handlers;
 using Helix.Application.Abstractions.Time;
-using Helix.Application.Core.Drives;
+using Helix.Application.Core.Schedules;
 using Helix.Application.Features.Schedules.Contracts;
 using Helix.Domain.DriveGroups;
 using Helix.Domain.Drives;
@@ -72,74 +72,15 @@ public sealed class RunDueSchedules(
                 .ToDictionary(group => group.Id)
             : [];
 
-        NetworkLocation? here = null;
-        bool locationRead = false;
+        var runner = new ScheduleRunner(nasConnector, driveMonitor, networkLocation, unitOfWork, dateTimeProvider);
 
         List<ScheduleRun> runs = [];
 
         foreach ((Schedule schedule, _) in due)
         {
-            DriveGroup? group = null;
-
-            if (schedule.DriveGroupId is Guid groupId && !groups.TryGetValue(groupId, out group))
-            {
-                runs.Add(new ScheduleRun(
-                    schedule.Id,
-                    schedule.Action,
-                    null,
-                    [],
-                    Result.Failure(DriveGroupErrors.NotFound(groupId))));
-
-                continue;
-            }
-
-            List<Drive> members = group is null
-                ? drives
-                : [.. drives.Where(drive => group.DriveIds.Contains(drive.Id))];
-
-            if (group is not null && members.Count == 0)
-            {
-                runs.Add(new ScheduleRun(
-                    schedule.Id,
-                    schedule.Action,
-                    group.Name,
-                    [],
-                    Result.Failure(DriveGroupErrors.NoMembers(group.Name))));
-
-                continue;
-            }
-
-            if (!schedule.Disconnects && members.Any(IsPinnedWithoutAwayAddress))
-            {
-                if (!locationRead)
-                {
-                    here = await networkLocation.GetCurrentAsync(cancellationToken);
-                    locationRead = true;
-                }
-
-                members = [.. members.Where(drive => drive.RemoteHost is not null || !drive.IsAwayFrom(here?.Id))];
-            }
-
-            Result outcome = await DriveMountBatch.RunAsync(
-                members,
-                schedule.Disconnects,
-                nasConnector,
-                driveMonitor,
-                unitOfWork,
-                dateTimeProvider,
-                cancellationToken);
-
-            runs.Add(new ScheduleRun(
-                schedule.Id,
-                schedule.Action,
-                group?.Name,
-                [.. members.Select(drive => drive.Id)],
-                outcome));
+            runs.Add(await runner.RunAsync(schedule, drives, groups, cancellationToken));
         }
 
         return runs;
     }
-
-    private static bool IsPinnedWithoutAwayAddress(Drive drive) =>
-        drive.HomeNetworkId is not null && drive.RemoteHost is null;
 }

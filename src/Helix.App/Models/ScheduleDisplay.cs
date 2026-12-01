@@ -8,7 +8,7 @@ internal sealed partial class ScheduleDisplay : ObservableObject
 {
     private readonly Func<ScheduleDisplay, Task>? _onEnabledChanged;
 
-    private readonly string? _nextRun;
+    private readonly Schedule _schedule;
 
     private bool _quiet;
 
@@ -29,9 +29,9 @@ internal sealed partial class ScheduleDisplay : ObservableObject
         Title = ScheduleText.Title(schedule.Action, groupName);
         When = ScheduleText.When(schedule.Days, schedule.TimeOfDay);
 
-        _nextRun = schedule.NextOccurrence(utcNow, zone) is DateTime next
-            ? ScheduleText.NextRun(next, utcNow, zone)
-            : null;
+        _schedule = schedule;
+
+        Refresh(utcNow, zone);
 
         LastRan = schedule.LastRunOnUtc is DateTime lastRun
             ? ScheduleText.LastRan(lastRun, zone)
@@ -58,13 +58,29 @@ internal sealed partial class ScheduleDisplay : ObservableObject
 
     public bool HasRun => LastRan is not null;
 
+    public Schedule Schedule => _schedule;
+
     public string Status => IsEnabled
-        ? _nextRun ?? string.Empty
+        ? NextRun ?? string.Empty
         : AppResources.SchedulePaused;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Status))]
     public partial bool IsEnabled { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Status))]
+    public partial string? NextRun { get; private set; }
+
+    [ObservableProperty]
+    public partial bool IsRunning { get; set; }
+
+    public void Refresh(DateTime utcNow, TimeZoneInfo zone)
+    {
+        NextRun = _schedule.NextOccurrence(utcNow, zone) is DateTime next
+            ? ScheduleText.NextRun(next, utcNow, zone)
+            : null;
+    }
 
     public void SetEnabledQuietly(bool value)
     {

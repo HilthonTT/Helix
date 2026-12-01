@@ -103,6 +103,7 @@ public static class DependencyInjection
         services.AddScoped<DeleteSchedule>();
         services.AddScoped<GetSchedules>();
         services.AddScoped<RunDueSchedules>();
+        services.AddScoped<RunSchedule>();
         services.AddScoped<UpdateSchedule>();
 
         return services;
@@ -120,6 +121,7 @@ public static class DependencyInjection
     {
         services.AddScoped<GetStorageAlerts>();
         services.AddScoped<GetStorageForecasts>();
+        services.AddScoped<GetFillingVolumes>();
         services.AddScoped<GetStorageHistory>();
         services.AddScoped<RecordStorageSamples>();
 

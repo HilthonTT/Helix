@@ -22,6 +22,8 @@ internal sealed class StorageAlertService
 
     private readonly HashSet<string> _warned = [];
 
+    private readonly HashSet<string> _warnedFilling = [];
+
     private CancellationTokenSource? _cancellation;
 
     private int _generation;
@@ -73,6 +75,8 @@ internal sealed class StorageAlertService
             _generation++;
 
             _warned.Clear();
+
+            _warnedFilling.Clear();
 
             _lastRecordedOnUtc = null;
         }
@@ -163,6 +167,67 @@ internal sealed class StorageAlertService
         }
     }
 
+    private async Task CheckFillingAsync()
+    {
+        int generation;
+
+        lock (_gate)
+        {
+            generation = _generation;
+        }
+
+        Result<StorageFillReport> result = await ScopedHandler.HandleAsync((GetFillingVolumes h) => h.Handle());
+        if (result.IsFailure)
+        {
+            _logger.LogDebug("The storage forecast check could not run: {Reason}", result.Error.Description);
+
+            return;
+        }
+
+        IReadOnlyList<StorageForecast> filling = result.Value.FillingSoon;
+        IReadOnlySet<string> forecast = result.Value.ForecastVolumeIds;
+
+        List<StorageForecast> fresh = [];
+
+        lock (_gate)
+        {
+            if (generation != _generation)
+            {
+                return;
+            }
+
+            HashSet<string> current = [.. filling.Select(volume => volume.VolumeId)];
+
+            _warnedFilling.RemoveWhere(volumeId => forecast.Contains(volumeId) && !current.Contains(volumeId));
+
+            foreach (StorageForecast volume in filling)
+            {
+                if (!_warned.Contains(volume.VolumeId) && _warnedFilling.Add(volume.VolumeId))
+                {
+                    fresh.Add(volume);
+                }
+            }
+        }
+
+        foreach (StorageForecast volume in fresh)
+        {
+            _logger.LogWarning(
+                "A volume shared by {DriveCount} drive(s) is forecast to fill in {Days} day(s).",
+                volume.DriveNames.Count,
+                volume.DaysUntilFull);
+
+            string message = string.Format(
+                AppResources.StorageFillingSoonMessage,
+                string.Join(", ", volume.DriveNames),
+                StorageText.FullIn(volume.DaysUntilFull ?? 0));
+
+            if (!_tray.Notify(AppResources.StorageFillingSoon, message))
+            {
+                Notifier.Warning(message);
+            }
+        }
+    }
+
     private async Task RecordIfDueAsync()
     {
         DateTime utcNow = DateTime.UtcNow;
@@ -204,6 +269,8 @@ internal sealed class StorageAlertService
             await CheckAsync();
 
             await RecordIfDueAsync();
+
+            await CheckFillingAsync();
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {

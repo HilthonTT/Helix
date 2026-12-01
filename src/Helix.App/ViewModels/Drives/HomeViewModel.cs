@@ -624,10 +624,10 @@ internal sealed partial class HomeViewModel : BaseViewModel
 
     private void DescribeStorageForecasts()
     {
-        StorageForecast? soonest = _storageForecasts.FirstOrDefault(forecast =>
-            forecast.DaysUntilFull <= StorageForecastHorizonDays);
+        List<StorageForecast> filling = [.. _storageForecasts.Where(forecast =>
+            forecast is { DaysUntilFull: <= StorageForecastHorizonDays, BytesPerDay: not null })];
 
-        if (soonest is not { DaysUntilFull: int days, BytesPerDay: double bytesPerDay })
+        if (filling.Count == 0 || filling[0].DaysUntilFull is not int days)
         {
             StorageForecastText = string.Empty;
             StorageForecastDetail = string.Empty;
@@ -635,18 +635,19 @@ internal sealed partial class HomeViewModel : BaseViewModel
             return;
         }
 
-        StorageForecastText = days switch
-        {
-            < 1 => AppResources.StorageFullWithinADay,
-            < 60 => string.Format(AppResources.StorageFullInDays, days),
-            _ => string.Format(AppResources.StorageFullInMonths, (int)Math.Round(days / 30.0)),
-        };
+        string soonest = StorageText.FullIn(days);
 
-        StorageForecastDetail = string.Format(
-            AppResources.StorageForecastDetail,
-            string.Join(", ", soonest.DriveNames),
-            (-bytesPerDay / 1_000_000_000).ToString("F1"),
-            StorageUsageHelper.FormatCombined(soonest.TotalBytes - soonest.FreeBytes, soonest.TotalBytes));
+        StorageForecastText = filling.Count == 1
+            ? soonest
+            : string.Format(AppResources.StorageForecastMore, soonest, filling.Count - 1);
+
+        StorageForecastDetail = string.Join(
+            Environment.NewLine + Environment.NewLine,
+            filling.Select(forecast => string.Format(
+                AppResources.StorageForecastDetail,
+                string.Join(", ", forecast.DriveNames),
+                (-forecast.BytesPerDay!.Value / 1_000_000_000).ToString("F1"),
+                StorageUsageHelper.FormatCombined(forecast.TotalBytes - forecast.FreeBytes, forecast.TotalBytes))));
     }
 
     private const int StorageForecastHorizonDays = 365;

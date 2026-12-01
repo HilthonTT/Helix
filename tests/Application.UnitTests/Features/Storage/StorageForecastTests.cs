@@ -8,6 +8,7 @@ using Helix.Application.Features.Storage.Commands;
 using Helix.Application.Features.Storage.Contracts;
 using Helix.Application.Features.Storage.Queries;
 using Helix.Domain.Drives;
+using Helix.Domain.Settings;
 using Helix.Domain.Storage;
 using NSubstitute;
 
@@ -198,5 +199,52 @@ public sealed class StorageForecastTests
 
         result.Value.Select(f => f.VolumeId).Should().Equal("capacity:2", "capacity:1");
         result.Value[1].DaysUntilFull.Should().BeNull();
+    }
+
+    private readonly ISettingsRepository _settingsRepositoryMock = Substitute.For<ISettingsRepository>();
+
+    private GetFillingVolumes Filling(int thresholdPercent = 10)
+    {
+        _settingsRepositoryMock
+            .GetByUserIdAsNoTrackingAsync(UserId, Arg.Any<CancellationToken>())
+            .Returns(Helix.Domain.Settings.Settings.Create(UserId, false, false, false, false, 30, Language.English, storageAlertThresholdPercent: thresholdPercent));
+
+        return new GetFillingVolumes(
+            _sampleRepositoryMock,
+            _driveRepositoryMock,
+            _settingsRepositoryMock,
+            _loggedInUserMock,
+            _dateTimeProviderMock);
+    }
+
+    private void GivenTwoVolumes() =>
+        _sampleRepositoryMock
+            .GetSinceAsync(UserId, Arg.Any<DateOnly>(), Arg.Any<CancellationToken>())
+            .Returns(
+            [
+                Sample(20, 1 * Tb + 200 * Gb, "capacity:1", "Y"), Sample(10, 1 * Tb + 100 * Gb, "capacity:1", "Y"), Sample(0, 1 * Tb, "capacity:1", "Y"),
+                Sample(20, 300 * Gb, "capacity:2", "Z"), Sample(10, 200 * Gb, "capacity:2", "Z"), Sample(0, 100 * Gb, "capacity:2", "Z"),
+            ]);
+
+    [Fact]
+    public async Task Filling_Should_ListOnlyVolumes_FullWithinTwoWeeks()
+    {
+        GivenTwoVolumes();
+
+        Result<StorageFillReport> result = await Filling().Handle();
+
+        result.Value.FillingSoon.Should().ContainSingle().Which.VolumeId.Should().Be("capacity:2");
+        result.Value.ForecastVolumeIds.Should().BeEquivalentTo(["capacity:1", "capacity:2"]);
+    }
+
+    [Fact]
+    public async Task Filling_Should_SayNothing_WhenStorageWarningsAreOff()
+    {
+        GivenTwoVolumes();
+
+        Result<StorageFillReport> result = await Filling(thresholdPercent: 0).Handle();
+
+        result.Value.FillingSoon.Should().BeEmpty();
+        result.Value.ForecastVolumeIds.Should().BeEmpty();
     }
 }

@@ -2939,6 +2939,69 @@ namespace Helix.App.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Run now.
+        /// </summary>
+        internal static string ScheduleRunNow {
+            get {
+                return ResourceManager.GetString("ScheduleRunNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ran “{0}”..
+        /// </summary>
+        internal static string ScheduleRanNow {
+            get {
+                return ResourceManager.GetString("ScheduleRanNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ran “{0}” — not every drive could be reached..
+        /// </summary>
+        internal static string ScheduleRunNowFailed {
+            get {
+                return ResourceManager.GetString("ScheduleRunNowFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clashes with {0} at the same minute. Both run, oldest first, so the newest schedule decides what is left..
+        /// </summary>
+        internal static string ScheduleClash {
+            get {
+                return ResourceManager.GetString("ScheduleClash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Storage is filling up.
+        /// </summary>
+        internal static string StorageFillingSoon {
+            get {
+                return ResourceManager.GetString("StorageFillingSoon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: {1}..
+        /// </summary>
+        internal static string StorageFillingSoonMessage {
+            get {
+                return ResourceManager.GetString("StorageFillingSoonMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} (+{1} more).
+        /// </summary>
+        internal static string StorageForecastMore {
+            get {
+                return ResourceManager.GetString("StorageForecastMore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} at {1}.
         /// </summary>
         internal static string ScheduleWhen {

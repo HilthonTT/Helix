@@ -14,9 +14,9 @@ public sealed class GetStorageForecasts(
     ILoggedInUser loggedInUser,
     IDateTimeProvider dateTimeProvider) : IHandler
 {
-    public const int WindowDays = 30;
+    public const int WindowDays = StorageForecaster.WindowDays;
 
-    public const int StaleAfterDays = 3;
+    public const int StaleAfterDays = StorageForecaster.StaleAfterDays;
 
     public async Task<Result<List<StorageForecast>>> Handle(CancellationToken cancellationToken = default)
     {
@@ -39,36 +39,6 @@ public sealed class GetStorageForecasts(
 
         List<Drive> drives = await driveRepository.GetAsNoTrackingAsync(loggedInUser.UserId, cancellationToken);
 
-        Dictionary<string, string> namesByLetter = drives
-            .GroupBy(d => d.Letter, StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(g => g.Key, g => g.First().Name, StringComparer.OrdinalIgnoreCase);
-
-        List<StorageForecast> forecasts = [];
-
-        foreach (IGrouping<string, StorageSample> volume in samples.GroupBy(s => s.VolumeId, StringComparer.Ordinal))
-        {
-            StorageSample latest = volume.MaxBy(s => s.Day)!;
-
-            if (today.DayNumber - latest.Day.DayNumber > StaleAfterDays)
-            {
-                continue;
-            }
-
-            double? bytesPerDay = StorageTrend.BytesPerDay([.. volume.Select(s => (s.Day, s.FreeBytes))]);
-
-            forecasts.Add(new StorageForecast(
-                volume.Key,
-                [.. latest.Letters
-                    .Split(",", StringSplitOptions.RemoveEmptyEntries)
-                    .Select(letter => namesByLetter.TryGetValue(letter, out string? name) ? name : letter)],
-                latest.TotalBytes,
-                latest.FreeBytes,
-                bytesPerDay,
-                StorageTrend.DaysUntilFull(latest.FreeBytes, bytesPerDay)));
-        }
-
-        return forecasts
-            .OrderBy(f => f.DaysUntilFull ?? int.MaxValue)
-            .ToList();
+        return StorageForecaster.Forecast(samples, drives, today);
     }
 }

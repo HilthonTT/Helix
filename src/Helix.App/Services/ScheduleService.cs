@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.Messaging;
 using Helix.App.Messaging.Drives;
+using Helix.App.Messaging.Schedules;
 using Helix.App.Resources.Languages;
 using Helix.Application.Abstractions.Connector;
 using Helix.Application.Features.Schedules.Commands;
@@ -95,6 +96,38 @@ internal sealed class ScheduleService
         }
     }
 
+    public async Task RunNowAsync(Guid scheduleId)
+    {
+        Result<ScheduleRun> result = await Task.Run(() => ScopedHandler.HandleAsync(
+            (RunSchedule h) => h.Handle(new RunSchedule.Request(scheduleId))));
+
+        if (result.IsFailure)
+        {
+            Notifier.Error(result.Error);
+
+            return;
+        }
+
+        await Task.Run(() => AfterRunsAsync([result.Value], CancellationToken.None));
+
+        ScheduleRun run = result.Value;
+        string title = ScheduleText.Title(run.Action, run.GroupName);
+
+        if (run.Outcome.IsSuccess)
+        {
+            _logger.LogInformation("A schedule was run by hand: {Action} on {Count} drive(s).", run.Action, run.DriveIds.Count);
+
+            Notifier.Success(string.Format(AppResources.ScheduleRanNow, title));
+
+            return;
+        }
+
+        _logger.LogWarning("A schedule run by hand did not fully succeed: {Action} — {Reason}", run.Action, run.Outcome.Error.Code);
+
+        Notifier.Error(
+            $"{string.Format(AppResources.ScheduleRunNowFailed, title)}{Environment.NewLine}{ErrorText.For(run.Outcome.Error)}");
+    }
+
     private async Task CheckAsync(CancellationToken cancellationToken)
     {
         Result<List<ScheduleRun>> result = await ScopedHandler.HandleAsync(
@@ -112,9 +145,22 @@ internal sealed class ScheduleService
             return;
         }
 
+        MainThread.BeginInvokeOnMainThread(() =>
+            WeakReferenceMessenger.Default.Send(new SchedulesRanMessage()));
+
+        await AfterRunsAsync(result.Value, cancellationToken);
+
+        foreach (ScheduleRun run in result.Value)
+        {
+            Report(run);
+        }
+    }
+
+    private async Task AfterRunsAsync(List<ScheduleRun> runs, CancellationToken cancellationToken)
+    {
         await _monitor.PollAsync(cancellationToken);
 
-        List<Guid> touched = [.. result.Value.SelectMany(run => run.DriveIds).Distinct()];
+        List<Guid> touched = [.. runs.SelectMany(run => run.DriveIds).Distinct()];
 
         MainThread.BeginInvokeOnMainThread(() =>
         {
@@ -127,11 +173,6 @@ internal sealed class ScheduleService
         });
 
         await _tray.RefreshAsync();
-
-        foreach (ScheduleRun run in result.Value)
-        {
-            Report(run);
-        }
     }
 
     private void Report(ScheduleRun run)

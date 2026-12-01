@@ -1601,4 +1601,25 @@
   <data name="ScheduleLastRan" xml:space="preserve">
     <value>Zuletzt ausgeführt {0}</value>
   </data>
+  <data name="ScheduleRunNow" xml:space="preserve">
+    <value>Jetzt ausführen</value>
+  </data>
+  <data name="ScheduleRanNow" xml:space="preserve">
+    <value>„{0}“ ausgeführt.</value>
+  </data>
+  <data name="ScheduleRunNowFailed" xml:space="preserve">
+    <value>„{0}“ ausgeführt — nicht jedes Laufwerk war erreichbar.</value>
+  </data>
+  <data name="ScheduleClash" xml:space="preserve">
+    <value>Kollidiert mit {0} in derselben Minute. Beide laufen, der älteste zuerst — der neueste Zeitplan bestimmt also das Ergebnis.</value>
+  </data>
+  <data name="StorageFillingSoon" xml:space="preserve">
+    <value>Speicher füllt sich</value>
+  </data>
+  <data name="StorageFillingSoonMessage" xml:space="preserve">
+    <value>{0}: {1}.</value>
+  </data>
+  <data name="StorageForecastMore" xml:space="preserve">
+    <value>{0} (+{1} weitere)</value>
+  </data>
 </root>

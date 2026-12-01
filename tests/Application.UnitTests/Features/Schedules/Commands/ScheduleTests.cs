@@ -8,6 +8,7 @@ using Helix.Application.Features.Schedules.Contracts;
 using Helix.Domain.DriveGroups;
 using Helix.Domain.Drives;
 using Helix.Domain.Schedules;
+using Helix.Domain.Users;
 using NSubstitute;
 
 namespace Application.UnitTests.Features.Schedules.Commands;
@@ -394,5 +395,63 @@ public class ScheduleTests
             new CreateSchedule.Request(someoneElses.Id, ScheduleAction.Connect, TimeOnly.Parse("08:00"), ScheduleDays.Weekdays));
 
         result.Error.Should().Be(DriveGroupErrors.NotFound(someoneElses.Id));
+    }
+
+    private RunSchedule RunNow(Schedule schedule)
+    {
+        _dateTimeProviderMock.UtcNow.Returns(MondayMorning.AddHours(3));
+        _scheduleRepositoryMock.GetByIdAsync(schedule.Id, Arg.Any<CancellationToken>()).Returns(schedule);
+
+        return new RunSchedule(
+            _scheduleRepositoryMock,
+            _driveGroupRepositoryMock,
+            _driveRepositoryMock,
+            _unitOfWorkMock,
+            _loggedInUserMock,
+            _nasConnectorMock,
+            _driveMonitorMock,
+            _networkLocationMock,
+            _dateTimeProviderMock);
+    }
+
+    [Fact]
+    public async Task RunNow_Should_RunTheSchedule_WithoutStampingIt()
+    {
+        Schedule schedule = GivenSchedule("08:00");
+
+        Result<ScheduleRun> result = await RunNow(schedule).Handle(new RunSchedule.Request(schedule.Id));
+
+        result.Value.Outcome.IsSuccess.Should().BeTrue();
+        schedule.LastRunOnUtc.Should().BeNull();
+
+        await _nasConnectorMock.Received(1).ConnectAsync(_media, Arg.Any<CancellationToken>());
+        await _nasConnectorMock.Received(1).ConnectAsync(_backups, Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task RunNow_Should_RunOnlyTheGroup_ItNames()
+    {
+        DriveGroup group = DriveGroup.Create(UserId, "Office", [_backups.Id]);
+        _driveGroupRepositoryMock.GetAsNoTrackingAsync(UserId, Arg.Any<CancellationToken>()).Returns([group]);
+
+        Schedule schedule = GivenSchedule("08:00", groupId: group.Id);
+
+        Result<ScheduleRun> result = await RunNow(schedule).Handle(new RunSchedule.Request(schedule.Id));
+
+        result.Value.GroupName.Should().Be("Office");
+        result.Value.DriveIds.Should().Equal(_backups.Id);
+
+        await _nasConnectorMock.DidNotReceive().ConnectAsync(_media, Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task RunNow_Should_Fail_ForSomeoneElsesSchedule()
+    {
+        var theirs = Schedule.Create(Guid.NewGuid(), null, ScheduleAction.Connect, TimeOnly.Parse("08:00"), ScheduleDays.Weekdays);
+
+        Result<ScheduleRun> result = await RunNow(theirs).Handle(new RunSchedule.Request(theirs.Id));
+
+        result.Error.Should().Be(AuthenticationErrors.InvalidPermissions);
+        await _nasConnectorMock.DidNotReceiveWithAnyArgs().ConnectAsync(default!, default);
     }
 }

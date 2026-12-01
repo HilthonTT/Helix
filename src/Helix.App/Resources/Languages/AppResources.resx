@@ -1601,4 +1601,25 @@
   <data name="ScheduleLastRan" xml:space="preserve">
     <value>Last ran {0}</value>
   </data>
+  <data name="ScheduleRunNow" xml:space="preserve">
+    <value>Run now</value>
+  </data>
+  <data name="ScheduleRanNow" xml:space="preserve">
+    <value>Ran “{0}”.</value>
+  </data>
+  <data name="ScheduleRunNowFailed" xml:space="preserve">
+    <value>Ran “{0}” — not every drive could be reached.</value>
+  </data>
+  <data name="ScheduleClash" xml:space="preserve">
+    <value>Clashes with {0} at the same minute. Both run, oldest first, so the newest schedule decides what is left.</value>
+  </data>
+  <data name="StorageFillingSoon" xml:space="preserve">
+    <value>Storage is filling up</value>
+  </data>
+  <data name="StorageFillingSoonMessage" xml:space="preserve">
+    <value>{0}: {1}.</value>
+  </data>
+  <data name="StorageForecastMore" xml:space="preserve">
+    <value>{0} (+{1} more)</value>
+  </data>
 </root>

@@ -1601,4 +1601,25 @@
   <data name="ScheduleLastRan" xml:space="preserve">
     <value>Terakhir berjalan {0}</value>
   </data>
+  <data name="ScheduleRunNow" xml:space="preserve">
+    <value>Jalankan sekarang</value>
+  </data>
+  <data name="ScheduleRanNow" xml:space="preserve">
+    <value>“{0}” telah dijalankan.</value>
+  </data>
+  <data name="ScheduleRunNowFailed" xml:space="preserve">
+    <value>“{0}” dijalankan — tidak semua drive dapat dijangkau.</value>
+  </data>
+  <data name="ScheduleClash" xml:space="preserve">
+    <value>Bentrok dengan {0} pada menit yang sama. Keduanya berjalan, yang terlama lebih dulu, jadi jadwal terbaru yang menentukan hasilnya.</value>
+  </data>
+  <data name="StorageFillingSoon" xml:space="preserve">
+    <value>Penyimpanan hampir penuh</value>
+  </data>
+  <data name="StorageFillingSoonMessage" xml:space="preserve">
+    <value>{0}: {1}.</value>
+  </data>
+  <data name="StorageForecastMore" xml:space="preserve">
+    <value>{0} (+{1} lainnya)</value>
+  </data>
 </root>
