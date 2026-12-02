@@ -79,6 +79,13 @@
 		<PackageReference Include="SkiaSharp.Views.Maui.Controls" />
 	</ItemGroup>
 
+	<ItemGroup Condition="'$(Configuration)' == 'Debug'">
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
 	<ItemGroup>
 	  <ProjectReference Include="..\Helix.Application\Helix.Application.csproj" />
 	  <ProjectReference Include="..\Helix.Infrastructure\Helix.Infrastructure.csproj" />

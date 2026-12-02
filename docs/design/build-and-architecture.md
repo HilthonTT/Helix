@@ -41,6 +41,15 @@ suite:
 `dotnet ef` also needs `--framework` now that the projects are multi-targeted; `migration.ps1`
 passes the host's head.
 
+`Helix.App` also references `Microsoft.EntityFrameworkCore.Design`, in **Debug builds only**. Up to
+EF Core 10 the Tools package brought Design in with it; from 11 it does not, and `dotnet ef`
+refuses a startup project without it. Design's runtime assets pull in Roslyn and Humanizer, several
+megabytes that would otherwise ship in every release zip, so the reference sits in an `ItemGroup`
+conditioned on `Debug`. That is the configuration `dotnet ef` builds. Don't make it
+unconditional, and don't pass `--configuration Release` to `dotnet ef`. Pointing
+`--startup-project` at `Helix.Infrastructure` instead does not work either: that project has no
+runtime pack for the Windows SDK, so the tool cannot load it.
+
 Running the MAUI app itself is normally done via Visual Studio 2026 (`Helix.App` startup project), not `dotnet run`, because of the MAUI/Windows packaging configuration.
 
 `Application.UnitTests` targets plain `net11.0` and runs anywhere; `Infrastructure.UnitTests`
