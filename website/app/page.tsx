@@ -3,7 +3,6 @@ import {
   AlarmClock,
   ArrowRight,
   BellRing,
-  Download,
   FolderSync,
   Globe,
   KeyRound,
@@ -18,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { CopyCommand } from "@/components/copy-command";
+import { DownloadButton } from "@/components/download-button";
 import { GithubIcon } from "@/components/github-icon";
 import { Media } from "@/components/media";
 import { ScreenGallery } from "@/components/screen-gallery";
@@ -175,14 +175,9 @@ export default function Home() {
             Helix maps network shares to drive letters, watches them, and brings them back when they drop: after sleep,
             on a new network, or when the NAS wakes up. When one will not connect, it tells you why.
           </p>
-          <div className="mt-10 flex flex-col items-center gap-4">
+          <div className="mt-10 flex flex-col items-center gap-5">
+            <DownloadButton />
             <div className="flex flex-wrap justify-center gap-3">
-              <a
-                href={site.releases}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 transition hover:bg-mist-100"
-              >
-                <Download className="size-4" /> Download
-              </a>
               <Link
                 href="/docs/quick-start/"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/30"
@@ -338,6 +333,9 @@ export default function Home() {
               the MAUI workload.
             </p>
             <div className="relative mt-8 flex justify-center">
+              <DownloadButton showOthers={false} />
+            </div>
+            <div className="relative mt-6 flex justify-center">
               <CopyCommand command={site.install} />
             </div>
           </div>

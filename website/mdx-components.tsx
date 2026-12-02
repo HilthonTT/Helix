@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 
+import { DownloadButton } from "@/components/download-button";
 import { Media } from "@/components/media";
 import { Callout, Kbd } from "@/components/mdx-parts";
 
@@ -14,5 +15,5 @@ function Anchor({ href = "", ...props }: React.ComponentProps<"a">) {
 }
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
-  return { ...components, a: Anchor, Media, Callout, Kbd };
+  return { ...components, a: Anchor, Media, Callout, Kbd, DownloadButton };
 }
