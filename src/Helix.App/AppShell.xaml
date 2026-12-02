@@ -9,6 +9,7 @@
     xmlns:settings="clr-namespace:Helix.App.Views.Settings"
     xmlns:auditlogs="clr-namespace:Helix.App.Views.Auditlogs"
     xmlns:insights="clr-namespace:Helix.App.Views.Insights"
+    xmlns:files="clr-namespace:Helix.App.Views.Files"
     xmlns:behaviors="clr-namespace:Helix.App.Behaviors"
     xmlns:controls="clr-namespace:Helix.App.Controls"
     xmlns:icons="clr-namespace:Helix.App.Icons"
@@ -69,6 +70,11 @@
                         <controls:NavItem Value="insights"
                                           Glyph="{x:Static icons:IconFont.ChartLine}"
                                           Content="{l10n:Translate Insights}"
+                                          CheckedChanged="OnMenuItemChanged"/>
+
+                        <controls:NavItem Value="files"
+                                          Glyph="{x:Static icons:IconFont.FolderOpen}"
+                                          Content="{l10n:Translate Files}"
                                           CheckedChanged="OnMenuItemChanged"/>
 
                         <controls:NavItem Value="settings"
@@ -330,6 +336,10 @@
 
     <FlyoutItem Title="Insights" Route="insights">
         <ShellContent ContentTemplate="{DataTemplate insights:InsightsPage}"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Files" Route="files">
+        <ShellContent ContentTemplate="{DataTemplate files:FilesPage}"/>
     </FlyoutItem>
 
     <FlyoutItem Title="Settings" Route="settings">

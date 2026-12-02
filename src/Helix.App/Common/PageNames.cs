@@ -15,4 +15,6 @@ public static class PageNames
     public const string AuditlogsPage = "auditlogs";
 
     public const string InsightsPage = "insights";
+
+    public const string FilesPage = "files";
 }

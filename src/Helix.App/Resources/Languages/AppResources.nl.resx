@@ -1622,4 +1622,283 @@
   <data name="StorageForecastMore" xml:space="preserve">
     <value>{0} (+{1} meer)</value>
   </data>
+  <data name="CompareBy" xml:space="preserve">
+    <value>Vergelijken op</value>
+  </data>
+  <data name="CompareByChecksum" xml:space="preserve">
+    <value>Checksum (trager, exact)</value>
+  </data>
+  <data name="CompareBySizeAndTime" xml:space="preserve">
+    <value>Grootte en wijzigingstijd</value>
+  </data>
+  <data name="CompareContentDiffers" xml:space="preserve">
+    <value>Inhoud verschilt</value>
+  </data>
+  <data name="CompareDestinationNewer" xml:space="preserve">
+    <value>Doel is nieuwer</value>
+  </data>
+  <data name="CompareSourceNewer" xml:space="preserve">
+    <value>Bron is nieuwer</value>
+  </data>
+  <data name="CompareFolders" xml:space="preserve">
+    <value>Vergelijken</value>
+  </data>
+  <data name="CompareFoldersHint" xml:space="preserve">
+    <value>Controleer twee mappen tegen elkaar: wat aan een van beide kanten ontbreekt en wat verschilt.</value>
+  </data>
+  <data name="CompareInSync" xml:space="preserve">
+    <value>De mappen komen overeen — {0} identieke bestanden.</value>
+  </data>
+  <data name="CompareOnlyInDestination" xml:space="preserve">
+    <value>Alleen in doel</value>
+  </data>
+  <data name="CompareOnlyInSource" xml:space="preserve">
+    <value>Alleen in bron</value>
+  </data>
+  <data name="CompareRun" xml:space="preserve">
+    <value>Vergelijken</value>
+  </data>
+  <data name="CompareSummary" xml:space="preserve">
+    <value>{0} alleen in bron, {1} alleen in doel, {2} verschillend, {3} identiek.</value>
+  </data>
+  <data name="CompareSwap" xml:space="preserve">
+    <value>Bron en doel omwisselen</value>
+  </data>
+  <data name="DeleteSyncJob" xml:space="preserve">
+    <value>Synchronisatietaak verwijderen</value>
+  </data>
+  <data name="DeleteSyncJobConfirm" xml:space="preserve">
+    <value>Synchronisatietaak “{0}” verwijderen? Al gekopieerde bestanden blijven ongemoeid.</value>
+  </data>
+  <data name="DuplicateSetHeading" xml:space="preserve">
+    <value>{0} kopieën van {1} · {2} verspild</value>
+  </data>
+  <data name="Duplicates" xml:space="preserve">
+    <value>Duplicaten</value>
+  </data>
+  <data name="DuplicatesFind" xml:space="preserve">
+    <value>Duplicaten zoeken</value>
+  </data>
+  <data name="DuplicatesHint" xml:space="preserve">
+    <value>Vind bestanden met identieke inhoud, vergeleken op checksum, en verwijder de extra kopieën.</value>
+  </data>
+  <data name="DuplicatesKeepHint" xml:space="preserve">
+    <value>Tik op een bestand om die kopie te houden; de andere in de groep worden verwijderd.</value>
+  </data>
+  <data name="DuplicatesKept" xml:space="preserve">
+    <value>Houden</value>
+  </data>
+  <data name="DuplicatesNone" xml:space="preserve">
+    <value>Geen duplicaten onder {0} bestanden.</value>
+  </data>
+  <data name="DuplicatesRemoveAll" xml:space="preserve">
+    <value>Alle extra kopieën verwijderen</value>
+  </data>
+  <data name="DuplicatesRemoveConfirm" xml:space="preserve">
+    <value>{0} dubbel(e) bestand(en) definitief verwijderen? Elk wordt eerst vergeleken met de bewaarde kopie. Dit kan niet ongedaan worden gemaakt.</value>
+  </data>
+  <data name="DuplicatesRemoveSet" xml:space="preserve">
+    <value>Extra kopieën verwijderen</value>
+  </data>
+  <data name="DuplicatesRemoveTitle" xml:space="preserve">
+    <value>Duplicaten verwijderen</value>
+  </data>
+  <data name="DuplicatesRemoved" xml:space="preserve">
+    <value>{0} dubbel(e) bestand(en) verwijderd, {1} vrijgemaakt.</value>
+  </data>
+  <data name="DuplicatesRemovedPartly" xml:space="preserve">
+    <value>{0} {1} bestand(en) overgeslagen omdat ze gewijzigd zijn of niet verwijderd konden worden.</value>
+  </data>
+  <data name="DuplicatesSummary" xml:space="preserve">
+    <value>{0} groepen duplicaten verspillen {1}, onder {2} bestanden.</value>
+  </data>
+  <data name="EditSyncJob" xml:space="preserve">
+    <value>Synchronisatietaak bewerken</value>
+  </data>
+  <data name="FileCountMany" xml:space="preserve">
+    <value>{0} bestanden</value>
+  </data>
+  <data name="FileCountOne" xml:space="preserve">
+    <value>{0} bestand</value>
+  </data>
+  <data name="Files" xml:space="preserve">
+    <value>Bestanden</value>
+  </data>
+  <data name="FilesBrowse" xml:space="preserve">
+    <value>Bladeren…</value>
+  </data>
+  <data name="FilesChooseDrive" xml:space="preserve">
+    <value>Kies een verbonden schijf</value>
+  </data>
+  <data name="FilesCopying" xml:space="preserve">
+    <value>Kopiëren {0} van {1}…</value>
+  </data>
+  <data name="FilesDeleting" xml:space="preserve">
+    <value>Verwijderen {0} van {1}…</value>
+  </data>
+  <data name="FilesHashing" xml:space="preserve">
+    <value>Controleren {0} van {1}…</value>
+  </data>
+  <data name="FilesMoreNotShown" xml:space="preserve">
+    <value>…en {0} meer niet weergegeven.</value>
+  </data>
+  <data name="FilesNoConnectedDrives" xml:space="preserve">
+    <value>Er is momenteel geen schijf verbonden.</value>
+  </data>
+  <data name="FilesScanning" xml:space="preserve">
+    <value>Mappen scannen…</value>
+  </data>
+  <data name="FilesSubtitle" xml:space="preserve">
+    <value>Synchroniseer, vergelijk en ruim de mappen op je schijven op</value>
+  </data>
+  <data name="FilesUnreadable" xml:space="preserve">
+    <value>{0} map(pen) of bestand(en) konden niet gelezen worden en zijn overgeslagen.</value>
+  </data>
+  <data name="FolderPathPlaceholder" xml:space="preserve">
+    <value>Mappad</value>
+  </data>
+  <data name="FolderSizeLooseFiles" xml:space="preserve">
+    <value>Bestanden in deze map</value>
+  </data>
+  <data name="FolderSizeSummary" xml:space="preserve">
+    <value>{0} in {1} bestanden</value>
+  </data>
+  <data name="FolderSizes" xml:space="preserve">
+    <value>Mapgroottes</value>
+  </data>
+  <data name="FolderSizesHint" xml:space="preserve">
+    <value>Zie welke mappen de ruimte innemen. Tik op een map om die te openen.</value>
+  </data>
+  <data name="FolderSizesReveal" xml:space="preserve">
+    <value>Openen in bestandsverkenner</value>
+  </data>
+  <data name="FolderSizesScan" xml:space="preserve">
+    <value>Scannen</value>
+  </data>
+  <data name="FolderSizesUp" xml:space="preserve">
+    <value>Eén niveau omhoog</value>
+  </data>
+  <data name="NewSyncJob" xml:space="preserve">
+    <value>Nieuwe synchronisatietaak</value>
+  </data>
+  <data name="NoSyncJobs" xml:space="preserve">
+    <value>Nog geen synchronisatietaken. Maak er hieronder een.</value>
+  </data>
+  <data name="SyncCancelled" xml:space="preserve">
+    <value>Geannuleerd — {0}</value>
+  </data>
+  <data name="SyncDeletionsHeld" xml:space="preserve">
+    <value>Sommige bronmappen konden niet gelezen worden, dus er is niets uit het doel verwijderd.</value>
+  </data>
+  <data name="SyncDestination" xml:space="preserve">
+    <value>Doel</value>
+  </data>
+  <data name="SyncJobName" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="SyncJobNamePlaceholder" xml:space="preserve">
+    <value>Foto-back-up</value>
+  </data>
+  <data name="SyncJobSaved" xml:space="preserve">
+    <value>“{0}” opgeslagen.</value>
+  </data>
+  <data name="SyncJobs" xml:space="preserve">
+    <value>Synchronisatie</value>
+  </data>
+  <data name="SyncJobsHint" xml:space="preserve">
+    <value>Kopieer of spiegel een map naar een andere. Bekijk een run vooraf in een voorbeeld.</value>
+  </data>
+  <data name="SyncLastRun" xml:space="preserve">
+    <value>{0} · {1} gekopieerd, {2} verwijderd</value>
+  </data>
+  <data name="SyncLastRunFailed" xml:space="preserve">
+    <value>{0} · {1} gekopieerd, {2} verwijderd, {3} mislukt</value>
+  </data>
+  <data name="SyncMirrorConfirm" xml:space="preserve">
+    <value>“{0}” spiegelt de bron: bestanden in het doel die niet in de bron staan, worden verwijderd. Nu uitvoeren?</value>
+  </data>
+  <data name="SyncMirrorConfirmTitle" xml:space="preserve">
+    <value>Spiegeling uitvoeren</value>
+  </data>
+  <data name="SyncMode" xml:space="preserve">
+    <value>Modus</value>
+  </data>
+  <data name="SyncModeCopy" xml:space="preserve">
+    <value>Kopiëren</value>
+  </data>
+  <data name="SyncModeCopyHint" xml:space="preserve">
+    <value>Kopiëren voegt nieuwe en gewijzigde bestanden aan het doel toe en verwijdert nooit iets.</value>
+  </data>
+  <data name="SyncModeMirror" xml:space="preserve">
+    <value>Spiegelen</value>
+  </data>
+  <data name="SyncModeMirrorHint" xml:space="preserve">
+    <value>Spiegelen maakt het doel gelijk aan de bron en verwijdert bestanden die niet in de bron staan.</value>
+  </data>
+  <data name="SyncNeverRun" xml:space="preserve">
+    <value>Nog nooit uitgevoerd</value>
+  </data>
+  <data name="SyncPreview" xml:space="preserve">
+    <value>Voorbeeld</value>
+  </data>
+  <data name="SyncPreviewNothing" xml:space="preserve">
+    <value>“{0}” is bijgewerkt — niets te kopiëren of te verwijderen.</value>
+  </data>
+  <data name="SyncPreviewSummary" xml:space="preserve">
+    <value>“{0}” zou {1} bestand(en) kopiëren en {2} verwijderen; {3} zijn ongewijzigd.</value>
+  </data>
+  <data name="SyncRanSummary" xml:space="preserve">
+    <value>“{0}”: {1} bestand(en) gekopieerd ({2}), {3} verwijderd.</value>
+  </data>
+  <data name="SyncRanWithFailures" xml:space="preserve">
+    <value>{0} {1} bestand(en) mislukt.</value>
+  </data>
+  <data name="SyncRun" xml:space="preserve">
+    <value>Uitvoeren</value>
+  </data>
+  <data name="SyncSource" xml:space="preserve">
+    <value>Bron</value>
+  </data>
+  <data name="Error_SyncJob_NotFound" xml:space="preserve">
+    <value>De synchronisatietaak met Id '{0}' is niet gevonden.</value>
+  </data>
+  <data name="Error_SyncJob_NameRequired" xml:space="preserve">
+    <value>Geef de synchronisatietaak een naam van maximaal 100 tekens.</value>
+  </data>
+  <data name="Error_SyncJob_NameNotUnique" xml:space="preserve">
+    <value>Een andere synchronisatietaak heeft deze naam al.</value>
+  </data>
+  <data name="Error_SyncJob_UnknownMode" xml:space="preserve">
+    <value>Een synchronisatietaak kopieert of spiegelt.</value>
+  </data>
+  <data name="Error_SyncJob_UnknownComparison" xml:space="preserve">
+    <value>Bestanden worden vergeleken op grootte en tijd of op checksum.</value>
+  </data>
+  <data name="Error_Files_PathRequired" xml:space="preserve">
+    <value>Kies een map.</value>
+  </data>
+  <data name="Error_Files_PathInvalid" xml:space="preserve">
+    <value>Dit is geen geldig mappad.</value>
+  </data>
+  <data name="Error_Files_FolderUnavailable" xml:space="preserve">
+    <value>De map is niet gevonden. Staat hij op een schijf, verbind dan eerst de schijf.</value>
+  </data>
+  <data name="Error_Files_SourceUnavailable" xml:space="preserve">
+    <value>De bronmap is niet gevonden. Staat hij op een schijf, verbind dan eerst de schijf.</value>
+  </data>
+  <data name="Error_Files_SameOrNested" xml:space="preserve">
+    <value>Bron en doel zijn dezelfde map, of de een staat in de ander.</value>
+  </data>
+  <data name="Error_Files_MirrorOfEmptySource" xml:space="preserve">
+    <value>De bronmap is leeg; spiegelen zou alles in het doel verwijderen. Er is niets gewijzigd.</value>
+  </data>
+  <data name="Error_Files_Cancelled" xml:space="preserve">
+    <value>De bewerking is geannuleerd.</value>
+  </data>
+  <data name="Error_Files_OutsideFolder" xml:space="preserve">
+    <value>Een te verwijderen bestand staat niet in de gescande map.</value>
+  </data>
+  <data name="Error_Files_NothingSelected" xml:space="preserve">
+    <value>Er is niets geselecteerd.</value>
+  </data>
 </root>

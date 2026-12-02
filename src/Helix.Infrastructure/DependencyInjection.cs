@@ -4,6 +4,7 @@ using Helix.Application.Abstractions.Cryptography;
 using Helix.Application.Abstractions.Data;
 using Helix.Application.Abstractions.Desktop;
 using Helix.Application.Abstractions.Diagnostics;
+using Helix.Application.Abstractions.Files;
 using Helix.Application.Abstractions.Security;
 using Helix.Application.Abstractions.Startup;
 using Helix.Application.Abstractions.Storage;
@@ -14,6 +15,7 @@ using Helix.Domain.DriveGroups;
 using Helix.Domain.Drives;
 using Helix.Domain.Schedules;
 using Helix.Domain.Storage;
+using Helix.Domain.SyncJobs;
 using Helix.Domain.Settings;
 using Helix.Domain.Users;
 using Helix.Infrastructure.Authentication;
@@ -24,6 +26,7 @@ using Helix.Infrastructure.Database.Interceptors;
 using Helix.Infrastructure.Database.Repositories;
 using Helix.Infrastructure.Desktop;
 using Helix.Infrastructure.Diagnostics;
+using Helix.Infrastructure.Files;
 using Helix.Infrastructure.Startup;
 using Helix.Infrastructure.Storage;
 using Helix.Infrastructure.Time;
@@ -99,6 +102,8 @@ public static class DependencyInjection
 
         services.AddScoped<IStorageSampleRepository, StorageSampleRepository>();
 
+        services.AddScoped<ISyncJobRepository, SyncJobRepository>();
+
         services.AddScoped<ISettingsRepository, SettingsRepository>();
 
         services.AddScoped<IAuditlogRepository, AuditlogRepository>();
@@ -112,6 +117,7 @@ public static class DependencyInjection
         services.AddSingleton<ILocalTimeZone, LocalTimeZone>();
 
         services.AddSingleton<IFileBrowser, FileBrowser>();
+        services.AddSingleton<IFileStore, FileStore>();
         services.AddSingleton<ICountdownService, CountdownService>();
 
         services.AddSingleton<IDriveMonitor, DriveMonitor>();

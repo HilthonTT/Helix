@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Helix.App.ViewModels.Files"
+             xmlns:models="clr-namespace:Helix.App.Models"
+             xmlns:icons="clr-namespace:Helix.App.Icons"
+             xmlns:l10n="clr-namespace:Helix.App.Localization"
+             x:Class="Helix.App.Views.Files.SyncJobsView"
+             x:DataType="vm:SyncJobsViewModel">
+
+    <VerticalStackLayout Spacing="20">
+
+        <Border Style="{StaticResource Card}">
+            <VerticalStackLayout Spacing="14" Padding="20">
+
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="{l10n:Translate SyncJobs}" Style="{StaticResource Title1}"/>
+                    <Label Text="{l10n:Translate SyncJobsHint}" Style="{StaticResource Caption}"/>
+                </VerticalStackLayout>
+
+                <Label Text="{l10n:Translate NoSyncJobs}"
+                       Style="{StaticResource Caption}"
+                       IsVisible="{Binding HasJobs, Converter={StaticResource InvertedBoolConverter}}"/>
+
+                <VerticalStackLayout Spacing="2" BindableLayout.ItemsSource="{Binding Jobs}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:SyncJobDisplay">
+                            <Border Style="{StaticResource Row}" Padding="12,10">
+                                <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="10">
+                                    <VerticalStackLayout Spacing="1" VerticalOptions="Center">
+                                        <HorizontalStackLayout Spacing="8">
+                                            <Label Text="{Binding Name}"
+                                                   Style="{StaticResource BodyStrong}"
+                                                   LineBreakMode="TailTruncation"
+                                                   MaxLines="1"/>
+                                            <Label Text="{Binding Mode}"
+                                                   Style="{StaticResource Caption}"
+                                                   FontSize="11"
+                                                   TextColor="{DynamicResource Accent}"
+                                                   VerticalOptions="Center"/>
+                                        </HorizontalStackLayout>
+                                        <Label Text="{Binding Route}"
+                                               Style="{StaticResource Caption}"
+                                               FontSize="11"
+                                               LineBreakMode="MiddleTruncation"
+                                               MaxLines="1"/>
+                                        <Label Text="{Binding LastRun}"
+                                               Style="{StaticResource Caption}"
+                                               FontSize="11">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding HasFailures}" Value="True">
+                                                    <Setter Property="TextColor" Value="{DynamicResource Warning}"/>
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </VerticalStackLayout>
+
+                                    <Border Grid.Column="1"
+                                            Style="{StaticResource IconChip}"
+                                            ToolTipProperties.Text="{l10n:Translate SyncPreview}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SyncJobsViewModel}}, Path=PreviewCommand, x:DataType=vm:SyncJobsViewModel}"
+                                                CommandParameter="{Binding .}"/>
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{x:Static icons:IconFont.Eye}"
+                                               Style="{StaticResource IconSm}"
+                                               InputTransparent="True"
+                                               TextColor="{DynamicResource TextMuted}"/>
+                                    </Border>
+
+                                    <Border Grid.Column="2"
+                                            Style="{StaticResource IconChip}"
+                                            IsEnabled="{Binding IsRunning, Converter={StaticResource InvertedBoolConverter}}"
+                                            ToolTipProperties.Text="{l10n:Translate SyncRun}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SyncJobsViewModel}}, Path=RunCommand, x:DataType=vm:SyncJobsViewModel}"
+                                                CommandParameter="{Binding .}"/>
+                                        </Border.GestureRecognizers>
+                                        <Grid InputTransparent="True">
+                                            <Label Text="{x:Static icons:IconFont.Play}"
+                                                   Style="{StaticResource IconSm}"
+                                                   IsVisible="{Binding IsRunning, Converter={StaticResource InvertedBoolConverter}}"
+                                                   TextColor="{DynamicResource TextMuted}"/>
+                                            <ActivityIndicator IsRunning="{Binding IsRunning}"
+                                                               IsVisible="{Binding IsRunning}"
+                                                               WidthRequest="14"
+                                                               HeightRequest="14"/>
+                                        </Grid>
+                                    </Border>
+
+                                    <Border Grid.Column="3"
+                                            Style="{StaticResource IconChip}"
+                                            ToolTipProperties.Text="{l10n:Translate EditSyncJob}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SyncJobsViewModel}}, Path=EditCommand, x:DataType=vm:SyncJobsViewModel}"
+                                                CommandParameter="{Binding .}"/>
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{x:Static icons:IconFont.PencilAlt}"
+                                               Style="{StaticResource IconSm}"
+                                               InputTransparent="True"
+                                               TextColor="{DynamicResource TextMuted}"/>
+                                    </Border>
+
+                                    <Border Grid.Column="4"
+                                            Style="{StaticResource IconChip}"
+                                            ToolTipProperties.Text="{l10n:Translate DeleteSyncJob}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SyncJobsViewModel}}, Path=DeleteCommand, x:DataType=vm:SyncJobsViewModel}"
+                                                CommandParameter="{Binding .}"/>
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{x:Static icons:IconFont.Trash}"
+                                               Style="{StaticResource IconSm}"
+                                               InputTransparent="True"
+                                               TextColor="{DynamicResource Danger}"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6" IsVisible="{Binding IsRunning}">
+                    <ProgressBar Progress="{Binding ProgressValue}" ProgressColor="{DynamicResource Accent}"/>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <Label Text="{Binding ProgressText}" Style="{StaticResource Caption}" VerticalOptions="Center"/>
+                        <Button Grid.Column="1"
+                                Style="{StaticResource ButtonSecondary}"
+                                Text="{l10n:Translate Cancel}"
+                                Command="{Binding CancelCommand}"/>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource CardInset}" Padding="14" IsVisible="{Binding HasPreview}">
+                    <VerticalStackLayout Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Label Text="{Binding PreviewSummary}" Style="{StaticResource BodyStrong}" LineBreakMode="WordWrap"/>
+                            <Border Grid.Column="1"
+                                    Style="{StaticResource IconChip}"
+                                    VerticalOptions="Start"
+                                    ToolTipProperties.Text="{l10n:Translate Close}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding ClosePreviewCommand}"/>
+                                </Border.GestureRecognizers>
+                                <Label Text="{x:Static icons:IconFont.Times}"
+                                       Style="{StaticResource IconSm}"
+                                       InputTransparent="True"
+                                       TextColor="{DynamicResource TextMuted}"/>
+                            </Border>
+                        </Grid>
+
+                        <VerticalStackLayout Spacing="2" BindableLayout.ItemsSource="{Binding PreviewLines}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:FileLineDisplay">
+                                    <Grid ColumnDefinitions="20,*" ColumnSpacing="6">
+                                        <Label Text="{Binding Glyph}"
+                                               Style="{StaticResource IconSm}"
+                                               VerticalOptions="Center"
+                                               TextColor="{DynamicResource Success}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsRemoval}" Value="True">
+                                                    <Setter Property="TextColor" Value="{DynamicResource Danger}"/>
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Path}"
+                                               Style="{StaticResource Caption}"
+                                               FontFamily="{StaticResource FontMono}"
+                                               LineBreakMode="MiddleTruncation"
+                                               MaxLines="1"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+            <VerticalStackLayout Spacing="14" Padding="20">
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{Binding EditorTitle}" Style="{StaticResource Title3}" VerticalOptions="Center"/>
+                    <Border Grid.Column="1"
+                            Style="{StaticResource Chip}"
+                            IsVisible="{Binding IsEditing}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding StartNewCommand}"/>
+                        </Border.GestureRecognizers>
+                        <Label Text="{l10n:Translate NewSyncJob}" FontSize="13" InputTransparent="True"/>
+                    </Border>
+                </Grid>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{l10n:Translate SyncJobName}" Style="{StaticResource FieldLabel}"/>
+                    <Border Style="{StaticResource Field}">
+                        <Entry Text="{Binding Name}"
+                               Placeholder="{l10n:Translate SyncJobNamePlaceholder}"
+                               MaxLength="100"
+                               IsEnabled="{Binding IsNotBusy}"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{l10n:Translate SyncSource}" Style="{StaticResource FieldLabel}"/>
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                        <Border Style="{StaticResource Field}">
+                            <Entry Text="{Binding SourcePath}"
+                                   Placeholder="{l10n:Translate FolderPathPlaceholder}"
+                                   IsEnabled="{Binding IsNotBusy}"/>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource IconChip}" VerticalOptions="Center"
+                                ToolTipProperties.Text="{l10n:Translate FilesBrowse}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding BrowseSourceCommand}"/>
+                            </Border.GestureRecognizers>
+                            <Label Text="{x:Static icons:IconFont.FolderOpen}" Style="{StaticResource IconSm}"
+                                   InputTransparent="True" TextColor="{DynamicResource TextMuted}"/>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource IconChip}" VerticalOptions="Center"
+                                ToolTipProperties.Text="{l10n:Translate FilesChooseDrive}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding PickSourceDriveCommand}"/>
+                            </Border.GestureRecognizers>
+                            <Label Text="{x:Static icons:IconFont.Hdd}" Style="{StaticResource IconSm}"
+                                   InputTransparent="True" TextColor="{DynamicResource TextMuted}"/>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{l10n:Translate SyncDestination}" Style="{StaticResource FieldLabel}"/>
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                        <Border Style="{StaticResource Field}">
+                            <Entry Text="{Binding DestinationPath}"
+                                   Placeholder="{l10n:Translate FolderPathPlaceholder}"
+                                   IsEnabled="{Binding IsNotBusy}"/>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource IconChip}" VerticalOptions="Center"
+                                ToolTipProperties.Text="{l10n:Translate FilesBrowse}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding BrowseDestinationCommand}"/>
+                            </Border.GestureRecognizers>
+                            <Label Text="{x:Static icons:IconFont.FolderOpen}" Style="{StaticResource IconSm}"
+                                   InputTransparent="True" TextColor="{DynamicResource TextMuted}"/>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource IconChip}" VerticalOptions="Center"
+                                ToolTipProperties.Text="{l10n:Translate FilesChooseDrive}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding PickDestinationDriveCommand}"/>
+                            </Border.GestureRecognizers>
+                            <Label Text="{x:Static icons:IconFont.Hdd}" Style="{StaticResource IconSm}"
+                                   InputTransparent="True" TextColor="{DynamicResource TextMuted}"/>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{l10n:Translate SyncMode}" Style="{StaticResource FieldLabel}"/>
+                        <Border Style="{StaticResource Field}">
+                            <Picker Margin="8,0"
+                                    BackgroundColor="Transparent"
+                                    ItemsSource="{Binding Modes}"
+                                    SelectedIndex="{Binding SelectedModeIndex}"
+                                    IsEnabled="{Binding IsNotBusy}"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="{l10n:Translate CompareBy}" Style="{StaticResource FieldLabel}"/>
+                        <Border Style="{StaticResource Field}">
+                            <Picker Margin="8,0"
+                                    BackgroundColor="Transparent"
+                                    ItemsSource="{Binding Comparisons}"
+                                    SelectedIndex="{Binding SelectedComparisonIndex}"
+                                    IsEnabled="{Binding IsNotBusy}"/>
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Label Text="{l10n:Translate SyncModeCopyHint}" Style="{StaticResource Caption}"
+                       IsVisible="{Binding IsMirror, Converter={StaticResource InvertedBoolConverter}}"/>
+                <Label Text="{l10n:Translate SyncModeMirrorHint}" Style="{StaticResource Caption}"
+                       TextColor="{DynamicResource Warning}"
+                       IsVisible="{Binding IsMirror}"/>
+
+                <Button HorizontalOptions="End"
+                        Text="{l10n:Translate Save}"
+                        Command="{Binding SaveCommand}"
+                        IsEnabled="{Binding IsNotBusy}"/>
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+
+</ContentView>

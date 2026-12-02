@@ -1622,4 +1622,283 @@
   <data name="StorageForecastMore" xml:space="preserve">
     <value>{0} (+{1} more)</value>
   </data>
+  <data name="CompareBy" xml:space="preserve">
+    <value>Compare by</value>
+  </data>
+  <data name="CompareByChecksum" xml:space="preserve">
+    <value>Checksum (slower, exact)</value>
+  </data>
+  <data name="CompareBySizeAndTime" xml:space="preserve">
+    <value>Size and modified time</value>
+  </data>
+  <data name="CompareContentDiffers" xml:space="preserve">
+    <value>Content differs</value>
+  </data>
+  <data name="CompareDestinationNewer" xml:space="preserve">
+    <value>Destination is newer</value>
+  </data>
+  <data name="CompareSourceNewer" xml:space="preserve">
+    <value>Source is newer</value>
+  </data>
+  <data name="CompareFolders" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="CompareFoldersHint" xml:space="preserve">
+    <value>Check two folders against each other: what is missing on either side and what differs.</value>
+  </data>
+  <data name="CompareInSync" xml:space="preserve">
+    <value>The folders match — {0} identical files.</value>
+  </data>
+  <data name="CompareOnlyInDestination" xml:space="preserve">
+    <value>Only in destination</value>
+  </data>
+  <data name="CompareOnlyInSource" xml:space="preserve">
+    <value>Only in source</value>
+  </data>
+  <data name="CompareRun" xml:space="preserve">
+    <value>Compare</value>
+  </data>
+  <data name="CompareSummary" xml:space="preserve">
+    <value>{0} only in source, {1} only in destination, {2} different, {3} identical.</value>
+  </data>
+  <data name="CompareSwap" xml:space="preserve">
+    <value>Swap source and destination</value>
+  </data>
+  <data name="DeleteSyncJob" xml:space="preserve">
+    <value>Delete sync job</value>
+  </data>
+  <data name="DeleteSyncJobConfirm" xml:space="preserve">
+    <value>Delete the sync job “{0}”? Files already copied are not touched.</value>
+  </data>
+  <data name="DuplicateSetHeading" xml:space="preserve">
+    <value>{0} copies of {1} · {2} wasted</value>
+  </data>
+  <data name="Duplicates" xml:space="preserve">
+    <value>Duplicates</value>
+  </data>
+  <data name="DuplicatesFind" xml:space="preserve">
+    <value>Find duplicates</value>
+  </data>
+  <data name="DuplicatesHint" xml:space="preserve">
+    <value>Find files with identical content, compared by checksum, and remove the extra copies.</value>
+  </data>
+  <data name="DuplicatesKeepHint" xml:space="preserve">
+    <value>Tap a file to keep that copy; the others in its set are removed.</value>
+  </data>
+  <data name="DuplicatesKept" xml:space="preserve">
+    <value>Keep</value>
+  </data>
+  <data name="DuplicatesNone" xml:space="preserve">
+    <value>No duplicates among {0} files.</value>
+  </data>
+  <data name="DuplicatesRemoveAll" xml:space="preserve">
+    <value>Remove all extra copies</value>
+  </data>
+  <data name="DuplicatesRemoveConfirm" xml:space="preserve">
+    <value>Permanently delete {0} duplicate file(s)? Each is checked against the kept copy first. This cannot be undone.</value>
+  </data>
+  <data name="DuplicatesRemoveSet" xml:space="preserve">
+    <value>Remove the extra copies</value>
+  </data>
+  <data name="DuplicatesRemoveTitle" xml:space="preserve">
+    <value>Remove duplicates</value>
+  </data>
+  <data name="DuplicatesRemoved" xml:space="preserve">
+    <value>Removed {0} duplicate file(s), freeing {1}.</value>
+  </data>
+  <data name="DuplicatesRemovedPartly" xml:space="preserve">
+    <value>{0} {1} file(s) were skipped because they changed or could not be deleted.</value>
+  </data>
+  <data name="DuplicatesSummary" xml:space="preserve">
+    <value>{0} sets of duplicates wasting {1}, among {2} files.</value>
+  </data>
+  <data name="EditSyncJob" xml:space="preserve">
+    <value>Edit sync job</value>
+  </data>
+  <data name="FileCountMany" xml:space="preserve">
+    <value>{0} files</value>
+  </data>
+  <data name="FileCountOne" xml:space="preserve">
+    <value>{0} file</value>
+  </data>
+  <data name="Files" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="FilesBrowse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="FilesChooseDrive" xml:space="preserve">
+    <value>Choose a connected drive</value>
+  </data>
+  <data name="FilesCopying" xml:space="preserve">
+    <value>Copying {0} of {1}…</value>
+  </data>
+  <data name="FilesDeleting" xml:space="preserve">
+    <value>Deleting {0} of {1}…</value>
+  </data>
+  <data name="FilesHashing" xml:space="preserve">
+    <value>Checking {0} of {1}…</value>
+  </data>
+  <data name="FilesMoreNotShown" xml:space="preserve">
+    <value>…and {0} more not shown.</value>
+  </data>
+  <data name="FilesNoConnectedDrives" xml:space="preserve">
+    <value>No drive is connected right now.</value>
+  </data>
+  <data name="FilesScanning" xml:space="preserve">
+    <value>Scanning folders…</value>
+  </data>
+  <data name="FilesSubtitle" xml:space="preserve">
+    <value>Sync, compare and tidy the folders on your drives</value>
+  </data>
+  <data name="FilesUnreadable" xml:space="preserve">
+    <value>{0} folder(s) or file(s) could not be read and were skipped.</value>
+  </data>
+  <data name="FolderPathPlaceholder" xml:space="preserve">
+    <value>Folder path</value>
+  </data>
+  <data name="FolderSizeLooseFiles" xml:space="preserve">
+    <value>Files in this folder</value>
+  </data>
+  <data name="FolderSizeSummary" xml:space="preserve">
+    <value>{0} in {1} files</value>
+  </data>
+  <data name="FolderSizes" xml:space="preserve">
+    <value>Folder sizes</value>
+  </data>
+  <data name="FolderSizesHint" xml:space="preserve">
+    <value>See which folders take up the space. Tap a folder to open it.</value>
+  </data>
+  <data name="FolderSizesReveal" xml:space="preserve">
+    <value>Open in file browser</value>
+  </data>
+  <data name="FolderSizesScan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="FolderSizesUp" xml:space="preserve">
+    <value>Up one level</value>
+  </data>
+  <data name="NewSyncJob" xml:space="preserve">
+    <value>New sync job</value>
+  </data>
+  <data name="NoSyncJobs" xml:space="preserve">
+    <value>No sync jobs yet. Create one below.</value>
+  </data>
+  <data name="SyncCancelled" xml:space="preserve">
+    <value>Cancelled — {0}</value>
+  </data>
+  <data name="SyncDeletionsHeld" xml:space="preserve">
+    <value>Some source folders could not be read, so nothing was deleted from the destination.</value>
+  </data>
+  <data name="SyncDestination" xml:space="preserve">
+    <value>Destination</value>
+  </data>
+  <data name="SyncJobName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="SyncJobNamePlaceholder" xml:space="preserve">
+    <value>Photos backup</value>
+  </data>
+  <data name="SyncJobSaved" xml:space="preserve">
+    <value>Saved “{0}”.</value>
+  </data>
+  <data name="SyncJobs" xml:space="preserve">
+    <value>Sync jobs</value>
+  </data>
+  <data name="SyncJobsHint" xml:space="preserve">
+    <value>Copy or mirror a folder to another one. Preview a run before you start it.</value>
+  </data>
+  <data name="SyncLastRun" xml:space="preserve">
+    <value>{0} · {1} copied, {2} deleted</value>
+  </data>
+  <data name="SyncLastRunFailed" xml:space="preserve">
+    <value>{0} · {1} copied, {2} deleted, {3} failed</value>
+  </data>
+  <data name="SyncMirrorConfirm" xml:space="preserve">
+    <value>“{0}” mirrors its source: files in the destination that are not in the source will be deleted. Run it now?</value>
+  </data>
+  <data name="SyncMirrorConfirmTitle" xml:space="preserve">
+    <value>Run mirror</value>
+  </data>
+  <data name="SyncMode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="SyncModeCopy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="SyncModeCopyHint" xml:space="preserve">
+    <value>Copy adds new and changed files to the destination and never deletes anything.</value>
+  </data>
+  <data name="SyncModeMirror" xml:space="preserve">
+    <value>Mirror</value>
+  </data>
+  <data name="SyncModeMirrorHint" xml:space="preserve">
+    <value>Mirror makes the destination identical to the source, deleting files that are not in the source.</value>
+  </data>
+  <data name="SyncNeverRun" xml:space="preserve">
+    <value>Never run</value>
+  </data>
+  <data name="SyncPreview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="SyncPreviewNothing" xml:space="preserve">
+    <value>“{0}” is up to date — nothing to copy or delete.</value>
+  </data>
+  <data name="SyncPreviewSummary" xml:space="preserve">
+    <value>“{0}” would copy {1} file(s) and delete {2}; {3} are unchanged.</value>
+  </data>
+  <data name="SyncRanSummary" xml:space="preserve">
+    <value>“{0}”: {1} file(s) copied ({2}), {3} deleted.</value>
+  </data>
+  <data name="SyncRanWithFailures" xml:space="preserve">
+    <value>{0} {1} file(s) failed.</value>
+  </data>
+  <data name="SyncRun" xml:space="preserve">
+    <value>Run</value>
+  </data>
+  <data name="SyncSource" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Error_SyncJob_NotFound" xml:space="preserve">
+    <value>The sync job with the specified Id = '{0}' was not found.</value>
+  </data>
+  <data name="Error_SyncJob_NameRequired" xml:space="preserve">
+    <value>Give the sync job a name of up to 100 characters.</value>
+  </data>
+  <data name="Error_SyncJob_NameNotUnique" xml:space="preserve">
+    <value>Another sync job already has this name.</value>
+  </data>
+  <data name="Error_SyncJob_UnknownMode" xml:space="preserve">
+    <value>A sync job either copies or mirrors.</value>
+  </data>
+  <data name="Error_SyncJob_UnknownComparison" xml:space="preserve">
+    <value>Files are compared either by size and time or by checksum.</value>
+  </data>
+  <data name="Error_Files_PathRequired" xml:space="preserve">
+    <value>Choose a folder.</value>
+  </data>
+  <data name="Error_Files_PathInvalid" xml:space="preserve">
+    <value>This is not a valid folder path.</value>
+  </data>
+  <data name="Error_Files_FolderUnavailable" xml:space="preserve">
+    <value>The folder could not be found. If it is on a drive, connect the drive first.</value>
+  </data>
+  <data name="Error_Files_SourceUnavailable" xml:space="preserve">
+    <value>The source folder could not be found. If it is on a drive, connect the drive first.</value>
+  </data>
+  <data name="Error_Files_SameOrNested" xml:space="preserve">
+    <value>The source and destination are the same folder, or one is inside the other.</value>
+  </data>
+  <data name="Error_Files_MirrorOfEmptySource" xml:space="preserve">
+    <value>The source folder is empty, so mirroring it would delete everything in the destination. Nothing was changed.</value>
+  </data>
+  <data name="Error_Files_Cancelled" xml:space="preserve">
+    <value>The operation was cancelled.</value>
+  </data>
+  <data name="Error_Files_OutsideFolder" xml:space="preserve">
+    <value>A file to delete is not inside the scanned folder.</value>
+  </data>
+  <data name="Error_Files_NothingSelected" xml:space="preserve">
+    <value>Nothing was selected.</value>
+  </data>
 </root>

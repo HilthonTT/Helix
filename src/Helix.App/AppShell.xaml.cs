@@ -10,6 +10,7 @@ using Helix.App.Services;
 using Helix.App.ViewModels;
 using Helix.App.Views.Auditlogs;
 using Helix.App.Views.Drives;
+using Helix.App.Views.Files;
 using Helix.App.Views.Insights;
 using Helix.App.Views.Settings;
 using Helix.App.Views.Users;
@@ -531,6 +532,7 @@ public sealed partial class AppShell : Shell
         Routing.RegisterRoute(PageNames.SettingsPage, typeof(SettingsPage));
         Routing.RegisterRoute(PageNames.AuditlogsPage, typeof(AuditlogsPage));
         Routing.RegisterRoute(PageNames.InsightsPage, typeof(InsightsPage));
+        Routing.RegisterRoute(PageNames.FilesPage, typeof(FilesPage));
     }
 
     private void RegisterMessages()

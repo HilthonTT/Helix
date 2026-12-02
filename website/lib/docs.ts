@@ -20,6 +20,7 @@ export const docs: DocSection[] = [
       { title: "Diagnosing a drive", href: "/docs/diagnosing/" },
       { title: "Groups & selections", href: "/docs/groups/" },
       { title: "Schedules", href: "/docs/schedules/" },
+      { title: "Files", href: "/docs/files/" },
       { title: "Away from home", href: "/docs/away-from-home/" },
       { title: "Tray & shortcuts", href: "/docs/tray-and-shortcuts/" },
       { title: "Command line", href: "/docs/command-line/" },

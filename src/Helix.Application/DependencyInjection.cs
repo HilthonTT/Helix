@@ -5,12 +5,16 @@ using Helix.Application.Features.DriveGroups.Commands;
 using Helix.Application.Features.DriveGroups.Queries;
 using Helix.Application.Features.Drives.Commands;
 using Helix.Application.Features.Drives.Queries;
+using Helix.Application.Features.Files.Commands;
+using Helix.Application.Features.Files.Queries;
 using Helix.Application.Features.Schedules.Commands;
 using Helix.Application.Features.Schedules.Queries;
 using Helix.Application.Features.Settings.Commands;
 using Helix.Application.Features.Settings.Queries;
 using Helix.Application.Features.Storage.Commands;
 using Helix.Application.Features.Storage.Queries;
+using Helix.Application.Features.SyncJobs.Commands;
+using Helix.Application.Features.SyncJobs.Queries;
 using Helix.Application.Features.Updates.Commands;
 using Helix.Application.Features.Updates.Queries;
 using Helix.Application.Features.Users.Commands;
@@ -26,9 +30,11 @@ public static class DependencyInjection
             .AddDiagnosticsHandlers()
             .AddDriveGroupsHandlers()
             .AddDrivesHandlers()
+            .AddFilesHandlers()
             .AddSchedulesHandlers()
             .AddSettingsHandlers()
             .AddStorageHandlers()
+            .AddSyncJobsHandlers()
             .AddUpdatesHandlers()
             .AddUsersHandlers();
 
@@ -97,6 +103,16 @@ public static class DependencyInjection
         return services;
     }
 
+    private static IServiceCollection AddFilesHandlers(this IServiceCollection services)
+    {
+        services.AddScoped<CompareFolders>();
+        services.AddScoped<FindDuplicates>();
+        services.AddScoped<MeasureFolder>();
+        services.AddScoped<RemoveDuplicates>();
+
+        return services;
+    }
+
     private static IServiceCollection AddSchedulesHandlers(this IServiceCollection services)
     {
         services.AddScoped<CreateSchedule>();
@@ -124,6 +140,17 @@ public static class DependencyInjection
         services.AddScoped<GetFillingVolumes>();
         services.AddScoped<GetStorageHistory>();
         services.AddScoped<RecordStorageSamples>();
+
+        return services;
+    }
+
+    private static IServiceCollection AddSyncJobsHandlers(this IServiceCollection services)
+    {
+        services.AddScoped<CreateSyncJob>();
+        services.AddScoped<DeleteSyncJob>();
+        services.AddScoped<GetSyncJobs>();
+        services.AddScoped<RunSyncJob>();
+        services.AddScoped<UpdateSyncJob>();
 
         return services;
     }

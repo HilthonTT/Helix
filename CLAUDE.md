@@ -224,11 +224,18 @@ Each block is the short form; the linked doc has the why.
 - Logo paths are shared with `website/components/logo.tsx` and `public/logo.svg` — change both.
 - Platform `#if`s in the presentation layer are listed in `presentation.md`; any new one needs a working macOS path or a deliberate no-op.
 
+**Files** (`files.md`)
+- Only `IFileStore` touches the file system; diffing, planning and duplicate grouping stay in the
+  Application layer. It is a single implementation, not a platform seam.
+- Mirror never deletes when part of the source was unreadable, refuses an empty source over a
+  non-empty destination, and asks before every run. **Keep all three.**
+- `RemoveDuplicates` re-checks location, length and hash of every copy before deleting it.
+
 **Platform seams** (`platform.md`)
 Exactly seven abstractions are per-OS, bound in `AddPlatformServices()` behind `#if WINDOWS` /
 `#elif MACCATALYST` / `#else throw`: `INasConnector`, `IStartupService`, `IDesktopService`,
 `ITrayIcon`, `IStorageProbe`, `IIdleTimeProvider`, `INetworkLocation`. `IFileBrowser`,
-`IHostDiagnostics`, `IDriveRouter`, `IHostReachability`, `IWakeOnLan` and `INasDiscovery` are single
+`IFileStore`, `IHostDiagnostics`, `IDriveRouter`, `IHostReachability`, `IWakeOnLan` and `INasDiscovery` are single
 implementations registered outside it. Windows types carry `[SupportedOSPlatform("windows")]`;
 macOS types are wrapped in `#if MACCATALYST`. The Catalyst head has the App Sandbox disabled.
 
@@ -246,6 +253,7 @@ macOS types are wrapped in `#if MACCATALYST`. The Catalyst head has the App Sand
 | `docs/design/diagnostics.md` | `DiagnoseDrive`, reliability figures |
 | `docs/design/drives.md` | groups, selections, import/vault, network discovery, `IsMountedFrom` vs `IsLiveFrom`, share browsing, adopting, credentials, WebDAV/NFS |
 | `docs/design/schedules.md` | `Schedule`, `RunDueSchedules` |
+| `docs/design/files.md` | sync jobs, folder sizes, compare, duplicates, `IFileStore` |
 | `docs/design/storage.md` | low-space alerts, storage history, forecasts, Insights |
 | `docs/design/lists.md` | filtering, sorting, compact card, keyboard rows, audit paging |
 | `docs/design/updates.md` | update check, versioning, installer, signatures |

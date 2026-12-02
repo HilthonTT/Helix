@@ -1,0 +1,46 @@
+export const metadata = { title: "Files" };
+
+# Files
+
+The **Files** page in the sidebar works on the folders behind your drives: keep one folder copied to another, see what is using the space, check two folders against each other, and clear out duplicate copies. Every tool takes any folder path, so it works on a connected drive and on a local folder alike. The drive button next to each path field lists the drives that are connected right now.
+
+Long operations show their progress and can be cancelled. Nothing runs in the background while you are on another page.
+
+## Sync jobs
+
+A sync job copies a **source** folder to a **destination** folder. Save it once, then run it whenever you like.
+
+| Mode | What it does |
+| --- | --- |
+| **Copy** | Adds new and changed files to the destination. Never deletes anything. |
+| **Mirror** | Makes the destination identical to the source, including deleting files the source no longer has. |
+
+Files are compared by **size and modified time** by default, with a two-second tolerance, because some NAS file systems round times. Choose **Checksum** to compare the content of same-sized files instead. It is exact, but it reads every file on both sides.
+
+**Preview** shows what a run would copy and delete, without changing anything. Use it before the first run of a mirror.
+
+<Callout type="warn">
+Mirror deletes files. Helix asks before every mirror run, and it refuses to run in two situations: when part of the source could not be read, it copies but deletes nothing; when the source is empty but the destination is not, it does nothing at all. An empty source usually means a share that did not mount, not a folder you meant to wipe.
+</Callout>
+
+Copies are written under a temporary name and renamed when complete, so an interrupted run never leaves a half-written file behind. Each job shows when it last ran and how many files it copied, deleted or failed on.
+
+Sync jobs run when you press **Run**; [schedules](/docs/schedules/) cannot start them yet, and they are not included in a vault export.
+
+## Folder sizes
+
+Scan a folder to see which subfolders take up the space, largest first, with a bar for each one's share. Tap a folder to open it, use the arrow to go back up, and **Open in file browser** to jump there in Explorer or Finder. The scan is read once, so moving around the results is instant. [Insights](/docs/insights/) shows how full each volume is over time; this shows what it is full of.
+
+## Compare
+
+Pick two folders and Helix lists the files that are only in the source, only in the destination, or different on both sides, with sizes and which side is newer. It compares the same way a sync job does, so a clean comparison means a copy job would have nothing to do. The swap button exchanges the two folders.
+
+## Duplicates
+
+Scan a folder for files with identical content. Files are grouped by size first, then compared by checksum, so files that merely share a name or size are never listed. Each set shows how much space the extra copies waste.
+
+In each set, the file marked **Keep** stays and the others are removed. Tap a different file to keep that one instead. Remove one set at a time, or every extra copy at once.
+
+<Callout type="warn">
+Removing duplicates deletes files permanently. Files on a network share do not go to the Recycle Bin or Trash. Before deleting, Helix checks each copy again against the file you keep, and skips any that changed since the scan.
+</Callout>

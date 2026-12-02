@@ -1622,4 +1622,283 @@
   <data name="StorageForecastMore" xml:space="preserve">
     <value>{0} (+{1} autres)</value>
   </data>
+  <data name="CompareBy" xml:space="preserve">
+    <value>Comparer par</value>
+  </data>
+  <data name="CompareByChecksum" xml:space="preserve">
+    <value>Somme de contrôle (plus lent, exact)</value>
+  </data>
+  <data name="CompareBySizeAndTime" xml:space="preserve">
+    <value>Taille et date de modification</value>
+  </data>
+  <data name="CompareContentDiffers" xml:space="preserve">
+    <value>Contenu différent</value>
+  </data>
+  <data name="CompareDestinationNewer" xml:space="preserve">
+    <value>La destination est plus récente</value>
+  </data>
+  <data name="CompareSourceNewer" xml:space="preserve">
+    <value>La source est plus récente</value>
+  </data>
+  <data name="CompareFolders" xml:space="preserve">
+    <value>Comparer</value>
+  </data>
+  <data name="CompareFoldersHint" xml:space="preserve">
+    <value>Vérifiez deux dossiers l'un par rapport à l'autre : ce qui manque de chaque côté et ce qui diffère.</value>
+  </data>
+  <data name="CompareInSync" xml:space="preserve">
+    <value>Les dossiers sont identiques — {0} fichiers identiques.</value>
+  </data>
+  <data name="CompareOnlyInDestination" xml:space="preserve">
+    <value>Uniquement dans la destination</value>
+  </data>
+  <data name="CompareOnlyInSource" xml:space="preserve">
+    <value>Uniquement dans la source</value>
+  </data>
+  <data name="CompareRun" xml:space="preserve">
+    <value>Comparer</value>
+  </data>
+  <data name="CompareSummary" xml:space="preserve">
+    <value>{0} uniquement dans la source, {1} uniquement dans la destination, {2} différents, {3} identiques.</value>
+  </data>
+  <data name="CompareSwap" xml:space="preserve">
+    <value>Inverser source et destination</value>
+  </data>
+  <data name="DeleteSyncJob" xml:space="preserve">
+    <value>Supprimer la tâche de synchronisation</value>
+  </data>
+  <data name="DeleteSyncJobConfirm" xml:space="preserve">
+    <value>Supprimer la tâche de synchronisation « {0} » ? Les fichiers déjà copiés ne sont pas touchés.</value>
+  </data>
+  <data name="DuplicateSetHeading" xml:space="preserve">
+    <value>{0} copies de {1} · {2} gaspillés</value>
+  </data>
+  <data name="Duplicates" xml:space="preserve">
+    <value>Doublons</value>
+  </data>
+  <data name="DuplicatesFind" xml:space="preserve">
+    <value>Rechercher les doublons</value>
+  </data>
+  <data name="DuplicatesHint" xml:space="preserve">
+    <value>Trouvez les fichiers au contenu identique, comparés par somme de contrôle, et supprimez les copies en trop.</value>
+  </data>
+  <data name="DuplicatesKeepHint" xml:space="preserve">
+    <value>Touchez un fichier pour garder cette copie ; les autres de son groupe sont supprimées.</value>
+  </data>
+  <data name="DuplicatesKept" xml:space="preserve">
+    <value>Garder</value>
+  </data>
+  <data name="DuplicatesNone" xml:space="preserve">
+    <value>Aucun doublon parmi {0} fichiers.</value>
+  </data>
+  <data name="DuplicatesRemoveAll" xml:space="preserve">
+    <value>Supprimer toutes les copies en trop</value>
+  </data>
+  <data name="DuplicatesRemoveConfirm" xml:space="preserve">
+    <value>Supprimer définitivement {0} fichier(s) en double ? Chacun est d'abord vérifié par rapport à la copie conservée. Cette action est irréversible.</value>
+  </data>
+  <data name="DuplicatesRemoveSet" xml:space="preserve">
+    <value>Supprimer les copies en trop</value>
+  </data>
+  <data name="DuplicatesRemoveTitle" xml:space="preserve">
+    <value>Supprimer les doublons</value>
+  </data>
+  <data name="DuplicatesRemoved" xml:space="preserve">
+    <value>{0} fichier(s) en double supprimé(s), {1} libérés.</value>
+  </data>
+  <data name="DuplicatesRemovedPartly" xml:space="preserve">
+    <value>{0} {1} fichier(s) ignoré(s) car modifié(s) ou impossible(s) à supprimer.</value>
+  </data>
+  <data name="DuplicatesSummary" xml:space="preserve">
+    <value>{0} groupes de doublons gaspillent {1}, parmi {2} fichiers.</value>
+  </data>
+  <data name="EditSyncJob" xml:space="preserve">
+    <value>Modifier la tâche de synchronisation</value>
+  </data>
+  <data name="FileCountMany" xml:space="preserve">
+    <value>{0} fichiers</value>
+  </data>
+  <data name="FileCountOne" xml:space="preserve">
+    <value>{0} fichier</value>
+  </data>
+  <data name="Files" xml:space="preserve">
+    <value>Fichiers</value>
+  </data>
+  <data name="FilesBrowse" xml:space="preserve">
+    <value>Parcourir…</value>
+  </data>
+  <data name="FilesChooseDrive" xml:space="preserve">
+    <value>Choisir un lecteur connecté</value>
+  </data>
+  <data name="FilesCopying" xml:space="preserve">
+    <value>Copie {0} sur {1}…</value>
+  </data>
+  <data name="FilesDeleting" xml:space="preserve">
+    <value>Suppression {0} sur {1}…</value>
+  </data>
+  <data name="FilesHashing" xml:space="preserve">
+    <value>Vérification {0} sur {1}…</value>
+  </data>
+  <data name="FilesMoreNotShown" xml:space="preserve">
+    <value>…et {0} de plus non affichés.</value>
+  </data>
+  <data name="FilesNoConnectedDrives" xml:space="preserve">
+    <value>Aucun lecteur n'est connecté pour le moment.</value>
+  </data>
+  <data name="FilesScanning" xml:space="preserve">
+    <value>Analyse des dossiers…</value>
+  </data>
+  <data name="FilesSubtitle" xml:space="preserve">
+    <value>Synchronisez, comparez et rangez les dossiers de vos lecteurs</value>
+  </data>
+  <data name="FilesUnreadable" xml:space="preserve">
+    <value>{0} dossier(s) ou fichier(s) illisible(s) ont été ignorés.</value>
+  </data>
+  <data name="FolderPathPlaceholder" xml:space="preserve">
+    <value>Chemin du dossier</value>
+  </data>
+  <data name="FolderSizeLooseFiles" xml:space="preserve">
+    <value>Fichiers de ce dossier</value>
+  </data>
+  <data name="FolderSizeSummary" xml:space="preserve">
+    <value>{0} dans {1} fichiers</value>
+  </data>
+  <data name="FolderSizes" xml:space="preserve">
+    <value>Taille des dossiers</value>
+  </data>
+  <data name="FolderSizesHint" xml:space="preserve">
+    <value>Voyez quels dossiers occupent l'espace. Touchez un dossier pour l'ouvrir.</value>
+  </data>
+  <data name="FolderSizesReveal" xml:space="preserve">
+    <value>Ouvrir dans l'explorateur</value>
+  </data>
+  <data name="FolderSizesScan" xml:space="preserve">
+    <value>Analyser</value>
+  </data>
+  <data name="FolderSizesUp" xml:space="preserve">
+    <value>Remonter d'un niveau</value>
+  </data>
+  <data name="NewSyncJob" xml:space="preserve">
+    <value>Nouvelle tâche de synchronisation</value>
+  </data>
+  <data name="NoSyncJobs" xml:space="preserve">
+    <value>Aucune tâche de synchronisation. Créez-en une ci-dessous.</value>
+  </data>
+  <data name="SyncCancelled" xml:space="preserve">
+    <value>Annulé — {0}</value>
+  </data>
+  <data name="SyncDeletionsHeld" xml:space="preserve">
+    <value>Certains dossiers source étaient illisibles, rien n'a donc été supprimé de la destination.</value>
+  </data>
+  <data name="SyncDestination" xml:space="preserve">
+    <value>Destination</value>
+  </data>
+  <data name="SyncJobName" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="SyncJobNamePlaceholder" xml:space="preserve">
+    <value>Sauvegarde des photos</value>
+  </data>
+  <data name="SyncJobSaved" xml:space="preserve">
+    <value>« {0} » enregistrée.</value>
+  </data>
+  <data name="SyncJobs" xml:space="preserve">
+    <value>Synchronisation</value>
+  </data>
+  <data name="SyncJobsHint" xml:space="preserve">
+    <value>Copiez ou mettez en miroir un dossier vers un autre. Prévisualisez une exécution avant de la lancer.</value>
+  </data>
+  <data name="SyncLastRun" xml:space="preserve">
+    <value>{0} · {1} copiés, {2} supprimés</value>
+  </data>
+  <data name="SyncLastRunFailed" xml:space="preserve">
+    <value>{0} · {1} copiés, {2} supprimés, {3} en échec</value>
+  </data>
+  <data name="SyncMirrorConfirm" xml:space="preserve">
+    <value>« {0} » est un miroir de sa source : les fichiers de la destination absents de la source seront supprimés. L'exécuter maintenant ?</value>
+  </data>
+  <data name="SyncMirrorConfirmTitle" xml:space="preserve">
+    <value>Exécuter le miroir</value>
+  </data>
+  <data name="SyncMode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="SyncModeCopy" xml:space="preserve">
+    <value>Copie</value>
+  </data>
+  <data name="SyncModeCopyHint" xml:space="preserve">
+    <value>La copie ajoute les fichiers nouveaux et modifiés à la destination et ne supprime jamais rien.</value>
+  </data>
+  <data name="SyncModeMirror" xml:space="preserve">
+    <value>Miroir</value>
+  </data>
+  <data name="SyncModeMirrorHint" xml:space="preserve">
+    <value>Le miroir rend la destination identique à la source et supprime les fichiers absents de la source.</value>
+  </data>
+  <data name="SyncNeverRun" xml:space="preserve">
+    <value>Jamais exécutée</value>
+  </data>
+  <data name="SyncPreview" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
+  <data name="SyncPreviewNothing" xml:space="preserve">
+    <value>« {0} » est à jour — rien à copier ni à supprimer.</value>
+  </data>
+  <data name="SyncPreviewSummary" xml:space="preserve">
+    <value>« {0} » copierait {1} fichier(s) et en supprimerait {2} ; {3} sont inchangés.</value>
+  </data>
+  <data name="SyncRanSummary" xml:space="preserve">
+    <value>« {0} » : {1} fichier(s) copié(s) ({2}), {3} supprimé(s).</value>
+  </data>
+  <data name="SyncRanWithFailures" xml:space="preserve">
+    <value>{0} {1} fichier(s) en échec.</value>
+  </data>
+  <data name="SyncRun" xml:space="preserve">
+    <value>Exécuter</value>
+  </data>
+  <data name="SyncSource" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Error_SyncJob_NotFound" xml:space="preserve">
+    <value>La tâche de synchronisation avec l'Id '{0}' est introuvable.</value>
+  </data>
+  <data name="Error_SyncJob_NameRequired" xml:space="preserve">
+    <value>Donnez à la tâche de synchronisation un nom de 100 caractères au maximum.</value>
+  </data>
+  <data name="Error_SyncJob_NameNotUnique" xml:space="preserve">
+    <value>Une autre tâche de synchronisation porte déjà ce nom.</value>
+  </data>
+  <data name="Error_SyncJob_UnknownMode" xml:space="preserve">
+    <value>Une tâche de synchronisation copie ou met en miroir.</value>
+  </data>
+  <data name="Error_SyncJob_UnknownComparison" xml:space="preserve">
+    <value>Les fichiers sont comparés par taille et date ou par somme de contrôle.</value>
+  </data>
+  <data name="Error_Files_PathRequired" xml:space="preserve">
+    <value>Choisissez un dossier.</value>
+  </data>
+  <data name="Error_Files_PathInvalid" xml:space="preserve">
+    <value>Ce chemin de dossier n'est pas valide.</value>
+  </data>
+  <data name="Error_Files_FolderUnavailable" xml:space="preserve">
+    <value>Le dossier est introuvable. S'il se trouve sur un lecteur, connectez d'abord le lecteur.</value>
+  </data>
+  <data name="Error_Files_SourceUnavailable" xml:space="preserve">
+    <value>Le dossier source est introuvable. S'il se trouve sur un lecteur, connectez d'abord le lecteur.</value>
+  </data>
+  <data name="Error_Files_SameOrNested" xml:space="preserve">
+    <value>La source et la destination sont le même dossier, ou l'un est dans l'autre.</value>
+  </data>
+  <data name="Error_Files_MirrorOfEmptySource" xml:space="preserve">
+    <value>Le dossier source est vide : le mettre en miroir supprimerait tout dans la destination. Rien n'a été modifié.</value>
+  </data>
+  <data name="Error_Files_Cancelled" xml:space="preserve">
+    <value>L'opération a été annulée.</value>
+  </data>
+  <data name="Error_Files_OutsideFolder" xml:space="preserve">
+    <value>Un fichier à supprimer ne se trouve pas dans le dossier analysé.</value>
+  </data>
+  <data name="Error_Files_NothingSelected" xml:space="preserve">
+    <value>Rien n'a été sélectionné.</value>
+  </data>
 </root>

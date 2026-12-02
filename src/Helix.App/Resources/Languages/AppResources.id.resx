@@ -1622,4 +1622,283 @@
   <data name="StorageForecastMore" xml:space="preserve">
     <value>{0} (+{1} lainnya)</value>
   </data>
+  <data name="CompareBy" xml:space="preserve">
+    <value>Bandingkan dengan</value>
+  </data>
+  <data name="CompareByChecksum" xml:space="preserve">
+    <value>Checksum (lebih lambat, akurat)</value>
+  </data>
+  <data name="CompareBySizeAndTime" xml:space="preserve">
+    <value>Ukuran dan waktu diubah</value>
+  </data>
+  <data name="CompareContentDiffers" xml:space="preserve">
+    <value>Isi berbeda</value>
+  </data>
+  <data name="CompareDestinationNewer" xml:space="preserve">
+    <value>Tujuan lebih baru</value>
+  </data>
+  <data name="CompareSourceNewer" xml:space="preserve">
+    <value>Sumber lebih baru</value>
+  </data>
+  <data name="CompareFolders" xml:space="preserve">
+    <value>Bandingkan</value>
+  </data>
+  <data name="CompareFoldersHint" xml:space="preserve">
+    <value>Periksa dua folder satu sama lain: apa yang hilang di salah satu sisi dan apa yang berbeda.</value>
+  </data>
+  <data name="CompareInSync" xml:space="preserve">
+    <value>Folder cocok — {0} file identik.</value>
+  </data>
+  <data name="CompareOnlyInDestination" xml:space="preserve">
+    <value>Hanya di tujuan</value>
+  </data>
+  <data name="CompareOnlyInSource" xml:space="preserve">
+    <value>Hanya di sumber</value>
+  </data>
+  <data name="CompareRun" xml:space="preserve">
+    <value>Bandingkan</value>
+  </data>
+  <data name="CompareSummary" xml:space="preserve">
+    <value>{0} hanya di sumber, {1} hanya di tujuan, {2} berbeda, {3} identik.</value>
+  </data>
+  <data name="CompareSwap" xml:space="preserve">
+    <value>Tukar sumber dan tujuan</value>
+  </data>
+  <data name="DeleteSyncJob" xml:space="preserve">
+    <value>Hapus tugas sinkronisasi</value>
+  </data>
+  <data name="DeleteSyncJobConfirm" xml:space="preserve">
+    <value>Hapus tugas sinkronisasi “{0}”? File yang sudah disalin tidak diubah.</value>
+  </data>
+  <data name="DuplicateSetHeading" xml:space="preserve">
+    <value>{0} salinan berukuran {1} · {2} terbuang</value>
+  </data>
+  <data name="Duplicates" xml:space="preserve">
+    <value>Duplikat</value>
+  </data>
+  <data name="DuplicatesFind" xml:space="preserve">
+    <value>Cari duplikat</value>
+  </data>
+  <data name="DuplicatesHint" xml:space="preserve">
+    <value>Temukan file dengan isi identik, dibandingkan dengan checksum, lalu hapus salinan berlebih.</value>
+  </data>
+  <data name="DuplicatesKeepHint" xml:space="preserve">
+    <value>Ketuk file untuk menyimpan salinan itu; salinan lain dalam setnya dihapus.</value>
+  </data>
+  <data name="DuplicatesKept" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="DuplicatesNone" xml:space="preserve">
+    <value>Tidak ada duplikat di antara {0} file.</value>
+  </data>
+  <data name="DuplicatesRemoveAll" xml:space="preserve">
+    <value>Hapus semua salinan berlebih</value>
+  </data>
+  <data name="DuplicatesRemoveConfirm" xml:space="preserve">
+    <value>Hapus permanen {0} file duplikat? Masing-masing diperiksa terlebih dahulu terhadap salinan yang disimpan. Tindakan ini tidak dapat dibatalkan.</value>
+  </data>
+  <data name="DuplicatesRemoveSet" xml:space="preserve">
+    <value>Hapus salinan berlebih</value>
+  </data>
+  <data name="DuplicatesRemoveTitle" xml:space="preserve">
+    <value>Hapus duplikat</value>
+  </data>
+  <data name="DuplicatesRemoved" xml:space="preserve">
+    <value>{0} file duplikat dihapus, {1} dibebaskan.</value>
+  </data>
+  <data name="DuplicatesRemovedPartly" xml:space="preserve">
+    <value>{0} {1} file dilewati karena berubah atau tidak dapat dihapus.</value>
+  </data>
+  <data name="DuplicatesSummary" xml:space="preserve">
+    <value>{0} set duplikat membuang {1}, di antara {2} file.</value>
+  </data>
+  <data name="EditSyncJob" xml:space="preserve">
+    <value>Edit tugas sinkronisasi</value>
+  </data>
+  <data name="FileCountMany" xml:space="preserve">
+    <value>{0} file</value>
+  </data>
+  <data name="FileCountOne" xml:space="preserve">
+    <value>{0} file</value>
+  </data>
+  <data name="Files" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="FilesBrowse" xml:space="preserve">
+    <value>Telusuri…</value>
+  </data>
+  <data name="FilesChooseDrive" xml:space="preserve">
+    <value>Pilih drive yang terhubung</value>
+  </data>
+  <data name="FilesCopying" xml:space="preserve">
+    <value>Menyalin {0} dari {1}…</value>
+  </data>
+  <data name="FilesDeleting" xml:space="preserve">
+    <value>Menghapus {0} dari {1}…</value>
+  </data>
+  <data name="FilesHashing" xml:space="preserve">
+    <value>Memeriksa {0} dari {1}…</value>
+  </data>
+  <data name="FilesMoreNotShown" xml:space="preserve">
+    <value>…dan {0} lainnya tidak ditampilkan.</value>
+  </data>
+  <data name="FilesNoConnectedDrives" xml:space="preserve">
+    <value>Saat ini tidak ada drive yang terhubung.</value>
+  </data>
+  <data name="FilesScanning" xml:space="preserve">
+    <value>Memindai folder…</value>
+  </data>
+  <data name="FilesSubtitle" xml:space="preserve">
+    <value>Sinkronkan, bandingkan, dan rapikan folder di drive Anda</value>
+  </data>
+  <data name="FilesUnreadable" xml:space="preserve">
+    <value>{0} folder atau file tidak dapat dibaca dan dilewati.</value>
+  </data>
+  <data name="FolderPathPlaceholder" xml:space="preserve">
+    <value>Jalur folder</value>
+  </data>
+  <data name="FolderSizeLooseFiles" xml:space="preserve">
+    <value>File di folder ini</value>
+  </data>
+  <data name="FolderSizeSummary" xml:space="preserve">
+    <value>{0} dalam {1} file</value>
+  </data>
+  <data name="FolderSizes" xml:space="preserve">
+    <value>Ukuran folder</value>
+  </data>
+  <data name="FolderSizesHint" xml:space="preserve">
+    <value>Lihat folder mana yang memakan ruang. Ketuk folder untuk membukanya.</value>
+  </data>
+  <data name="FolderSizesReveal" xml:space="preserve">
+    <value>Buka di penjelajah file</value>
+  </data>
+  <data name="FolderSizesScan" xml:space="preserve">
+    <value>Pindai</value>
+  </data>
+  <data name="FolderSizesUp" xml:space="preserve">
+    <value>Naik satu tingkat</value>
+  </data>
+  <data name="NewSyncJob" xml:space="preserve">
+    <value>Tugas sinkronisasi baru</value>
+  </data>
+  <data name="NoSyncJobs" xml:space="preserve">
+    <value>Belum ada tugas sinkronisasi. Buat di bawah.</value>
+  </data>
+  <data name="SyncCancelled" xml:space="preserve">
+    <value>Dibatalkan — {0}</value>
+  </data>
+  <data name="SyncDeletionsHeld" xml:space="preserve">
+    <value>Beberapa folder sumber tidak dapat dibaca, jadi tidak ada yang dihapus dari tujuan.</value>
+  </data>
+  <data name="SyncDestination" xml:space="preserve">
+    <value>Tujuan</value>
+  </data>
+  <data name="SyncJobName" xml:space="preserve">
+    <value>Nama</value>
+  </data>
+  <data name="SyncJobNamePlaceholder" xml:space="preserve">
+    <value>Cadangan foto</value>
+  </data>
+  <data name="SyncJobSaved" xml:space="preserve">
+    <value>“{0}” disimpan.</value>
+  </data>
+  <data name="SyncJobs" xml:space="preserve">
+    <value>Sinkronisasi</value>
+  </data>
+  <data name="SyncJobsHint" xml:space="preserve">
+    <value>Salin atau cerminkan folder ke folder lain. Pratinjau proses sebelum memulainya.</value>
+  </data>
+  <data name="SyncLastRun" xml:space="preserve">
+    <value>{0} · {1} disalin, {2} dihapus</value>
+  </data>
+  <data name="SyncLastRunFailed" xml:space="preserve">
+    <value>{0} · {1} disalin, {2} dihapus, {3} gagal</value>
+  </data>
+  <data name="SyncMirrorConfirm" xml:space="preserve">
+    <value>“{0}” mencerminkan sumbernya: file di tujuan yang tidak ada di sumber akan dihapus. Jalankan sekarang?</value>
+  </data>
+  <data name="SyncMirrorConfirmTitle" xml:space="preserve">
+    <value>Jalankan cermin</value>
+  </data>
+  <data name="SyncMode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="SyncModeCopy" xml:space="preserve">
+    <value>Salin</value>
+  </data>
+  <data name="SyncModeCopyHint" xml:space="preserve">
+    <value>Salin menambahkan file baru dan yang berubah ke tujuan dan tidak pernah menghapus apa pun.</value>
+  </data>
+  <data name="SyncModeMirror" xml:space="preserve">
+    <value>Cermin</value>
+  </data>
+  <data name="SyncModeMirrorHint" xml:space="preserve">
+    <value>Cermin membuat tujuan identik dengan sumber, menghapus file yang tidak ada di sumber.</value>
+  </data>
+  <data name="SyncNeverRun" xml:space="preserve">
+    <value>Belum pernah dijalankan</value>
+  </data>
+  <data name="SyncPreview" xml:space="preserve">
+    <value>Pratinjau</value>
+  </data>
+  <data name="SyncPreviewNothing" xml:space="preserve">
+    <value>“{0}” sudah mutakhir — tidak ada yang perlu disalin atau dihapus.</value>
+  </data>
+  <data name="SyncPreviewSummary" xml:space="preserve">
+    <value>“{0}” akan menyalin {1} file dan menghapus {2}; {3} tidak berubah.</value>
+  </data>
+  <data name="SyncRanSummary" xml:space="preserve">
+    <value>“{0}”: {1} file disalin ({2}), {3} dihapus.</value>
+  </data>
+  <data name="SyncRanWithFailures" xml:space="preserve">
+    <value>{0} {1} file gagal.</value>
+  </data>
+  <data name="SyncRun" xml:space="preserve">
+    <value>Jalankan</value>
+  </data>
+  <data name="SyncSource" xml:space="preserve">
+    <value>Sumber</value>
+  </data>
+  <data name="Error_SyncJob_NotFound" xml:space="preserve">
+    <value>Tugas sinkronisasi dengan Id '{0}' tidak ditemukan.</value>
+  </data>
+  <data name="Error_SyncJob_NameRequired" xml:space="preserve">
+    <value>Beri tugas sinkronisasi nama hingga 100 karakter.</value>
+  </data>
+  <data name="Error_SyncJob_NameNotUnique" xml:space="preserve">
+    <value>Tugas sinkronisasi lain sudah memakai nama ini.</value>
+  </data>
+  <data name="Error_SyncJob_UnknownMode" xml:space="preserve">
+    <value>Tugas sinkronisasi menyalin atau mencerminkan.</value>
+  </data>
+  <data name="Error_SyncJob_UnknownComparison" xml:space="preserve">
+    <value>File dibandingkan berdasarkan ukuran dan waktu atau checksum.</value>
+  </data>
+  <data name="Error_Files_PathRequired" xml:space="preserve">
+    <value>Pilih folder.</value>
+  </data>
+  <data name="Error_Files_PathInvalid" xml:space="preserve">
+    <value>Ini bukan jalur folder yang valid.</value>
+  </data>
+  <data name="Error_Files_FolderUnavailable" xml:space="preserve">
+    <value>Folder tidak ditemukan. Jika berada di drive, hubungkan drive terlebih dahulu.</value>
+  </data>
+  <data name="Error_Files_SourceUnavailable" xml:space="preserve">
+    <value>Folder sumber tidak ditemukan. Jika berada di drive, hubungkan drive terlebih dahulu.</value>
+  </data>
+  <data name="Error_Files_SameOrNested" xml:space="preserve">
+    <value>Sumber dan tujuan adalah folder yang sama, atau salah satunya berada di dalam yang lain.</value>
+  </data>
+  <data name="Error_Files_MirrorOfEmptySource" xml:space="preserve">
+    <value>Folder sumber kosong, sehingga mencerminkannya akan menghapus semua isi tujuan. Tidak ada yang diubah.</value>
+  </data>
+  <data name="Error_Files_Cancelled" xml:space="preserve">
+    <value>Operasi dibatalkan.</value>
+  </data>
+  <data name="Error_Files_OutsideFolder" xml:space="preserve">
+    <value>File yang akan dihapus tidak berada di dalam folder yang dipindai.</value>
+  </data>
+  <data name="Error_Files_NothingSelected" xml:space="preserve">
+    <value>Tidak ada yang dipilih.</value>
+  </data>
 </root>

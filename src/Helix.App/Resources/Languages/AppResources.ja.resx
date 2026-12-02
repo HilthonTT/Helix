@@ -1622,4 +1622,283 @@
   <data name="StorageForecastMore" xml:space="preserve">
     <value>{0}（他 {1} 件）</value>
   </data>
+  <data name="CompareBy" xml:space="preserve">
+    <value>比較方法</value>
+  </data>
+  <data name="CompareByChecksum" xml:space="preserve">
+    <value>チェックサム（低速・正確）</value>
+  </data>
+  <data name="CompareBySizeAndTime" xml:space="preserve">
+    <value>サイズと更新日時</value>
+  </data>
+  <data name="CompareContentDiffers" xml:space="preserve">
+    <value>内容が異なります</value>
+  </data>
+  <data name="CompareDestinationNewer" xml:space="preserve">
+    <value>コピー先の方が新しい</value>
+  </data>
+  <data name="CompareSourceNewer" xml:space="preserve">
+    <value>コピー元の方が新しい</value>
+  </data>
+  <data name="CompareFolders" xml:space="preserve">
+    <value>比較</value>
+  </data>
+  <data name="CompareFoldersHint" xml:space="preserve">
+    <value>2 つのフォルダーを照合し、どちらかに無いファイルや異なるファイルを確認します。</value>
+  </data>
+  <data name="CompareInSync" xml:space="preserve">
+    <value>フォルダーは一致しています（同一ファイル {0} 件）。</value>
+  </data>
+  <data name="CompareOnlyInDestination" xml:space="preserve">
+    <value>コピー先のみ</value>
+  </data>
+  <data name="CompareOnlyInSource" xml:space="preserve">
+    <value>コピー元のみ</value>
+  </data>
+  <data name="CompareRun" xml:space="preserve">
+    <value>比較</value>
+  </data>
+  <data name="CompareSummary" xml:space="preserve">
+    <value>コピー元のみ {0} 件、コピー先のみ {1} 件、相違 {2} 件、同一 {3} 件。</value>
+  </data>
+  <data name="CompareSwap" xml:space="preserve">
+    <value>コピー元とコピー先を入れ替え</value>
+  </data>
+  <data name="DeleteSyncJob" xml:space="preserve">
+    <value>同期ジョブを削除</value>
+  </data>
+  <data name="DeleteSyncJobConfirm" xml:space="preserve">
+    <value>同期ジョブ「{0}」を削除しますか？コピー済みのファイルはそのまま残ります。</value>
+  </data>
+  <data name="DuplicateSetHeading" xml:space="preserve">
+    <value>{1} のコピー {0} 個 · {2} が無駄</value>
+  </data>
+  <data name="Duplicates" xml:space="preserve">
+    <value>重複</value>
+  </data>
+  <data name="DuplicatesFind" xml:space="preserve">
+    <value>重複を検索</value>
+  </data>
+  <data name="DuplicatesHint" xml:space="preserve">
+    <value>チェックサムで内容が同一のファイルを探し、余分なコピーを削除します。</value>
+  </data>
+  <data name="DuplicatesKeepHint" xml:space="preserve">
+    <value>残すコピーをタップしてください。同じグループの他のコピーは削除されます。</value>
+  </data>
+  <data name="DuplicatesKept" xml:space="preserve">
+    <value>残す</value>
+  </data>
+  <data name="DuplicatesNone" xml:space="preserve">
+    <value>{0} 件のファイルに重複はありません。</value>
+  </data>
+  <data name="DuplicatesRemoveAll" xml:space="preserve">
+    <value>余分なコピーをすべて削除</value>
+  </data>
+  <data name="DuplicatesRemoveConfirm" xml:space="preserve">
+    <value>重複ファイル {0} 件を完全に削除しますか？削除前に残すコピーと照合します。この操作は元に戻せません。</value>
+  </data>
+  <data name="DuplicatesRemoveSet" xml:space="preserve">
+    <value>余分なコピーを削除</value>
+  </data>
+  <data name="DuplicatesRemoveTitle" xml:space="preserve">
+    <value>重複を削除</value>
+  </data>
+  <data name="DuplicatesRemoved" xml:space="preserve">
+    <value>重複ファイル {0} 件を削除し、{1} を解放しました。</value>
+  </data>
+  <data name="DuplicatesRemovedPartly" xml:space="preserve">
+    <value>{0} 変更されたか削除できなかったため、{1} 件をスキップしました。</value>
+  </data>
+  <data name="DuplicatesSummary" xml:space="preserve">
+    <value>{2} 件のファイル中、重複グループ {0} 件が {1} を無駄にしています。</value>
+  </data>
+  <data name="EditSyncJob" xml:space="preserve">
+    <value>同期ジョブを編集</value>
+  </data>
+  <data name="FileCountMany" xml:space="preserve">
+    <value>{0} ファイル</value>
+  </data>
+  <data name="FileCountOne" xml:space="preserve">
+    <value>{0} ファイル</value>
+  </data>
+  <data name="Files" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="FilesBrowse" xml:space="preserve">
+    <value>参照…</value>
+  </data>
+  <data name="FilesChooseDrive" xml:space="preserve">
+    <value>接続中のドライブを選択</value>
+  </data>
+  <data name="FilesCopying" xml:space="preserve">
+    <value>{1} 件中 {0} 件目をコピー中…</value>
+  </data>
+  <data name="FilesDeleting" xml:space="preserve">
+    <value>{1} 件中 {0} 件目を削除中…</value>
+  </data>
+  <data name="FilesHashing" xml:space="preserve">
+    <value>{1} 件中 {0} 件目を確認中…</value>
+  </data>
+  <data name="FilesMoreNotShown" xml:space="preserve">
+    <value>…ほか {0} 件は表示していません。</value>
+  </data>
+  <data name="FilesNoConnectedDrives" xml:space="preserve">
+    <value>現在接続中のドライブはありません。</value>
+  </data>
+  <data name="FilesScanning" xml:space="preserve">
+    <value>フォルダーをスキャン中…</value>
+  </data>
+  <data name="FilesSubtitle" xml:space="preserve">
+    <value>ドライブ上のフォルダーを同期・比較・整理します</value>
+  </data>
+  <data name="FilesUnreadable" xml:space="preserve">
+    <value>{0} 件のフォルダーまたはファイルを読み取れなかったため、スキップしました。</value>
+  </data>
+  <data name="FolderPathPlaceholder" xml:space="preserve">
+    <value>フォルダーのパス</value>
+  </data>
+  <data name="FolderSizeLooseFiles" xml:space="preserve">
+    <value>このフォルダー内のファイル</value>
+  </data>
+  <data name="FolderSizeSummary" xml:space="preserve">
+    <value>{1} ファイルで {0}</value>
+  </data>
+  <data name="FolderSizes" xml:space="preserve">
+    <value>フォルダーサイズ</value>
+  </data>
+  <data name="FolderSizesHint" xml:space="preserve">
+    <value>どのフォルダーが容量を使っているか確認できます。フォルダーをタップすると開きます。</value>
+  </data>
+  <data name="FolderSizesReveal" xml:space="preserve">
+    <value>ファイルブラウザーで開く</value>
+  </data>
+  <data name="FolderSizesScan" xml:space="preserve">
+    <value>スキャン</value>
+  </data>
+  <data name="FolderSizesUp" xml:space="preserve">
+    <value>1 つ上へ</value>
+  </data>
+  <data name="NewSyncJob" xml:space="preserve">
+    <value>新しい同期ジョブ</value>
+  </data>
+  <data name="NoSyncJobs" xml:space="preserve">
+    <value>同期ジョブはまだありません。下で作成してください。</value>
+  </data>
+  <data name="SyncCancelled" xml:space="preserve">
+    <value>キャンセルしました — {0}</value>
+  </data>
+  <data name="SyncDeletionsHeld" xml:space="preserve">
+    <value>一部のコピー元フォルダーを読み取れなかったため、コピー先からは何も削除していません。</value>
+  </data>
+  <data name="SyncDestination" xml:space="preserve">
+    <value>コピー先</value>
+  </data>
+  <data name="SyncJobName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="SyncJobNamePlaceholder" xml:space="preserve">
+    <value>写真のバックアップ</value>
+  </data>
+  <data name="SyncJobSaved" xml:space="preserve">
+    <value>「{0}」を保存しました。</value>
+  </data>
+  <data name="SyncJobs" xml:space="preserve">
+    <value>同期ジョブ</value>
+  </data>
+  <data name="SyncJobsHint" xml:space="preserve">
+    <value>フォルダーを別のフォルダーへコピーまたはミラーします。実行前にプレビューできます。</value>
+  </data>
+  <data name="SyncLastRun" xml:space="preserve">
+    <value>{0} · コピー {1} 件、削除 {2} 件</value>
+  </data>
+  <data name="SyncLastRunFailed" xml:space="preserve">
+    <value>{0} · コピー {1} 件、削除 {2} 件、失敗 {3} 件</value>
+  </data>
+  <data name="SyncMirrorConfirm" xml:space="preserve">
+    <value>「{0}」はコピー元をミラーします。コピー元に無いコピー先のファイルは削除されます。今すぐ実行しますか？</value>
+  </data>
+  <data name="SyncMirrorConfirmTitle" xml:space="preserve">
+    <value>ミラーを実行</value>
+  </data>
+  <data name="SyncMode" xml:space="preserve">
+    <value>モード</value>
+  </data>
+  <data name="SyncModeCopy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="SyncModeCopyHint" xml:space="preserve">
+    <value>コピーは新規・変更ファイルをコピー先へ追加し、何も削除しません。</value>
+  </data>
+  <data name="SyncModeMirror" xml:space="preserve">
+    <value>ミラー</value>
+  </data>
+  <data name="SyncModeMirrorHint" xml:space="preserve">
+    <value>ミラーはコピー先をコピー元と同一にし、コピー元に無いファイルを削除します。</value>
+  </data>
+  <data name="SyncNeverRun" xml:space="preserve">
+    <value>未実行</value>
+  </data>
+  <data name="SyncPreview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="SyncPreviewNothing" xml:space="preserve">
+    <value>「{0}」は最新です。コピーや削除の必要はありません。</value>
+  </data>
+  <data name="SyncPreviewSummary" xml:space="preserve">
+    <value>「{0}」はファイル {1} 件をコピーし、{2} 件を削除します。{3} 件は変更なしです。</value>
+  </data>
+  <data name="SyncRanSummary" xml:space="preserve">
+    <value>「{0}」: {1} 件をコピー（{2}）、{3} 件を削除しました。</value>
+  </data>
+  <data name="SyncRanWithFailures" xml:space="preserve">
+    <value>{0} {1} 件が失敗しました。</value>
+  </data>
+  <data name="SyncRun" xml:space="preserve">
+    <value>実行</value>
+  </data>
+  <data name="SyncSource" xml:space="preserve">
+    <value>コピー元</value>
+  </data>
+  <data name="Error_SyncJob_NotFound" xml:space="preserve">
+    <value>ID '{0}' の同期ジョブが見つかりません。</value>
+  </data>
+  <data name="Error_SyncJob_NameRequired" xml:space="preserve">
+    <value>同期ジョブに 100 文字以内の名前を付けてください。</value>
+  </data>
+  <data name="Error_SyncJob_NameNotUnique" xml:space="preserve">
+    <value>この名前の同期ジョブは既にあります。</value>
+  </data>
+  <data name="Error_SyncJob_UnknownMode" xml:space="preserve">
+    <value>同期ジョブはコピーかミラーのどちらかです。</value>
+  </data>
+  <data name="Error_SyncJob_UnknownComparison" xml:space="preserve">
+    <value>ファイルはサイズと日時、またはチェックサムで比較します。</value>
+  </data>
+  <data name="Error_Files_PathRequired" xml:space="preserve">
+    <value>フォルダーを選択してください。</value>
+  </data>
+  <data name="Error_Files_PathInvalid" xml:space="preserve">
+    <value>有効なフォルダーのパスではありません。</value>
+  </data>
+  <data name="Error_Files_FolderUnavailable" xml:space="preserve">
+    <value>フォルダーが見つかりません。ドライブ上にある場合は、先にドライブを接続してください。</value>
+  </data>
+  <data name="Error_Files_SourceUnavailable" xml:space="preserve">
+    <value>コピー元フォルダーが見つかりません。ドライブ上にある場合は、先にドライブを接続してください。</value>
+  </data>
+  <data name="Error_Files_SameOrNested" xml:space="preserve">
+    <value>コピー元とコピー先が同じフォルダーか、一方が他方の中にあります。</value>
+  </data>
+  <data name="Error_Files_MirrorOfEmptySource" xml:space="preserve">
+    <value>コピー元フォルダーが空のため、ミラーするとコピー先がすべて削除されます。何も変更していません。</value>
+  </data>
+  <data name="Error_Files_Cancelled" xml:space="preserve">
+    <value>操作をキャンセルしました。</value>
+  </data>
+  <data name="Error_Files_OutsideFolder" xml:space="preserve">
+    <value>削除するファイルがスキャンしたフォルダー内にありません。</value>
+  </data>
+  <data name="Error_Files_NothingSelected" xml:space="preserve">
+    <value>何も選択されていません。</value>
+  </data>
 </root>

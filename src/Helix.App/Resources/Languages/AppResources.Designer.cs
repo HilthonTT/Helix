@@ -4746,5 +4746,842 @@ namespace Helix.App.Resources.Languages {
                 return ResourceManager.GetString("SettingsSectionMaintenance", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compare by.
+        /// </summary>
+        internal static string CompareBy {
+            get {
+                return ResourceManager.GetString("CompareBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checksum (slower, exact).
+        /// </summary>
+        internal static string CompareByChecksum {
+            get {
+                return ResourceManager.GetString("CompareByChecksum", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Size and modified time.
+        /// </summary>
+        internal static string CompareBySizeAndTime {
+            get {
+                return ResourceManager.GetString("CompareBySizeAndTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Content differs.
+        /// </summary>
+        internal static string CompareContentDiffers {
+            get {
+                return ResourceManager.GetString("CompareContentDiffers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Destination is newer.
+        /// </summary>
+        internal static string CompareDestinationNewer {
+            get {
+                return ResourceManager.GetString("CompareDestinationNewer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Source is newer.
+        /// </summary>
+        internal static string CompareSourceNewer {
+            get {
+                return ResourceManager.GetString("CompareSourceNewer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compare.
+        /// </summary>
+        internal static string CompareFolders {
+            get {
+                return ResourceManager.GetString("CompareFolders", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check two folders against each other: what is missing on either side and what differs..
+        /// </summary>
+        internal static string CompareFoldersHint {
+            get {
+                return ResourceManager.GetString("CompareFoldersHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The folders match — {0} identical files..
+        /// </summary>
+        internal static string CompareInSync {
+            get {
+                return ResourceManager.GetString("CompareInSync", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only in destination.
+        /// </summary>
+        internal static string CompareOnlyInDestination {
+            get {
+                return ResourceManager.GetString("CompareOnlyInDestination", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only in source.
+        /// </summary>
+        internal static string CompareOnlyInSource {
+            get {
+                return ResourceManager.GetString("CompareOnlyInSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compare.
+        /// </summary>
+        internal static string CompareRun {
+            get {
+                return ResourceManager.GetString("CompareRun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} only in source, {1} only in destination, {2} different, {3} identical..
+        /// </summary>
+        internal static string CompareSummary {
+            get {
+                return ResourceManager.GetString("CompareSummary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Swap source and destination.
+        /// </summary>
+        internal static string CompareSwap {
+            get {
+                return ResourceManager.GetString("CompareSwap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete sync job.
+        /// </summary>
+        internal static string DeleteSyncJob {
+            get {
+                return ResourceManager.GetString("DeleteSyncJob", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the sync job “{0}”? Files already copied are not touched..
+        /// </summary>
+        internal static string DeleteSyncJobConfirm {
+            get {
+                return ResourceManager.GetString("DeleteSyncJobConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} copies of {1} · {2} wasted.
+        /// </summary>
+        internal static string DuplicateSetHeading {
+            get {
+                return ResourceManager.GetString("DuplicateSetHeading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duplicates.
+        /// </summary>
+        internal static string Duplicates {
+            get {
+                return ResourceManager.GetString("Duplicates", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Find duplicates.
+        /// </summary>
+        internal static string DuplicatesFind {
+            get {
+                return ResourceManager.GetString("DuplicatesFind", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Find files with identical content, compared by checksum, and remove the extra copies..
+        /// </summary>
+        internal static string DuplicatesHint {
+            get {
+                return ResourceManager.GetString("DuplicatesHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tap a file to keep that copy; the others in its set are removed..
+        /// </summary>
+        internal static string DuplicatesKeepHint {
+            get {
+                return ResourceManager.GetString("DuplicatesKeepHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep.
+        /// </summary>
+        internal static string DuplicatesKept {
+            get {
+                return ResourceManager.GetString("DuplicatesKept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No duplicates among {0} files..
+        /// </summary>
+        internal static string DuplicatesNone {
+            get {
+                return ResourceManager.GetString("DuplicatesNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove all extra copies.
+        /// </summary>
+        internal static string DuplicatesRemoveAll {
+            get {
+                return ResourceManager.GetString("DuplicatesRemoveAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Permanently delete {0} duplicate file(s)? Each is checked against the kept copy first. This cannot be undone..
+        /// </summary>
+        internal static string DuplicatesRemoveConfirm {
+            get {
+                return ResourceManager.GetString("DuplicatesRemoveConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove the extra copies.
+        /// </summary>
+        internal static string DuplicatesRemoveSet {
+            get {
+                return ResourceManager.GetString("DuplicatesRemoveSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove duplicates.
+        /// </summary>
+        internal static string DuplicatesRemoveTitle {
+            get {
+                return ResourceManager.GetString("DuplicatesRemoveTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Removed {0} duplicate file(s), freeing {1}..
+        /// </summary>
+        internal static string DuplicatesRemoved {
+            get {
+                return ResourceManager.GetString("DuplicatesRemoved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} {1} file(s) were skipped because they changed or could not be deleted..
+        /// </summary>
+        internal static string DuplicatesRemovedPartly {
+            get {
+                return ResourceManager.GetString("DuplicatesRemovedPartly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} sets of duplicates wasting {1}, among {2} files..
+        /// </summary>
+        internal static string DuplicatesSummary {
+            get {
+                return ResourceManager.GetString("DuplicatesSummary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit sync job.
+        /// </summary>
+        internal static string EditSyncJob {
+            get {
+                return ResourceManager.GetString("EditSyncJob", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} files.
+        /// </summary>
+        internal static string FileCountMany {
+            get {
+                return ResourceManager.GetString("FileCountMany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} file.
+        /// </summary>
+        internal static string FileCountOne {
+            get {
+                return ResourceManager.GetString("FileCountOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Files.
+        /// </summary>
+        internal static string Files {
+            get {
+                return ResourceManager.GetString("Files", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse….
+        /// </summary>
+        internal static string FilesBrowse {
+            get {
+                return ResourceManager.GetString("FilesBrowse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a connected drive.
+        /// </summary>
+        internal static string FilesChooseDrive {
+            get {
+                return ResourceManager.GetString("FilesChooseDrive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copying {0} of {1}….
+        /// </summary>
+        internal static string FilesCopying {
+            get {
+                return ResourceManager.GetString("FilesCopying", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deleting {0} of {1}….
+        /// </summary>
+        internal static string FilesDeleting {
+            get {
+                return ResourceManager.GetString("FilesDeleting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking {0} of {1}….
+        /// </summary>
+        internal static string FilesHashing {
+            get {
+                return ResourceManager.GetString("FilesHashing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to …and {0} more not shown..
+        /// </summary>
+        internal static string FilesMoreNotShown {
+            get {
+                return ResourceManager.GetString("FilesMoreNotShown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No drive is connected right now..
+        /// </summary>
+        internal static string FilesNoConnectedDrives {
+            get {
+                return ResourceManager.GetString("FilesNoConnectedDrives", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scanning folders….
+        /// </summary>
+        internal static string FilesScanning {
+            get {
+                return ResourceManager.GetString("FilesScanning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sync, compare and tidy the folders on your drives.
+        /// </summary>
+        internal static string FilesSubtitle {
+            get {
+                return ResourceManager.GetString("FilesSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} folder(s) or file(s) could not be read and were skipped..
+        /// </summary>
+        internal static string FilesUnreadable {
+            get {
+                return ResourceManager.GetString("FilesUnreadable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Folder path.
+        /// </summary>
+        internal static string FolderPathPlaceholder {
+            get {
+                return ResourceManager.GetString("FolderPathPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Files in this folder.
+        /// </summary>
+        internal static string FolderSizeLooseFiles {
+            get {
+                return ResourceManager.GetString("FolderSizeLooseFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} in {1} files.
+        /// </summary>
+        internal static string FolderSizeSummary {
+            get {
+                return ResourceManager.GetString("FolderSizeSummary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Folder sizes.
+        /// </summary>
+        internal static string FolderSizes {
+            get {
+                return ResourceManager.GetString("FolderSizes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to See which folders take up the space. Tap a folder to open it..
+        /// </summary>
+        internal static string FolderSizesHint {
+            get {
+                return ResourceManager.GetString("FolderSizesHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open in file browser.
+        /// </summary>
+        internal static string FolderSizesReveal {
+            get {
+                return ResourceManager.GetString("FolderSizesReveal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scan.
+        /// </summary>
+        internal static string FolderSizesScan {
+            get {
+                return ResourceManager.GetString("FolderSizesScan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Up one level.
+        /// </summary>
+        internal static string FolderSizesUp {
+            get {
+                return ResourceManager.GetString("FolderSizesUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New sync job.
+        /// </summary>
+        internal static string NewSyncJob {
+            get {
+                return ResourceManager.GetString("NewSyncJob", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No sync jobs yet. Create one below..
+        /// </summary>
+        internal static string NoSyncJobs {
+            get {
+                return ResourceManager.GetString("NoSyncJobs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancelled — {0}.
+        /// </summary>
+        internal static string SyncCancelled {
+            get {
+                return ResourceManager.GetString("SyncCancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some source folders could not be read, so nothing was deleted from the destination..
+        /// </summary>
+        internal static string SyncDeletionsHeld {
+            get {
+                return ResourceManager.GetString("SyncDeletionsHeld", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Destination.
+        /// </summary>
+        internal static string SyncDestination {
+            get {
+                return ResourceManager.GetString("SyncDestination", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        internal static string SyncJobName {
+            get {
+                return ResourceManager.GetString("SyncJobName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Photos backup.
+        /// </summary>
+        internal static string SyncJobNamePlaceholder {
+            get {
+                return ResourceManager.GetString("SyncJobNamePlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saved “{0}”..
+        /// </summary>
+        internal static string SyncJobSaved {
+            get {
+                return ResourceManager.GetString("SyncJobSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sync jobs.
+        /// </summary>
+        internal static string SyncJobs {
+            get {
+                return ResourceManager.GetString("SyncJobs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy or mirror a folder to another one. Preview a run before you start it..
+        /// </summary>
+        internal static string SyncJobsHint {
+            get {
+                return ResourceManager.GetString("SyncJobsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · {1} copied, {2} deleted.
+        /// </summary>
+        internal static string SyncLastRun {
+            get {
+                return ResourceManager.GetString("SyncLastRun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · {1} copied, {2} deleted, {3} failed.
+        /// </summary>
+        internal static string SyncLastRunFailed {
+            get {
+                return ResourceManager.GetString("SyncLastRunFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to “{0}” mirrors its source: files in the destination that are not in the source will be deleted. Run it now?.
+        /// </summary>
+        internal static string SyncMirrorConfirm {
+            get {
+                return ResourceManager.GetString("SyncMirrorConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run mirror.
+        /// </summary>
+        internal static string SyncMirrorConfirmTitle {
+            get {
+                return ResourceManager.GetString("SyncMirrorConfirmTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mode.
+        /// </summary>
+        internal static string SyncMode {
+            get {
+                return ResourceManager.GetString("SyncMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy.
+        /// </summary>
+        internal static string SyncModeCopy {
+            get {
+                return ResourceManager.GetString("SyncModeCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy adds new and changed files to the destination and never deletes anything..
+        /// </summary>
+        internal static string SyncModeCopyHint {
+            get {
+                return ResourceManager.GetString("SyncModeCopyHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mirror.
+        /// </summary>
+        internal static string SyncModeMirror {
+            get {
+                return ResourceManager.GetString("SyncModeMirror", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mirror makes the destination identical to the source, deleting files that are not in the source..
+        /// </summary>
+        internal static string SyncModeMirrorHint {
+            get {
+                return ResourceManager.GetString("SyncModeMirrorHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Never run.
+        /// </summary>
+        internal static string SyncNeverRun {
+            get {
+                return ResourceManager.GetString("SyncNeverRun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preview.
+        /// </summary>
+        internal static string SyncPreview {
+            get {
+                return ResourceManager.GetString("SyncPreview", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to “{0}” is up to date — nothing to copy or delete..
+        /// </summary>
+        internal static string SyncPreviewNothing {
+            get {
+                return ResourceManager.GetString("SyncPreviewNothing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to “{0}” would copy {1} file(s) and delete {2}; {3} are unchanged..
+        /// </summary>
+        internal static string SyncPreviewSummary {
+            get {
+                return ResourceManager.GetString("SyncPreviewSummary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to “{0}”: {1} file(s) copied ({2}), {3} deleted..
+        /// </summary>
+        internal static string SyncRanSummary {
+            get {
+                return ResourceManager.GetString("SyncRanSummary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} {1} file(s) failed..
+        /// </summary>
+        internal static string SyncRanWithFailures {
+            get {
+                return ResourceManager.GetString("SyncRanWithFailures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run.
+        /// </summary>
+        internal static string SyncRun {
+            get {
+                return ResourceManager.GetString("SyncRun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Source.
+        /// </summary>
+        internal static string SyncSource {
+            get {
+                return ResourceManager.GetString("SyncSource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The sync job with the specified Id = '{0}' was not found..
+        /// </summary>
+        internal static string Error_SyncJob_NotFound {
+            get {
+                return ResourceManager.GetString("Error_SyncJob_NotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Give the sync job a name of up to 100 characters..
+        /// </summary>
+        internal static string Error_SyncJob_NameRequired {
+            get {
+                return ResourceManager.GetString("Error_SyncJob_NameRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another sync job already has this name..
+        /// </summary>
+        internal static string Error_SyncJob_NameNotUnique {
+            get {
+                return ResourceManager.GetString("Error_SyncJob_NameNotUnique", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A sync job either copies or mirrors..
+        /// </summary>
+        internal static string Error_SyncJob_UnknownMode {
+            get {
+                return ResourceManager.GetString("Error_SyncJob_UnknownMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Files are compared either by size and time or by checksum..
+        /// </summary>
+        internal static string Error_SyncJob_UnknownComparison {
+            get {
+                return ResourceManager.GetString("Error_SyncJob_UnknownComparison", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose a folder..
+        /// </summary>
+        internal static string Error_Files_PathRequired {
+            get {
+                return ResourceManager.GetString("Error_Files_PathRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This is not a valid folder path..
+        /// </summary>
+        internal static string Error_Files_PathInvalid {
+            get {
+                return ResourceManager.GetString("Error_Files_PathInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The folder could not be found. If it is on a drive, connect the drive first..
+        /// </summary>
+        internal static string Error_Files_FolderUnavailable {
+            get {
+                return ResourceManager.GetString("Error_Files_FolderUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The source folder could not be found. If it is on a drive, connect the drive first..
+        /// </summary>
+        internal static string Error_Files_SourceUnavailable {
+            get {
+                return ResourceManager.GetString("Error_Files_SourceUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The source and destination are the same folder, or one is inside the other..
+        /// </summary>
+        internal static string Error_Files_SameOrNested {
+            get {
+                return ResourceManager.GetString("Error_Files_SameOrNested", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The source folder is empty, so mirroring it would delete everything in the destination. Nothing was changed..
+        /// </summary>
+        internal static string Error_Files_MirrorOfEmptySource {
+            get {
+                return ResourceManager.GetString("Error_Files_MirrorOfEmptySource", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The operation was cancelled..
+        /// </summary>
+        internal static string Error_Files_Cancelled {
+            get {
+                return ResourceManager.GetString("Error_Files_Cancelled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A file to delete is not inside the scanned folder..
+        /// </summary>
+        internal static string Error_Files_OutsideFolder {
+            get {
+                return ResourceManager.GetString("Error_Files_OutsideFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing was selected..
+        /// </summary>
+        internal static string Error_Files_NothingSelected {
+            get {
+                return ResourceManager.GetString("Error_Files_NothingSelected", resourceCulture);
+            }
+        }
     }
 }

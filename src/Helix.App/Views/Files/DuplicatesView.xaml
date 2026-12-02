@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Helix.App.ViewModels.Files"
+             xmlns:models="clr-namespace:Helix.App.Models"
+             xmlns:icons="clr-namespace:Helix.App.Icons"
+             xmlns:l10n="clr-namespace:Helix.App.Localization"
+             x:Class="Helix.App.Views.Files.DuplicatesView"
+             x:DataType="vm:DuplicatesViewModel">
+
+    <Border Style="{StaticResource Card}">
+        <VerticalStackLayout Spacing="14" Padding="20">
+
+            <VerticalStackLayout Spacing="2">
+                <Label Text="{l10n:Translate Duplicates}" Style="{StaticResource Title1}"/>
+                <Label Text="{l10n:Translate DuplicatesHint}" Style="{StaticResource Caption}"/>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="6">
+                <Border Style="{StaticResource Field}">
+                    <Entry Text="{Binding Path}"
+                           Placeholder="{l10n:Translate FolderPathPlaceholder}"
+                           IsEnabled="{Binding IsIdle}"/>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource IconChip}" VerticalOptions="Center"
+                        ToolTipProperties.Text="{l10n:Translate FilesBrowse}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding BrowseCommand}"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="{x:Static icons:IconFont.FolderOpen}" Style="{StaticResource IconSm}"
+                           InputTransparent="True" TextColor="{DynamicResource TextMuted}"/>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource IconChip}" VerticalOptions="Center"
+                        ToolTipProperties.Text="{l10n:Translate FilesChooseDrive}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding PickDriveCommand}"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="{x:Static icons:IconFont.Hdd}" Style="{StaticResource IconSm}"
+                           InputTransparent="True" TextColor="{DynamicResource TextMuted}"/>
+                </Border>
+                <Button Grid.Column="3"
+                        Text="{l10n:Translate DuplicatesFind}"
+                        Command="{Binding FindCommand}"
+                        IsEnabled="{Binding IsIdle}"/>
+            </Grid>
+
+            <VerticalStackLayout Spacing="6" IsVisible="{Binding IsRunning}">
+                <ProgressBar Progress="{Binding ProgressValue}" ProgressColor="{DynamicResource Accent}"/>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <Label Text="{Binding ProgressText}" Style="{StaticResource Caption}" VerticalOptions="Center"/>
+                    <Button Grid.Column="1"
+                            Style="{StaticResource ButtonSecondary}"
+                            Text="{l10n:Translate Cancel}"
+                            Command="{Binding CancelCommand}"/>
+                </Grid>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="10" IsVisible="{Binding HasResult}">
+                <BoxView Style="{StaticResource Divider}"/>
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <Label Text="{Binding Summary}"
+                           Style="{StaticResource BodyStrong}"
+                           LineBreakMode="WordWrap"
+                           VerticalOptions="Center"/>
+                    <Button Grid.Column="1"
+                            Style="{StaticResource ButtonDanger}"
+                            Text="{l10n:Translate DuplicatesRemoveAll}"
+                            Command="{Binding RemoveAllCommand}"
+                            IsVisible="{Binding HasSets}"
+                            IsEnabled="{Binding IsNotBusy}"/>
+                </Grid>
+
+                <Label Text="{Binding Warning}"
+                       Style="{StaticResource Caption}"
+                       TextColor="{DynamicResource Warning}"
+                       IsVisible="{Binding HasWarning}"/>
+
+                <Label Text="{l10n:Translate DuplicatesKeepHint}"
+                       Style="{StaticResource Caption}"
+                       IsVisible="{Binding HasSets}"/>
+
+                <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Sets}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:DuplicateSetDisplay">
+                            <Border Style="{StaticResource CardInset}" Padding="12,10">
+                                <VerticalStackLayout Spacing="6">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                        <Label Text="{Binding Heading}"
+                                               Style="{StaticResource BodyStrong}"
+                                               VerticalOptions="Center"/>
+                                        <Border Grid.Column="1"
+                                                Style="{StaticResource IconChip}"
+                                                IsEnabled="{Binding IsRemoving, Converter={StaticResource InvertedBoolConverter}}"
+                                                ToolTipProperties.Text="{l10n:Translate DuplicatesRemoveSet}">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DuplicatesViewModel}}, Path=RemoveSetCommand, x:DataType=vm:DuplicatesViewModel}"
+                                                    CommandParameter="{Binding .}"/>
+                                            </Border.GestureRecognizers>
+                                            <Label Text="{x:Static icons:IconFont.Trash}"
+                                                   Style="{StaticResource IconSm}"
+                                                   InputTransparent="True"
+                                                   TextColor="{DynamicResource Danger}"/>
+                                        </Border>
+                                    </Grid>
+
+                                    <VerticalStackLayout Spacing="2" BindableLayout.ItemsSource="{Binding Copies}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="models:DuplicateCopyDisplay">
+                                                <Grid ColumnDefinitions="20,*,Auto" ColumnSpacing="8" Padding="0,2">
+                                                    <Grid.GestureRecognizers>
+                                                        <TapGestureRecognizer
+                                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DuplicatesViewModel}}, Path=KeepCommand, x:DataType=vm:DuplicatesViewModel}"
+                                                            CommandParameter="{Binding .}"/>
+                                                    </Grid.GestureRecognizers>
+                                                    <Label Text="{x:Static icons:IconFont.CheckCircle}"
+                                                           Style="{StaticResource IconSm}"
+                                                           VerticalOptions="Center"
+                                                           TextColor="{DynamicResource Success}"
+                                                           IsVisible="{Binding IsKept}"/>
+                                                    <Label Text="{x:Static icons:IconFont.TimesCircle}"
+                                                           Style="{StaticResource IconSm}"
+                                                           VerticalOptions="Center"
+                                                           TextColor="{DynamicResource Danger}"
+                                                           IsVisible="{Binding IsRemoved}"/>
+                                                    <Label Grid.Column="1"
+                                                           Text="{Binding Path}"
+                                                           Style="{StaticResource Caption}"
+                                                           FontFamily="{StaticResource FontMono}"
+                                                           LineBreakMode="MiddleTruncation"
+                                                           MaxLines="1"
+                                                           VerticalOptions="Center"/>
+                                                    <Label Grid.Column="2"
+                                                           Text="{l10n:Translate DuplicatesKept}"
+                                                           Style="{StaticResource Caption}"
+                                                           FontSize="11"
+                                                           TextColor="{DynamicResource Success}"
+                                                           IsVisible="{Binding IsKept}"
+                                                           VerticalOptions="Center"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </Border>
+
+</ContentView>
