@@ -15,6 +15,8 @@ internal sealed class FakeFileStore : IFileStore
 
     public HashSet<string> Unreadable { get; } = new(StringComparer.OrdinalIgnoreCase);
 
+    public HashSet<string> Locked { get; } = new(StringComparer.OrdinalIgnoreCase);
+
     public List<string> Deleted { get; } = [];
 
     public List<string> Copied { get; } = [];
@@ -70,6 +72,11 @@ internal sealed class FakeFileStore : IFileStore
 
     public Task<string> HashAsync(string path, long? firstBytes = null, CancellationToken cancellationToken = default)
     {
+        if (Locked.Contains(path))
+        {
+            throw new IOException("The file is in use.");
+        }
+
         string content = _files[path].Content;
 
         if (firstBytes is long limit && limit < content.Length)

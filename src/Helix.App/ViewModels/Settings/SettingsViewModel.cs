@@ -361,7 +361,9 @@ internal sealed partial class SettingsViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            await DisplayErrorAsync(Error.Failure("Settings.Load", ex.Message));
+            AppLog.For<SettingsViewModel>().LogError(ex, "Loading the settings failed.");
+
+            Notifier.Error(AppResources.UnexpectedError);
         }
     }
 

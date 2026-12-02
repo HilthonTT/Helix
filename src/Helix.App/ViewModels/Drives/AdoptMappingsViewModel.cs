@@ -16,6 +16,8 @@ namespace Helix.App.ViewModels.Drives;
 
 internal sealed partial class AdoptMappingsViewModel : BaseViewModel
 {
+    private int _load;
+
     public AdoptMappingsViewModel()
     {
         Mappings = [];
@@ -107,6 +109,8 @@ internal sealed partial class AdoptMappingsViewModel : BaseViewModel
                 return;
             }
 
+            int load = ++_load;
+
             Mappings = [];
             Loaded = false;
             Username = string.Empty;
@@ -119,6 +123,11 @@ internal sealed partial class AdoptMappingsViewModel : BaseViewModel
 
                 Result<List<MappedShare>> result = await ScopedHandler.HandleAsync(
                     (GetUnmanagedMappings h) => h.Handle());
+                if (load != _load)
+                {
+                    return;
+                }
+
                 if (result.IsFailure)
                 {
                     await DisplayErrorAsync(result.Error);
@@ -134,7 +143,10 @@ internal sealed partial class AdoptMappingsViewModel : BaseViewModel
             }
             finally
             {
-                IsBusy = false;
+                if (load == _load)
+                {
+                    IsBusy = false;
+                }
             }
         });
     }

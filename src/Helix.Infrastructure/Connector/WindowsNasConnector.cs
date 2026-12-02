@@ -178,6 +178,7 @@ internal sealed class WindowsNasConnector(
         string host = ToUncHost(drive.Host);
         string? away = drive.RemoteHost is null ? null : ToUncHost(drive.RemoteHost);
         string ownLetter = drive.Letter.Trim().ToUpperInvariant();
+        HashSet<char> notSmb = NonSmbLetters();
         List<string> others = [];
 
         foreach (DriveInfo volume in DriveInfo.GetDrives())
@@ -188,7 +189,7 @@ internal sealed class WindowsNasConnector(
             }
 
             string letter = volume.Name[0].ToString().ToUpperInvariant();
-            if (string.Equals(letter, ownLetter, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(letter, ownLetter, StringComparison.OrdinalIgnoreCase) || notSmb.Contains(letter[0]))
             {
                 continue;
             }
@@ -280,9 +281,15 @@ internal sealed class WindowsNasConnector(
     public IReadOnlyList<MappedShare> GetMappedShares()
     {
         List<MappedShare> mappings = [];
+        HashSet<char> notSmb = NonSmbLetters();
 
         for (char letter = 'A'; letter <= 'Z'; letter++)
         {
+            if (notSmb.Contains(letter))
+            {
+                continue;
+            }
+
             string? remote = RemoteNameOf($"{letter}:");
             if (remote is null || !remote.StartsWith(@"\\", StringComparison.Ordinal))
             {
@@ -634,7 +641,10 @@ internal sealed class WindowsNasConnector(
 
     private Result? TryAlternateSpelling(Drive drive, string local, string host, uint flags)
     {
-        string? alternate = HostSpelling.AlternateOf(host);
+        string own = ToUncHost(drive.Host);
+        string? alternate = string.Equals(host, own, StringComparison.OrdinalIgnoreCase)
+            ? HostSpelling.AlternateOf(host)
+            : own;
         if (alternate is null)
         {
             return null;
@@ -671,10 +681,13 @@ internal sealed class WindowsNasConnector(
     private static bool HasLiveConnectionTo(string uncHost)
     {
         string prefix = $@"\\{uncHost}\";
+        HashSet<char> notSmb = NonSmbLetters();
 
         foreach (DriveInfo drive in DriveInfo.GetDrives())
         {
-            if (drive.DriveType != DriveType.Network || drive.Name.Length == 0)
+            if (drive.DriveType != DriveType.Network ||
+                drive.Name.Length == 0 ||
+                notSmb.Contains(char.ToUpperInvariant(drive.Name[0])))
             {
                 continue;
             }
@@ -688,6 +701,70 @@ internal sealed class WindowsNasConnector(
         }
 
         return false;
+    }
+
+    private static HashSet<char> NonSmbLetters()
+    {
+        HashSet<char> letters = [];
+
+        foreach (uint scope in (uint[])[RESOURCE_CONNECTED, RESOURCE_REMEMBERED])
+        {
+            if (WNetOpenEnumW(scope, RESOURCETYPE_DISK, 0, IntPtr.Zero, out IntPtr handle) != NO_ERROR)
+            {
+                continue;
+            }
+
+            int size = 16 * 1024;
+            IntPtr buffer = Marshal.AllocHGlobal(size);
+
+            try
+            {
+                while (true)
+                {
+                    int count = -1;
+                    int available = size;
+                    int code = WNetEnumResourceW(handle, ref count, buffer, ref available);
+
+                    if (code == ERROR_MORE_DATA && available > size)
+                    {
+                        Marshal.FreeHGlobal(buffer);
+                        buffer = IntPtr.Zero;
+                        size = available;
+                        buffer = Marshal.AllocHGlobal(size);
+                        continue;
+                    }
+
+                    if (code != NO_ERROR)
+                    {
+                        break;
+                    }
+
+                    int stride = Marshal.SizeOf<NETRESOURCE>();
+                    for (int i = 0; i < count; i++)
+                    {
+                        NETRESOURCE resource = Marshal.PtrToStructure<NETRESOURCE>(buffer + (i * stride));
+
+                        if (resource.lpLocalName is { Length: > 0 } local &&
+                            (string.Equals(resource.lpProvider, NfsProvider, StringComparison.OrdinalIgnoreCase) ||
+                             string.Equals(resource.lpProvider, WebDavProvider, StringComparison.OrdinalIgnoreCase)))
+                        {
+                            letters.Add(char.ToUpperInvariant(local[0]));
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                if (buffer != IntPtr.Zero)
+                {
+                    Marshal.FreeHGlobal(buffer);
+                }
+
+                WNetCloseEnum(handle);
+            }
+        }
+
+        return letters;
     }
 
     private static string? RemoteNameOf(string localName, bool liveOnly = false)
@@ -964,6 +1041,8 @@ internal sealed class WindowsNasConnector(
     };
 
     private const uint RESOURCETYPE_DISK = 0x00000001;
+    private const uint RESOURCE_CONNECTED = 0x00000001;
+    private const uint RESOURCE_REMEMBERED = 0x00000003;
     private const uint CONNECT_UPDATE_PROFILE = 0x00000001;
     private const uint CONNECT_TEMPORARY = 0x00000004;
 
@@ -1062,6 +1141,24 @@ internal sealed class WindowsNasConnector(
         string lpName,
         uint dwFlags,
         [MarshalAs(UnmanagedType.Bool)] bool fForce);
+
+    [DllImport("mpr.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern int WNetOpenEnumW(
+        uint dwScope,
+        uint dwType,
+        uint dwUsage,
+        IntPtr lpNetResource,
+        out IntPtr lphEnum);
+
+    [DllImport("mpr.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern int WNetEnumResourceW(
+        IntPtr hEnum,
+        ref int lpcCount,
+        IntPtr lpBuffer,
+        ref int lpBufferSize);
+
+    [DllImport("mpr.dll", SetLastError = true)]
+    private static extern int WNetCloseEnum(IntPtr hEnum);
 
     [DllImport("mpr.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern int WNetGetConnectionW(

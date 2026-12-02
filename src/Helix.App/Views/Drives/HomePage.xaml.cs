@@ -75,6 +75,10 @@ public sealed partial class HomePage : ContentPage
             {
                 PassphraseView.Cancel();
             }
+            else if (key == Schedules)
+            {
+                WeakReferenceMessenger.Default.Send(new SchedulesHiddenMessage());
+            }
         };
         _modals.AttachEscapeToDismiss(this);
 

@@ -37,9 +37,9 @@ public class SyncJobTests
 
     private static string In(string root, params string[] parts) => Path.Combine([root, .. parts]);
 
-    private SyncJob GivenJob(SyncMode mode, Guid? userId = null)
+    private SyncJob GivenJob(SyncMode mode, Guid? userId = null, FileComparison comparison = FileComparison.SizeAndTime)
     {
-        var job = SyncJob.Create(userId ?? UserId, "Backup", Source, Destination, mode, FileComparison.SizeAndTime);
+        var job = SyncJob.Create(userId ?? UserId, "Backup", Source, Destination, mode, comparison);
 
         _repository.GetByIdAsync(job.Id, Arg.Any<CancellationToken>()).Returns(job);
 
@@ -125,6 +125,28 @@ public class SyncJobTests
         result.Value.DeletionsHeld.Should().BeTrue();
         _store.Deleted.Should().BeEmpty();
         _store.Has(In(Destination, "locked", "secret.txt")).Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task Checksum_Should_SkipALockedFile_AndHoldDeletions_InsteadOfFailingTheRun()
+    {
+        _store
+            .File(In(Source, "a.txt"), "new")
+            .File(In(Source, "mailbox.pst"), "live")
+            .File(In(Destination, "mailbox.pst"), "copy")
+            .File(In(Destination, "old.txt"), "old");
+        _store.Locked.Add(In(Source, "mailbox.pst"));
+
+        SyncJob job = GivenJob(SyncMode.Mirror, comparison: FileComparison.Checksum);
+
+        Result<SyncJobRun> result = await Handler().Handle(new RunSyncJob.Request(job.Id));
+
+        result.IsSuccess.Should().BeTrue();
+        result.Value.Copied.Should().Be(1);
+        result.Value.Unreadable.Should().Be(1);
+        result.Value.DeletionsHeld.Should().BeTrue();
+        _store.Deleted.Should().BeEmpty();
+        _store.Content(In(Destination, "mailbox.pst")).Should().Be("copy");
     }
 
     [Fact]

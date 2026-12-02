@@ -51,6 +51,11 @@ the copy, so the next run sees the two as equal. Listing skips `.helix-partial` 
 reparse points (no junction loops) and System-attributed folders (`System Volume Information` and
 `$RECYCLE.BIN` would otherwise count as unreadable on every drive root).
 
+A file that cannot be hashed in Checksum mode (locked by another program, removed mid-run, an SMB
+hiccup) is counted as unreadable on its side and is neither copied nor counted identical; it used
+to fail the whole run as `FolderUnavailable`, so one open mailbox stopped every backup. A source
+file that could not be hashed counts towards holding deletions, exactly like an unreadable folder.
+
 ## Mirror safety
 
 Mirror is the only operation that deletes something the user did not point at, so it has three guards:

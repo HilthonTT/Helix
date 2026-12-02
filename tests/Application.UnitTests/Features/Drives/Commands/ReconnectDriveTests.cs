@@ -210,6 +210,22 @@ public class ReconnectDriveTests
     }
 
     [Fact]
+    public async Task Handle_Should_RecordTheRecovery_WhenATimedOutMountHasSinceLanded()
+    {
+        _nasConnectorMock.ConnectAsync(_drive, Arg.Any<CancellationToken>())
+            .Returns(Result.Failure(DriveErrors.ConnectionTimedOut));
+        _nasConnectorMock.IsLiveFrom(_drive).Returns(true);
+
+        List<Auditlog> entries = CapturedEntries();
+
+        Result result = await _reconnectDrive.Handle(new ReconnectDrive.Request(_drive.Id, true));
+
+        result.IsSuccess.Should().BeTrue();
+        entries[^1].Action.Should().Be(AuditAction.DriveReconnected);
+        _drive.LastConnectedOnUtc.Should().Be(Now);
+    }
+
+    [Fact]
     public async Task Handle_Should_StampTheDrive_WhenReconnectSucceeds()
     {
         _nasConnectorMock.ConnectAsync(_drive, Arg.Any<CancellationToken>()).Returns(Result.Success());

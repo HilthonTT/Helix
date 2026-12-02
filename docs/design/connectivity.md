@@ -18,7 +18,11 @@ that is not the host declining to answer reads as reachable**, deliberately: a f
 "unreachable" would stop Helix reconnecting a drive that would have come back, which is
 the one thing the watchdog exists to do. That includes a probe refused with
 `SocketError.AccessDenied`: a local firewall refusing this process says nothing about the host,
-and the kernel's SMB redirector is not bound by a per-app rule.
+and the kernel's SMB redirector is not bound by a per-app rule. So does a name lookup that
+failed with `SocketError.TryAgain` or `NoRecovery`: the name server not answering (just after
+resume, or while a VPN comes up) says nothing about the NAS, and reading it as unreachable kept a
+drive given by name from even being tried until DNS came back. `HostSpelling` treats the same two
+codes as "no answer" for the same reason.
 
 Both connectors also probe for themselves, before the gate and the mount, so a row
 connected by hand and a batch get the same amber "Unreachable" as the watchdog. That is
@@ -91,8 +95,11 @@ answered**. The per-host gate serializes thirteen shares, so the first drive's t
 while the other twelve are still mounting, `Notifier.Retract` finds no banner to take its line
 out of, and the batch's aggregated failure (still carrying that line) is posted afterwards.
 `DriveMountBatch.SettledLate` therefore re-checks every `ConnectionTimedOut` against
-`IsLiveFrom` before the failure list is composed, in the batch and in `ConnectAllDrives`, and
-a drive that has since come up counts as connected.
+`IsLiveFrom` before the failure list is composed, in the batch, in `ConnectAllDrives` and in
+`ReconnectDrive`, and a drive that has since come up counts as connected. In `ReconnectDrive`
+that is also what keeps the audit log honest: without it a reconnect that landed while the
+handler was still answering was recorded as `DriveReconnectFailed` with no `DriveReconnected`
+after it, and the reliability figures counted a failure and never a recovery.
 
 The row says which of the two it is. `DriveDisplay.OfflineReason` carries
 `HostUnreachable` or `Refused`, and the status pill has one for each — amber "Unreachable"

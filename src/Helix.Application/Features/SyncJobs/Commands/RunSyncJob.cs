@@ -106,7 +106,7 @@ public sealed class RunSyncJob(
         List<FileDifference> copies = [.. comparison.OnlyInSource, .. comparison.Different];
         List<FileDifference> deletions = job.Mirrors ? [.. comparison.OnlyInDestination] : [];
 
-        bool deletionsHeld = deletions.Count > 0 && sourceFiles.Unreadable > 0;
+        bool deletionsHeld = deletions.Count > 0 && comparison.SourceUnreadable > 0;
         if (deletionsHeld)
         {
             deletions = [];

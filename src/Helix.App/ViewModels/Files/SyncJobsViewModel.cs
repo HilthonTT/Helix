@@ -82,8 +82,14 @@ public sealed partial class SyncJobsViewModel : FileToolViewModel
     [RelayCommand]
     private async Task LoadAsync()
     {
+        int mode = SelectedModeIndex;
+        int comparison = SelectedComparisonIndex;
+
         Modes = [AppResources.SyncModeCopy, AppResources.SyncModeMirror];
         Comparisons = [AppResources.CompareBySizeAndTime, AppResources.CompareByChecksum];
+
+        SelectedModeIndex = mode;
+        SelectedComparisonIndex = comparison;
 
         await ReloadAsync();
     }

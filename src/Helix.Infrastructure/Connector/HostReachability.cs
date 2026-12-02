@@ -106,6 +106,12 @@ internal class HostReachability : IHostReachability
 
                 return true;
             }
+            catch (SocketException ex) when (ex.SocketErrorCode is SocketError.TryAgain or SocketError.NoRecovery)
+            {
+                _logger.LogDebug("The name server did not answer for the probe on port {Port}; treating the host as reachable.", port);
+
+                return true;
+            }
             catch (Exception ex) when (ex is SocketException or OperationCanceledException)
             {
             }

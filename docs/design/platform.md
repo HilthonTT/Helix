@@ -127,6 +127,20 @@ must not be collapsed into one:
   (`DropIdleServerSession`) and the drive's own credentials get a real attempt, whose
   error — a plain logon failure, usually — is what gets reported.
 
+Both `HasLiveConnectionTo` and `HasOtherMountsOn` skip letters whose network provider is NFS or
+WebDAV (`NonSmbLetters`, from `WNetOpenEnum`). An NFS mount's remote name has exactly the
+`\\host\path` shape of an SMB one, so a NAS with an SMB drive and an NFS drive counted the NFS
+letter as a live SMB session: the 1219 branch joined with no credentials and a wrong password
+went on working, share browsing skipped the typed credentials, and the diagnosis warned that
+the credentials were untested. `GetMappedShares` skips them too, because adopting is SMB-only and
+an NFS letter offered for adoption became an SMB drive pointing at a share that does not exist.
+Only those two providers are matched by name; the SMB provider's own name is localized.
+
+When the conflicting mount was made under the alternate spelling ("connect by hostname"),
+`TryAlternateSpelling` falls back to the drive's own `Host` rather than resolving the hostname
+again. A lookup can return a different address (a NAS with two ports, a DHCP change), and a mount
+under that address is one `MountedFrom` does not recognise as this drive's.
+
 `HasLiveConnectionTo` can only answer for sessions that carry a **drive letter**, and a
 deviceless one — a backup client that mounts the NAS at boot, an Explorer window left on a
 UNC path, a leftover of Helix's own `Test` — is indistinguishable from nothing at all. So

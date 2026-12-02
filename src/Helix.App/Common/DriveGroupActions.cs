@@ -59,7 +59,7 @@ internal static class DriveGroupActions
         Result<List<Drive>> drives = await ScopedHandler.HandleAsync((GetDrives h) => h.Handle());
         if (drives.IsFailure)
         {
-            return [.. group.DriveIds.Select(id => id.ToString())];
+            return [];
         }
 
         INasConnector nasConnector = App.ServiceProvider.GetRequiredService<INasConnector>();

@@ -47,6 +47,13 @@ public sealed partial class SettingsPage : ContentPage
         }
     }
 
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+
+        _ = _modals.HideCurrentAsync();
+    }
+
     private void RegisterMessages()
     {
         WeakReferenceMessenger.Default.Register<UpdateUsernameMessage>(

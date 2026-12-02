@@ -2,6 +2,7 @@
 using Helix.Application.Abstractions.Connector;
 using Helix.Application.Abstractions.Data;
 using Helix.Application.Abstractions.Handlers;
+using Helix.Application.Core.Drives;
 using Helix.Domain.Auditlogs;
 using Helix.Domain.Drives;
 using Helix.Domain.Users;
@@ -76,6 +77,11 @@ public sealed class ReconnectDrive(
         }
 
         Result result = await nasConnector.ConnectAsync(drive, cancellationToken);
+
+        if (result.IsFailure && DriveMountBatch.SettledLate(drive, result, nasConnector))
+        {
+            result = Result.Success();
+        }
 
         if (result.IsSuccess)
         {

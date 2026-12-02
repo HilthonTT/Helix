@@ -72,6 +72,8 @@ public static class FolderDiff
         long hashTotal = toHash.Sum(pair => pair.Source.Length * 2);
         long hashed = 0;
         int done = 0;
+        int sourceUnreadable = source.Unreadable;
+        int destinationUnreadable = destination.Unreadable;
 
         foreach ((FileEntry sourceFile, FileEntry destinationFile) in toHash)
         {
@@ -79,13 +81,30 @@ public static class FolderDiff
 
             progress?.Report(new FileProgress(FilePhase.Hashing, done, toHash.Count, hashed, hashTotal));
 
-            string sourceHash = await fileStore.HashAsync(
-                Path.Combine(sourceRoot, sourceFile.RelativePath),
-                cancellationToken: cancellationToken);
+            hashed += sourceFile.Length * 2;
+            done++;
 
-            string destinationHash = await fileStore.HashAsync(
+            string? sourceHash = await TryHashAsync(
+                fileStore,
+                Path.Combine(sourceRoot, sourceFile.RelativePath),
+                cancellationToken);
+
+            if (sourceHash is null)
+            {
+                sourceUnreadable++;
+                continue;
+            }
+
+            string? destinationHash = await TryHashAsync(
+                fileStore,
                 Path.Combine(destinationRoot, destinationFile.RelativePath),
-                cancellationToken: cancellationToken);
+                cancellationToken);
+
+            if (destinationHash is null)
+            {
+                destinationUnreadable++;
+                continue;
+            }
 
             if (string.Equals(sourceHash, destinationHash, StringComparison.Ordinal))
             {
@@ -95,9 +114,6 @@ public static class FolderDiff
             {
                 different.Add(Difference(sourceFile, destinationFile));
             }
-
-            hashed += sourceFile.Length * 2;
-            done++;
         }
 
         List<FileDifference> onlyInDestination = [.. destination.Files
@@ -109,8 +125,23 @@ public static class FolderDiff
             Sorted(onlyInDestination, comparer),
             Sorted(different, comparer),
             identical,
-            source.Unreadable,
-            destination.Unreadable);
+            sourceUnreadable,
+            destinationUnreadable);
+    }
+
+    private static async Task<string?> TryHashAsync(
+        IFileStore fileStore,
+        string path,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await fileStore.HashAsync(path, cancellationToken: cancellationToken);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 
     public static bool IsSameTime(DateTime first, DateTime second) =>

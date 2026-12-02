@@ -449,7 +449,14 @@ a `PassphraseRequestMessage` (an `AsyncRequestMessage<string?>`) and awaits what
 page replies. No reply — Home not on screen — is a cancel. A sheet's answer has to arrive
 however it was closed, so `ModalHost` raises `Hidden` when the showing sheet goes away, and
 Home turns that into a cancel for the passphrase sheet; without it, Escape or a scrim tap left
-the handler awaiting an answer that never came. Too short and mismatched passphrases are
+the handler awaiting an answer that never came. Home turns the same event into a
+`SchedulesHiddenMessage` for the schedules sheet, which stops its next-run refresh timer and
+its reloads after a schedule ran; otherwise a sheet closed with Escape kept both going, unseen,
+for the rest of the session.
+
+`SettingsPage` hides its open sheet in `OnDisappearing`, as `HomePage` does. A sheet left open
+when the sidebar moved to another page kept `ModalHost`'s static open count up, and every row
+shortcut on Home stayed refused. The adopt sheet numbers its loads like the add and edit sheets. Too short and mismatched passphrases are
 refused inline on the sheet, before the handler sees them.
 
 ## XAML conventions

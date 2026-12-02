@@ -460,6 +460,13 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
             }
         });
 
+        WeakReferenceMessenger.Default.Register<SchedulesHiddenMessage>(this, (r, m) =>
+        {
+            _visible = false;
+
+            StopRefreshing();
+        });
+
         WeakReferenceMessenger.Default.Register<SchedulesRanMessage>(this, (r, m) =>
         {
             if (_visible && !IsBusy)
