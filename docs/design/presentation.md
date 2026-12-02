@@ -347,7 +347,11 @@ The XAML, viewmodels, converters and behaviours are shared verbatim; only these 
 
 - `MauiProgram` — the WinUI lifecycle hook, the `EntryHandler` chrome tweak and the link
   scheme registration are `#if WINDOWS`; the `OpenUrl` hook that delivers a link is
-  `#if MACCATALYST`. The SharpHook startup is not: as of SharpHook 8 the package ships a Mac
+  `#if MACCATALYST`. The `CheckBoxHandler` mapping is `#if WINDOWS` too: WinUI's `CheckBox`
+  reserves a 120 px minimum width for its own content, so in the `Auto,*` rows of the groups,
+  adopt and add-drive sheets every label sat a hand's width away from its box. The mapping
+  zeroes `MinWidth` and `Padding`; the Catalyst checkbox is already compact, so macOS needs
+  nothing. The SharpHook startup is not: as of SharpHook 8 the package ships a Mac
   Catalyst assembly and the libuiohook natives for it, so the global hook runs on both
   heads.
 - `App.CreateWindow` — Catalyst sizes its window here from `Common/WindowSizing`, the

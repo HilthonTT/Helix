@@ -174,7 +174,7 @@
     <value>Timer count in seconds</value>
   </data>
   <data name="Auditlogs" xml:space="preserve">
-    <value>Auditlogs</value>
+    <value>Audit log</value>
   </data>
   <data name="YourAuditlogs" xml:space="preserve">
     <value>Your auditlogs</value>

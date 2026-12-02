@@ -61,6 +61,7 @@ public static class MauiProgram
             {
 #if WINDOWS
                 ModifyEntry();
+                ModifyCheckBox();
 #endif
             });
 
@@ -355,6 +356,15 @@ public static class MauiProgram
             handler.PlatformView.FontWeight = Microsoft.UI.Text.FontWeights.Normal;
             handler.PlatformView.BorderThickness = new Microsoft.UI.Xaml.Thickness(0);
             handler.PlatformView.Background = null;
+            handler.PlatformView.Padding = new Microsoft.UI.Xaml.Thickness(0);
+        });
+    }
+
+    private static void ModifyCheckBox()
+    {
+        CheckBoxHandler.Mapper.AppendToMapping("HelixCompactCheckBox", (handler, view) =>
+        {
+            handler.PlatformView.MinWidth = 0;
             handler.PlatformView.Padding = new Microsoft.UI.Xaml.Thickness(0);
         });
     }
