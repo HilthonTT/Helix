@@ -1,5 +1,6 @@
 using Helix.App.Resources.Languages;
 using Helix.Application.Abstractions.NasSystems;
+using Helix.Application.Core.NasSystems;
 using System.Globalization;
 
 namespace Helix.App.Models;
@@ -24,7 +25,7 @@ public sealed class NasPoolDisplay(NasPool pool)
 
     public double UsedFraction { get; } = pool.TotalBytes <= 0 ? 0 : Math.Clamp((double)pool.UsedBytes / pool.TotalBytes, 0, 1);
 
-    public string MeterKey => UsedFraction >= 0.9 ? "Warning" : "Accent";
+    public string MeterKey { get; } = pool.TotalBytes > 0 && pool.UsedPercent >= NasHealth.PoolNearlyFullPercent ? "Warning" : "Accent";
 
     public string Usage { get; } = pool.TotalBytes <= 0
         ? string.Empty

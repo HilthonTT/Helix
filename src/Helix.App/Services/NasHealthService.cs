@@ -25,7 +25,7 @@ internal sealed class NasHealthService
     private readonly SemaphoreSlim _checking = new(1, 1);
     private readonly SemaphoreSlim _detecting = new(1, 1);
 
-    private readonly HashSet<string> _warned = [];
+    private readonly Dictionary<string, NasIssueSeverity> _warned = [];
 
     private CancellationTokenSource? _cancellation;
     private int _generation;
@@ -208,19 +208,24 @@ internal sealed class NasHealthService
                 string prefix = $"{system.NasSystemId}:";
                 HashSet<string> current = [.. system.Issues.Select(issue => prefix + issue.Key)];
 
-                _warned.RemoveWhere(key => key.StartsWith(prefix, StringComparison.Ordinal) && !current.Contains(key));
+                Forget(key => key.StartsWith(prefix, StringComparison.Ordinal) && !current.Contains(key));
 
                 foreach (NasIssue issue in system.Issues)
                 {
-                    if (_warned.Add(prefix + issue.Key))
+                    string key = prefix + issue.Key;
+
+                    if (_warned.TryGetValue(key, out NasIssueSeverity announced) && issue.Severity <= announced)
                     {
-                        fresh.Add((system, issue));
+                        continue;
                     }
+
+                    _warned[key] = issue.Severity;
+                    fresh.Add((system, issue));
                 }
             }
 
             HashSet<string> known = [.. result.Value.Select(system => $"{system.NasSystemId}:")];
-            _warned.RemoveWhere(key => !known.Any(prefix => key.StartsWith(prefix, StringComparison.Ordinal)));
+            Forget(key => !known.Any(prefix => key.StartsWith(prefix, StringComparison.Ordinal)));
         }
 
         IReadOnlyList<NasSystemHealth> snapshot = result.Value;
@@ -245,6 +250,14 @@ internal sealed class NasHealthService
                     Notifier.Warning(message);
                 }
             }
+        }
+    }
+
+    private void Forget(Func<string, bool> stale)
+    {
+        foreach (string key in _warned.Keys.Where(stale).ToList())
+        {
+            _warned.Remove(key);
         }
     }
 }

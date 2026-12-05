@@ -9,6 +9,8 @@ public sealed partial class NasSystemsPage : ContentPage
 {
     private readonly NasSystemsViewModel _viewModel;
 
+    private bool _isVisible;
+
     public NasSystemsPage()
     {
         InitializeComponent();
@@ -20,11 +22,18 @@ public sealed partial class NasSystemsPage : ContentPage
 
     protected override async void OnAppearing()
     {
+        base.OnAppearing();
+
+        _isVisible = true;
+
         try
         {
             await _viewModel.LoadCommand.ExecuteAsync(null);
 
-            _viewModel.StartPolling();
+            if (_isVisible)
+            {
+                _viewModel.StartPolling();
+            }
         }
         catch (Exception ex)
         {
@@ -37,6 +46,8 @@ public sealed partial class NasSystemsPage : ContentPage
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
+
+        _isVisible = false;
 
         _viewModel.StopPolling();
     }

@@ -180,6 +180,8 @@ sees it, including space no share exposes.
 ## Polling
 
 - **The NAS page** polls every 5 seconds while it is visible and stops in `OnDisappearing`.
+  Polling starts only after the first load, and only if the page is still visible then:
+  leaving while detection was still running used to start a poller nothing ever stopped.
   It keeps the last 60 samples (5 minutes) of CPU and memory for its two charts. They are
   kept in memory and never stored. A selection change discards any reply already in flight.
 - **`NasHealthService`** is the only poller for everything else. It checks every
@@ -191,6 +193,10 @@ sees it, including space no share exposes.
   (an error banner for critical ones). An issue is forgotten only when its NAS was
   **reachable and no longer reports it**, so an unreachable NAS does not re-fire every issue
   when it comes back. This is the "measured and found fine" rule from `storage.md`.
+  The service remembers the highest severity it announced for each issue, so an issue that
+  **escalates** (a pool from 92 % to 98 %, a disk from 57 °C to 64 °C) is announced again as
+  critical. One that falls back and rises again is not, so a reading hovering at a limit
+  does not alert every two minutes.
   Unreachability itself is not alerted: the drive watchdog already reports a NAS that went
   away.
 - The service stops with the others on sign-out and on sign-out from the lock screen. It
