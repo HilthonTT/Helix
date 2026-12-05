@@ -2,6 +2,7 @@
 using Helix.Domain.Auditlogs;
 using Helix.Domain.DriveGroups;
 using Helix.Domain.Drives;
+using Helix.Domain.NasSystems;
 using Helix.Domain.Schedules;
 using Helix.Domain.Storage;
 using Helix.Domain.SyncJobs;
@@ -33,6 +34,8 @@ public sealed class AppDbContext : DbContext, IUnitOfWork, IDbContext
     public DbSet<StorageSample> StorageSamples { get; init; }
 
     public DbSet<SyncJob> SyncJobs { get; init; }
+
+    public DbSet<NasSystem> NasSystems { get; init; }
 
     public DbSet<Settings> Settings { get; init; }
 

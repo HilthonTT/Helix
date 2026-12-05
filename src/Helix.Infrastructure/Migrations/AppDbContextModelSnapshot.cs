@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261202214855_Added_Sync_Jobs";
+    public override string LastMigrationId => "20261206001500_Added_Nas_Systems";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -173,6 +173,55 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("Name", "Letter");
 
                 b.ToTable("Drives");
+            });
+
+        modelBuilder.Entity("Helix.Domain.NasSystems.NasSystem", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("CreatedOnUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Host")
+                    .IsRequired()
+                    .HasMaxLength(253)
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime?>("ModifiedOnUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Password")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Port")
+                    .HasColumnType("INTEGER");
+
+                b.Property<bool>("UseHttps")
+                    .HasColumnType("INTEGER");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Username")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Vendor")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId");
+
+                b.ToTable("NasSystems");
             });
 
         modelBuilder.Entity("Helix.Domain.Schedules.Schedule", b =>
@@ -414,6 +463,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             });
 
         modelBuilder.Entity("Helix.Domain.Drives.Drive", b =>
+            {
+                b.HasOne("Helix.Domain.Users.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Helix.Domain.NasSystems.NasSystem", b =>
             {
                 b.HasOne("Helix.Domain.Users.User", null)
                     .WithMany()

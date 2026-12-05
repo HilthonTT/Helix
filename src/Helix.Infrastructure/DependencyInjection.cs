@@ -13,6 +13,7 @@ using Helix.Application.Abstractions.Time;
 using Helix.Domain.Auditlogs;
 using Helix.Domain.DriveGroups;
 using Helix.Domain.Drives;
+using Helix.Domain.NasSystems;
 using Helix.Domain.Schedules;
 using Helix.Domain.Storage;
 using Helix.Domain.SyncJobs;
@@ -103,6 +104,8 @@ public static class DependencyInjection
         services.AddScoped<IStorageSampleRepository, StorageSampleRepository>();
 
         services.AddScoped<ISyncJobRepository, SyncJobRepository>();
+
+        services.AddScoped<INasSystemRepository, NasSystemRepository>();
 
         services.AddScoped<ISettingsRepository, SettingsRepository>();
 
