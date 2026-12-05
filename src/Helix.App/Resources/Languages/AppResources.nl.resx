@@ -1901,6 +1901,258 @@
   <data name="Error_Files_NothingSelected" xml:space="preserve">
     <value>Er is niets geselecteerd.</value>
   </data>
+  <data name="NasNav" xml:space="preserve">
+    <value>NAS</value>
+  </data>
+  <data name="NasMonitor" xml:space="preserve">
+    <value>NAS-monitor</value>
+  </data>
+  <data name="NasMonitorSubtitle" xml:space="preserve">
+    <value>De NAS achter uw schijven, live gelezen uit zijn eigen webinterface.</value>
+  </data>
+  <data name="NasPortDefault" xml:space="preserve">
+    <value>Standaard: {0}</value>
+  </data>
+  <data name="NasUseHttps" xml:space="preserve">
+    <value>HTTPS gebruiken</value>
+  </data>
+  <data name="NasHttpsHint" xml:space="preserve">
+    <value>Helix accepteert het zelfondertekende certificaat van de NAS.</value>
+  </data>
+  <data name="NasPasswordKeep" xml:space="preserve">
+    <value>Leeg laten om het huidige wachtwoord te houden</value>
+  </data>
+  <data name="NasCredentialsHint" xml:space="preserve">
+    <value>Voor het lezen van de status is een beheerdersaccount zonder verificatie in twee stappen nodig. Het wachtwoord wordt bewaard in de versleutelde database van Helix.</value>
+  </data>
+  <data name="NasSaved" xml:space="preserve">
+    <value>{0} opgeslagen.</value>
+  </data>
+  <data name="NasEmptyTitle" xml:space="preserve">
+    <value>Geen NAS gevonden achter uw schijven</value>
+  </data>
+  <data name="NasEmptyHint" xml:space="preserve">
+    <value>Helix zoekt op elke server waarmee uw schijven verbinden naar een QNAP- of UGREEN-webinterface. Voeg een schijf op uw NAS toe, of zoek opnieuw zodra de NAS aan staat.</value>
+  </data>
+  <data name="NasConnecting" xml:space="preserve">
+    <value>NAS wordt gelezen…</value>
+  </data>
+  <data name="NasUnreachableTitle" xml:space="preserve">
+    <value>{0} kon niet worden gelezen</value>
+  </data>
+  <data name="NasRetry" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="NasUpdatedAt" xml:space="preserve">
+    <value>Bijgewerkt om {0}</value>
+  </data>
+  <data name="NasUptime" xml:space="preserve">
+    <value>actief sinds {0}</value>
+  </data>
+  <data name="NasUptimeDays" xml:space="preserve">
+    <value>{0} d {1} u</value>
+  </data>
+  <data name="NasUptimeHours" xml:space="preserve">
+    <value>{0} u {1} min</value>
+  </data>
+  <data name="NasCpu" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="NasMemory" xml:space="preserve">
+    <value>Geheugen</value>
+  </data>
+  <data name="NasMemoryShort" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="NasMemoryUsedOf" xml:space="preserve">
+    <value>{0} van {1}</value>
+  </data>
+  <data name="NasNetwork" xml:space="preserve">
+    <value>Netwerk</value>
+  </data>
+  <data name="NasTemperature" xml:space="preserve">
+    <value>Temperatuur</value>
+  </data>
+  <data name="NasCpuTemperature" xml:space="preserve">
+    <value>Processor {0}</value>
+  </data>
+  <data name="NasDiskTemperature" xml:space="preserve">
+    <value>Warmste schijf {0}</value>
+  </data>
+  <data name="NasCpuHistory" xml:space="preserve">
+    <value>Processorbelasting</value>
+  </data>
+  <data name="NasMemoryHistory" xml:space="preserve">
+    <value>Geheugengebruik</value>
+  </data>
+  <data name="NasLastFiveMinutes" xml:space="preserve">
+    <value>Laatste 5 minuten</value>
+  </data>
+  <data name="NasHealth" xml:space="preserve">
+    <value>Gezondheid</value>
+  </data>
+  <data name="NasHealthy" xml:space="preserve">
+    <value>Alles ziet er gezond uit.</value>
+  </data>
+  <data name="NasPools" xml:space="preserve">
+    <value>Opslagpools</value>
+  </data>
+  <data name="NasNoPools" xml:space="preserve">
+    <value>De NAS meldt geen opslagpools.</value>
+  </data>
+  <data name="NasPoolDisks" xml:space="preserve">
+    <value>{0} schijven</value>
+  </data>
+  <data name="NasUsedOf" xml:space="preserve">
+    <value>{0} van {1} gebruikt ({2})</value>
+  </data>
+  <data name="NasDisks" xml:space="preserve">
+    <value>Schijven</value>
+  </data>
+  <data name="NasNoDisks" xml:space="preserve">
+    <value>De NAS meldt geen schijven.</value>
+  </data>
+  <data name="NasDiskTitle" xml:space="preserve">
+    <value>Schijf {0}</value>
+  </data>
+  <data name="NasDiskSleeping" xml:space="preserve">
+    <value>Slaapt</value>
+  </data>
+  <data name="NasDiskKindExternal" xml:space="preserve">
+    <value>Extern</value>
+  </data>
+  <data name="NasPowerOnHours" xml:space="preserve">
+    <value>{0} u ingeschakeld</value>
+  </data>
+  <data name="NasCooling" xml:space="preserve">
+    <value>Koeling en stroom</value>
+  </data>
+  <data name="NasFanTitle" xml:space="preserve">
+    <value>Ventilator {0}</value>
+  </data>
+  <data name="NasFanRpm" xml:space="preserve">
+    <value>{0} tpm</value>
+  </data>
+  <data name="NasUps" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="NasUpsCharge" xml:space="preserve">
+    <value>{0}% geladen</value>
+  </data>
+  <data name="NasFirmwareUpdate" xml:space="preserve">
+    <value>Firmware {0} is beschikbaar. Geïnstalleerd: {1}.</value>
+  </data>
+  <data name="NasRestart" xml:space="preserve">
+    <value>Herstarten</value>
+  </data>
+  <data name="NasShutDown" xml:space="preserve">
+    <value>Afsluiten</value>
+  </data>
+  <data name="NasRestartConfirm" xml:space="preserve">
+    <value>{0} herstarten? Elke schijf die ervan is gekoppeld valt weg tot hij terug is.</value>
+  </data>
+  <data name="NasShutDownConfirm" xml:space="preserve">
+    <value>{0} afsluiten? Hij blijft uit tot hij wordt aangezet of via het netwerk gewekt.</value>
+  </data>
+  <data name="NasRestartSent" xml:space="preserve">
+    <value>{0} wordt herstart.</value>
+  </data>
+  <data name="NasShutDownSent" xml:space="preserve">
+    <value>{0} wordt afgesloten.</value>
+  </data>
+  <data name="NasStateUnknown" xml:space="preserve">
+    <value>Onbekend</value>
+  </data>
+  <data name="NasPoolStateNormal" xml:space="preserve">
+    <value>Gezond</value>
+  </data>
+  <data name="NasPoolStateBusy" xml:space="preserve">
+    <value>Bezig</value>
+  </data>
+  <data name="NasPoolStateRebuilding" xml:space="preserve">
+    <value>Herbouwen</value>
+  </data>
+  <data name="NasPoolStateWarning" xml:space="preserve">
+    <value>Waarschuwing</value>
+  </data>
+  <data name="NasPoolStateDegraded" xml:space="preserve">
+    <value>Gedegradeerd</value>
+  </data>
+  <data name="NasPoolStateCorrupted" xml:space="preserve">
+    <value>Beschadigd</value>
+  </data>
+  <data name="NasDiskStateNormal" xml:space="preserve">
+    <value>Goed</value>
+  </data>
+  <data name="NasDiskStateWarning" xml:space="preserve">
+    <value>Waarschuwing</value>
+  </data>
+  <data name="NasDiskStateCritical" xml:space="preserve">
+    <value>Kritiek</value>
+  </data>
+  <data name="NasDiskStateFailure" xml:space="preserve">
+    <value>Defect</value>
+  </data>
+  <data name="NasDiskStateLocked" xml:space="preserve">
+    <value>Vergrendeld</value>
+  </data>
+  <data name="NasIssuePoolCorrupted" xml:space="preserve">
+    <value>Pool {0} is beschadigd.</value>
+  </data>
+  <data name="NasIssuePoolDegraded" xml:space="preserve">
+    <value>Pool {0} is gedegradeerd: een schijf is uit de array gevallen.</value>
+  </data>
+  <data name="NasIssuePoolWarning" xml:space="preserve">
+    <value>Pool {0} meldt een waarschuwing.</value>
+  </data>
+  <data name="NasIssuePoolRebuilding" xml:space="preserve">
+    <value>Pool {0} wordt herbouwd.</value>
+  </data>
+  <data name="NasIssuePoolNearlyFull" xml:space="preserve">
+    <value>Pool {0} is voor {1}% vol.</value>
+  </data>
+  <data name="NasIssueDiskFailing" xml:space="preserve">
+    <value>{0} gaat kapot.</value>
+  </data>
+  <data name="NasIssueDiskWarning" xml:space="preserve">
+    <value>{0} meldt een waarschuwing.</value>
+  </data>
+  <data name="NasIssueDiskHot" xml:space="preserve">
+    <value>{0} is warm: {1} °C.</value>
+  </data>
+  <data name="NasIssueCpuHot" xml:space="preserve">
+    <value>De processor is warm: {0} °C.</value>
+  </data>
+  <data name="NasIssueSystemHot" xml:space="preserve">
+    <value>De NAS is warm: {0} °C.</value>
+  </data>
+  <data name="NasIssueFanAlert" xml:space="preserve">
+    <value>{0} meldt een storing.</value>
+  </data>
+  <data name="NasHealthTitle" xml:space="preserve">
+    <value>NAS-gezondheid</value>
+  </data>
+  <data name="NasHealthNone" xml:space="preserve">
+    <value>Helix toont uw NAS hier zodra een van uw schijven met een QNAP- of UGREEN-NAS verbindt.</value>
+  </data>
+  <data name="NasHealthOk" xml:space="preserve">
+    <value>Gezond</value>
+  </data>
+  <data name="NasHealthOffline" xml:space="preserve">
+    <value>Onbereikbaar</value>
+  </data>
+  <data name="NasHealthOneIssue" xml:space="preserve">
+    <value>1 probleem</value>
+  </data>
+  <data name="NasHealthIssueCount" xml:space="preserve">
+    <value>{0} problemen</value>
+  </data>
+  <data name="NasAlertLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="TrayNasIssue" xml:space="preserve">
+    <value>NAS vraagt aandacht</value>
+  </data>
   <data name="Error_NasSystem_NotFound" xml:space="preserve">
     <value>Deze NAS bestaat niet meer.</value>
   </data>
@@ -1930,6 +2182,24 @@
   </data>
   <data name="Error_NasApi_NotSupported" xml:space="preserve">
     <value>Deze NAS biedt die actie niet aan Helix.</value>
+  </data>
+  <data name="NasDetecting" xml:space="preserve">
+    <value>Zoeken naar een NAS achter uw schijven…</value>
+  </data>
+  <data name="NasSearchAgain" xml:space="preserve">
+    <value>Opnieuw zoeken</value>
+  </data>
+  <data name="NasSignInSettings" xml:space="preserve">
+    <value>Aanmeldinstellingen</value>
+  </data>
+  <data name="NasUseOtherAccount" xml:space="preserve">
+    <value>Ander account gebruiken</value>
+  </data>
+  <data name="NasUseDriveAccounts" xml:space="preserve">
+    <value>Aanmelden met de accounts van mijn schijven</value>
+  </data>
+  <data name="NasUseDriveAccountsHint" xml:space="preserve">
+    <value>Helix probeert de gebruikersnamen en wachtwoorden van de schijven op deze NAS, de laatst gebruikte eerst.</value>
   </data>
   <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
     <value>Geen van de schijven op deze NAS heeft een gebruikersnaam en wachtwoord waarmee Helix kan aanmelden. Voer er een beheerdersaccount voor in.</value>

@@ -10,6 +10,7 @@
     xmlns:auditlogs="clr-namespace:Helix.App.Views.Auditlogs"
     xmlns:insights="clr-namespace:Helix.App.Views.Insights"
     xmlns:files="clr-namespace:Helix.App.Views.Files"
+    xmlns:nas="clr-namespace:Helix.App.Views.NasSystems"
     xmlns:behaviors="clr-namespace:Helix.App.Behaviors"
     xmlns:controls="clr-namespace:Helix.App.Controls"
     xmlns:icons="clr-namespace:Helix.App.Icons"
@@ -60,6 +61,11 @@
                         <controls:NavItem Value="dashboard"
                                           Glyph="{x:Static icons:IconFont.ThLarge}"
                                           Content="{l10n:Translate Dashboard}"
+                                          CheckedChanged="OnMenuItemChanged"/>
+
+                        <controls:NavItem Value="nas"
+                                          Glyph="{x:Static icons:IconFont.Server}"
+                                          Content="{l10n:Translate NasNav}"
                                           CheckedChanged="OnMenuItemChanged"/>
 
                         <controls:NavItem Value="auditlogs"
@@ -328,6 +334,10 @@
 
     <FlyoutItem Title="Dashboard" Route="dashboard">
         <ShellContent ContentTemplate="{DataTemplate home:HomePage}"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="NAS" Route="nas">
+        <ShellContent ContentTemplate="{DataTemplate nas:NasSystemsPage}"/>
     </FlyoutItem>
 
     <FlyoutItem Title="Auditlogs" Route="auditlogs">

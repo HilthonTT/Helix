@@ -1901,6 +1901,258 @@
   <data name="Error_Files_NothingSelected" xml:space="preserve">
     <value>何も選択されていません。</value>
   </data>
+  <data name="NasNav" xml:space="preserve">
+    <value>NAS</value>
+  </data>
+  <data name="NasMonitor" xml:space="preserve">
+    <value>NAS モニター</value>
+  </data>
+  <data name="NasMonitorSubtitle" xml:space="preserve">
+    <value>ドライブの接続先の NAS を、その Web 管理画面からリアルタイムで読み取ります。</value>
+  </data>
+  <data name="NasPortDefault" xml:space="preserve">
+    <value>既定: {0}</value>
+  </data>
+  <data name="NasUseHttps" xml:space="preserve">
+    <value>HTTPS を使用</value>
+  </data>
+  <data name="NasHttpsHint" xml:space="preserve">
+    <value>Helix は NAS 自身の自己署名証明書を受け入れます。</value>
+  </data>
+  <data name="NasPasswordKeep" xml:space="preserve">
+    <value>現在のパスワードを使う場合は空欄のまま</value>
+  </data>
+  <data name="NasCredentialsHint" xml:space="preserve">
+    <value>状態の読み取りには、2 段階認証を使わない管理者アカウントが必要です。パスワードは Helix の暗号化データベースに保存されます。</value>
+  </data>
+  <data name="NasSaved" xml:space="preserve">
+    <value>{0} を保存しました。</value>
+  </data>
+  <data name="NasEmptyTitle" xml:space="preserve">
+    <value>ドライブの接続先に NAS が見つかりません</value>
+  </data>
+  <data name="NasEmptyHint" xml:space="preserve">
+    <value>Helix は、ドライブが接続するすべてのサーバーで QNAP または UGREEN の Web 管理画面を探します。NAS 上のドライブを追加するか、NAS の電源が入ってから再検索してください。</value>
+  </data>
+  <data name="NasConnecting" xml:space="preserve">
+    <value>NAS を読み取っています…</value>
+  </data>
+  <data name="NasUnreachableTitle" xml:space="preserve">
+    <value>{0} を読み取れませんでした</value>
+  </data>
+  <data name="NasRetry" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="NasUpdatedAt" xml:space="preserve">
+    <value>{0} に更新</value>
+  </data>
+  <data name="NasUptime" xml:space="preserve">
+    <value>稼働 {0}</value>
+  </data>
+  <data name="NasUptimeDays" xml:space="preserve">
+    <value>{0} 日 {1} 時間</value>
+  </data>
+  <data name="NasUptimeHours" xml:space="preserve">
+    <value>{0} 時間 {1} 分</value>
+  </data>
+  <data name="NasCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="NasMemory" xml:space="preserve">
+    <value>メモリ</value>
+  </data>
+  <data name="NasMemoryShort" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="NasMemoryUsedOf" xml:space="preserve">
+    <value>{1} 中 {0}</value>
+  </data>
+  <data name="NasNetwork" xml:space="preserve">
+    <value>ネットワーク</value>
+  </data>
+  <data name="NasTemperature" xml:space="preserve">
+    <value>温度</value>
+  </data>
+  <data name="NasCpuTemperature" xml:space="preserve">
+    <value>CPU {0}</value>
+  </data>
+  <data name="NasDiskTemperature" xml:space="preserve">
+    <value>最も熱いディスク {0}</value>
+  </data>
+  <data name="NasCpuHistory" xml:space="preserve">
+    <value>CPU 負荷</value>
+  </data>
+  <data name="NasMemoryHistory" xml:space="preserve">
+    <value>メモリ使用量</value>
+  </data>
+  <data name="NasLastFiveMinutes" xml:space="preserve">
+    <value>直近 5 分</value>
+  </data>
+  <data name="NasHealth" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="NasHealthy" xml:space="preserve">
+    <value>すべて正常です。</value>
+  </data>
+  <data name="NasPools" xml:space="preserve">
+    <value>ストレージプール</value>
+  </data>
+  <data name="NasNoPools" xml:space="preserve">
+    <value>NAS からストレージプールの報告はありません。</value>
+  </data>
+  <data name="NasPoolDisks" xml:space="preserve">
+    <value>ディスク {0} 台</value>
+  </data>
+  <data name="NasUsedOf" xml:space="preserve">
+    <value>{1} 中 {0} 使用 ({2})</value>
+  </data>
+  <data name="NasDisks" xml:space="preserve">
+    <value>ディスク</value>
+  </data>
+  <data name="NasNoDisks" xml:space="preserve">
+    <value>NAS からディスクの報告はありません。</value>
+  </data>
+  <data name="NasDiskTitle" xml:space="preserve">
+    <value>ディスク {0}</value>
+  </data>
+  <data name="NasDiskSleeping" xml:space="preserve">
+    <value>スリープ中</value>
+  </data>
+  <data name="NasDiskKindExternal" xml:space="preserve">
+    <value>外付け</value>
+  </data>
+  <data name="NasPowerOnHours" xml:space="preserve">
+    <value>通電 {0} 時間</value>
+  </data>
+  <data name="NasCooling" xml:space="preserve">
+    <value>冷却と電源</value>
+  </data>
+  <data name="NasFanTitle" xml:space="preserve">
+    <value>ファン {0}</value>
+  </data>
+  <data name="NasFanRpm" xml:space="preserve">
+    <value>{0} RPM</value>
+  </data>
+  <data name="NasUps" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="NasUpsCharge" xml:space="preserve">
+    <value>充電 {0}%</value>
+  </data>
+  <data name="NasFirmwareUpdate" xml:space="preserve">
+    <value>ファームウェア {0} が利用可能です。インストール済み: {1}。</value>
+  </data>
+  <data name="NasRestart" xml:space="preserve">
+    <value>再起動</value>
+  </data>
+  <data name="NasShutDown" xml:space="preserve">
+    <value>シャットダウン</value>
+  </data>
+  <data name="NasRestartConfirm" xml:space="preserve">
+    <value>{0} を再起動しますか？戻るまで、そこからマウントしたドライブはすべて切断されます。</value>
+  </data>
+  <data name="NasShutDownConfirm" xml:space="preserve">
+    <value>{0} をシャットダウンしますか？電源を入れるかネットワーク経由で起動するまでオフのままです。</value>
+  </data>
+  <data name="NasRestartSent" xml:space="preserve">
+    <value>{0} を再起動しています。</value>
+  </data>
+  <data name="NasShutDownSent" xml:space="preserve">
+    <value>{0} をシャットダウンしています。</value>
+  </data>
+  <data name="NasStateUnknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="NasPoolStateNormal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="NasPoolStateBusy" xml:space="preserve">
+    <value>処理中</value>
+  </data>
+  <data name="NasPoolStateRebuilding" xml:space="preserve">
+    <value>再構築中</value>
+  </data>
+  <data name="NasPoolStateWarning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="NasPoolStateDegraded" xml:space="preserve">
+    <value>低下</value>
+  </data>
+  <data name="NasPoolStateCorrupted" xml:space="preserve">
+    <value>破損</value>
+  </data>
+  <data name="NasDiskStateNormal" xml:space="preserve">
+    <value>良好</value>
+  </data>
+  <data name="NasDiskStateWarning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="NasDiskStateCritical" xml:space="preserve">
+    <value>危険</value>
+  </data>
+  <data name="NasDiskStateFailure" xml:space="preserve">
+    <value>故障</value>
+  </data>
+  <data name="NasDiskStateLocked" xml:space="preserve">
+    <value>ロック中</value>
+  </data>
+  <data name="NasIssuePoolCorrupted" xml:space="preserve">
+    <value>プール {0} が破損しています。</value>
+  </data>
+  <data name="NasIssuePoolDegraded" xml:space="preserve">
+    <value>プール {0} が低下しています。ディスクがアレイから外れました。</value>
+  </data>
+  <data name="NasIssuePoolWarning" xml:space="preserve">
+    <value>プール {0} が警告を報告しています。</value>
+  </data>
+  <data name="NasIssuePoolRebuilding" xml:space="preserve">
+    <value>プール {0} を再構築しています。</value>
+  </data>
+  <data name="NasIssuePoolNearlyFull" xml:space="preserve">
+    <value>プール {0} の使用率が {1}% です。</value>
+  </data>
+  <data name="NasIssueDiskFailing" xml:space="preserve">
+    <value>{0} が故障しかけています。</value>
+  </data>
+  <data name="NasIssueDiskWarning" xml:space="preserve">
+    <value>{0} が警告を報告しています。</value>
+  </data>
+  <data name="NasIssueDiskHot" xml:space="preserve">
+    <value>{0} が {1} °C と高温です。</value>
+  </data>
+  <data name="NasIssueCpuHot" xml:space="preserve">
+    <value>CPU が {0} °C と高温です。</value>
+  </data>
+  <data name="NasIssueSystemHot" xml:space="preserve">
+    <value>NAS が {0} °C と高温です。</value>
+  </data>
+  <data name="NasIssueFanAlert" xml:space="preserve">
+    <value>{0} が異常を報告しています。</value>
+  </data>
+  <data name="NasHealthTitle" xml:space="preserve">
+    <value>NAS の状態</value>
+  </data>
+  <data name="NasHealthNone" xml:space="preserve">
+    <value>ドライブのいずれかが QNAP または UGREEN の NAS に接続すると、ここに NAS が表示されます。</value>
+  </data>
+  <data name="NasHealthOk" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="NasHealthOffline" xml:space="preserve">
+    <value>接続不可</value>
+  </data>
+  <data name="NasHealthOneIssue" xml:space="preserve">
+    <value>問題 1 件</value>
+  </data>
+  <data name="NasHealthIssueCount" xml:space="preserve">
+    <value>問題 {0} 件</value>
+  </data>
+  <data name="NasAlertLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="TrayNasIssue" xml:space="preserve">
+    <value>NAS の確認が必要です</value>
+  </data>
   <data name="Error_NasSystem_NotFound" xml:space="preserve">
     <value>この NAS はもう存在しません。</value>
   </data>
@@ -1930,6 +2182,24 @@
   </data>
   <data name="Error_NasApi_NotSupported" xml:space="preserve">
     <value>この NAS はその操作を Helix に提供していません。</value>
+  </data>
+  <data name="NasDetecting" xml:space="preserve">
+    <value>ドライブの接続先の NAS を探しています…</value>
+  </data>
+  <data name="NasSearchAgain" xml:space="preserve">
+    <value>再検索</value>
+  </data>
+  <data name="NasSignInSettings" xml:space="preserve">
+    <value>サインイン設定</value>
+  </data>
+  <data name="NasUseOtherAccount" xml:space="preserve">
+    <value>別のアカウントを使用</value>
+  </data>
+  <data name="NasUseDriveAccounts" xml:space="preserve">
+    <value>ドライブのアカウントでサインイン</value>
+  </data>
+  <data name="NasUseDriveAccountsHint" xml:space="preserve">
+    <value>Helix は、この NAS 上のドライブのユーザー名とパスワードを、最近使ったものから順に試します。</value>
   </data>
   <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
     <value>この NAS 上のドライブには、Helix がサインインに使えるユーザー名とパスワードがありません。管理者アカウントを入力してください。</value>

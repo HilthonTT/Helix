@@ -41,6 +41,7 @@ public sealed partial class HomePage : ContentPage
     private readonly TrayIconService _tray;
     private readonly HotkeyService _hotkeys;
     private readonly StorageAlertService _storageAlerts;
+    private readonly NasHealthService _nasHealth;
     private readonly ScheduleService _schedules;
     private readonly IdleLockService _idleLock;
 
@@ -57,6 +58,7 @@ public sealed partial class HomePage : ContentPage
         _tray = App.ServiceProvider.GetRequiredService<TrayIconService>();
         _hotkeys = App.ServiceProvider.GetRequiredService<HotkeyService>();
         _storageAlerts = App.ServiceProvider.GetRequiredService<StorageAlertService>();
+        _nasHealth = App.ServiceProvider.GetRequiredService<NasHealthService>();
         _schedules = App.ServiceProvider.GetRequiredService<ScheduleService>();
         _idleLock = App.ServiceProvider.GetRequiredService<IdleLockService>();
 
@@ -149,6 +151,10 @@ public sealed partial class HomePage : ContentPage
             await _hotkeys.StartAsync();
 
             _storageAlerts.Start();
+
+            _nasHealth.Start();
+
+            _ = nasHealth.RefreshAsync();
 
             _schedules.Start();
 

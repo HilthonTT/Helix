@@ -28,6 +28,8 @@ public static class DependencyInjection
 
         services.AddSingleton<StorageAlertService>();
 
+        services.AddSingleton<NasHealthService>();
+
         services.AddSingleton<ScheduleService>();
 
         services.AddSingleton<IdleLockService>();

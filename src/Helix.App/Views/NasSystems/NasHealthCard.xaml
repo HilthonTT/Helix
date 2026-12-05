@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Helix.App.ViewModels.NasSystems"
+             xmlns:models="clr-namespace:Helix.App.Models"
+             xmlns:icons="clr-namespace:Helix.App.Icons"
+             xmlns:controls="clr-namespace:Helix.App.Controls"
+             xmlns:l10n="clr-namespace:Helix.App.Localization"
+             x:Class="Helix.App.Views.NasSystems.NasHealthCard"
+             x:DataType="vm:NasHealthViewModel">
+
+    <Border Style="{StaticResource Card}">
+        <VerticalStackLayout Spacing="12" Padding="20">
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="{l10n:Translate NasHealthTitle}" Style="{StaticResource Title1}" VerticalOptions="Center"/>
+                <Border Grid.Column="1"
+                        Style="{StaticResource IconChip}"
+                        VerticalOptions="Center"
+                        ToolTipProperties.Text="{l10n:Translate NasMonitor}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding OpenCommand}"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="{x:Static icons:IconFont.AngleRight}"
+                           Style="{StaticResource IconSm}"
+                           InputTransparent="True"
+                           TextColor="{DynamicResource TextMuted}"/>
+                </Border>
+            </Grid>
+
+            <BoxView Style="{StaticResource Divider}"/>
+
+            <Label Text="{l10n:Translate NasHealthNone}"
+                   Style="{StaticResource Caption}"
+                   LineBreakMode="WordWrap"
+                   IsVisible="{Binding ShowEmpty}"/>
+
+            <VerticalStackLayout Spacing="12" BindableLayout.ItemsSource="{Binding Rows}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:NasHealthRowDisplay">
+                        <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="3">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:NasHealthViewModel}}, Path=OpenCommand, x:DataType=vm:NasHealthViewModel}"/>
+                            </Grid.GestureRecognizers>
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                <Label Text="{x:Static icons:IconFont.Server}"
+                                       Style="{StaticResource IconSm}"
+                                       VerticalOptions="Center"
+                                       TextColor="{DynamicResource TextMuted}"/>
+                                <Label Grid.Column="1"
+                                       Text="{Binding Name}"
+                                       Style="{StaticResource BodyStrong}"
+                                       LineBreakMode="TailTruncation"
+                                       VerticalOptions="Center"/>
+                                <controls:StatusPill Grid.Column="2" Text="{Binding StatusText}" Tone="{Binding Tone}"/>
+                            </Grid>
+                            <Label Grid.Row="1"
+                                   Text="{Binding Summary}"
+                                   Style="{StaticResource Caption}"
+                                   FontFamily="{StaticResource FontMono}"
+                                   LineBreakMode="TailTruncation"
+                                   MaxLines="1"/>
+                            <Label Grid.Row="2"
+                                   Text="{Binding FirstIssue}"
+                                   Style="{StaticResource Caption}"
+                                   TextColor="{DynamicResource Warning}"
+                                   LineBreakMode="WordWrap"
+                                   IsVisible="{Binding HasIssue}"/>
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Border>
+
+</ContentView>

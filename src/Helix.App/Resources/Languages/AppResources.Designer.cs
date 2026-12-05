@@ -5583,5 +5583,914 @@ namespace Helix.App.Resources.Languages {
                 return ResourceManager.GetString("Error_Files_NothingSelected", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NAS.
+        /// </summary>
+        internal static string NasNav {
+            get {
+                return ResourceManager.GetString("NasNav", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NAS monitor.
+        /// </summary>
+        internal static string NasMonitor {
+            get {
+                return ResourceManager.GetString("NasMonitor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Live health of your NAS, read from its own web interface..
+        /// </summary>
+        internal static string NasMonitorSubtitle {
+            get {
+                return ResourceManager.GetString("NasMonitorSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default: {0}.
+        /// </summary>
+        internal static string NasPortDefault {
+            get {
+                return ResourceManager.GetString("NasPortDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use HTTPS.
+        /// </summary>
+        internal static string NasUseHttps {
+            get {
+                return ResourceManager.GetString("NasUseHttps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Helix accepts the NAS's own self-signed certificate..
+        /// </summary>
+        internal static string NasHttpsHint {
+            get {
+                return ResourceManager.GetString("NasHttpsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Leave empty to keep the current password.
+        /// </summary>
+        internal static string NasPasswordKeep {
+            get {
+                return ResourceManager.GetString("NasPasswordKeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use an administrator account without two-step verification. The password is kept in Helix's encrypted database..
+        /// </summary>
+        internal static string NasCredentialsHint {
+            get {
+                return ResourceManager.GetString("NasCredentialsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} saved..
+        /// </summary>
+        internal static string NasSaved {
+            get {
+                return ResourceManager.GetString("NasSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No NAS monitored yet.
+        /// </summary>
+        internal static string NasEmptyTitle {
+            get {
+                return ResourceManager.GetString("NasEmptyTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add your QNAP or UGREEN NAS with an administrator account to see its CPU, memory, temperatures, disks and storage pools here..
+        /// </summary>
+        internal static string NasEmptyHint {
+            get {
+                return ResourceManager.GetString("NasEmptyHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading the NAS….
+        /// </summary>
+        internal static string NasConnecting {
+            get {
+                return ResourceManager.GetString("NasConnecting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Could not read {0}.
+        /// </summary>
+        internal static string NasUnreachableTitle {
+            get {
+                return ResourceManager.GetString("NasUnreachableTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Try again.
+        /// </summary>
+        internal static string NasRetry {
+            get {
+                return ResourceManager.GetString("NasRetry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Updated at {0}.
+        /// </summary>
+        internal static string NasUpdatedAt {
+            get {
+                return ResourceManager.GetString("NasUpdatedAt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to up {0}.
+        /// </summary>
+        internal static string NasUptime {
+            get {
+                return ResourceManager.GetString("NasUptime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} d {1} h.
+        /// </summary>
+        internal static string NasUptimeDays {
+            get {
+                return ResourceManager.GetString("NasUptimeDays", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} h {1} min.
+        /// </summary>
+        internal static string NasUptimeHours {
+            get {
+                return ResourceManager.GetString("NasUptimeHours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CPU.
+        /// </summary>
+        internal static string NasCpu {
+            get {
+                return ResourceManager.GetString("NasCpu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Memory.
+        /// </summary>
+        internal static string NasMemory {
+            get {
+                return ResourceManager.GetString("NasMemory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to RAM.
+        /// </summary>
+        internal static string NasMemoryShort {
+            get {
+                return ResourceManager.GetString("NasMemoryShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1}.
+        /// </summary>
+        internal static string NasMemoryUsedOf {
+            get {
+                return ResourceManager.GetString("NasMemoryUsedOf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Network.
+        /// </summary>
+        internal static string NasNetwork {
+            get {
+                return ResourceManager.GetString("NasNetwork", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Temperature.
+        /// </summary>
+        internal static string NasTemperature {
+            get {
+                return ResourceManager.GetString("NasTemperature", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CPU {0}.
+        /// </summary>
+        internal static string NasCpuTemperature {
+            get {
+                return ResourceManager.GetString("NasCpuTemperature", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hottest disk {0}.
+        /// </summary>
+        internal static string NasDiskTemperature {
+            get {
+                return ResourceManager.GetString("NasDiskTemperature", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CPU load.
+        /// </summary>
+        internal static string NasCpuHistory {
+            get {
+                return ResourceManager.GetString("NasCpuHistory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Memory use.
+        /// </summary>
+        internal static string NasMemoryHistory {
+            get {
+                return ResourceManager.GetString("NasMemoryHistory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last 5 minutes.
+        /// </summary>
+        internal static string NasLastFiveMinutes {
+            get {
+                return ResourceManager.GetString("NasLastFiveMinutes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Health.
+        /// </summary>
+        internal static string NasHealth {
+            get {
+                return ResourceManager.GetString("NasHealth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Everything looks healthy..
+        /// </summary>
+        internal static string NasHealthy {
+            get {
+                return ResourceManager.GetString("NasHealthy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Storage pools.
+        /// </summary>
+        internal static string NasPools {
+            get {
+                return ResourceManager.GetString("NasPools", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The NAS reported no storage pools..
+        /// </summary>
+        internal static string NasNoPools {
+            get {
+                return ResourceManager.GetString("NasNoPools", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} disks.
+        /// </summary>
+        internal static string NasPoolDisks {
+            get {
+                return ResourceManager.GetString("NasPoolDisks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} used ({2}).
+        /// </summary>
+        internal static string NasUsedOf {
+            get {
+                return ResourceManager.GetString("NasUsedOf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disks.
+        /// </summary>
+        internal static string NasDisks {
+            get {
+                return ResourceManager.GetString("NasDisks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The NAS reported no disks..
+        /// </summary>
+        internal static string NasNoDisks {
+            get {
+                return ResourceManager.GetString("NasNoDisks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Disk {0}.
+        /// </summary>
+        internal static string NasDiskTitle {
+            get {
+                return ResourceManager.GetString("NasDiskTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sleeping.
+        /// </summary>
+        internal static string NasDiskSleeping {
+            get {
+                return ResourceManager.GetString("NasDiskSleeping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to External.
+        /// </summary>
+        internal static string NasDiskKindExternal {
+            get {
+                return ResourceManager.GetString("NasDiskKindExternal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} h powered on.
+        /// </summary>
+        internal static string NasPowerOnHours {
+            get {
+                return ResourceManager.GetString("NasPowerOnHours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cooling and power.
+        /// </summary>
+        internal static string NasCooling {
+            get {
+                return ResourceManager.GetString("NasCooling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fan {0}.
+        /// </summary>
+        internal static string NasFanTitle {
+            get {
+                return ResourceManager.GetString("NasFanTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} RPM.
+        /// </summary>
+        internal static string NasFanRpm {
+            get {
+                return ResourceManager.GetString("NasFanRpm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to UPS.
+        /// </summary>
+        internal static string NasUps {
+            get {
+                return ResourceManager.GetString("NasUps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}% charged.
+        /// </summary>
+        internal static string NasUpsCharge {
+            get {
+                return ResourceManager.GetString("NasUpsCharge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Firmware {0} is available. Installed: {1}..
+        /// </summary>
+        internal static string NasFirmwareUpdate {
+            get {
+                return ResourceManager.GetString("NasFirmwareUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart.
+        /// </summary>
+        internal static string NasRestart {
+            get {
+                return ResourceManager.GetString("NasRestart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shut down.
+        /// </summary>
+        internal static string NasShutDown {
+            get {
+                return ResourceManager.GetString("NasShutDown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart {0}? Every drive mounted from it drops until it is back..
+        /// </summary>
+        internal static string NasRestartConfirm {
+            get {
+                return ResourceManager.GetString("NasRestartConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shut down {0}? It stays off until it is switched on or woken over the network..
+        /// </summary>
+        internal static string NasShutDownConfirm {
+            get {
+                return ResourceManager.GetString("NasShutDownConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is restarting..
+        /// </summary>
+        internal static string NasRestartSent {
+            get {
+                return ResourceManager.GetString("NasRestartSent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is shutting down..
+        /// </summary>
+        internal static string NasShutDownSent {
+            get {
+                return ResourceManager.GetString("NasShutDownSent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown.
+        /// </summary>
+        internal static string NasStateUnknown {
+            get {
+                return ResourceManager.GetString("NasStateUnknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Healthy.
+        /// </summary>
+        internal static string NasPoolStateNormal {
+            get {
+                return ResourceManager.GetString("NasPoolStateNormal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Busy.
+        /// </summary>
+        internal static string NasPoolStateBusy {
+            get {
+                return ResourceManager.GetString("NasPoolStateBusy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rebuilding.
+        /// </summary>
+        internal static string NasPoolStateRebuilding {
+            get {
+                return ResourceManager.GetString("NasPoolStateRebuilding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warning.
+        /// </summary>
+        internal static string NasPoolStateWarning {
+            get {
+                return ResourceManager.GetString("NasPoolStateWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Degraded.
+        /// </summary>
+        internal static string NasPoolStateDegraded {
+            get {
+                return ResourceManager.GetString("NasPoolStateDegraded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Corrupted.
+        /// </summary>
+        internal static string NasPoolStateCorrupted {
+            get {
+                return ResourceManager.GetString("NasPoolStateCorrupted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Good.
+        /// </summary>
+        internal static string NasDiskStateNormal {
+            get {
+                return ResourceManager.GetString("NasDiskStateNormal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warning.
+        /// </summary>
+        internal static string NasDiskStateWarning {
+            get {
+                return ResourceManager.GetString("NasDiskStateWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Critical.
+        /// </summary>
+        internal static string NasDiskStateCritical {
+            get {
+                return ResourceManager.GetString("NasDiskStateCritical", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failing.
+        /// </summary>
+        internal static string NasDiskStateFailure {
+            get {
+                return ResourceManager.GetString("NasDiskStateFailure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Locked.
+        /// </summary>
+        internal static string NasDiskStateLocked {
+            get {
+                return ResourceManager.GetString("NasDiskStateLocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pool {0} is corrupted..
+        /// </summary>
+        internal static string NasIssuePoolCorrupted {
+            get {
+                return ResourceManager.GetString("NasIssuePoolCorrupted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pool {0} is degraded: a disk has dropped out of the array..
+        /// </summary>
+        internal static string NasIssuePoolDegraded {
+            get {
+                return ResourceManager.GetString("NasIssuePoolDegraded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pool {0} reports a warning..
+        /// </summary>
+        internal static string NasIssuePoolWarning {
+            get {
+                return ResourceManager.GetString("NasIssuePoolWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pool {0} is rebuilding..
+        /// </summary>
+        internal static string NasIssuePoolRebuilding {
+            get {
+                return ResourceManager.GetString("NasIssuePoolRebuilding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pool {0} is {1}% full..
+        /// </summary>
+        internal static string NasIssuePoolNearlyFull {
+            get {
+                return ResourceManager.GetString("NasIssuePoolNearlyFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is failing..
+        /// </summary>
+        internal static string NasIssueDiskFailing {
+            get {
+                return ResourceManager.GetString("NasIssueDiskFailing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} reports a warning..
+        /// </summary>
+        internal static string NasIssueDiskWarning {
+            get {
+                return ResourceManager.GetString("NasIssueDiskWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is running hot at {1} °C..
+        /// </summary>
+        internal static string NasIssueDiskHot {
+            get {
+                return ResourceManager.GetString("NasIssueDiskHot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The CPU is running hot at {0} °C..
+        /// </summary>
+        internal static string NasIssueCpuHot {
+            get {
+                return ResourceManager.GetString("NasIssueCpuHot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The NAS is running hot at {0} °C..
+        /// </summary>
+        internal static string NasIssueSystemHot {
+            get {
+                return ResourceManager.GetString("NasIssueSystemHot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} reports a fault..
+        /// </summary>
+        internal static string NasIssueFanAlert {
+            get {
+                return ResourceManager.GetString("NasIssueFanAlert", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NAS health.
+        /// </summary>
+        internal static string NasHealthTitle {
+            get {
+                return ResourceManager.GetString("NasHealthTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a NAS to watch its temperatures, disks and pools from here..
+        /// </summary>
+        internal static string NasHealthNone {
+            get {
+                return ResourceManager.GetString("NasHealthNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Healthy.
+        /// </summary>
+        internal static string NasHealthOk {
+            get {
+                return ResourceManager.GetString("NasHealthOk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unreachable.
+        /// </summary>
+        internal static string NasHealthOffline {
+            get {
+                return ResourceManager.GetString("NasHealthOffline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 issue.
+        /// </summary>
+        internal static string NasHealthOneIssue {
+            get {
+                return ResourceManager.GetString("NasHealthOneIssue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} issues.
+        /// </summary>
+        internal static string NasHealthIssueCount {
+            get {
+                return ResourceManager.GetString("NasHealthIssueCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: {1}.
+        /// </summary>
+        internal static string NasAlertLine {
+            get {
+                return ResourceManager.GetString("NasAlertLine", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NAS needs attention.
+        /// </summary>
+        internal static string TrayNasIssue {
+            get {
+                return ResourceManager.GetString("TrayNasIssue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This NAS no longer exists..
+        /// </summary>
+        internal static string Error_NasSystem_NotFound {
+            get {
+                return ResourceManager.GetString("Error_NasSystem_NotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The port must be a number between 1 and 65535..
+        /// </summary>
+        internal static string Error_NasSystem_InvalidPort {
+            get {
+                return ResourceManager.GetString("Error_NasSystem_InvalidPort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the user name and password you sign in to the NAS with..
+        /// </summary>
+        internal static string Error_NasSystem_CredentialsRequired {
+            get {
+                return ResourceManager.GetString("Error_NasSystem_CredentialsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This kind of NAS is not supported..
+        /// </summary>
+        internal static string Error_NasSystem_UnknownVendor {
+            get {
+                return ResourceManager.GetString("Error_NasSystem_UnknownVendor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Helix could not reach the web interface of the NAS. Check the address, the port and whether HTTPS is on..
+        /// </summary>
+        internal static string Error_NasApi_Unreachable {
+            get {
+                return ResourceManager.GetString("Error_NasApi_Unreachable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The NAS refused the user name or password..
+        /// </summary>
+        internal static string Error_NasApi_SignInRejected {
+            get {
+                return ResourceManager.GetString("Error_NasApi_SignInRejected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This account signs in with two-step verification, which Helix cannot complete. Use an account without it..
+        /// </summary>
+        internal static string Error_NasApi_TwoStepVerification {
+            get {
+                return ResourceManager.GetString("Error_NasApi_TwoStepVerification", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The NAS answered in a way Helix does not understand. Check that the address points at its web interface..
+        /// </summary>
+        internal static string Error_NasApi_UnexpectedResponse {
+            get {
+                return ResourceManager.GetString("Error_NasApi_UnexpectedResponse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The NAS refused the request. The account may not be an administrator..
+        /// </summary>
+        internal static string Error_NasApi_ActionRefused {
+            get {
+                return ResourceManager.GetString("Error_NasApi_ActionRefused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This NAS does not offer that action to Helix..
+        /// </summary>
+        internal static string Error_NasApi_NotSupported {
+            get {
+                return ResourceManager.GetString("Error_NasApi_NotSupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Looking for a NAS behind your drives….
+        /// </summary>
+        internal static string NasDetecting {
+            get {
+                return ResourceManager.GetString("NasDetecting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search again.
+        /// </summary>
+        internal static string NasSearchAgain {
+            get {
+                return ResourceManager.GetString("NasSearchAgain", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sign-in settings.
+        /// </summary>
+        internal static string NasSignInSettings {
+            get {
+                return ResourceManager.GetString("NasSignInSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use another account.
+        /// </summary>
+        internal static string NasUseOtherAccount {
+            get {
+                return ResourceManager.GetString("NasUseOtherAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sign in with the accounts of my drives.
+        /// </summary>
+        internal static string NasUseDriveAccounts {
+            get {
+                return ResourceManager.GetString("NasUseDriveAccounts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Helix tries the user names and passwords of the drives on this NAS, most recently used first..
+        /// </summary>
+        internal static string NasUseDriveAccountsHint {
+            get {
+                return ResourceManager.GetString("NasUseDriveAccountsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to None of the drives on this NAS has a user name and password Helix can sign in with. Enter an administrator account for it..
+        /// </summary>
+        internal static string Error_NasSystem_NoCredentials {
+            get {
+                return ResourceManager.GetString("Error_NasSystem_NoCredentials", resourceCulture);
+            }
+        }
     }
 }

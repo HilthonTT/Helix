@@ -17,4 +17,6 @@ public static class PageNames
     public const string InsightsPage = "insights";
 
     public const string FilesPage = "files";
+
+    public const string NasSystemsPage = "nas";
 }

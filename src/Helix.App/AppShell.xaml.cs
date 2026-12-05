@@ -12,6 +12,7 @@ using Helix.App.Views.Auditlogs;
 using Helix.App.Views.Drives;
 using Helix.App.Views.Files;
 using Helix.App.Views.Insights;
+using Helix.App.Views.NasSystems;
 using Helix.App.Views.Settings;
 using Helix.App.Views.Users;
 using Helix.Application.Abstractions.Authentication;
@@ -386,6 +387,8 @@ public sealed partial class AppShell : Shell
 
         App.ServiceProvider.GetRequiredService<StorageAlertService>().Stop();
 
+        App.ServiceProvider.GetRequiredService<NasHealthService>().Stop();
+
         App.ServiceProvider.GetRequiredService<ScheduleService>().Stop();
 
         App.ServiceProvider.GetRequiredService<IdleLockService>().Stop();
@@ -533,6 +536,7 @@ public sealed partial class AppShell : Shell
         Routing.RegisterRoute(PageNames.AuditlogsPage, typeof(AuditlogsPage));
         Routing.RegisterRoute(PageNames.InsightsPage, typeof(InsightsPage));
         Routing.RegisterRoute(PageNames.FilesPage, typeof(FilesPage));
+        Routing.RegisterRoute(PageNames.NasSystemsPage, typeof(NasSystemsPage));
     }
 
     private void RegisterMessages()

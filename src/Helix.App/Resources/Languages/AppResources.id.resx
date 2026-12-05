@@ -1901,6 +1901,258 @@
   <data name="Error_Files_NothingSelected" xml:space="preserve">
     <value>Tidak ada yang dipilih.</value>
   </data>
+  <data name="NasNav" xml:space="preserve">
+    <value>NAS</value>
+  </data>
+  <data name="NasMonitor" xml:space="preserve">
+    <value>Pemantau NAS</value>
+  </data>
+  <data name="NasMonitorSubtitle" xml:space="preserve">
+    <value>NAS di balik drive Anda, dibaca langsung dari antarmuka webnya sendiri.</value>
+  </data>
+  <data name="NasPortDefault" xml:space="preserve">
+    <value>Bawaan: {0}</value>
+  </data>
+  <data name="NasUseHttps" xml:space="preserve">
+    <value>Gunakan HTTPS</value>
+  </data>
+  <data name="NasHttpsHint" xml:space="preserve">
+    <value>Helix menerima sertifikat swatanda milik NAS.</value>
+  </data>
+  <data name="NasPasswordKeep" xml:space="preserve">
+    <value>Kosongkan untuk mempertahankan kata sandi saat ini</value>
+  </data>
+  <data name="NasCredentialsHint" xml:space="preserve">
+    <value>Membaca status memerlukan akun administrator tanpa verifikasi dua langkah. Kata sandi disimpan di basis data Helix yang terenkripsi.</value>
+  </data>
+  <data name="NasSaved" xml:space="preserve">
+    <value>{0} disimpan.</value>
+  </data>
+  <data name="NasEmptyTitle" xml:space="preserve">
+    <value>Tidak ada NAS yang ditemukan di balik drive Anda</value>
+  </data>
+  <data name="NasEmptyHint" xml:space="preserve">
+    <value>Helix mencari antarmuka web QNAP atau UGREEN di setiap server yang dihubungi drive Anda. Tambahkan drive di NAS Anda, atau cari lagi setelah NAS menyala.</value>
+  </data>
+  <data name="NasConnecting" xml:space="preserve">
+    <value>Membaca NAS…</value>
+  </data>
+  <data name="NasUnreachableTitle" xml:space="preserve">
+    <value>Tidak dapat membaca {0}</value>
+  </data>
+  <data name="NasRetry" xml:space="preserve">
+    <value>Coba lagi</value>
+  </data>
+  <data name="NasUpdatedAt" xml:space="preserve">
+    <value>Diperbarui pukul {0}</value>
+  </data>
+  <data name="NasUptime" xml:space="preserve">
+    <value>menyala {0}</value>
+  </data>
+  <data name="NasUptimeDays" xml:space="preserve">
+    <value>{0} hr {1} j</value>
+  </data>
+  <data name="NasUptimeHours" xml:space="preserve">
+    <value>{0} j {1} mnt</value>
+  </data>
+  <data name="NasCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="NasMemory" xml:space="preserve">
+    <value>Memori</value>
+  </data>
+  <data name="NasMemoryShort" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="NasMemoryUsedOf" xml:space="preserve">
+    <value>{0} dari {1}</value>
+  </data>
+  <data name="NasNetwork" xml:space="preserve">
+    <value>Jaringan</value>
+  </data>
+  <data name="NasTemperature" xml:space="preserve">
+    <value>Suhu</value>
+  </data>
+  <data name="NasCpuTemperature" xml:space="preserve">
+    <value>CPU {0}</value>
+  </data>
+  <data name="NasDiskTemperature" xml:space="preserve">
+    <value>Disk terpanas {0}</value>
+  </data>
+  <data name="NasCpuHistory" xml:space="preserve">
+    <value>Beban CPU</value>
+  </data>
+  <data name="NasMemoryHistory" xml:space="preserve">
+    <value>Penggunaan memori</value>
+  </data>
+  <data name="NasLastFiveMinutes" xml:space="preserve">
+    <value>5 menit terakhir</value>
+  </data>
+  <data name="NasHealth" xml:space="preserve">
+    <value>Kesehatan</value>
+  </data>
+  <data name="NasHealthy" xml:space="preserve">
+    <value>Semuanya tampak sehat.</value>
+  </data>
+  <data name="NasPools" xml:space="preserve">
+    <value>Kumpulan penyimpanan</value>
+  </data>
+  <data name="NasNoPools" xml:space="preserve">
+    <value>NAS tidak melaporkan kumpulan penyimpanan.</value>
+  </data>
+  <data name="NasPoolDisks" xml:space="preserve">
+    <value>{0} disk</value>
+  </data>
+  <data name="NasUsedOf" xml:space="preserve">
+    <value>{0} dari {1} terpakai ({2})</value>
+  </data>
+  <data name="NasDisks" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="NasNoDisks" xml:space="preserve">
+    <value>NAS tidak melaporkan disk.</value>
+  </data>
+  <data name="NasDiskTitle" xml:space="preserve">
+    <value>Disk {0}</value>
+  </data>
+  <data name="NasDiskSleeping" xml:space="preserve">
+    <value>Tidur</value>
+  </data>
+  <data name="NasDiskKindExternal" xml:space="preserve">
+    <value>Eksternal</value>
+  </data>
+  <data name="NasPowerOnHours" xml:space="preserve">
+    <value>{0} jam menyala</value>
+  </data>
+  <data name="NasCooling" xml:space="preserve">
+    <value>Pendinginan dan daya</value>
+  </data>
+  <data name="NasFanTitle" xml:space="preserve">
+    <value>Kipas {0}</value>
+  </data>
+  <data name="NasFanRpm" xml:space="preserve">
+    <value>{0} RPM</value>
+  </data>
+  <data name="NasUps" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="NasUpsCharge" xml:space="preserve">
+    <value>terisi {0}%</value>
+  </data>
+  <data name="NasFirmwareUpdate" xml:space="preserve">
+    <value>Firmware {0} tersedia. Terpasang: {1}.</value>
+  </data>
+  <data name="NasRestart" xml:space="preserve">
+    <value>Mulai ulang</value>
+  </data>
+  <data name="NasShutDown" xml:space="preserve">
+    <value>Matikan</value>
+  </data>
+  <data name="NasRestartConfirm" xml:space="preserve">
+    <value>Mulai ulang {0}? Setiap drive yang terpasang darinya akan terputus sampai kembali.</value>
+  </data>
+  <data name="NasShutDownConfirm" xml:space="preserve">
+    <value>Matikan {0}? NAS tetap mati sampai dinyalakan atau dibangunkan lewat jaringan.</value>
+  </data>
+  <data name="NasRestartSent" xml:space="preserve">
+    <value>{0} sedang dimulai ulang.</value>
+  </data>
+  <data name="NasShutDownSent" xml:space="preserve">
+    <value>{0} sedang dimatikan.</value>
+  </data>
+  <data name="NasStateUnknown" xml:space="preserve">
+    <value>Tidak diketahui</value>
+  </data>
+  <data name="NasPoolStateNormal" xml:space="preserve">
+    <value>Sehat</value>
+  </data>
+  <data name="NasPoolStateBusy" xml:space="preserve">
+    <value>Sibuk</value>
+  </data>
+  <data name="NasPoolStateRebuilding" xml:space="preserve">
+    <value>Membangun ulang</value>
+  </data>
+  <data name="NasPoolStateWarning" xml:space="preserve">
+    <value>Peringatan</value>
+  </data>
+  <data name="NasPoolStateDegraded" xml:space="preserve">
+    <value>Terdegradasi</value>
+  </data>
+  <data name="NasPoolStateCorrupted" xml:space="preserve">
+    <value>Rusak</value>
+  </data>
+  <data name="NasDiskStateNormal" xml:space="preserve">
+    <value>Baik</value>
+  </data>
+  <data name="NasDiskStateWarning" xml:space="preserve">
+    <value>Peringatan</value>
+  </data>
+  <data name="NasDiskStateCritical" xml:space="preserve">
+    <value>Kritis</value>
+  </data>
+  <data name="NasDiskStateFailure" xml:space="preserve">
+    <value>Gagal</value>
+  </data>
+  <data name="NasDiskStateLocked" xml:space="preserve">
+    <value>Terkunci</value>
+  </data>
+  <data name="NasIssuePoolCorrupted" xml:space="preserve">
+    <value>Kumpulan {0} rusak.</value>
+  </data>
+  <data name="NasIssuePoolDegraded" xml:space="preserve">
+    <value>Kumpulan {0} terdegradasi: sebuah disk keluar dari larik.</value>
+  </data>
+  <data name="NasIssuePoolWarning" xml:space="preserve">
+    <value>Kumpulan {0} melaporkan peringatan.</value>
+  </data>
+  <data name="NasIssuePoolRebuilding" xml:space="preserve">
+    <value>Kumpulan {0} sedang dibangun ulang.</value>
+  </data>
+  <data name="NasIssuePoolNearlyFull" xml:space="preserve">
+    <value>Kumpulan {0} sudah {1}% penuh.</value>
+  </data>
+  <data name="NasIssueDiskFailing" xml:space="preserve">
+    <value>{0} mengalami kegagalan.</value>
+  </data>
+  <data name="NasIssueDiskWarning" xml:space="preserve">
+    <value>{0} melaporkan peringatan.</value>
+  </data>
+  <data name="NasIssueDiskHot" xml:space="preserve">
+    <value>{0} panas pada {1} °C.</value>
+  </data>
+  <data name="NasIssueCpuHot" xml:space="preserve">
+    <value>CPU panas pada {0} °C.</value>
+  </data>
+  <data name="NasIssueSystemHot" xml:space="preserve">
+    <value>NAS panas pada {0} °C.</value>
+  </data>
+  <data name="NasIssueFanAlert" xml:space="preserve">
+    <value>{0} melaporkan gangguan.</value>
+  </data>
+  <data name="NasHealthTitle" xml:space="preserve">
+    <value>Kesehatan NAS</value>
+  </data>
+  <data name="NasHealthNone" xml:space="preserve">
+    <value>Helix menampilkan NAS Anda di sini setelah salah satu drive Anda terhubung ke NAS QNAP atau UGREEN.</value>
+  </data>
+  <data name="NasHealthOk" xml:space="preserve">
+    <value>Sehat</value>
+  </data>
+  <data name="NasHealthOffline" xml:space="preserve">
+    <value>Tidak terjangkau</value>
+  </data>
+  <data name="NasHealthOneIssue" xml:space="preserve">
+    <value>1 masalah</value>
+  </data>
+  <data name="NasHealthIssueCount" xml:space="preserve">
+    <value>{0} masalah</value>
+  </data>
+  <data name="NasAlertLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="TrayNasIssue" xml:space="preserve">
+    <value>NAS perlu perhatian</value>
+  </data>
   <data name="Error_NasSystem_NotFound" xml:space="preserve">
     <value>NAS ini sudah tidak ada.</value>
   </data>
@@ -1930,6 +2182,24 @@
   </data>
   <data name="Error_NasApi_NotSupported" xml:space="preserve">
     <value>NAS ini tidak menyediakan tindakan itu untuk Helix.</value>
+  </data>
+  <data name="NasDetecting" xml:space="preserve">
+    <value>Mencari NAS di balik drive Anda…</value>
+  </data>
+  <data name="NasSearchAgain" xml:space="preserve">
+    <value>Cari lagi</value>
+  </data>
+  <data name="NasSignInSettings" xml:space="preserve">
+    <value>Pengaturan masuk</value>
+  </data>
+  <data name="NasUseOtherAccount" xml:space="preserve">
+    <value>Gunakan akun lain</value>
+  </data>
+  <data name="NasUseDriveAccounts" xml:space="preserve">
+    <value>Masuk dengan akun drive saya</value>
+  </data>
+  <data name="NasUseDriveAccountsHint" xml:space="preserve">
+    <value>Helix mencoba nama pengguna dan kata sandi drive di NAS ini, mulai dari yang terakhir digunakan.</value>
   </data>
   <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
     <value>Tidak ada drive di NAS ini yang memiliki nama pengguna dan kata sandi yang bisa dipakai Helix untuk masuk. Masukkan akun administrator untuknya.</value>

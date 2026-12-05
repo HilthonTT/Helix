@@ -1901,6 +1901,258 @@
   <data name="Error_Files_NothingSelected" xml:space="preserve">
     <value>Nothing was selected.</value>
   </data>
+  <data name="NasNav" xml:space="preserve">
+    <value>NAS</value>
+  </data>
+  <data name="NasMonitor" xml:space="preserve">
+    <value>NAS monitor</value>
+  </data>
+  <data name="NasMonitorSubtitle" xml:space="preserve">
+    <value>The NAS behind your drives, read live from its own web interface.</value>
+  </data>
+  <data name="NasPortDefault" xml:space="preserve">
+    <value>Default: {0}</value>
+  </data>
+  <data name="NasUseHttps" xml:space="preserve">
+    <value>Use HTTPS</value>
+  </data>
+  <data name="NasHttpsHint" xml:space="preserve">
+    <value>Helix accepts the NAS's own self-signed certificate.</value>
+  </data>
+  <data name="NasPasswordKeep" xml:space="preserve">
+    <value>Leave empty to keep the current password</value>
+  </data>
+  <data name="NasCredentialsHint" xml:space="preserve">
+    <value>Reading the status needs an administrator account without two-step verification. The password is kept in Helix's encrypted database.</value>
+  </data>
+  <data name="NasSaved" xml:space="preserve">
+    <value>{0} saved.</value>
+  </data>
+  <data name="NasEmptyTitle" xml:space="preserve">
+    <value>No NAS found behind your drives</value>
+  </data>
+  <data name="NasEmptyHint" xml:space="preserve">
+    <value>Helix looks for a QNAP or UGREEN web interface on every server your drives connect to. Add a drive on your NAS, or search again once the NAS is on.</value>
+  </data>
+  <data name="NasConnecting" xml:space="preserve">
+    <value>Reading the NAS…</value>
+  </data>
+  <data name="NasUnreachableTitle" xml:space="preserve">
+    <value>Could not read {0}</value>
+  </data>
+  <data name="NasRetry" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="NasUpdatedAt" xml:space="preserve">
+    <value>Updated at {0}</value>
+  </data>
+  <data name="NasUptime" xml:space="preserve">
+    <value>up {0}</value>
+  </data>
+  <data name="NasUptimeDays" xml:space="preserve">
+    <value>{0} d {1} h</value>
+  </data>
+  <data name="NasUptimeHours" xml:space="preserve">
+    <value>{0} h {1} min</value>
+  </data>
+  <data name="NasCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="NasMemory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="NasMemoryShort" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="NasMemoryUsedOf" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="NasNetwork" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="NasTemperature" xml:space="preserve">
+    <value>Temperature</value>
+  </data>
+  <data name="NasCpuTemperature" xml:space="preserve">
+    <value>CPU {0}</value>
+  </data>
+  <data name="NasDiskTemperature" xml:space="preserve">
+    <value>Hottest disk {0}</value>
+  </data>
+  <data name="NasCpuHistory" xml:space="preserve">
+    <value>CPU load</value>
+  </data>
+  <data name="NasMemoryHistory" xml:space="preserve">
+    <value>Memory use</value>
+  </data>
+  <data name="NasLastFiveMinutes" xml:space="preserve">
+    <value>Last 5 minutes</value>
+  </data>
+  <data name="NasHealth" xml:space="preserve">
+    <value>Health</value>
+  </data>
+  <data name="NasHealthy" xml:space="preserve">
+    <value>Everything looks healthy.</value>
+  </data>
+  <data name="NasPools" xml:space="preserve">
+    <value>Storage pools</value>
+  </data>
+  <data name="NasNoPools" xml:space="preserve">
+    <value>The NAS reported no storage pools.</value>
+  </data>
+  <data name="NasPoolDisks" xml:space="preserve">
+    <value>{0} disks</value>
+  </data>
+  <data name="NasUsedOf" xml:space="preserve">
+    <value>{0} of {1} used ({2})</value>
+  </data>
+  <data name="NasDisks" xml:space="preserve">
+    <value>Disks</value>
+  </data>
+  <data name="NasNoDisks" xml:space="preserve">
+    <value>The NAS reported no disks.</value>
+  </data>
+  <data name="NasDiskTitle" xml:space="preserve">
+    <value>Disk {0}</value>
+  </data>
+  <data name="NasDiskSleeping" xml:space="preserve">
+    <value>Sleeping</value>
+  </data>
+  <data name="NasDiskKindExternal" xml:space="preserve">
+    <value>External</value>
+  </data>
+  <data name="NasPowerOnHours" xml:space="preserve">
+    <value>{0} h powered on</value>
+  </data>
+  <data name="NasCooling" xml:space="preserve">
+    <value>Cooling and power</value>
+  </data>
+  <data name="NasFanTitle" xml:space="preserve">
+    <value>Fan {0}</value>
+  </data>
+  <data name="NasFanRpm" xml:space="preserve">
+    <value>{0} RPM</value>
+  </data>
+  <data name="NasUps" xml:space="preserve">
+    <value>UPS</value>
+  </data>
+  <data name="NasUpsCharge" xml:space="preserve">
+    <value>{0}% charged</value>
+  </data>
+  <data name="NasFirmwareUpdate" xml:space="preserve">
+    <value>Firmware {0} is available. Installed: {1}.</value>
+  </data>
+  <data name="NasRestart" xml:space="preserve">
+    <value>Restart</value>
+  </data>
+  <data name="NasShutDown" xml:space="preserve">
+    <value>Shut down</value>
+  </data>
+  <data name="NasRestartConfirm" xml:space="preserve">
+    <value>Restart {0}? Every drive mounted from it drops until it is back.</value>
+  </data>
+  <data name="NasShutDownConfirm" xml:space="preserve">
+    <value>Shut down {0}? It stays off until it is switched on or woken over the network.</value>
+  </data>
+  <data name="NasRestartSent" xml:space="preserve">
+    <value>{0} is restarting.</value>
+  </data>
+  <data name="NasShutDownSent" xml:space="preserve">
+    <value>{0} is shutting down.</value>
+  </data>
+  <data name="NasStateUnknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="NasPoolStateNormal" xml:space="preserve">
+    <value>Healthy</value>
+  </data>
+  <data name="NasPoolStateBusy" xml:space="preserve">
+    <value>Busy</value>
+  </data>
+  <data name="NasPoolStateRebuilding" xml:space="preserve">
+    <value>Rebuilding</value>
+  </data>
+  <data name="NasPoolStateWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="NasPoolStateDegraded" xml:space="preserve">
+    <value>Degraded</value>
+  </data>
+  <data name="NasPoolStateCorrupted" xml:space="preserve">
+    <value>Corrupted</value>
+  </data>
+  <data name="NasDiskStateNormal" xml:space="preserve">
+    <value>Good</value>
+  </data>
+  <data name="NasDiskStateWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="NasDiskStateCritical" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="NasDiskStateFailure" xml:space="preserve">
+    <value>Failing</value>
+  </data>
+  <data name="NasDiskStateLocked" xml:space="preserve">
+    <value>Locked</value>
+  </data>
+  <data name="NasIssuePoolCorrupted" xml:space="preserve">
+    <value>Pool {0} is corrupted.</value>
+  </data>
+  <data name="NasIssuePoolDegraded" xml:space="preserve">
+    <value>Pool {0} is degraded: a disk has dropped out of the array.</value>
+  </data>
+  <data name="NasIssuePoolWarning" xml:space="preserve">
+    <value>Pool {0} reports a warning.</value>
+  </data>
+  <data name="NasIssuePoolRebuilding" xml:space="preserve">
+    <value>Pool {0} is rebuilding.</value>
+  </data>
+  <data name="NasIssuePoolNearlyFull" xml:space="preserve">
+    <value>Pool {0} is {1}% full.</value>
+  </data>
+  <data name="NasIssueDiskFailing" xml:space="preserve">
+    <value>{0} is failing.</value>
+  </data>
+  <data name="NasIssueDiskWarning" xml:space="preserve">
+    <value>{0} reports a warning.</value>
+  </data>
+  <data name="NasIssueDiskHot" xml:space="preserve">
+    <value>{0} is running hot at {1} °C.</value>
+  </data>
+  <data name="NasIssueCpuHot" xml:space="preserve">
+    <value>The CPU is running hot at {0} °C.</value>
+  </data>
+  <data name="NasIssueSystemHot" xml:space="preserve">
+    <value>The NAS is running hot at {0} °C.</value>
+  </data>
+  <data name="NasIssueFanAlert" xml:space="preserve">
+    <value>{0} reports a fault.</value>
+  </data>
+  <data name="NasHealthTitle" xml:space="preserve">
+    <value>NAS health</value>
+  </data>
+  <data name="NasHealthNone" xml:space="preserve">
+    <value>Helix shows your NAS here once one of your drives connects to a QNAP or UGREEN NAS.</value>
+  </data>
+  <data name="NasHealthOk" xml:space="preserve">
+    <value>Healthy</value>
+  </data>
+  <data name="NasHealthOffline" xml:space="preserve">
+    <value>Unreachable</value>
+  </data>
+  <data name="NasHealthOneIssue" xml:space="preserve">
+    <value>1 issue</value>
+  </data>
+  <data name="NasHealthIssueCount" xml:space="preserve">
+    <value>{0} issues</value>
+  </data>
+  <data name="NasAlertLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="TrayNasIssue" xml:space="preserve">
+    <value>NAS needs attention</value>
+  </data>
   <data name="Error_NasSystem_NotFound" xml:space="preserve">
     <value>This NAS no longer exists.</value>
   </data>
@@ -1930,6 +2182,24 @@
   </data>
   <data name="Error_NasApi_NotSupported" xml:space="preserve">
     <value>This NAS does not offer that action to Helix.</value>
+  </data>
+  <data name="NasDetecting" xml:space="preserve">
+    <value>Looking for a NAS behind your drives…</value>
+  </data>
+  <data name="NasSearchAgain" xml:space="preserve">
+    <value>Search again</value>
+  </data>
+  <data name="NasSignInSettings" xml:space="preserve">
+    <value>Sign-in settings</value>
+  </data>
+  <data name="NasUseOtherAccount" xml:space="preserve">
+    <value>Use another account</value>
+  </data>
+  <data name="NasUseDriveAccounts" xml:space="preserve">
+    <value>Sign in with the accounts of my drives</value>
+  </data>
+  <data name="NasUseDriveAccountsHint" xml:space="preserve">
+    <value>Helix tries the user names and passwords of the drives on this NAS, most recently used first.</value>
   </data>
   <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
     <value>None of the drives on this NAS has a user name and password Helix can sign in with. Enter an administrator account for it.</value>

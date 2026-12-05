@@ -1901,6 +1901,258 @@
   <data name="Error_Files_NothingSelected" xml:space="preserve">
     <value>Es wurde nichts ausgewählt.</value>
   </data>
+  <data name="NasNav" xml:space="preserve">
+    <value>NAS</value>
+  </data>
+  <data name="NasMonitor" xml:space="preserve">
+    <value>NAS-Monitor</value>
+  </data>
+  <data name="NasMonitorSubtitle" xml:space="preserve">
+    <value>Das NAS hinter Ihren Laufwerken, live aus seiner eigenen Weboberfläche gelesen.</value>
+  </data>
+  <data name="NasPortDefault" xml:space="preserve">
+    <value>Standard: {0}</value>
+  </data>
+  <data name="NasUseHttps" xml:space="preserve">
+    <value>HTTPS verwenden</value>
+  </data>
+  <data name="NasHttpsHint" xml:space="preserve">
+    <value>Helix akzeptiert das selbstsignierte Zertifikat des NAS.</value>
+  </data>
+  <data name="NasPasswordKeep" xml:space="preserve">
+    <value>Leer lassen, um das aktuelle Passwort zu behalten</value>
+  </data>
+  <data name="NasCredentialsHint" xml:space="preserve">
+    <value>Zum Lesen des Status ist ein Administratorkonto ohne Zwei-Schritt-Verifizierung nötig. Das Passwort wird in der verschlüsselten Datenbank von Helix gespeichert.</value>
+  </data>
+  <data name="NasSaved" xml:space="preserve">
+    <value>{0} gespeichert.</value>
+  </data>
+  <data name="NasEmptyTitle" xml:space="preserve">
+    <value>Kein NAS hinter Ihren Laufwerken gefunden</value>
+  </data>
+  <data name="NasEmptyHint" xml:space="preserve">
+    <value>Helix sucht auf jedem Server, mit dem Ihre Laufwerke verbunden sind, nach einer QNAP- oder UGREEN-Weboberfläche. Fügen Sie ein Laufwerk auf Ihrem NAS hinzu oder suchen Sie erneut, sobald das NAS eingeschaltet ist.</value>
+  </data>
+  <data name="NasConnecting" xml:space="preserve">
+    <value>NAS wird gelesen…</value>
+  </data>
+  <data name="NasUnreachableTitle" xml:space="preserve">
+    <value>{0} konnte nicht gelesen werden</value>
+  </data>
+  <data name="NasRetry" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="NasUpdatedAt" xml:space="preserve">
+    <value>Aktualisiert um {0}</value>
+  </data>
+  <data name="NasUptime" xml:space="preserve">
+    <value>läuft seit {0}</value>
+  </data>
+  <data name="NasUptimeDays" xml:space="preserve">
+    <value>{0} T {1} Std.</value>
+  </data>
+  <data name="NasUptimeHours" xml:space="preserve">
+    <value>{0} Std. {1} Min.</value>
+  </data>
+  <data name="NasCpu" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="NasMemory" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="NasMemoryShort" xml:space="preserve">
+    <value>RAM</value>
+  </data>
+  <data name="NasMemoryUsedOf" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="NasNetwork" xml:space="preserve">
+    <value>Netzwerk</value>
+  </data>
+  <data name="NasTemperature" xml:space="preserve">
+    <value>Temperatur</value>
+  </data>
+  <data name="NasCpuTemperature" xml:space="preserve">
+    <value>CPU {0}</value>
+  </data>
+  <data name="NasDiskTemperature" xml:space="preserve">
+    <value>Wärmste Festplatte {0}</value>
+  </data>
+  <data name="NasCpuHistory" xml:space="preserve">
+    <value>CPU-Last</value>
+  </data>
+  <data name="NasMemoryHistory" xml:space="preserve">
+    <value>Speichernutzung</value>
+  </data>
+  <data name="NasLastFiveMinutes" xml:space="preserve">
+    <value>Letzte 5 Minuten</value>
+  </data>
+  <data name="NasHealth" xml:space="preserve">
+    <value>Zustand</value>
+  </data>
+  <data name="NasHealthy" xml:space="preserve">
+    <value>Alles sieht gesund aus.</value>
+  </data>
+  <data name="NasPools" xml:space="preserve">
+    <value>Speicherpools</value>
+  </data>
+  <data name="NasNoPools" xml:space="preserve">
+    <value>Das NAS meldet keine Speicherpools.</value>
+  </data>
+  <data name="NasPoolDisks" xml:space="preserve">
+    <value>{0} Festplatten</value>
+  </data>
+  <data name="NasUsedOf" xml:space="preserve">
+    <value>{0} von {1} belegt ({2})</value>
+  </data>
+  <data name="NasDisks" xml:space="preserve">
+    <value>Festplatten</value>
+  </data>
+  <data name="NasNoDisks" xml:space="preserve">
+    <value>Das NAS meldet keine Festplatten.</value>
+  </data>
+  <data name="NasDiskTitle" xml:space="preserve">
+    <value>Festplatte {0}</value>
+  </data>
+  <data name="NasDiskSleeping" xml:space="preserve">
+    <value>Ruhezustand</value>
+  </data>
+  <data name="NasDiskKindExternal" xml:space="preserve">
+    <value>Extern</value>
+  </data>
+  <data name="NasPowerOnHours" xml:space="preserve">
+    <value>{0} Betriebsstunden</value>
+  </data>
+  <data name="NasCooling" xml:space="preserve">
+    <value>Kühlung und Stromversorgung</value>
+  </data>
+  <data name="NasFanTitle" xml:space="preserve">
+    <value>Lüfter {0}</value>
+  </data>
+  <data name="NasFanRpm" xml:space="preserve">
+    <value>{0} U/min</value>
+  </data>
+  <data name="NasUps" xml:space="preserve">
+    <value>USV</value>
+  </data>
+  <data name="NasUpsCharge" xml:space="preserve">
+    <value>{0} % geladen</value>
+  </data>
+  <data name="NasFirmwareUpdate" xml:space="preserve">
+    <value>Firmware {0} ist verfügbar. Installiert: {1}.</value>
+  </data>
+  <data name="NasRestart" xml:space="preserve">
+    <value>Neu starten</value>
+  </data>
+  <data name="NasShutDown" xml:space="preserve">
+    <value>Herunterfahren</value>
+  </data>
+  <data name="NasRestartConfirm" xml:space="preserve">
+    <value>{0} neu starten? Alle davon verbundenen Laufwerke sind bis dahin getrennt.</value>
+  </data>
+  <data name="NasShutDownConfirm" xml:space="preserve">
+    <value>{0} herunterfahren? Es bleibt aus, bis es eingeschaltet oder über das Netzwerk geweckt wird.</value>
+  </data>
+  <data name="NasRestartSent" xml:space="preserve">
+    <value>{0} wird neu gestartet.</value>
+  </data>
+  <data name="NasShutDownSent" xml:space="preserve">
+    <value>{0} wird heruntergefahren.</value>
+  </data>
+  <data name="NasStateUnknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="NasPoolStateNormal" xml:space="preserve">
+    <value>Gesund</value>
+  </data>
+  <data name="NasPoolStateBusy" xml:space="preserve">
+    <value>Beschäftigt</value>
+  </data>
+  <data name="NasPoolStateRebuilding" xml:space="preserve">
+    <value>Wird neu aufgebaut</value>
+  </data>
+  <data name="NasPoolStateWarning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="NasPoolStateDegraded" xml:space="preserve">
+    <value>Herabgestuft</value>
+  </data>
+  <data name="NasPoolStateCorrupted" xml:space="preserve">
+    <value>Beschädigt</value>
+  </data>
+  <data name="NasDiskStateNormal" xml:space="preserve">
+    <value>Gut</value>
+  </data>
+  <data name="NasDiskStateWarning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="NasDiskStateCritical" xml:space="preserve">
+    <value>Kritisch</value>
+  </data>
+  <data name="NasDiskStateFailure" xml:space="preserve">
+    <value>Fällt aus</value>
+  </data>
+  <data name="NasDiskStateLocked" xml:space="preserve">
+    <value>Gesperrt</value>
+  </data>
+  <data name="NasIssuePoolCorrupted" xml:space="preserve">
+    <value>Pool {0} ist beschädigt.</value>
+  </data>
+  <data name="NasIssuePoolDegraded" xml:space="preserve">
+    <value>Pool {0} ist herabgestuft: Eine Festplatte ist aus dem Verbund gefallen.</value>
+  </data>
+  <data name="NasIssuePoolWarning" xml:space="preserve">
+    <value>Pool {0} meldet eine Warnung.</value>
+  </data>
+  <data name="NasIssuePoolRebuilding" xml:space="preserve">
+    <value>Pool {0} wird neu aufgebaut.</value>
+  </data>
+  <data name="NasIssuePoolNearlyFull" xml:space="preserve">
+    <value>Pool {0} ist zu {1} % voll.</value>
+  </data>
+  <data name="NasIssueDiskFailing" xml:space="preserve">
+    <value>{0} fällt aus.</value>
+  </data>
+  <data name="NasIssueDiskWarning" xml:space="preserve">
+    <value>{0} meldet eine Warnung.</value>
+  </data>
+  <data name="NasIssueDiskHot" xml:space="preserve">
+    <value>{0} ist mit {1} °C zu warm.</value>
+  </data>
+  <data name="NasIssueCpuHot" xml:space="preserve">
+    <value>Die CPU ist mit {0} °C zu warm.</value>
+  </data>
+  <data name="NasIssueSystemHot" xml:space="preserve">
+    <value>Das NAS ist mit {0} °C zu warm.</value>
+  </data>
+  <data name="NasIssueFanAlert" xml:space="preserve">
+    <value>{0} meldet einen Fehler.</value>
+  </data>
+  <data name="NasHealthTitle" xml:space="preserve">
+    <value>NAS-Zustand</value>
+  </data>
+  <data name="NasHealthNone" xml:space="preserve">
+    <value>Helix zeigt Ihr NAS hier an, sobald eines Ihrer Laufwerke mit einem QNAP- oder UGREEN-NAS verbunden ist.</value>
+  </data>
+  <data name="NasHealthOk" xml:space="preserve">
+    <value>Gesund</value>
+  </data>
+  <data name="NasHealthOffline" xml:space="preserve">
+    <value>Nicht erreichbar</value>
+  </data>
+  <data name="NasHealthOneIssue" xml:space="preserve">
+    <value>1 Problem</value>
+  </data>
+  <data name="NasHealthIssueCount" xml:space="preserve">
+    <value>{0} Probleme</value>
+  </data>
+  <data name="NasAlertLine" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="TrayNasIssue" xml:space="preserve">
+    <value>NAS braucht Aufmerksamkeit</value>
+  </data>
   <data name="Error_NasSystem_NotFound" xml:space="preserve">
     <value>Dieses NAS existiert nicht mehr.</value>
   </data>
@@ -1930,6 +2182,24 @@
   </data>
   <data name="Error_NasApi_NotSupported" xml:space="preserve">
     <value>Dieses NAS bietet Helix diese Aktion nicht an.</value>
+  </data>
+  <data name="NasDetecting" xml:space="preserve">
+    <value>Suche nach einem NAS hinter Ihren Laufwerken…</value>
+  </data>
+  <data name="NasSearchAgain" xml:space="preserve">
+    <value>Erneut suchen</value>
+  </data>
+  <data name="NasSignInSettings" xml:space="preserve">
+    <value>Anmeldeeinstellungen</value>
+  </data>
+  <data name="NasUseOtherAccount" xml:space="preserve">
+    <value>Anderes Konto verwenden</value>
+  </data>
+  <data name="NasUseDriveAccounts" xml:space="preserve">
+    <value>Mit den Konten meiner Laufwerke anmelden</value>
+  </data>
+  <data name="NasUseDriveAccountsHint" xml:space="preserve">
+    <value>Helix probiert die Benutzernamen und Passwörter der Laufwerke auf diesem NAS aus, zuletzt verwendete zuerst.</value>
   </data>
   <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
     <value>Keines der Laufwerke auf diesem NAS hat einen Benutzernamen und ein Passwort, mit denen Helix sich anmelden kann. Geben Sie ein Administratorkonto dafür ein.</value>

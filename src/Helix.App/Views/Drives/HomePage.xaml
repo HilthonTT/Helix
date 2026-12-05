@@ -9,6 +9,7 @@
              xmlns:models="clr-namespace:Helix.App.Models"
              xmlns:l10n="clr-namespace:Helix.App.Localization"
              xmlns:common="clr-namespace:Helix.App.Common"
+             xmlns:nas="clr-namespace:Helix.App.Views.NasSystems"
              x:Class="Helix.App.Views.Drives.HomePage"
              x:DataType="vm:HomeViewModel"
              Title="">
@@ -628,7 +629,8 @@
                 </Grid>
             </Border>
 
-            <Border Grid.Row="1" Grid.RowSpan="3" Grid.Column="1" Style="{StaticResource Card}">
+            <Grid Grid.Row="1" Grid.RowSpan="3" Grid.Column="1" RowDefinitions="*,Auto" RowSpacing="16">
+            <Border Style="{StaticResource Card}">
                 <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="20" RowSpacing="16">
                     <Label Text="{l10n:Translate Connectivity}" Style="{StaticResource Title1}"/>
 
@@ -683,6 +685,9 @@
                     </VerticalStackLayout>
                 </Grid>
             </Border>
+
+            <nas:NasHealthCard x:Name="nasHealth" Grid.Row="1"/>
+            </Grid>
         </Grid>
 
         <BoxView x:Name="BlockScreen"
