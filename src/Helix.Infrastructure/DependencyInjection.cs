@@ -5,6 +5,7 @@ using Helix.Application.Abstractions.Data;
 using Helix.Application.Abstractions.Desktop;
 using Helix.Application.Abstractions.Diagnostics;
 using Helix.Application.Abstractions.Files;
+using Helix.Application.Abstractions.NasSystems;
 using Helix.Application.Abstractions.Security;
 using Helix.Application.Abstractions.Startup;
 using Helix.Application.Abstractions.Storage;
@@ -28,6 +29,7 @@ using Helix.Infrastructure.Database.Repositories;
 using Helix.Infrastructure.Desktop;
 using Helix.Infrastructure.Diagnostics;
 using Helix.Infrastructure.Files;
+using Helix.Infrastructure.NasSystems;
 using Helix.Infrastructure.Startup;
 using Helix.Infrastructure.Storage;
 using Helix.Infrastructure.Time;
@@ -134,6 +136,10 @@ public static class DependencyInjection
         services.AddSingleton<IDriveRouter, DriveRouter>();
 
         services.AddSingleton<IHostDiagnostics, HostDiagnostics>();
+
+        services.AddSingleton<INasSystemClient>(sp => new NasSystemClient(
+            NasHttp.CreateClient(),
+            sp.GetRequiredService<ILoggerFactory>()));
 
         services.AddSingleton<IUpdateChecker>(sp => new GitHubUpdateChecker(
             UpdateConfiguration.CreateHttpClient(),
