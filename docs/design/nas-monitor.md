@@ -1,0 +1,204 @@
+# NAS monitor
+
+Design rationale for the NAS monitor (`Features/NasSystems`, `Infrastructure/NasSystems`,
+`Views/NasSystems`). Read before changing this area; update it when the reasoning changes.
+
+## Why a second connection to the NAS
+
+Everything else Helix knows about a NAS comes through the mounts: free space as the share
+reports it, and whether TCP 445 answers. That cannot say a disk is failing, a RAID pool is
+degraded, the CPU is at 95 °C or a fan has stopped, and those are the things that lose data.
+The NAS's own web interface knows all of them. The Home Assistant integrations for UGREEN
+(`Tom-Bom-badil/home-assistant_ugreen-nas`) and QNAP (`python-qnapstats`, behind HA's `qnap`
+integration) showed which endpoints answer these questions without side effects. The
+clients here follow them closely.
+
+A `NasSystem` is **its own aggregate, not a field on `Drive`**: one NAS carries many drives,
+and what it remembers (vendor, web port, an optional admin account) belongs to none of them.
+
+## Detected from the drives, never added by hand
+
+The first version had an **Add NAS** form asking for the address and a login, and users
+rightly called it contradictory: their drives already know where the NAS is and how to sign
+in to it. So `NasSystem`s are **created only by `DetectNasSystems`**:
+
+- It takes the distinct `Drive.Host`s (case-insensitive) and probes each one not already
+  known. `INasSystemClient.DetectAsync` asks every vendor client in parallel. QNAP answers
+  `GET /cgi-bin/authLogin.cgi` with a `QDocRoot` on 443, 8081, 8080 or 80. UGREEN answers
+  `POST /ugreen/v1/verify/check` with an `x-rsa-token` header (or a JSON `code`) on 9443 or
+  9999. HTTPS ports come first in both lists, so a NAS that offers both is signed in to over
+  HTTPS. Each probe has a 3-second timeout.
+- A host that **answered** as neither is remembered as **not a NAS for 30 minutes** in the
+  singleton client, so the two-minute health sweep does not keep knocking on a Windows PC.
+  A host where **nothing answered** (every port refused or timed out) is not remembered:
+  silence says the box is away, not what it is, and remembering it kept a NAS off the page
+  for half an hour after the laptop came home. **Search again** passes `Force` and skips
+  the memory.
+
+### Which address: the drive router's
+
+The `NasSystem` is keyed on the drives' **home** address (`Drive.Host`), but it is not always
+reached there. Away from home over Tailscale or a VPN the box answers only at the drive's
+away address (`Drive.RemoteHost`), and the first detection probed `192.168.x` while the share
+was mounted through `100.x`, so the NAS was never found. `NasRouting.AddressAsync` therefore
+asks **`IDriveRouter`** (the only place that decides home vs. away, see `connectivity.md`) for
+the route of the most recently connected drive on that host that has an away address, and
+detection, status and power all use that address. A drive without an away address needs no
+routing and its host is used as is. A route that fails falls back to the home address.
+Sessions are keyed on the address, so moving between home and away signs in afresh.
+- A known `NasSystem` whose host no longer has any drive is **removed**, and its session
+  forgotten. Removing the last drive is how a NAS leaves the monitor. There is no delete.
+- Detection runs when the page opens, at the start of every `NasHealthService` sweep, and
+  after a drive is created, changed or deleted.
+- **Every detection goes through `NasHealthService.DetectAsync`**, which runs one at a time.
+  Each run is its own scope and `DbContext`, so two at once (the page opening during a sweep)
+  both inserted the same new NAS, and later both deleted the same row, and the second delete
+  threw `DbUpdateConcurrencyException`. Never call `DetectNasSystems` around that gate.
+- Detection also keeps only **one `NasSystem` per host** (preferring one with its own account,
+  then the oldest) and removes the rest, which repairs duplicates the race left behind.
+
+### Credentials are borrowed
+
+`NasCredentials.For` builds the candidate list for every request: the NAS's own account
+first, if one was saved, then the username/password of each drive on that host, ordered by
+`LastConnectedOnUtc` descending and de-duplicated. NFS drives carry no credentials and are
+skipped. `NasSessions` tries them in order and caches the one that worked.
+
+- A **refusal** (`SignInRejected`, `TwoStepVerification`, or `ActionRefused`: the session
+  opened but the status call was refused, typically a non-admin share user) **benches that
+  credential for 30 minutes** and moves to the next. QNAP locks out an IP after a handful of
+  failed sign-ins (its "IP access protection"), and retrying a known-bad password every two
+  minutes would get the PC itself blocked from its shares. Anything else (unreachable,
+  unexpected reply) stops the loop: the next account would fail the same way.
+- A changed drive password changes the list, so the cached session (whose credential is no
+  longer in it) is dropped. Sessions are also keyed on vendor, host, port and scheme.
+- Only when no drive account will do does the user need to act: the error card offers
+  **Use another account**, which stores an admin login on the `NasSystem`
+  (`UpdateNasSystem`). An empty `Username`/`Password` on the entity means "use the drives'".
+  The page also lets the detected port and HTTPS be corrected.
+- Drive passwords are sent to the web interface of the **same host** the drive already
+  signs in to. QNAP's sign-in is base64 rather than a challenge, which is why HTTPS ports
+  are probed first.
+
+## One client per vendor, one seam
+
+`INasSystemClient` is a single implementation (`NasSystemClient`), registered outside
+`AddPlatformServices()`: talking HTTP to a NAS is the same on both heads. It dispatches on
+`NasVendor` to an internal `INasVendorClient` (`QnapClient`, `UgreenClient`). The Application
+layer only sees the vendor-neutral `NasSystemStatus` and the enums (`NasPoolState`,
+`NasDiskState`, `NasDiskKind`). The vendor codes are translated in the parsers
+(`QnapParser`, `UgreenParser`), which are static and tested against sample replies.
+
+Adding a vendor means a new `NasVendor` value (appended, since it is stored as an int), a
+default port in `NasVendors.DefaultPort`, a vendor client with a `ProbeAsync` that recognises
+its login page, an entry in `NasSystemClient`'s dictionary, and parser tests.
+
+### QNAP (QTS / QuTS hero)
+
+- Sign-in is `POST /cgi-bin/authLogin.cgi` with `user` and `pwd` = base64 of the UTF-8
+  password, falling back to the same parameters as a GET, as `qnapstats` does. The session
+  id is `QDocRoot/authSid` and goes on every later request as `&sid=`. `need_2sv=1` is
+  reported as `NasApi.TwoStepVerification`: Helix cannot complete a 2-step login and does not
+  try.
+- `authPassed=0` in any reply means the session expired. The client drops the sid, signs in
+  again and retries **once**. If the fresh session is refused too, the account may not read
+  the status, and it is benched like a rejected password.
+- Readings: `manaRequest.cgi?subfunc=sysinfo&hd=no&multicpu=1` (required; CPU, memory in
+  MiB, temperatures, uptime, `sysfan{n}` with `sysfan{n}_stat=-1` as a fan alert),
+  `qsmart.cgi?func=all_hd_data` (disks: `Health`, `Temperature/oC`, `Capacity`),
+  `chartReq.cgi?chart_func=disk_usage…` (volumes; entries missing from `volumeList` are
+  system-reserved and skipped), and `chartReq.cgi?chart_func=QSM40bandwidth`, falling back to
+  `chart_func=bandwidth` for firmware before 4.5.4. The `rx`/`tx` counters are divided by 5,
+  as `qnapstats` does. The bandwidth chart samples over 5 seconds.
+- QNAP's status API has **no RAID state per volume**. `volumeStat`/`volumeStatus` is read
+  when present and mapped by keyword. Otherwise a QNAP pool's state is `Unknown`, and only the
+  space rule applies to it. Unknown is never reported as a problem.
+- Restart and shut down are `sys/sysRequest.cgi?subfunc=power_mgmt&apply=restart|shutdown`.
+  `qnapstats` has no power calls, so this endpoint comes from community scripts. A NAS that
+  ignores it shows no error.
+
+### UGREEN (UGOS Pro)
+
+- Sign-in fetches an RSA public key from the `x-rsa-token` header of
+  `POST /ugreen/v1/verify/check`. It is base64 DER, or PEM, so both are accepted. The password
+  is encrypted with PKCS#1 v1.5 and sent to `/ugreen/v1/verify/login`. The token is
+  `data.token` and goes on every request as `token=`. Reply `code` 1024 means it expired:
+  sign in again and retry once.
+- Pool status codes (0 normal … 14 waiting for sync) and disk status codes (1 normal …
+  5 locked) are mapped in `UgreenParser`. Disk temperature comes from
+  `taskmgr/stat/get_all` at `disk.series[i+1]`, and sleep from the temperature-monitoring
+  component.
+- **SMART is not read.** The reference integration removed its SMART sensors because those
+  calls kept disks from sleeping, and a monitor that stops a NAS spinning down is worse than
+  one that does not see reallocated sectors. UGOS's own disk `status` already reflects SMART.
+
+### Shared behaviour
+
+- **Certificates are not validated.** Both NASes ship self-signed certificates on their
+  admin ports, and a monitor that refuses them is a monitor nobody switches HTTPS on for.
+  The handler accepts any certificate. That is no worse than plain HTTP, which is the other
+  option on a LAN, and the switch is labelled so the user knows. Cookies and redirects are
+  off: the session token travels explicitly, and a redirect to a captive portal must not
+  carry it.
+- Every request has its own 12-second timeout, linked to the caller's token. A timeout is
+  `NasApi.Unreachable`. A caller's own cancellation stays a cancellation.
+- Only the first reading of each vendor is **required** (QNAP `sysinfo`, UGREEN
+  `machine/common`). The others are optional and fetched in parallel. A firmware without one
+  of them shows that section empty rather than failing the whole status.
+- The firmware-update check is cached for **six hours** per NAS, because QNAP's
+  `firm_update` asks QNAP's servers each time.
+- Sessions are cached per NAS id, keyed on the address and the credential, so a new port or
+  password starts a new session. `UpdateNasSystem` and detection's removals also call
+  `Forget`. Sign-ins are serialized per NAS, so parallel readings don't each open a session.
+- `NasEndpoint.ToString` and `NasCredential.ToString` leave out the host and the
+  credentials. Log lines name the vendor and the error code only, the same rule as for drives.
+
+## Health rules
+
+`Core/NasSystems/NasHealth` turns a status into `NasIssue`s, and the page, the dashboard card
+and the alerts all use it, so they cannot disagree:
+
+| Issue | Severity |
+|---|---|
+| pool degraded / corrupted | critical |
+| pool warning / rebuilding | warning |
+| pool ≥ 90 % used (≥ 97 % critical) | warning |
+| disk failing / critical | critical |
+| disk warning | warning |
+| disk ≥ 55 °C (≥ 62 °C critical) | warning |
+| CPU ≥ 85 °C (≥ 95 °C critical) | warning |
+| system ≥ 60 °C | warning |
+| fan reporting a fault | warning |
+
+The disk limits are deliberately below drive vendors' 60–70 °C maximums: sustained heat
+shortens drive life long before it trips anything. A stopped fan is **not** an issue by
+itself. Quiet modes stop fans on purpose, so only a fan the NAS itself marks as faulty counts.
+The pool-space rule is separate from `StorageAlertService`'s free-space threshold. That one
+measures through the mounts and is off when its setting is 0. This one is the pool as the NAS
+sees it, including space no share exposes.
+
+## Polling
+
+- **The NAS page** polls every 5 seconds while it is visible and stops in `OnDisappearing`.
+  It keeps the last 60 samples (5 minutes) of CPU and memory for its two charts. They are
+  kept in memory and never stored. A selection change discards any reply already in flight.
+- **`NasHealthService`** is the only poller for everything else. It checks every
+  2 minutes (first check 5 s after the dashboard starts the session's services) and publishes
+  `NasHealthChangedMessage`. The dashboard card displays the latest reading and asks for a
+  fresh one only if the last is over 30 seconds old. This is the `EstateStatus` /
+  `StorageAlertService` split: one sweep, several readers.
+- New issues are announced **once** through the tray balloon, falling back to the banner
+  (an error banner for critical ones). An issue is forgotten only when its NAS was
+  **reachable and no longer reports it**, so an unreachable NAS does not re-fire every issue
+  when it comes back. This is the "measured and found fine" rule from `storage.md`.
+  Unreachability itself is not alerted: the drive watchdog already reports a NAS that went
+  away.
+- The service stops with the others on sign-out and on sign-out from the lock screen. It
+  keeps running behind the lock screen, like the watchdog.
+
+## Power actions
+
+Restart and shut down are questions, so they go through `DisplayAlertAsync`, and the result
+is a `Notifier` banner, as `notifications.md` requires. They hold **no**
+`IDriveMonitor.Suppress` handle. The drives really do drop when the NAS goes down, and the
+watchdog's reconnect is exactly what should bring them back after a restart.

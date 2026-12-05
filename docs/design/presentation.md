@@ -160,7 +160,10 @@ the countdown. The events are raised after the lock is released.
 
 ## What the dashboard gives room to
 
-The connectivity donut keeps the right-hand column. With no drives it is drawn as one neutral
+The connectivity donut keeps the right-hand column, with the **NAS health** card under it
+(`Views/NasSystems/NasHealthCard`, see `nas-monitor.md`). The card is the dashboard's only view of
+the NAS itself rather than its shares. It shows a one-line invitation until a NAS is added, because
+the feature is otherwise undiscoverable from the page people actually look at. With no drives it is drawn as one neutral
 ring in `BorderStrong`: it used to be a full ring in `Danger`, so the first thing a new install
 showed was "everything is disconnected". Each stat card also carries a `Controls/Meter` bar
 (connected share in `Success`, used share in `Accent`), and the connection card has the

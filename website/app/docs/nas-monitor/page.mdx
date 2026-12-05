@@ -1,0 +1,58 @@
+export const metadata = { title: "NAS monitor" };
+
+# NAS monitor
+
+**NAS**, in the sidebar, finds the NAS behind your drives, signs in to its own web interface and shows how the box itself is doing: CPU and memory, temperatures, network traffic, storage pools, every disk, fans and the UPS. Helix supports **QNAP** (QTS and QuTS hero) and **UGREEN** (UGOS Pro).
+
+## Finding your NAS
+
+There is nothing to set up. Helix checks every server your drives connect to for a QNAP or UGREEN web interface, and each one it finds appears on the page by itself. It signs in with the user names and passwords your drives already use, trying the most recently used first.
+
+Away from home, Helix reaches the NAS the same way as your drives: through a drive's **address for away from home**, such as its Tailscale or VPN address. If the page stays empty, choose **Search again** once the NAS is switched on. A NAS leaves the page when you remove the last drive on it.
+
+### When your drive accounts aren't enough
+
+Reading the status needs an **administrator** account, and a share user often isn't one. If no drive account works, the page says so and offers **Use another account**:
+
+| Field | What to enter |
+| --- | --- |
+| **Sign in with the accounts of my drives** | switch off to enter an account of its own for this NAS |
+| **User name / Password** | an administrator account that does **not** use two-step verification |
+| **Port / Use HTTPS** | only if Helix found the wrong ones. Defaults: 8080 (443 with HTTPS) on QNAP, 9999 (9443) on UGREEN |
+
+Its password is kept in Helix's encrypted database with the drive passwords. Helix accepts the NAS's self-signed certificate, and prefers HTTPS when the NAS offers it.
+
+## What the page shows
+
+The page refreshes every five seconds while it is open:
+
+- **CPU, memory, network and temperature** tiles, with CPU and memory charted over the last five minutes,
+- **Health**: anything that needs attention, or *Everything looks healthy*,
+- **Storage pools**: RAID level, state (*Healthy*, *Degraded*, *Rebuilding* …) and how full each is,
+- **Disks**: model, size, temperature, health and power-on hours, and whether the disk is asleep,
+- **Cooling and power**: fan speeds and the UPS charge,
+- a note when **new firmware** is available.
+
+The pencil, restart and power buttons open the sign-in settings, restart the NAS or shut it down. Helix asks before restarting or shutting down. Drives mounted from that NAS drop while it is down, and the watchdog reconnects them when it is back.
+
+## What counts as a problem
+
+| Problem | When |
+| --- | --- |
+| Pool degraded, corrupted, rebuilding or warning | as the NAS reports it |
+| Pool nearly full | 90 % used (critical at 97 %) |
+| Disk failing or warning | as the NAS reports it |
+| Disk running hot | 55 °C (critical at 62 °C) |
+| CPU running hot | 85 °C (critical at 95 °C) |
+| Fan fault | when the NAS marks a fan as faulty |
+
+The dashboard's **NAS health** card shows every NAS with its CPU, memory and hottest disk, and its first problem. While Helix runs it checks every two minutes and announces each **new** problem once, in the tray, or as a banner when there is no tray.
+
+QNAP's API does not report RAID state for every volume. When it doesn't, the pool shows no state and only the space rule applies. Helix never reads SMART data directly, because those reads keep disks from going to sleep. It relies on the health the NAS already derives from SMART.
+
+## Troubleshooting
+
+- **No NAS found**: open the NAS's web interface in a browser from the same computer, using the address your drives use. Helix looks on ports 443, 8081, 8080 and 80 for QNAP and 9443 and 9999 for UGREEN. A web interface moved to another port is not found.
+- **The NAS refused the user names and passwords**: Helix waits 30 minutes before trying a refused account again, so it never gets your computer locked out. Use **Use another account**, or fix the drive's password.
+- **Two-step verification**: create an admin account without it for Helix, or turn it off for the account you use.
+- **The NAS refused the request**: the account signed in but is not an administrator. Use **Use another account**.

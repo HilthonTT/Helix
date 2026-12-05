@@ -231,11 +231,22 @@ Each block is the short form; the linked doc has the why.
   non-empty destination, and asks before every run. **Keep all three.**
 - `RemoveDuplicates` re-checks location, length and hash of every copy before deleting it.
 
+**NAS monitor** (`nas-monitor.md`)
+- A `NasSystem` is its own aggregate, never a field on `Drive`, and is **only created by `DetectNasSystems`**
+  probing drive hosts — no "Add NAS" form. It signs in with the drives' credentials (`NasCredentials`);
+  its own `Username`/`Password` are optional. A refused credential is benched 30 min (QNAP IP lockout).
+- Vendors sit behind `INasSystemClient` → `INasVendorClient` (`QnapClient`, `UgreenClient`); only parsers know vendor codes.
+- Append new `NasVendor` values (stored as int). Never read SMART endpoints — they keep disks awake.
+- Health thresholds live only in `Core/NasSystems/NasHealth`. `NasHealthService` is the only background
+  poller; the dashboard card reads its `NasHealthChangedMessage`. The page polls only while visible.
+- An issue is forgotten only when its NAS was reachable and no longer reports it. Power actions hold no
+  `Suppress` handle on purpose.
+
 **Platform seams** (`platform.md`)
 Exactly seven abstractions are per-OS, bound in `AddPlatformServices()` behind `#if WINDOWS` /
 `#elif MACCATALYST` / `#else throw`: `INasConnector`, `IStartupService`, `IDesktopService`,
 `ITrayIcon`, `IStorageProbe`, `IIdleTimeProvider`, `INetworkLocation`. `IFileBrowser`,
-`IFileStore`, `IHostDiagnostics`, `IDriveRouter`, `IHostReachability`, `IWakeOnLan` and `INasDiscovery` are single
+`IFileStore`, `IHostDiagnostics`, `IDriveRouter`, `IHostReachability`, `IWakeOnLan`, `INasDiscovery` and `INasSystemClient` are single
 implementations registered outside it. Windows types carry `[SupportedOSPlatform("windows")]`;
 macOS types are wrapped in `#if MACCATALYST`. The Catalyst head has the App Sandbox disabled.
 
@@ -255,6 +266,7 @@ macOS types are wrapped in `#if MACCATALYST`. The Catalyst head has the App Sand
 | `docs/design/schedules.md` | `Schedule`, `RunDueSchedules` |
 | `docs/design/files.md` | sync jobs, folder sizes, compare, duplicates, `IFileStore` |
 | `docs/design/storage.md` | low-space alerts, storage history, forecasts, Insights |
+| `docs/design/nas-monitor.md` | NAS systems, QNAP/UGREEN clients, health rules, `NasHealthService`, power actions |
 | `docs/design/lists.md` | filtering, sorting, compact card, keyboard rows, audit paging |
 | `docs/design/updates.md` | update check, versioning, installer, signatures |
 | `docs/design/security.md` | recovery key, idle lock, audit log, CSV export |
