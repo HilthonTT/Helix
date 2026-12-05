@@ -1901,4 +1901,37 @@
   <data name="Error_Files_NothingSelected" xml:space="preserve">
     <value>Tidak ada yang dipilih.</value>
   </data>
+  <data name="Error_NasSystem_NotFound" xml:space="preserve">
+    <value>NAS ini sudah tidak ada.</value>
+  </data>
+  <data name="Error_NasSystem_InvalidPort" xml:space="preserve">
+    <value>Port harus berupa angka antara 1 dan 65535.</value>
+  </data>
+  <data name="Error_NasSystem_CredentialsRequired" xml:space="preserve">
+    <value>Masukkan nama pengguna dan kata sandi akun administrator di NAS.</value>
+  </data>
+  <data name="Error_NasSystem_UnknownVendor" xml:space="preserve">
+    <value>Jenis NAS ini tidak didukung.</value>
+  </data>
+  <data name="Error_NasApi_Unreachable" xml:space="preserve">
+    <value>Helix tidak dapat menjangkau antarmuka web NAS. Periksa alamat, port, dan apakah HTTPS aktif.</value>
+  </data>
+  <data name="Error_NasApi_SignInRejected" xml:space="preserve">
+    <value>NAS menolak nama pengguna dan kata sandi yang dicoba Helix.</value>
+  </data>
+  <data name="Error_NasApi_TwoStepVerification" xml:space="preserve">
+    <value>Akun ini masuk dengan verifikasi dua langkah yang tidak dapat diselesaikan Helix. Gunakan akun tanpa verifikasi itu.</value>
+  </data>
+  <data name="Error_NasApi_UnexpectedResponse" xml:space="preserve">
+    <value>NAS menjawab dengan cara yang tidak dipahami Helix. Pastikan alamat mengarah ke antarmuka webnya.</value>
+  </data>
+  <data name="Error_NasApi_ActionRefused" xml:space="preserve">
+    <value>NAS menolak permintaan: akun ini kemungkinan bukan administrator. Pilih Gunakan akun lain untuk masuk sebagai administrator.</value>
+  </data>
+  <data name="Error_NasApi_NotSupported" xml:space="preserve">
+    <value>NAS ini tidak menyediakan tindakan itu untuk Helix.</value>
+  </data>
+  <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
+    <value>Tidak ada drive di NAS ini yang memiliki nama pengguna dan kata sandi yang bisa dipakai Helix untuk masuk. Masukkan akun administrator untuknya.</value>
+  </data>
 </root>

@@ -7,6 +7,8 @@ using Helix.Application.Features.Drives.Commands;
 using Helix.Application.Features.Drives.Queries;
 using Helix.Application.Features.Files.Commands;
 using Helix.Application.Features.Files.Queries;
+using Helix.Application.Features.NasSystems.Commands;
+using Helix.Application.Features.NasSystems.Queries;
 using Helix.Application.Features.Schedules.Commands;
 using Helix.Application.Features.Schedules.Queries;
 using Helix.Application.Features.Settings.Commands;
@@ -31,6 +33,7 @@ public static class DependencyInjection
             .AddDriveGroupsHandlers()
             .AddDrivesHandlers()
             .AddFilesHandlers()
+            .AddNasSystemsHandlers()
             .AddSchedulesHandlers()
             .AddSettingsHandlers()
             .AddStorageHandlers()
@@ -140,6 +143,18 @@ public static class DependencyInjection
         services.AddScoped<GetFillingVolumes>();
         services.AddScoped<GetStorageHistory>();
         services.AddScoped<RecordStorageSamples>();
+
+        return services;
+    }
+
+    private static IServiceCollection AddNasSystemsHandlers(this IServiceCollection services)
+    {
+        services.AddScoped<DetectNasSystems>();
+        services.AddScoped<UpdateNasSystem>();
+        services.AddScoped<PowerNasSystem>();
+        services.AddScoped<GetNasSystems>();
+        services.AddScoped<GetNasSystemStatus>();
+        services.AddScoped<GetNasHealth>();
 
         return services;
     }

@@ -1901,4 +1901,37 @@
   <data name="Error_Files_NothingSelected" xml:space="preserve">
     <value>Er is niets geselecteerd.</value>
   </data>
+  <data name="Error_NasSystem_NotFound" xml:space="preserve">
+    <value>Deze NAS bestaat niet meer.</value>
+  </data>
+  <data name="Error_NasSystem_InvalidPort" xml:space="preserve">
+    <value>De poort moet een getal tussen 1 en 65535 zijn.</value>
+  </data>
+  <data name="Error_NasSystem_CredentialsRequired" xml:space="preserve">
+    <value>Voer de gebruikersnaam en het wachtwoord van een beheerdersaccount op de NAS in.</value>
+  </data>
+  <data name="Error_NasSystem_UnknownVendor" xml:space="preserve">
+    <value>Dit soort NAS wordt niet ondersteund.</value>
+  </data>
+  <data name="Error_NasApi_Unreachable" xml:space="preserve">
+    <value>Helix kon de webinterface van de NAS niet bereiken. Controleer het adres, de poort en of HTTPS aan staat.</value>
+  </data>
+  <data name="Error_NasApi_SignInRejected" xml:space="preserve">
+    <value>De NAS weigerde de gebruikersnamen en wachtwoorden die Helix probeerde.</value>
+  </data>
+  <data name="Error_NasApi_TwoStepVerification" xml:space="preserve">
+    <value>Dit account meldt zich aan met verificatie in twee stappen, die Helix niet kan voltooien. Gebruik een account zonder.</value>
+  </data>
+  <data name="Error_NasApi_UnexpectedResponse" xml:space="preserve">
+    <value>De NAS antwoordde op een manier die Helix niet begrijpt. Controleer of het adres naar de webinterface wijst.</value>
+  </data>
+  <data name="Error_NasApi_ActionRefused" xml:space="preserve">
+    <value>De NAS weigerde het verzoek: het account is waarschijnlijk geen beheerder. Kies Ander account gebruiken om als beheerder aan te melden.</value>
+  </data>
+  <data name="Error_NasApi_NotSupported" xml:space="preserve">
+    <value>Deze NAS biedt die actie niet aan Helix.</value>
+  </data>
+  <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
+    <value>Geen van de schijven op deze NAS heeft een gebruikersnaam en wachtwoord waarmee Helix kan aanmelden. Voer er een beheerdersaccount voor in.</value>
+  </data>
 </root>

@@ -1901,4 +1901,37 @@
   <data name="Error_Files_NothingSelected" xml:space="preserve">
     <value>Nothing was selected.</value>
   </data>
+  <data name="Error_NasSystem_NotFound" xml:space="preserve">
+    <value>This NAS no longer exists.</value>
+  </data>
+  <data name="Error_NasSystem_InvalidPort" xml:space="preserve">
+    <value>The port must be a number between 1 and 65535.</value>
+  </data>
+  <data name="Error_NasSystem_CredentialsRequired" xml:space="preserve">
+    <value>Enter the user name and password of an administrator account on the NAS.</value>
+  </data>
+  <data name="Error_NasSystem_UnknownVendor" xml:space="preserve">
+    <value>This kind of NAS is not supported.</value>
+  </data>
+  <data name="Error_NasApi_Unreachable" xml:space="preserve">
+    <value>Helix could not reach the web interface of the NAS. Check the address, the port and whether HTTPS is on.</value>
+  </data>
+  <data name="Error_NasApi_SignInRejected" xml:space="preserve">
+    <value>The NAS refused the user names and passwords Helix tried.</value>
+  </data>
+  <data name="Error_NasApi_TwoStepVerification" xml:space="preserve">
+    <value>This account signs in with two-step verification, which Helix cannot complete. Use an account without it.</value>
+  </data>
+  <data name="Error_NasApi_UnexpectedResponse" xml:space="preserve">
+    <value>The NAS answered in a way Helix does not understand. Check that the address points at its web interface.</value>
+  </data>
+  <data name="Error_NasApi_ActionRefused" xml:space="preserve">
+    <value>The NAS refused the request: the account is probably not an administrator. Choose Use another account to sign in as one.</value>
+  </data>
+  <data name="Error_NasApi_NotSupported" xml:space="preserve">
+    <value>This NAS does not offer that action to Helix.</value>
+  </data>
+  <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
+    <value>None of the drives on this NAS has a user name and password Helix can sign in with. Enter an administrator account for it.</value>
+  </data>
 </root>

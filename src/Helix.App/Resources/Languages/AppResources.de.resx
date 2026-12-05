@@ -1901,4 +1901,37 @@
   <data name="Error_Files_NothingSelected" xml:space="preserve">
     <value>Es wurde nichts ausgewählt.</value>
   </data>
+  <data name="Error_NasSystem_NotFound" xml:space="preserve">
+    <value>Dieses NAS existiert nicht mehr.</value>
+  </data>
+  <data name="Error_NasSystem_InvalidPort" xml:space="preserve">
+    <value>Der Port muss eine Zahl zwischen 1 und 65535 sein.</value>
+  </data>
+  <data name="Error_NasSystem_CredentialsRequired" xml:space="preserve">
+    <value>Geben Sie Benutzername und Passwort eines Administratorkontos auf dem NAS ein.</value>
+  </data>
+  <data name="Error_NasSystem_UnknownVendor" xml:space="preserve">
+    <value>Dieser NAS-Typ wird nicht unterstützt.</value>
+  </data>
+  <data name="Error_NasApi_Unreachable" xml:space="preserve">
+    <value>Helix konnte die Weboberfläche des NAS nicht erreichen. Prüfen Sie Adresse, Port und ob HTTPS aktiviert ist.</value>
+  </data>
+  <data name="Error_NasApi_SignInRejected" xml:space="preserve">
+    <value>Das NAS hat die Benutzernamen und Passwörter abgelehnt, die Helix versucht hat.</value>
+  </data>
+  <data name="Error_NasApi_TwoStepVerification" xml:space="preserve">
+    <value>Dieses Konto meldet sich mit Zwei-Schritt-Verifizierung an, die Helix nicht abschließen kann. Verwenden Sie ein Konto ohne sie.</value>
+  </data>
+  <data name="Error_NasApi_UnexpectedResponse" xml:space="preserve">
+    <value>Das NAS hat auf eine Weise geantwortet, die Helix nicht versteht. Prüfen Sie, ob die Adresse auf seine Weboberfläche zeigt.</value>
+  </data>
+  <data name="Error_NasApi_ActionRefused" xml:space="preserve">
+    <value>Das NAS hat die Anfrage abgelehnt: Das Konto ist wahrscheinlich kein Administrator. Wählen Sie Anderes Konto verwenden, um sich als Administrator anzumelden.</value>
+  </data>
+  <data name="Error_NasApi_NotSupported" xml:space="preserve">
+    <value>Dieses NAS bietet Helix diese Aktion nicht an.</value>
+  </data>
+  <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
+    <value>Keines der Laufwerke auf diesem NAS hat einen Benutzernamen und ein Passwort, mit denen Helix sich anmelden kann. Geben Sie ein Administratorkonto dafür ein.</value>
+  </data>
 </root>

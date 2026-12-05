@@ -1901,4 +1901,37 @@
   <data name="Error_Files_NothingSelected" xml:space="preserve">
     <value>何も選択されていません。</value>
   </data>
+  <data name="Error_NasSystem_NotFound" xml:space="preserve">
+    <value>この NAS はもう存在しません。</value>
+  </data>
+  <data name="Error_NasSystem_InvalidPort" xml:space="preserve">
+    <value>ポートは 1～65535 の数値で指定してください。</value>
+  </data>
+  <data name="Error_NasSystem_CredentialsRequired" xml:space="preserve">
+    <value>NAS の管理者アカウントのユーザー名とパスワードを入力してください。</value>
+  </data>
+  <data name="Error_NasSystem_UnknownVendor" xml:space="preserve">
+    <value>この種類の NAS には対応していません。</value>
+  </data>
+  <data name="Error_NasApi_Unreachable" xml:space="preserve">
+    <value>Helix は NAS の Web 管理画面に接続できませんでした。アドレス、ポート、HTTPS の設定を確認してください。</value>
+  </data>
+  <data name="Error_NasApi_SignInRejected" xml:space="preserve">
+    <value>Helix が試したユーザー名とパスワードは NAS に拒否されました。</value>
+  </data>
+  <data name="Error_NasApi_TwoStepVerification" xml:space="preserve">
+    <value>このアカウントは 2 段階認証でサインインするため、Helix では完了できません。2 段階認証のないアカウントを使用してください。</value>
+  </data>
+  <data name="Error_NasApi_UnexpectedResponse" xml:space="preserve">
+    <value>NAS から Helix が解釈できない応答がありました。アドレスが Web 管理画面を指しているか確認してください。</value>
+  </data>
+  <data name="Error_NasApi_ActionRefused" xml:space="preserve">
+    <value>NAS が要求を拒否しました。このアカウントは管理者ではない可能性があります。「別のアカウントを使用」から管理者でサインインしてください。</value>
+  </data>
+  <data name="Error_NasApi_NotSupported" xml:space="preserve">
+    <value>この NAS はその操作を Helix に提供していません。</value>
+  </data>
+  <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
+    <value>この NAS 上のドライブには、Helix がサインインに使えるユーザー名とパスワードがありません。管理者アカウントを入力してください。</value>
+  </data>
 </root>

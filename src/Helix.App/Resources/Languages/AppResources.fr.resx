@@ -1901,4 +1901,37 @@
   <data name="Error_Files_NothingSelected" xml:space="preserve">
     <value>Rien n'a été sélectionné.</value>
   </data>
+  <data name="Error_NasSystem_NotFound" xml:space="preserve">
+    <value>Ce NAS n'existe plus.</value>
+  </data>
+  <data name="Error_NasSystem_InvalidPort" xml:space="preserve">
+    <value>Le port doit être un nombre entre 1 et 65535.</value>
+  </data>
+  <data name="Error_NasSystem_CredentialsRequired" xml:space="preserve">
+    <value>Saisissez le nom d'utilisateur et le mot de passe d'un compte administrateur du NAS.</value>
+  </data>
+  <data name="Error_NasSystem_UnknownVendor" xml:space="preserve">
+    <value>Ce type de NAS n'est pas pris en charge.</value>
+  </data>
+  <data name="Error_NasApi_Unreachable" xml:space="preserve">
+    <value>Helix n'a pas pu joindre l'interface web du NAS. Vérifiez l'adresse, le port et l'activation de HTTPS.</value>
+  </data>
+  <data name="Error_NasApi_SignInRejected" xml:space="preserve">
+    <value>Le NAS a refusé les noms d'utilisateur et mots de passe essayés par Helix.</value>
+  </data>
+  <data name="Error_NasApi_TwoStepVerification" xml:space="preserve">
+    <value>Ce compte se connecte avec une vérification en deux étapes que Helix ne peut pas effectuer. Utilisez un compte sans celle-ci.</value>
+  </data>
+  <data name="Error_NasApi_UnexpectedResponse" xml:space="preserve">
+    <value>Le NAS a répondu d'une manière que Helix ne comprend pas. Vérifiez que l'adresse pointe vers son interface web.</value>
+  </data>
+  <data name="Error_NasApi_ActionRefused" xml:space="preserve">
+    <value>Le NAS a refusé la demande : le compte n'est probablement pas administrateur. Choisissez Utiliser un autre compte pour vous connecter avec un compte administrateur.</value>
+  </data>
+  <data name="Error_NasApi_NotSupported" xml:space="preserve">
+    <value>Ce NAS ne propose pas cette action à Helix.</value>
+  </data>
+  <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
+    <value>Aucun lecteur de ce NAS n'a de nom d'utilisateur et de mot de passe avec lesquels Helix peut se connecter. Saisissez un compte administrateur pour ce NAS.</value>
+  </data>
 </root>
