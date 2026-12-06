@@ -1,0 +1,92 @@
+# Changelog
+
+All notable changes to Helix are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+Releases before 2.5.0 are described on the
+[GitHub releases page](https://github.com/HilthonTT/Helix/releases).
+
+## [2.5.0] - 2026-12-06
+
+Helix now watches the NAS itself, not only the drives mounted from it.
+
+### Added
+
+- **NAS monitor.** A new **NAS** page in the sidebar, between the drive pages and the
+  audit log, shows how the box behind your drives is doing:
+  - live CPU, memory, network and temperature tiles, with CPU and memory charted over
+    the last five minutes (kept in memory, never stored),
+  - health issues, or *Everything looks healthy*,
+  - storage pools with RAID level, state (*Healthy*, *Degraded*, *Rebuilding* …) and
+    how full each one is,
+  - every disk with model, size, temperature, health, power-on hours and whether it is
+    asleep,
+  - fans, the UPS charge, and a note when new firmware is available.
+
+  The page refreshes every five seconds, and only while it is open.
+- **Supported systems**: QNAP (QTS and QuTS hero) and UGREEN (UGOS Pro), read through
+  their own web interfaces.
+- **Automatic detection.** You don't add a NAS by hand. Helix checks every server your
+  drives connect to and lists each QNAP or UGREEN it finds. It signs in with the
+  accounts your drives already use, most recently connected first. A NAS leaves the
+  page when you remove the last drive on it. **Search again** retries on demand.
+- **Away from home**, the NAS is reached the same way as the drives: through a drive's
+  away address, such as a Tailscale or VPN address.
+- **Use another account.** When no drive account may read the status (it usually takes
+  an administrator), the page offers a dedicated sign-in for that NAS, with the
+  detected port and HTTPS setting editable. Its password is kept in the encrypted
+  database alongside the drive passwords.
+- **Restart and shut down** the NAS from the page. Helix asks first and reports the
+  result in a banner. Drives on that NAS drop while it is down, and the watchdog
+  reconnects them when it comes back.
+- **NAS health alerts.** While Helix runs it checks every NAS every two minutes, and
+  again whenever a drive is added, changed or removed. Each new problem is announced
+  once, in the tray or as a banner (an error banner when critical):
+
+  | Problem | When |
+  | --- | --- |
+  | Pool degraded, corrupted, rebuilding or warning | as the NAS reports it |
+  | Pool nearly full | 90 % used (critical at 97 %) |
+  | Disk failing or warning | as the NAS reports it |
+  | Disk running hot | 55 °C (critical at 62 °C) |
+  | CPU running hot | 85 °C (critical at 95 °C) |
+  | System running hot | 60 °C |
+  | Fan fault | when the NAS marks a fan as faulty |
+
+  A problem that gets worse (a pool going from 92 % to 98 %) is announced again as
+  critical. A reading hovering at a limit does not alert over and over, and a NAS that
+  was unreachable for a while does not replay old problems when it returns.
+- **Dashboard card.** A **NAS health** card under the connectivity chart shows each NAS
+  with its CPU, memory, hottest disk and first problem.
+- All new screens and messages are translated into English, German, French,
+  Indonesian, Japanese and Dutch.
+- A [NAS monitor](https://hilthontt.github.io/Helix/docs/nas-monitor) page on the
+  documentation website, with troubleshooting.
+
+### Security
+
+- An account the NAS refuses (wrong password, two-step verification, or not allowed to
+  read the status) is not tried again for 30 minutes, so Helix never trips QNAP's IP
+  access protection and locks your computer out of its own shares.
+- Accounts with two-step verification are reported, never attempted.
+- Helix never reads SMART data directly: those requests keep disks awake. It relies on
+  the health the NAS already derives from SMART.
+- NAS addresses and passwords are kept out of the log files.
+
+### Upgrading
+
+- The database gains a table for detected NAS systems. The upgrade runs by itself on
+  first start; there is nothing to do.
+- Nothing changes for drives, groups, schedules or sync jobs. If you don't own a QNAP
+  or UGREEN NAS, the NAS page simply stays empty.
+
+### Known limitations
+
+- QNAP's API does not report RAID state for every volume. When it doesn't, the pool
+  shows no state and only the space rule applies.
+- A NAS web interface moved off its usual ports (443, 8081, 8080 and 80 for QNAP; 9443
+  and 9999 for UGREEN) is not found.
+- macOS builds are not attached to this release.
+
+[2.5.0]: https://github.com/HilthonTT/Helix/compare/v2.4.5...v2.5.0
