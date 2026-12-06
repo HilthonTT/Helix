@@ -65,7 +65,8 @@ public sealed class UpdateInstallerTests : IDisposable
             NullLogger<UpdateInstaller>.Instance,
             () => nested,
             () => StagingRoot,
-            () => LogDirectory);
+            () => LogDirectory,
+            string.Empty);
 
         Result<string> result = await installer.StageAsync(Update());
 
@@ -123,7 +124,8 @@ public sealed class UpdateInstallerTests : IDisposable
             NullLogger<UpdateInstaller>.Instance,
             () => InstallDirectory,
             () => StagingRoot,
-            () => LogDirectory);
+            () => LogDirectory,
+            string.Empty);
 
     /// <summary>
     /// An installer that pins a key, answering the archive and the manifest by URL.

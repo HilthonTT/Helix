@@ -161,9 +161,10 @@ name in `ReleaseSignature.FindSignature`, so an x64 machine is never checked aga
 arm64 build's signature. Blank or malformed lines are skipped rather than failing the file:
 the answer that matters is whether *this* asset is in it.
 
-`UpdateConfiguration.SigningPublicKey` is empty, and while it is empty nothing is checked
-and updates go on being verified by digest alone — a build that demanded a signature no
-published release carries could not update itself at all. Once a key is set, a missing or
+`UpdateConfiguration.SigningPublicKey` is pinned from the release after 2.5.0 onwards; builds
+before it carry an empty key, and with an empty key nothing is checked and updates are
+verified by digest alone — a build that demanded a signature no published release carries
+could not update itself at all. Once a key is set, a missing or
 wrong signature is fatal (`UpdateErrors.SignatureMissing`, `UpdateErrors.SignatureInvalid`);
 leniency there would make the check decorative. Which is why the order matters: **publish a
 signed release before shipping the build that pins the key**. `docs/release-signing.md` has
@@ -177,8 +178,13 @@ it claims to hold. A manifest that could not be **fetched** is reported as a net
 not as an unsigned release — told "this release is not signed", a user would go looking for a
 signed one rather than try again. `UpdateInstaller` takes the public key as an optional
 constructor argument (`signingPublicKey`, null meaning the compiled one) so the signature path
-can be tested at all: the compiled key is a constant that stays empty until a key is minted,
-which would otherwise leave the whole check untested until the day it starts refusing releases.
+can be tested with a key minted in the test rather than the release key, whose private half
+never leaves the secret.
+
+The release workflow reads the pinned key from the tagged source and refuses to publish when
+the secret is missing or does not match it, and verifies each signature against it before
+uploading. Pinned installs refuse an unsigned or mis-signed release, so the place to catch one
+is before it exists.
 
 Staged downloads do not accumulate. `StageAsync` prunes every other release folder under
 the staging root before it starts — they are installed or abandoned, and each is an
@@ -216,6 +222,7 @@ the first update made *by* a build carrying it, not to the update that installs 
 
 The release workflow hands the tag to its scripts through `env:` and refuses one that is not
 `v` plus two to four numbers, since a tag pasted into a `run:` block as `${{ ... }}` is shell
-source. Re-running a release without `RELEASE_SIGNING_KEY` deletes the signature manifest
+source. Re-running a release without `RELEASE_SIGNING_KEY` (only possible for a tag whose
+source pins no key) deletes the signature manifest
 already on it: the archives are rebuilt and not byte-identical, so the old signatures would
 make every pinned install refuse them.

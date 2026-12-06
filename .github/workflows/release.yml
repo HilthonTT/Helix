@@ -147,6 +147,14 @@ jobs:
       contents: write
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          sparse-checkout: src/Helix.Infrastructure/Updates/UpdateConfiguration.cs
+          sparse-checkout-cone-mode: false
+          path: source
+
       - name: Download artifacts
         uses: actions/download-artifact@v8
         with:
@@ -176,19 +184,39 @@ jobs:
             exit 1
           fi
 
+          config="source/src/Helix.Infrastructure/Updates/UpdateConfiguration.cs"
+          pinned="$(sed -n 's/.*SigningPublicKey = "\([^"]*\)".*/\1/p' "$config")"
+
           if [ -z "${SIGNING_KEY:-}" ]; then
+            if [ -n "$pinned" ]; then
+              echo "::error::This build pins a signing key but no RELEASE_SIGNING_KEY secret is set. An unsigned release would be refused by every install that pins the key."
+              exit 1
+            fi
             echo "::warning::No RELEASE_SIGNING_KEY secret is set; this release will be published unsigned."
             exit 0
           fi
 
           printf '%s' "$SIGNING_KEY" > signing-key.pem
-          trap 'rm -f signing-key.pem' EXIT
+          trap 'rm -f signing-key.pem pinned-key.pem' EXIT
+
+          # Every install that pins a key will check this release against it, so a secret that
+          # does not match the compiled key must stop the release rather than strand them.
+          if [ -n "$pinned" ]; then
+            { echo "-----BEGIN PUBLIC KEY-----"; echo "$pinned"; echo "-----END PUBLIC KEY-----"; } > pinned-key.pem
+            if [ "$(openssl ec -in signing-key.pem -pubout -outform DER 2>/dev/null | base64 -w0)" != "$pinned" ]; then
+              echo "::error::RELEASE_SIGNING_KEY does not match UpdateConfiguration.SigningPublicKey."
+              exit 1
+            fi
+          fi
 
           manifest="artifacts/Helix-$TAG-signatures.txt"
           : > "$manifest"
 
           for archive in artifacts/*.zip; do
             openssl dgst -sha256 -sign signing-key.pem -out "$archive.der" "$archive"
+            if [ -n "$pinned" ]; then
+              openssl dgst -sha256 -verify pinned-key.pem -signature "$archive.der" "$archive" >/dev/null
+            fi
             printf '%s %s\n' "$(basename "$archive")" "$(base64 -w0 "$archive.der")" >> "$manifest"
             rm -f "$archive.der"
             echo "Signed $(basename "$archive")"

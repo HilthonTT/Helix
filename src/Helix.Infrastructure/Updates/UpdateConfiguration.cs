@@ -11,7 +11,7 @@ internal static class UpdateConfiguration
 
     public const string SignatureManifestSuffix = "-signatures.txt";
 
-    public const string SigningPublicKey = "";
+    public const string SigningPublicKey = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbTV/dYwmLVDpjRs6MPPIzyxY3RFcPiU5F8l6PRIVwS3A2cTaklg1NK2JCmzfedd7XN4wGA/6BTpO0ty1/+OFQA==";
 
     public static string LatestReleaseUrl => $"https://api.github.com/repos/{Owner}/{Repository}/releases/latest";
 

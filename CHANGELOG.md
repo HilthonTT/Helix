@@ -7,6 +7,15 @@ All notable changes to Helix are recorded here. The format follows
 Releases before 2.5.0 are described on the
 [GitHub releases page](https://github.com/HilthonTT/Helix/releases).
 
+## [Unreleased]
+
+### Security
+
+- **Signed updates.** Releases now carry a signature manifest, and Helix refuses an
+  update whose archive is not signed with the Helix release key, on top of the existing
+  SHA-256 check. Earlier versions keep updating as before; the check applies to updates
+  made *from* this version onwards.
+
 ## [2.5.0] - 2026-12-06
 
 Helix now watches the NAS itself, not only the drives mounted from it.

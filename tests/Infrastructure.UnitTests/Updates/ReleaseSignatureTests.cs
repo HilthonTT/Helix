@@ -19,6 +19,19 @@ public sealed class ReleaseSignatureTests
     }
 
     [Fact]
+    public void TheCompiledKey_Should_BeAP256PublicKey()
+    {
+        ReleaseSignature.IsRequired.Should().BeTrue();
+
+        using ECDsa ecdsa = ECDsa.Create();
+        ecdsa.ImportSubjectPublicKeyInfo(Convert.FromBase64String(UpdateConfiguration.SigningPublicKey), out int read);
+
+        read.Should().Be(Convert.FromBase64String(UpdateConfiguration.SigningPublicKey).Length);
+        ecdsa.KeySize.Should().Be(256);
+        ecdsa.ExportParameters(false).Curve.Oid.Value.Should().Be(ECCurve.NamedCurves.nistP256.Oid.Value);
+    }
+
+    [Fact]
     public void Verify_Should_Accept_TheSignatureOverTheArchiveThatCameDown()
     {
         (string publicKey, string signature) = Sign(ArchiveHash);
