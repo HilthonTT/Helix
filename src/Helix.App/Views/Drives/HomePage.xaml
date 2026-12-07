@@ -649,7 +649,7 @@
                                     Background="{DynamicResource Success}"
                                     Stroke="Transparent"
                                     StrokeThickness="0"
-                                    StrokeShape="{RoundRectangle CornerRadius=999}"
+                                    StrokeShape="{RoundRectangle CornerRadius=2}"
                                     VerticalOptions="Center"/>
                             <Label Grid.Column="1"
                                    Text="{l10n:Translate Connected}"
@@ -669,7 +669,7 @@
                                     Background="{DynamicResource Danger}"
                                     Stroke="Transparent"
                                     StrokeThickness="0"
-                                    StrokeShape="{RoundRectangle CornerRadius=999}"
+                                    StrokeShape="{RoundRectangle CornerRadius=2}"
                                     VerticalOptions="Center"/>
                             <Label Grid.Column="1"
                                    Text="{l10n:Translate Disconnected}"

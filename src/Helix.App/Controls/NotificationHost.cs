@@ -213,7 +213,7 @@ internal sealed class NotificationHost : ContentView
             (string glyph, string colorKey) = Appearance(kind);
 
             StrokeThickness = 1;
-            StrokeShape = new RoundRectangle { CornerRadius = 12 };
+            StrokeShape = new RoundRectangle { CornerRadius = 2 };
             Padding = new Thickness(14, 12);
 
             this.SetDynamicResource(BackgroundColorProperty, "Surface");

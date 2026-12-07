@@ -240,7 +240,7 @@
                                                             Background="Transparent"
                                                             Stroke="{DynamicResource BorderBrush}"
                                                             StrokeThickness="2"
-                                                            StrokeShape="{RoundRectangle CornerRadius=12}"
+                                                            StrokeShape="{RoundRectangle CornerRadius=2}"
                                                             SemanticProperties.Description="{Binding Name}"
                                                             ToolTipProperties.Text="{Binding Name}"
                                                             behaviors:Hover.Cursor="True"
@@ -260,22 +260,22 @@
                                                                     Padding="8"
                                                                     Background="{Binding CanvasBrush}"
                                                                     StrokeThickness="0"
-                                                                    StrokeShape="{RoundRectangle CornerRadius=8}">
+                                                                    StrokeShape="{RoundRectangle CornerRadius=2}">
                                                                 <Grid RowDefinitions="*,Auto" RowSpacing="6">
                                                                     <Border Background="{Binding SurfaceBrush}"
                                                                             StrokeThickness="0"
-                                                                            StrokeShape="{RoundRectangle CornerRadius=4}"/>
+                                                                            StrokeShape="{RoundRectangle CornerRadius=1}"/>
                                                                     <HorizontalStackLayout Grid.Row="1" Spacing="4">
                                                                         <Border WidthRequest="26"
                                                                                 HeightRequest="8"
                                                                                 Background="{Binding AccentBrush}"
                                                                                 StrokeThickness="0"
-                                                                                StrokeShape="{RoundRectangle CornerRadius=4}"/>
+                                                                                StrokeShape="{RoundRectangle CornerRadius=1}"/>
                                                                         <Border WidthRequest="8"
                                                                                 HeightRequest="8"
                                                                                 Background="{Binding SoftBrush}"
                                                                                 StrokeThickness="0"
-                                                                                StrokeShape="{RoundRectangle CornerRadius=4}"/>
+                                                                                StrokeShape="{RoundRectangle CornerRadius=1}"/>
                                                                     </HorizontalStackLayout>
                                                                 </Grid>
                                                             </Border>

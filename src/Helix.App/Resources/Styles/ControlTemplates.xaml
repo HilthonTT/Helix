@@ -43,7 +43,7 @@
                     Background="Transparent"
                     Stroke="Transparent"
                     StrokeThickness="0"
-                    StrokeShape="{RoundRectangle CornerRadius=11}"
+                    StrokeShape="{RoundRectangle CornerRadius=2}"
                     HeightRequest="44"
                     behaviors:Hover.Background="{DynamicResource SurfaceHover}"/>
 
@@ -51,7 +51,7 @@
                     Background="{DynamicResource AccentBrush}"
                     Stroke="Transparent"
                     StrokeThickness="0"
-                    StrokeShape="{RoundRectangle CornerRadius=999}"
+                    StrokeShape="{RoundRectangle CornerRadius=2}"
                     WidthRequest="3"
                     HeightRequest="20"
                     Opacity="0"
@@ -76,7 +76,7 @@
         <Border x:Name="Segment"
                 Stroke="{DynamicResource BorderControl}"
                 StrokeThickness="1"
-                StrokeShape="{RoundRectangle CornerRadius=999}"
+                StrokeShape="{RoundRectangle CornerRadius=2}"
                 Background="Transparent"
                 behaviors:Hover.Cursor="True">
             <VisualStateManager.VisualStateGroups>
@@ -118,7 +118,7 @@
         <Border x:Name="Segment"
                 Stroke="{DynamicResource BorderControl}"
                 StrokeThickness="1"
-                StrokeShape="{RoundRectangle CornerRadius=999}"
+                StrokeShape="{RoundRectangle CornerRadius=2}"
                 Background="Transparent"
                 behaviors:Hover.Cursor="True">
             <VisualStateManager.VisualStateGroups>
@@ -151,7 +151,7 @@
         <Border Background="{DynamicResource SurfaceAltBrush}"
                 Stroke="{DynamicResource BorderBrush}"
                 StrokeThickness="1"
-                StrokeShape="{RoundRectangle CornerRadius=10}">
+                StrokeShape="{RoundRectangle CornerRadius=2}">
             <VisualStateManager.VisualStateGroups>
                 <VisualStateGroupList>
                     <VisualStateGroup x:Name="CheckedStates">

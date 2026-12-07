@@ -29,7 +29,7 @@ internal sealed class Meter : ContentView
         Border track = new()
         {
             StrokeThickness = 0,
-            StrokeShape = new RoundRectangle { CornerRadius = 999 }
+            StrokeShape = new RoundRectangle { CornerRadius = 2 }
         };
 
         track.SetDynamicResource(BackgroundColorProperty, "BorderStrong");
@@ -37,7 +37,7 @@ internal sealed class Meter : ContentView
         _fill = new Border
         {
             StrokeThickness = 0,
-            StrokeShape = new RoundRectangle { CornerRadius = 999 },
+            StrokeShape = new RoundRectangle { CornerRadius = 2 },
             HorizontalOptions = LayoutOptions.Start,
             WidthRequest = 0
         };

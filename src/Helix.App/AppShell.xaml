@@ -43,11 +43,18 @@
                                HeightRequest="28"
                                VerticalOptions="Center"/>
                         <VerticalStackLayout Spacing="0" VerticalOptions="Center">
-                            <Label Text="Helix"
-                                   FontFamily="{StaticResource FontSemibold}"
-                                   FontSize="17"
-                                   CharacterSpacing="0.4"/>
-                            <Label Text="{l10n:Translate NasManager}" Style="{StaticResource Faint}"/>
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="Helix"
+                                       FontFamily="{StaticResource FontSemibold}"
+                                       FontSize="17"
+                                       CharacterSpacing="0.4"/>
+                                <BoxView Color="{StaticResource Brand}"
+                                         WidthRequest="5"
+                                         HeightRequest="5"
+                                         VerticalOptions="End"
+                                         Margin="0,0,0,6"/>
+                            </HorizontalStackLayout>
+                            <Label Text="{l10n:Translate NasManager}" Style="{StaticResource Overline}"/>
                         </VerticalStackLayout>
                     </HorizontalStackLayout>
 
@@ -159,7 +166,7 @@
                             <Border Margin="16,4,16,0"
                                     Padding="12,9"
                                     Style="{StaticResource Pill}"
-                                    StrokeShape="{RoundRectangle CornerRadius=11}"
+                                    StrokeShape="{RoundRectangle CornerRadius=2}"
                                     Background="{DynamicResource WarningWashBrush}"
                                     IsVisible="{Binding Estate.HasLowSpace}">
                                 <HorizontalStackLayout Spacing="10">
@@ -179,7 +186,7 @@
                             <Border Margin="16,4,16,0"
                                     Padding="12,9"
                                     Style="{StaticResource Pill}"
-                                    StrokeShape="{RoundRectangle CornerRadius=11}"
+                                    StrokeShape="{RoundRectangle CornerRadius=2}"
                                     Background="{DynamicResource AccentWashBrush}"
                                     behaviors:Hover.Cursor="True"
                                     ToolTipProperties.Text="{l10n:Translate CheckForUpdates}"
@@ -240,7 +247,7 @@
                                     Background="{DynamicResource AccentWashBrush}"
                                     Stroke="Transparent"
                                     StrokeThickness="0"
-                                    StrokeShape="{RoundRectangle CornerRadius=999}"
+                                    StrokeShape="{RoundRectangle CornerRadius=2}"
                                     VerticalOptions="Center">
                                 <Label Text="{Binding UserInitial}"
                                        FontFamily="{StaticResource FontSemibold}"

@@ -11,7 +11,7 @@
                     HeightRequest="28"
                     Stroke="Transparent"
                     StrokeThickness="0"
-                    StrokeShape="{RoundRectangle CornerRadius=8}"
+                    StrokeShape="{RoundRectangle CornerRadius=2}"
                     Background="{DynamicResource SurfaceAltBrush}"
                     VerticalOptions="Center">
                 <Label Text="{Binding Glyph}"
