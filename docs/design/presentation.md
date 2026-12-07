@@ -311,8 +311,12 @@ Every command is also a **`helix://` link** (`helix://connect/Z`, `helix://conne
 writes `HKCU\Software\Classes\helix` at every start, so the scheme follows the install across
 an update's folder swap; a link then launches a second process like any other command and is
 forwarded. On macOS the scheme is in `Info.plist` and the link arrives in the running process
-through the `OpenUrl` lifecycle event, straight to `CommandListener.RunLinkAsync` — which is how
-links give the Mac the command line it otherwise cannot have.
+through the scene lifecycle, straight to `CommandListener.RunLinkAsync` — which is how links give
+the Mac the command line it otherwise cannot have. Since the Catalyst 27 SDK the app runs on UIKit
+scenes (see `build-and-architecture.md`), and UIKit then delivers URLs to the scene, never to the
+app delegate's `OpenUrl`: `SceneOpenUrl` while a window is connected, and the connection options of
+`SceneWillConnect` when the link itself brings a window up. `MauiProgram.RunLinks` handles both,
+since dropping either would silently lose links.
 
 A link is not a command typed at a console, and three things follow. It is answered through the
 **tray balloon or the banner**, in the user's language, since there is nobody reading stdout. A
@@ -349,7 +353,7 @@ The XAML, viewmodels, converters and behaviours are shared verbatim; only these 
 `#if`, and each has a working macOS path or a deliberate no-op:
 
 - `MauiProgram` — the WinUI lifecycle hook, the `EntryHandler` chrome tweak and the link
-  scheme registration are `#if WINDOWS`; the `OpenUrl` hook that delivers a link is
+  scheme registration are `#if WINDOWS`; the scene hooks that deliver a link are
   `#if MACCATALYST`. The `CheckBoxHandler` mapping is `#if WINDOWS` too: WinUI's `CheckBox`
   reserves a 120 px minimum width for its own content, so in the `Auto,*` rows of the groups,
   adopt and add-drive sheets every label sat a hand's width away from its box. The mapping

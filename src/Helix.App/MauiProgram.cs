@@ -20,7 +20,10 @@ using System.IO.Pipes;
 using System.Text;
 using Windows.Graphics;
 #elif MACCATALYST
+using Foundation;
+using Helix.App.Services;
 using Microsoft.Maui.LifecycleEvents;
+using UIKit;
 #endif
 
 namespace Helix.App;
@@ -108,19 +111,9 @@ public static class MauiProgram
 #if MACCATALYST
         builder.ConfigureLifecycleEvents(events =>
         {
-            events.AddiOS(ios => ios.OpenUrl((_, url, _) =>
-            {
-                if (url?.AbsoluteString is not string link || !CommandRequest.IsLink(link))
-                {
-                    return false;
-                }
-
-                _ = App.ServiceProvider
-                    .GetRequiredService<Helix.App.Services.CommandListener>()
-                    .RunLinkAsync(CommandRequest.FromUri(link));
-
-                return true;
-            }));
+            events.AddiOS(ios => ios
+                .SceneWillConnect((_, _, options) => RunLinks(options.UrlContexts))
+                .SceneOpenUrl((_, contexts) => RunLinks(contexts)));
         });
 #endif
 
@@ -367,6 +360,27 @@ public static class MauiProgram
             handler.PlatformView.MinWidth = 0;
             handler.PlatformView.Padding = new Microsoft.UI.Xaml.Thickness(0);
         });
+    }
+#elif MACCATALYST
+    private static bool RunLinks(NSSet<UIOpenUrlContext>? contexts)
+    {
+        bool handled = false;
+
+        foreach (UIOpenUrlContext context in contexts?.ToArray() ?? [])
+        {
+            if (context.Url?.AbsoluteString is not string link || !CommandRequest.IsLink(link))
+            {
+                continue;
+            }
+
+            _ = App.ServiceProvider
+                .GetRequiredService<CommandListener>()
+                .RunLinkAsync(CommandRequest.FromUri(link));
+
+            handled = true;
+        }
+
+        return handled;
     }
 #endif
 }

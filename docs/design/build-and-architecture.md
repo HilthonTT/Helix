@@ -95,6 +95,14 @@ older Xcode than its SDK is unsupported, so the release job was held behind a
 `HELIX_MACOS_RELEASE` variable and those releases shipped without a `-macos.` asset. The `release`
 job now needs `publish-macos` to succeed: a release is complete for both systems or not published.
 
+The Catalyst 27 SDK also refuses (MT7199) an app without a `UIApplicationSceneManifest`: apps
+built with it must use the UIKit scene lifecycle or they crash at launch on macOS 27. The Mac
+head's `Info.plist` declares one scene configuration, MAUI's `__MAUI_DEFAULT_SCENE_CONFIGURATION__`
+with `Platforms/MacCatalyst/SceneDelegate` (a bare `MauiUISceneDelegate`), and multiple scenes
+off, since Helix has one window. **Do not set `ValidateSceneManifest=false`**; it only silences the
+check. App-delegate lifecycle events that UIKit now sends to the scene must move with it, as the
+`helix://` handler did (see `presentation.md`).
+
 The .NET 11 Catalyst SDK also refuses a `SupportedOSPlatformVersion` below **17.0** for
 `maccatalyst` (it was 15.0 under .NET 10). Both `Helix.App` and `Helix.Infrastructure` set 17.0.
 Mac Catalyst 17 runs on macOS 14, below the macOS 15 the docs already state, so no supported Mac
