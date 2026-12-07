@@ -156,29 +156,7 @@
                 </VerticalStackLayout>
             </Grid>
 
-            <Grid Grid.Column="1" Background="{StaticResource BrandGradientBrush}">
-                <Image Source="brand_background.png"
-                       Aspect="AspectFill"
-                       HorizontalOptions="Fill"
-                       VerticalOptions="Fill"/>
-
-                <VerticalStackLayout VerticalOptions="End"
-                                     HorizontalOptions="Start"
-                                     Margin="48"
-                                     Spacing="8">
-                    <Label Text="Helix"
-                           FontFamily="{StaticResource FontSemibold}"
-                           FontSize="36"
-                           TextColor="#FFFFFF"/>
-                    <Label Text="{l10n:Translate NasManager}"
-                           FontSize="15"
-                           TextColor="#F2FFFFFF"
-                           MaximumWidthRequest="340"/>
-                    <Label Text="{Binding AppVersion}"
-                           FontSize="12"
-                           TextColor="#B3FFFFFF"/>
-                </VerticalStackLayout>
-            </Grid>
+            <views:BrandPanel Grid.Column="1" Version="{Binding AppVersion}"/>
         </Grid>
 
         <Grid IsVisible="{Binding IsLoading}"

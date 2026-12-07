@@ -15,10 +15,7 @@
     <Color x:Key="Black">#050505</Color>
     <Color x:Key="ScrimColor">#B3000000</Color>
 
-    <LinearGradientBrush x:Key="BrandGradientBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="{StaticResource BrandDeep}" Offset="0.0"/>
-        <GradientStop Color="#2A0910" Offset="0.5"/>
-        <GradientStop Color="{StaticResource BrandInk}" Offset="1.0"/>
-    </LinearGradientBrush>
+    <Color x:Key="BrandPanel">#0C0A0B</Color>
+    <Color x:Key="BrandLabel">#A39A95</Color>
 
 </ResourceDictionary>
