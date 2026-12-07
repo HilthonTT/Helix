@@ -113,7 +113,7 @@ def find(name=None, ctype=None, idx=0, timeout=10):
         hits = [
             c for c in win().descendants()
             if (ctype is None or c.element_info.control_type == ctype)
-            and (name is None or c.element_info.name == name)
+            and (name is None or c.element_info.name.casefold() == name.casefold())
             and c.element_info.rectangle.width()
         ]
         if len(hits) > idx:
@@ -314,7 +314,7 @@ def main():
     invoke(find("Close", "Button", idx=1))
     time.sleep(1)
 
-    find("Auditlogs", "RadioButton").click_input()
+    find("Audit log", "RadioButton").click_input()
     time.sleep(3)
     snap("audit-log.png")
 
@@ -348,7 +348,7 @@ def main():
         time.sleep(0.6)
         invoke(find("Login", "Button"))
         time.sleep(5)
-        for page, wait in (("Auditlogs", 2.8), ("Settings", 2.5), ("Dashboard", 2.5)):
+        for page, wait in (("Audit log", 2.8), ("Settings", 2.5), ("Dashboard", 2.5)):
             find(page, "RadioButton").click_input()
             time.sleep(wait)
     save_gif(r.frames, "overview.gif", hold_last=1.0)
