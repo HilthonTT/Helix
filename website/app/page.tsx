@@ -20,45 +20,22 @@ import { CopyCommand } from "@/components/copy-command";
 import { DownloadButton } from "@/components/download-button";
 import { GithubIcon } from "@/components/github-icon";
 import { Media } from "@/components/media";
+import { PixelHelix } from "@/components/brand";
 import { ScreenGallery } from "@/components/screen-gallery";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
 
-const haze = ["#ff4d67", "#f0193d", "#c4142f", "#8a1024", "#620e1c"];
-
-/** Soft drifting bands behind the hero. */
-function Haze() {
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[56rem] overflow-hidden [mask-image:linear-gradient(to_bottom,black_45%,transparent)]"
-    >
-      <div className="bg-grid absolute inset-0" />
-      {haze.map((c, i) => (
-        <div
-          key={c}
-          className="absolute left-1/2 h-40 w-[140%] -translate-x-1/2 rounded-[100%] blur-3xl"
-          style={{
-            top: `${6 + i * 7}rem`,
-            background: c,
-            opacity: 0.07 + (4 - i) * 0.012,
-            transform: `translateX(-50%) rotate(${-4 + i * 2}deg)`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
 function Section({
   id,
+  index,
   eyebrow,
   title,
   intro,
   children,
 }: {
   id?: string;
+  index: string;
   eyebrow: string;
   title: React.ReactNode;
   intro?: string;
@@ -66,9 +43,16 @@ function Section({
 }) {
   return (
     <section id={id} className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24">
-      <p className="font-mono text-xs uppercase tracking-[0.25em] text-signal">{eyebrow}</p>
-      <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">{title}</h2>
-      {intro && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-mist-300">{intro}</p>}
+      <div className="label flex items-center gap-3 border-t border-ink-700 pt-6">
+        <span className="size-2 bg-signal" />
+        <span className="text-paper">{index}</span>
+        <span>/</span>
+        <span>{eyebrow}</span>
+      </div>
+      <h2 className="mt-6 max-w-3xl text-4xl font-extrabold tracking-tight text-balance text-paper sm:text-5xl">
+        {title}
+      </h2>
+      {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-mist-300">{intro}</p>}
       <div className="mt-12">{children}</div>
     </section>
   );
@@ -90,19 +74,20 @@ function Showcase({
   icon: React.ComponentType<{ className?: string }>;
 }) {
   return (
-    <div className="group flex flex-col overflow-hidden rounded-3xl border border-white/[0.07] bg-ink-850">
+    <div className="group flex flex-col bg-panel">
       <div className="p-7 pb-0">
-        <span className="inline-flex rounded-xl bg-white/5 p-2.5 text-signal-soft ring-1 ring-white/10">
-          <Icon className="size-5" />
-        </span>
-        <h3 className="mt-4 text-lg font-semibold text-white">{title}</h3>
+        <Icon className="size-5 text-signal" />
+        <h3 className="mt-4 text-lg font-semibold text-paper">{title}</h3>
         <p className="mt-1.5 text-sm leading-relaxed text-mist-300">{text}</p>
-        <Link href={href} className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-signal-soft hover:underline">
+        <Link
+          href={href}
+          className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-signal-soft hover:text-paper"
+        >
           Read more <ArrowRight className="size-3.5" />
         </Link>
       </div>
-      <div className="mt-6 flex-1 px-3 pb-3">
-        <Media src={media} alt={alt} className="transition duration-500 group-hover:scale-[1.01]" />
+      <div className="mt-6 flex-1 px-7 pb-7">
+        <Media src={media} alt={alt} className="transition duration-500 group-hover:-translate-y-0.5" />
       </div>
     </div>
   );
@@ -151,54 +136,81 @@ const capabilities = [
   },
 ];
 
+function Hero() {
+  return (
+    <section className="border-b border-ink-700">
+      <div className="mx-auto grid max-w-7xl lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+        <div className="px-5 pt-16 pb-14 sm:pt-24 lg:pr-14 lg:pb-20">
+          <a
+            href={site.releases}
+            className="label inline-flex items-center gap-2 border border-ink-700 px-3 py-1.5 transition hover:border-ink-600 hover:text-paper"
+          >
+            <span className="size-1.5 bg-success" />
+            Windows 10+ and macOS 15+
+            <ArrowRight className="size-3" />
+          </a>
+          <h1 className="mt-10">
+            <span className="flex items-end gap-3">
+              <span className="wordmark text-8xl text-paper sm:text-[9.5rem]">helix</span>
+              <span className="mb-2 size-6 bg-signal sm:mb-3 sm:size-9" />
+            </span>
+            <span className="mt-8 block max-w-xl text-2xl font-semibold tracking-tight text-balance text-paper sm:text-3xl">
+              Your NAS drives, connected and kept that way.
+            </span>
+          </h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-mist-300">
+            Helix maps network shares to drive letters, watches them, and brings them back when they drop: after sleep,
+            on a new network, or when the NAS wakes up. When one will not connect, it tells you why.
+          </p>
+          <div className="mt-10 flex flex-wrap items-start gap-3">
+            <DownloadButton align="start" />
+            <Link
+              href="/docs/quick-start/"
+              className="inline-flex items-center gap-2 border border-ink-600 px-5 py-2.5 text-sm font-semibold text-paper transition hover:border-mist-400"
+            >
+              Get started <ArrowRight className="size-4" />
+            </Link>
+            <a
+              href={site.repo}
+              className="inline-flex items-center gap-2 border border-ink-600 px-5 py-2.5 text-sm font-semibold text-paper transition hover:border-mist-400"
+            >
+              <GithubIcon /> Star on GitHub
+            </a>
+          </div>
+          <dl className="mt-14 grid max-w-xl grid-cols-3 border-t border-ink-700 pt-6">
+            {[
+              ["Protocols", "SMB · WebDAV · NFS"],
+              ["Platforms", "Windows · macOS"],
+              ["License", "MIT"],
+            ].map(([term, value]) => (
+              <div key={term}>
+                <dt className="label">{term}</dt>
+                <dd className="mt-1.5 text-sm text-paper">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="bg-dots relative hidden items-center justify-center overflow-hidden border-l border-ink-700 lg:flex">
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[radial-gradient(circle_at_55%_45%,rgb(240_25_61/0.16),transparent_60%)]"
+          />
+          <PixelHelix className="relative h-[34rem] w-auto" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main className="relative isolate">
-        <Haze />
+      <main>
+        <Hero />
 
-        {/* Hero */}
-        <section className="mx-auto max-w-7xl px-5 pt-20 pb-12 text-center sm:pt-28">
-          <a
-            href={site.releases}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs text-mist-300 transition hover:border-white/25 hover:text-white"
-          >
-            <span className="size-1.5 rounded-full bg-success" />
-            Windows 10+ and macOS 15+ · download the latest release
-            <ArrowRight className="size-3" />
-          </a>
-          <h1 className="mx-auto mt-8 max-w-4xl text-5xl font-semibold tracking-tight text-white sm:text-7xl">
-            Your NAS drives, <span className="text-crimson">connected and kept that way.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-mist-300 sm:text-xl">
-            Helix maps network shares to drive letters, watches them, and brings them back when they drop: after sleep,
-            on a new network, or when the NAS wakes up. When one will not connect, it tells you why.
-          </p>
-          <div className="mt-10 flex flex-col items-center gap-5">
-            <DownloadButton />
-            <div className="flex flex-wrap justify-center gap-3">
-              <Link
-                href="/docs/quick-start/"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/30"
-              >
-                Get started <ArrowRight className="size-4" />
-              </Link>
-              <a
-                href={site.repo}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/30"
-              >
-                <GithubIcon /> Star on GitHub
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <div className="relative mx-auto max-w-6xl px-5">
-          <div
-            aria-hidden
-            className="absolute inset-x-16 top-10 -z-10 h-[80%] rounded-full bg-gradient-to-r from-signal/25 via-signal/20 to-signal-soft/25 blur-3xl"
-          />
+        <div className="mx-auto max-w-6xl px-5 pt-16">
           <Media
             src="overview.gif"
             alt="Signing in to Helix, then visiting the dashboard, the audit log and the settings"
@@ -206,18 +218,14 @@ export default function Home() {
           />
         </div>
 
-        {/* Showcase */}
         <Section
           id="features"
+          index="01"
           eyebrow="Features"
-          title={
-            <>
-              Built for the drives <span className="text-crimson">you actually have</span>.
-            </>
-          }
+          title="Built for the drives you actually have."
           intro="Thirteen shares on one NAS, a laptop that leaves the house, a server that sleeps at night. Helix is written around that, on the Win32 WNet API on Windows and NetFS on macOS."
         >
-          <div className="grid gap-5 lg:grid-cols-2">
+          <div className="grid gap-px border border-ink-700 bg-ink-700 lg:grid-cols-2">
             <Showcase
               icon={FolderSync}
               title="Add a drive in seconds"
@@ -252,20 +260,20 @@ export default function Home() {
             />
           </div>
 
-          <div className="mt-5 grid gap-px overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-px border-x border-b border-ink-700 bg-ink-700 sm:grid-cols-2 lg:grid-cols-4">
             {capabilities.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="bg-ink-850 p-7">
+              <div key={title} className="bg-panel p-7 transition hover:bg-ink-850">
                 <Icon className="size-5 text-signal" />
-                <h3 className="mt-4 font-semibold text-white">{title}</h3>
+                <h3 className="mt-4 font-semibold text-paper">{title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-mist-300">{text}</p>
               </div>
             ))}
           </div>
         </Section>
 
-        {/* Screens */}
         <Section
           id="screens"
+          index="02"
           eyebrow="Screens"
           title="One window, the whole estate."
           intro="Every screenshot is recorded from the real app against a demo account whose drives point at documentation addresses."
@@ -273,44 +281,57 @@ export default function Home() {
           <ScreenGallery />
         </Section>
 
-        {/* Security */}
         <Section
+          index="03"
           eyebrow="Security"
           title="Credentials that stay where they belong."
           intro="Helix holds the passwords to your NAS, so it treats them that way."
         >
-          <div className="grid items-center gap-10 lg:grid-cols-2">
-            <pre className="overflow-x-auto rounded-3xl border border-white/[0.07] bg-ink-950 p-7 font-mono text-[0.85rem] leading-7 text-mist-300">
-              <code>
-                <span className="text-mist-400"># drive the running app from a script</span>
-                {"\n"}
-                <span className="text-signal">Helix.App.exe</span> --connect-group{" "}
-                <span className="text-success">&quot;Office&quot;</span>
-                {"\n"}
-                <span className="text-signal">Helix.App.exe</span> --wake Z{"\n"}
-                <span className="text-signal">Helix.App.exe</span> --status{"\n\n"}
-                <span className="text-mist-400"># PowerShell waits only when asked</span>
-                {"\n"}
-                <span className="text-signal">Start-Process</span> Helix.App.exe -ArgumentList{" "}
-                <span className="text-success">&apos;--disconnect-all&apos;</span> -Wait
-              </code>
-            </pre>
-            <ul className="space-y-5 text-mist-300">
+          <div className="grid items-start gap-10 lg:grid-cols-2">
+            <div className="border border-ink-700">
+              <div className="flex items-center justify-between border-b border-ink-700 px-5 py-3">
+                <span className="label">PowerShell</span>
+                <span className="flex gap-1.5">
+                  <span className="size-2 bg-ink-600" />
+                  <span className="size-2 bg-ink-600" />
+                  <span className="size-2 bg-signal" />
+                </span>
+              </div>
+              <pre className="overflow-x-auto bg-ink-950 p-6 font-mono text-[0.85rem] leading-7 text-mist-300">
+                <code>
+                  <span className="text-mist-400"># drive the running app from a script</span>
+                  {"\n"}
+                  <span className="text-signal">Helix.App.exe</span> --connect-group{" "}
+                  <span className="text-success">&quot;Office&quot;</span>
+                  {"\n"}
+                  <span className="text-signal">Helix.App.exe</span> --wake Z{"\n"}
+                  <span className="text-signal">Helix.App.exe</span> --status{"\n\n"}
+                  <span className="text-mist-400"># PowerShell waits only when asked</span>
+                  {"\n"}
+                  <span className="text-signal">Start-Process</span> Helix.App.exe -ArgumentList{" "}
+                  <span className="text-success">&apos;--disconnect-all&apos;</span> -Wait
+                </code>
+              </pre>
+            </div>
+            <ul className="divide-y divide-ink-700 border-y border-ink-700 text-mist-300">
               {[
                 ["Encrypted database", "SQLite under SQLCipher, keyed from the platform's secure store."],
                 ["Never on a command line", "Share passwords go to the OS mount API, where no other process can read them."],
                 ["A way back in", "A one-time recovery key resets a forgotten account password."],
                 ["Verified updates", "A downloaded release is checked against the digest GitHub publishes before anything is replaced."],
               ].map(([title, text]) => (
-                <li key={title} className="flex gap-4">
-                  <span className="mt-1.5 size-2 shrink-0 rounded-full bg-gradient-to-br from-signal to-signal-soft" />
+                <li key={title} className="flex gap-4 py-4">
+                  <span className="mt-2 size-2 shrink-0 bg-signal" />
                   <span>
-                    <span className="font-semibold text-white">{title}.</span> {text}
+                    <span className="font-semibold text-paper">{title}.</span> {text}
                   </span>
                 </li>
               ))}
-              <li>
-                <Link href="/docs/security/" className="inline-flex items-center gap-2 font-semibold text-signal-soft hover:underline">
+              <li className="py-4">
+                <Link
+                  href="/docs/security/"
+                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-signal-soft hover:text-paper"
+                >
                   <LockKeyhole className="size-4" /> Read the security notes <ArrowRight className="size-4" />
                 </Link>
               </li>
@@ -318,17 +339,16 @@ export default function Home() {
           </div>
         </Section>
 
-        {/* CTA */}
         <section className="mx-auto max-w-7xl px-5 pb-28">
-          <div className="relative overflow-hidden rounded-3xl border border-white/[0.07] bg-ink-850 px-8 py-16 text-center">
+          <div className="bg-dots relative overflow-hidden border border-ink-700 px-8 py-16 text-center">
             <div
               aria-hidden
-              className="absolute inset-0 -z-0 bg-gradient-to-br from-signal/10 via-transparent to-signal-soft/10"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgb(240_25_61/0.14),transparent_65%)]"
             />
-            <h2 className="relative text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Unzip it, register, add a drive.
+            <h2 className="relative text-4xl font-extrabold tracking-tight text-balance text-paper sm:text-5xl">
+              Unzip it, register, add a drive<span className="text-signal">.</span>
             </h2>
-            <p className="relative mx-auto mt-4 max-w-xl text-mist-300">
+            <p className="relative mx-auto mt-4 max-w-xl text-pretty text-mist-300">
               Releases are self-contained: nothing to install beside them. Or build it yourself with the .NET 11 SDK and
               the MAUI workload.
             </p>

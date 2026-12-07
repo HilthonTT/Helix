@@ -18,6 +18,10 @@
   --color-signal: #f0193d;
   --color-signal-soft: #ff4d67;
   --color-signal-deep: #620e1c;
+  --color-paper: #f4efea;
+  --color-panel: #0c0a0b;
+  --color-label: #a39a95;
+  --color-dot: #262022;
   --color-warning: #f9b81f;
   --color-success: #2ecc70;
 }
@@ -31,7 +35,7 @@ html {
 }
 
 body {
-  background: var(--color-ink-900);
+  background: var(--color-panel);
   color: var(--color-mist-100);
 }
 
@@ -40,33 +44,33 @@ body {
   color: var(--color-ink-900);
 }
 
-/* Gradient text for headings. */
-.text-crimson {
-  background: linear-gradient(
-    100deg,
-    var(--color-signal-soft),
-    var(--color-signal) 55%,
-    #c4142f
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+@layer components {
+  .bg-dots {
+    background-image: radial-gradient(circle, var(--color-dot) 1.6px, transparent 1.7px);
+    background-size: 22px 22px;
+  }
 
-/* Faint grid behind the hero. */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent);
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-label);
+  }
+
+  .wordmark {
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.85;
+  }
 }
 
 /* Code blocks from rehype-pretty-code. */
 .prose pre {
   background: var(--color-ink-950) !important;
   border: 1px solid var(--color-ink-700);
-  border-radius: 0.75rem;
+  border-left: 3px solid var(--color-signal);
+  border-radius: 0;
   padding: 1rem 1.1rem;
   font-size: 0.85rem;
   line-height: 1.65;
@@ -75,7 +79,7 @@ body {
 .prose :not(pre) > code {
   background: var(--color-ink-800);
   border: 1px solid var(--color-ink-700);
-  border-radius: 0.375rem;
+  border-radius: 0.125rem;
   padding: 0.1rem 0.35rem;
   font-weight: 500;
 }
@@ -92,4 +96,59 @@ body {
 .prose h2,
 .prose h3 {
   scroll-margin-top: 6rem;
+}
+
+.prose h2 {
+  border-top: 1px solid var(--color-ink-700);
+  padding-top: 1.75rem;
+}
+
+.prose h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.6em;
+  vertical-align: 0.12em;
+  background: var(--color-signal);
+}
+
+.prose thead {
+  border-bottom-color: var(--color-ink-600);
+}
+
+.prose thead th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-label);
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  scrollbar-gutter: stable;
+}
+
+.scroll-thin:hover,
+.scroll-thin:focus-within {
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.scroll-thin:hover::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600);
 }

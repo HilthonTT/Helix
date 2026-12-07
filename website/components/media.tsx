@@ -16,14 +16,14 @@ export function Media({ src, alt, caption, className = "", priority }: MediaProp
       src={asset(src.startsWith("/") ? src : `/media/${src}`)}
       alt={alt}
       loading={priority ? "eager" : "lazy"}
-      className={`w-full rounded-2xl shadow-2xl ring-1 shadow-black/50 ring-white/10 ${className}`}
+      className={`w-full border border-ink-600 shadow-2xl shadow-black/50 ${className}`}
     />
   );
   if (!caption) return img;
   return (
     <figure className="not-prose my-8">
       {img}
-      <figcaption className="mt-3 text-center text-sm text-mist-400">{caption}</figcaption>
+      <figcaption className="label mt-3 text-center normal-case tracking-normal">{caption}</figcaption>
     </figure>
   );
 }

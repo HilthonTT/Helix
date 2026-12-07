@@ -18,20 +18,20 @@ export function ScreenGallery() {
   const [active, setActive] = useState(screens[0]);
   return (
     <div className="grid gap-8 lg:grid-cols-[17rem_1fr]">
-      <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+      <div className="flex gap-px overflow-x-auto border border-ink-700 bg-ink-700 lg:flex-col lg:self-start lg:overflow-visible">
         {screens.map((s) => (
           <button
             key={s.id}
             type="button"
             onClick={() => setActive(s)}
-            className={`flex shrink-0 flex-col rounded-xl border px-4 py-2.5 text-left text-sm transition ${
+            className={`flex shrink-0 flex-col border-l-[3px] px-4 py-3 text-left text-sm transition ${
               active.id === s.id
-                ? "border-signal/50 bg-white/[0.06] text-white"
-                : "border-white/5 text-mist-300 hover:border-white/15 hover:text-white"
+                ? "border-signal bg-ink-850 text-paper"
+                : "border-transparent bg-panel text-mist-300 hover:bg-ink-850 hover:text-paper"
             }`}
           >
-            <span className="font-medium">{s.label}</span>
-            <span className="text-xs text-mist-400">{s.note}</span>
+            <span className="font-mono text-xs uppercase tracking-widest">{s.label}</span>
+            <span className="mt-1 text-xs text-mist-400">{s.note}</span>
           </button>
         ))}
       </div>
@@ -40,7 +40,7 @@ export function ScreenGallery() {
         key={active.id}
         src={asset(`/media/${active.file}`)}
         alt={`Helix: ${active.label}`}
-        className="w-full rounded-2xl shadow-2xl ring-1 shadow-black/50 ring-white/10"
+        className="w-full border border-ink-600 shadow-2xl shadow-black/50"
       />
     </div>
   );

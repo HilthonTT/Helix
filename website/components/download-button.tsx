@@ -21,7 +21,13 @@ type Downloads = Partial<Record<Platform, PlatformDownload>>;
  * instead of sending them to GitHub's releases page. Until the release list arrives (or if GitHub
  * cannot be reached) every link points at the releases page, so the button always works.
  */
-export function DownloadButton({ showOthers = true }: { showOthers?: boolean }) {
+export function DownloadButton({
+  showOthers = true,
+  align = "center",
+}: {
+  showOthers?: boolean;
+  align?: "center" | "start";
+}) {
   const [platform, setPlatform] = useState<Platform | null>(null);
   const [downloads, setDownloads] = useState<Downloads>({});
 
@@ -42,17 +48,17 @@ export function DownloadButton({ showOthers = true }: { showOthers?: boolean }) 
   const label = platform ? `Download for ${platformLabels[platform]}` : "Download";
 
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className={`flex flex-col gap-2 ${align === "start" ? "items-start" : "items-center"}`}>
       <a
         href={primary?.url ?? site.releases}
         download={primary ? "" : undefined}
-        className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 transition hover:bg-mist-100"
+        className="inline-flex items-center gap-2 bg-signal px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-signal-soft"
       >
         <Download className="size-4" /> {label}
       </a>
 
       {primary && (
-        <span className="text-xs text-mist-400">
+        <span className="font-mono text-xs text-mist-400">
           {primary.tag} · {formatSize(primary.size)} zip
           {primary.platform === "macos" && " · last macOS build"}
         </span>
