@@ -1,24 +1,29 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/brand/banner-light.svg">
+    <img alt="Helix: your NAS drives, connected and kept that way" src="docs/brand/banner-light.svg" width="100%">
+  </picture>
+</p>
 
-<img src="docs/logo.png" alt="Helix" width="72" />
+<p align="center">
+  <a href="https://github.com/HilthonTT/Helix/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/HilthonTT/Helix/ci.yml?branch=main&label=CI&style=flat&labelColor=0C0A0B"></a>
+  <a href="https://github.com/HilthonTT/Helix/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/HilthonTT/Helix/codeql.yml?branch=main&label=CodeQL&style=flat&labelColor=0C0A0B"></a>
+  <a href="https://github.com/HilthonTT/Helix/releases"><img alt="Release" src="https://img.shields.io/github/v/release/HilthonTT/Helix?label=release&color=F0193D&style=flat&labelColor=0C0A0B"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%C2%B7%20macOS-F0193D?style=flat&labelColor=0C0A0B">
+  <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-F0193D?style=flat&labelColor=0C0A0B">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-F0193D?style=flat&labelColor=0C0A0B"></a>
+</p>
 
-# Helix
+<p align="center">
+  <a href="https://hilthontt.github.io/Helix/"><b>Documentation</b></a> ·
+  <a href="https://github.com/HilthonTT/Helix/releases/latest"><b>Download</b></a> ·
+  <a href="https://hilthontt.github.io/Helix/docs/quick-start/"><b>Quick start</b></a>
+</p>
 
-**Your NAS drives, connected and kept that way — on Windows and macOS.**
-
-[![CI](https://github.com/HilthonTT/Helix/actions/workflows/ci.yml/badge.svg)](https://github.com/HilthonTT/Helix/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/HilthonTT/Helix/actions/workflows/codeql.yml/badge.svg)](https://github.com/HilthonTT/Helix/actions/workflows/codeql.yml)
-[![Release](https://img.shields.io/github/v/release/HilthonTT/Helix?label=release&style=flat-square&color=f0193d)](https://github.com/HilthonTT/Helix/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-f0193d.svg?style=flat-square)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-hilthontt.github.io%2FHelix-f0193d?style=flat-square)](https://hilthontt.github.io/Helix/)
-
-[**Documentation**](https://hilthontt.github.io/Helix/) · [**Download**](https://github.com/HilthonTT/Helix/releases/latest) · [**Quick start**](https://hilthontt.github.io/Helix/docs/quick-start/)
-
-<br />
-
-<img src="website/public/media/overview.gif" alt="Signing in to Helix, then visiting the dashboard, the audit log and the settings" width="900" />
-
-</div>
+<p align="center">
+  <img src="website/public/media/overview.gif" alt="Signing in to Helix, then visiting the dashboard, the audit log and the settings" width="900" />
+</p>
 
 ## What it does
 
