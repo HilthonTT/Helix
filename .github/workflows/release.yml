@@ -70,8 +70,7 @@ jobs:
 
   publish-macos:
     name: Publish maccatalyst
-    if: vars.HELIX_MACOS_RELEASE == 'true'
-    runs-on: macos-latest
+    runs-on: xcode-27
 
     env:
       DOTNET_NOLOGO: true
@@ -87,6 +86,12 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 11.0.x
+
+      - name: Select Xcode
+        run: |
+          XCODE="$(ls -d /Applications/Xcode_*.app | grep -E '/Xcode_[0-9.]+\.app$' | sort -V | tail -1)"
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
 
       - name: Install .NET MAUI workload
         run: dotnet workload install maui
@@ -137,10 +142,6 @@ jobs:
   release:
     name: Create GitHub release
     needs: [publish, publish-macos]
-    if: >-
-      !cancelled()
-      && needs.publish.result == 'success'
-      && contains(fromJSON('["success", "skipped"]'), needs.publish-macos.result)
     runs-on: ubuntu-latest
 
     permissions:
@@ -151,7 +152,9 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ inputs.tag || github.ref }}
-          sparse-checkout: src/Helix.Infrastructure/Updates/UpdateConfiguration.cs
+          sparse-checkout: |
+            src/Helix.Infrastructure/Updates/UpdateConfiguration.cs
+            /CHANGELOG.md
           sparse-checkout-cone-mode: false
           path: source
 
@@ -234,6 +237,28 @@ jobs:
           # exists rather than from a glob the shell would hand over unexpanded.
           assets=(artifacts/*.zip artifacts/*-signatures.txt)
 
+          # The release body is this version's section of CHANGELOG.md, so the release page
+          # and the changelog say the same thing, followed by the section's compare link. A
+          # tag without a section falls back to the notes GitHub generates.
+          version="${TAG#v}"
+          awk -v head="## [$version]" '
+            index($0, head) == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found && /^\[[^]]+\]: / { exit }
+            found { print }
+          ' source/CHANGELOG.md > notes.md 2>/dev/null || : > notes.md
+
+          if grep -q '[^[:space:]]' notes.md; then
+            compare="$(awk -v ref="[$version]: " 'index($0, ref) == 1 { print substr($0, length(ref) + 1); exit }' source/CHANGELOG.md)"
+            if [ -n "$compare" ]; then
+              printf '\n**Full changelog**: %s\n' "$compare" >> notes.md
+            fi
+            notes_args=(--notes-file notes.md)
+          else
+            echo "::warning::CHANGELOG.md has no section for $version; using generated notes."
+            notes_args=(--generate-notes)
+          fi
+
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release $TAG already exists, uploading assets."
             manifest="Helix-$TAG-signatures.txt"
@@ -245,10 +270,13 @@ jobs:
             gh release upload "$TAG" "${assets[@]}" \
               --repo "$GITHUB_REPOSITORY" \
               --clobber
+            if [ "${notes_args[0]}" = "--notes-file" ]; then
+              gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
+            fi
           else
             gh release create "$TAG" "${assets[@]}" \
               --repo "$GITHUB_REPOSITORY" \
-              --title "$TAG" \
-              --generate-notes \
+              --title "Helix $TAG" \
+              "${notes_args[@]}" \
               --verify-tag
           fi

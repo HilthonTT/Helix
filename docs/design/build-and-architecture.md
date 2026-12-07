@@ -77,43 +77,28 @@ developer machine passed. `Infrastructure.UnitTests` and `ArchitectureTests` the
 `WindowsAppSdkBootstrapInitialize` to false; under xunit 2 they were loaded into the test
 host as libraries and the bootstrapper never ran.
 
-CI covers both: a Windows job builds and runs all three suites, a macOS job compile-verifies the
-Catalyst head and runs the Application suite.
+CI covers both: a Windows job builds and runs all three suites, a macOS job builds the Catalyst
+head and runs the Application suite.
 
-Under .NET 10 the macOS jobs pinned the MAUI workload to set 10.0.401, because 10.0.401.1 brought
-the Mac Catalyst 27.0 SDK, which requires Xcode 27, while `macos-latest` topped out at Xcode 26.6.
-The .NET 11 SDK cannot install a 10.x set, and every .NET 11 set (11.100.0, 11.100.1) ships Mac
-Catalyst 27.2, which requires Xcode 27.2. No GitHub-hosted image carries Xcode 27 yet (`macos-26`
-stops at 26.6), so there is no set to pin back to, and the macOS jobs install the workload unpinned.
+Every .NET 11 workload set ships Mac Catalyst 27.2, which requires Xcode 27.2 (the SDK's
+`_ValidateXcodeVersion`, error E0191). `macos-latest` (macOS 26) stops at Xcode 26.6, so both macOS
+jobs, `build-maccatalyst` in `ci.yml` and `publish-macos` in `release.yml`, run on GitHub's
+`xcode-27` image. That image defaults to Xcode 27.1, so each job first selects the newest stable
+`/Applications/Xcode_<version>.app` (the pattern skips `_beta` bundles). Move both back to
+`macos-latest` once it carries Xcode 27.2.
 
-The SDK's check (`_ValidateXcodeVersion`, error E0191) can be skipped with
-`-p:ValidateXcodeVersion=false`, and the two workflows treat that differently on purpose:
-
-- **`ci.yml`** passes it, and runs only the `Compile` target of the Catalyst head
-  (`--framework net11.0-maccatalyst -t:Compile`; the framework is needed because the outer,
-  multi-targeting build has no `Compile` target). That still builds every referenced project and
-  compiles all C# and the source-generated XAML for Catalyst. It cannot go further on Xcode 26.6:
-  a full Debug build fails with MT180 because nothing is linked and the native step needs headers
-  for every 27.2 binding, and with `MtouchLink=SdkOnly` the registrar steps still fail with MT4162,
-  because MAUI subclasses `UIView` and `UITextView`, whose 27.x members cannot be registered
-  against the older SDK. What the compile-only job no longer catches is anything in the bundle
-  stage, such as a `MAUIR0001` from an SVG with a `<filter>`; review such SVGs by hand meanwhile.
-- **`release.yml`** does not. A Catalyst build linked against an older Xcode than its SDK was made
-  for is unsupported and cannot be tested in CI, and the zip goes to people's Macs. The
-  `publish-macos` job instead runs only when the repository variable `HELIX_MACOS_RELEASE` is
-  `true`, and the `release` job accepts it being skipped, so Windows releases keep shipping.
-
-While the variable is off, a release has no `-macos.` asset, so a Mac install sees the newer
-version, finds no asset and offers only the release page (see `updates.md`). Say in the release
-notes that the macOS build follows.
+**Never pass `-p:ValidateXcodeVersion=false`.** Releases 2.4.0 to 2.5.0 were made while no hosted
+image had Xcode 27: CI skipped the check and built only the `Compile` target, because a full build
+on 26.6 fails with MT180 (no headers for the 27.2 bindings) and, with `MtouchLink=SdkOnly`, with
+MT4162 in the registrar (MAUI subclasses `UIView` and `UITextView`). A bundle linked against an
+older Xcode than its SDK is unsupported, so the release job was held behind a
+`HELIX_MACOS_RELEASE` variable and those releases shipped without a `-macos.` asset. The `release`
+job now needs `publish-macos` to succeed: a release is complete for both systems or not published.
 
 The .NET 11 Catalyst SDK also refuses a `SupportedOSPlatformVersion` below **17.0** for
 `maccatalyst` (it was 15.0 under .NET 10). Both `Helix.App` and `Helix.Infrastructure` set 17.0.
 Mac Catalyst 17 runs on macOS 14, below the macOS 15 the docs already state, so no supported Mac
 is dropped.
-
-Once `macos-latest` carries Xcode 27.2: set `HELIX_MACOS_RELEASE` to `true`, restore
-the full `dotnet build` of the Catalyst head in `ci.yml` (no `-t:Compile`, no `ValidateXcodeVersion`), and shorten this section.
 
 ## Documentation website
 

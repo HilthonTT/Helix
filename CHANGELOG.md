@@ -9,12 +9,43 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-07
+
+Signed updates, macOS builds again, and a new look for Helix.
+
+### Added
+
+- **macOS builds are back.** 2.4.0 to 2.5.0 shipped for Windows only, because the .NET 11
+  Mac toolchain needs Xcode 27.2 and GitHub's build machines did not have it. This release
+  attaches `Helix-v2.5.1-macos.zip` again, and a Mac still on 2.3.6 can update from the app.
+  The bundle is unsigned, so right-click → **Open** the first time.
+
 ### Security
 
 - **Signed updates.** Releases now carry a signature manifest, and Helix refuses an
   update whose archive is not signed with the Helix release key, on top of the existing
   SHA-256 check. Earlier versions keep updating as before; the check applies to updates
   made *from* this version onwards.
+
+### Changed
+
+- **New logo.** The smooth gradient helix is replaced by a pixel double helix in the
+  same crimson. It is the app icon, the splash screen, the window and taskbar icon and
+  the tray icon, drawn pixel-sharp at every size down to 16 px.
+- **Sign-in, register and lock pages.** The artwork beside the form is now a large
+  pixel helix on a dark dot field, with *Helix* and the version at its lower left.
+- **A crisper look throughout.** Cards, sheets, fields, buttons, chips and status pills
+  have square corners instead of rounded ones, dialogs cast a lighter shadow, and table
+  headers and sidebar sections are set in small uppercase monospace. The sidebar's
+  *Helix* carries the same crimson square as the logo.
+- **Documentation site and README** follow the same style, with every screenshot and
+  animation re-recorded from this version.
+
+### Upgrading
+
+- Nothing to do: settings, drives and the database are unchanged.
+- Updates from 2.5.1 onwards must be signed. Releases published on GitHub are; an
+  archive from anywhere else is refused by the updater.
 
 ## [2.5.0] - 2026-12-06
 
@@ -98,4 +129,6 @@ Helix now watches the NAS itself, not only the drives mounted from it.
   and 9999 for UGREEN) is not found.
 - macOS builds are not attached to this release.
 
+[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.5.1...HEAD
+[2.5.1]: https://github.com/HilthonTT/Helix/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/HilthonTT/Helix/compare/v2.4.5...v2.5.0

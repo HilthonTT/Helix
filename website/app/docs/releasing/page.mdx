@@ -19,7 +19,17 @@ The version lives in `src/Helix.App/Helix.App.csproj`:
 Leave `Platforms/Windows/Package.appxmanifest` on its `0.0.0.0` placeholder. On Windows the running version is read from that manifest, and MAUI only stamps `ApplicationDisplayVersion` into it when it is the placeholder; a real number there wins, and the app announces an update to itself. A build target in the `.csproj` also refreshes the stale generated manifest under `obj` when the version changes — if the sidebar still shows the old version, `./scripts/clean.ps1` and rebuild.
 </Callout>
 
-## 2. Try the publish locally
+## 2. Write the changelog
+
+Move the `## [Unreleased]` entries in `CHANGELOG.md` under a new `## [x.y.z] - YYYY-MM-DD` heading, leave an empty `## [Unreleased]` above it, and add the compare link at the bottom:
+
+```md
+[x.y.z]: https://github.com/HilthonTT/Helix/compare/v<previous>...vx.y.z
+```
+
+The release workflow uses that section, followed by the compare link, as the GitHub release's notes. A tag without a section falls back to GitHub's generated notes, with a warning.
+
+## 3. Try the publish locally
 
 `publish.ps1` runs the same Windows publish as the workflow:
 
@@ -30,7 +40,7 @@ Leave `Platforms/Windows/Package.appxmanifest` on its `0.0.0.0` placeholder. On 
 
 Each runtime is published self-contained to `publish/<rid>`, which is cleared first, and with `-Zip` archived as `artifacts/Helix-<tag>-<rid>.zip`. Without `-Tag`, the latest tag reachable from `HEAD` is used. Local archives are never signed. The macOS archive can only be produced on a Mac, and normally comes from the workflow.
 
-## 3. Tag and push
+## 4. Tag and push
 
 ```sh
 git tag v2.2.8
@@ -42,8 +52,8 @@ git push origin v2.2.8
 | Job | Runner | Produces |
 | --- | --- | --- |
 | **Publish win-x64** / **win-arm64** | `windows-latest` | `Helix-<tag>-win-x64.zip`, `Helix-<tag>-win-arm64.zip` |
-| **Publish maccatalyst** | `macos-latest` | `Helix-<tag>-macos.zip`, a universal unsigned `.app` archived with `ditto`. Runs only when the repository variable `HELIX_MACOS_RELEASE` is `true` |
-| **Create GitHub release** | `ubuntu-latest` | signs the archives if a key is set, then creates the release with generated notes, or uploads to it if it already exists |
+| **Publish maccatalyst** | `xcode-27` | `Helix-<tag>-macos.zip`, a universal unsigned `.app` archived with `ditto`. The release is only created when this and both Windows jobs succeed |
+| **Create GitHub release** | `ubuntu-latest` | signs the archives if a key is set, then creates the release with the version's `CHANGELOG.md` section as its notes, or uploads to it (and refreshes the notes) if it already exists |
 
 ## Asset names matter
 

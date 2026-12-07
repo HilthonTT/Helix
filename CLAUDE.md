@@ -43,11 +43,10 @@ projects for the host OS:
   `xunit.v3` turns on MTP and the .NET 11 SDK then refuses VSTest. `xUnit1051` is suppressed.
 - `Infrastructure.UnitTests` and `ArchitectureTests` set `WindowsAppSdkBootstrapInitialize=false`;
   without it the Windows App SDK bootstrapper hangs the test executable on CI runners.
-- CI: Windows runs all three suites; macOS compile-verifies Catalyst and runs the Application
-  suite. Every .NET 11 Catalyst SDK needs Xcode 27.2 and `macos-latest` has 26.6, so the macOS CI
-  job runs only the `Compile` target (no app bundle, no registrar) and the macOS **release** job runs
-  only when the repo variable `HELIX_MACOS_RELEASE` is `true`. Never skip the Xcode check in
-  `release.yml`; once the image carries Xcode 27.2, set the variable and restore the full CI build.
+- CI: Windows runs all three suites; macOS builds the Catalyst head and runs the Application
+  suite. Every .NET 11 Catalyst SDK needs Xcode 27.2 and `macos-latest` has 26.6, so both macOS
+  jobs (CI and release) run on the `xcode-27` image and select its newest stable Xcode. Never skip
+  the SDK's Xcode check (`ValidateXcodeVersion`); a release needs the macOS build to succeed.
 
 ## Documentation website
 

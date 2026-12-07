@@ -56,10 +56,8 @@ Download the latest [release](https://github.com/HilthonTT/Helix/releases/latest
 - **Windows 10+** — `Helix-<tag>-win-x64.zip` (or `win-arm64`). Unzip anywhere and run
   `Helix.App.exe`; the build is self-contained.
 - **macOS 15+** — `Helix-<tag>-macos.zip`, drag `Helix.app` to Applications. The bundle is
-  unsigned, so right-click → **Open** the first time. Releases from 2.4.0 onwards have no
-  macOS build yet, because the .NET 11 Mac toolchain needs Xcode 27.2 and GitHub's build
-  machines do not have it. Use [2.3.6](https://github.com/HilthonTT/Helix/releases/tag/v2.3.6)
-  or build from source.
+  unsigned, so right-click → **Open** the first time. Releases 2.4.0 to 2.5.0 had no macOS
+  build; 2.5.1 brings it back.
 
 See [Installation](https://hilthontt.github.io/Helix/docs/installation/) for details.
 

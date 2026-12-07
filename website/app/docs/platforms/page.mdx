@@ -42,16 +42,11 @@ macOS has no drive letters, so a drive's letter names a folder under `~/Helix Dr
 
 Windows allows one set of credentials per server for your whole sign-in session, which is behind most connection trouble with several shares on one NAS — see [Troubleshooting](/docs/troubleshooting/). macOS signs in per mount, so none of that applies there, and the connection check never warns that a password went untested.
 
-## macOS releases are paused
+## The macOS gap in 2.4.0 – 2.5.0
 
-Releases from **2.4.0** onwards have no macOS download. Helix moved to .NET 11, whose Mac toolchain needs Xcode 27.2, and GitHub's macOS build machines do not have it yet. Every release is still checked to compile for the Mac, but the app bundle is not built or published. The last release with a macOS build is [2.3.6](https://github.com/HilthonTT/Helix/releases/tag/v2.3.6).
+Releases **2.4.0** to **2.5.0** have no macOS download. Helix moved to .NET 11, whose Mac toolchain needs Xcode 27.2, and GitHub's macOS build machines did not have it at the time. Those releases were checked to compile for the Mac, but no app bundle was built or published.
 
-Until macOS builds return:
-
-- Install `Helix-v2.3.6-macos.zip`, or build the current version from source on a Mac with Xcode 27.2 (see [Development](/docs/development/)).
-- A Mac install still sees each new release, but **Download and install** reports that the release has no download for this computer. **Open release page** is the way out. Nothing on your Mac changes.
-
-macOS builds will be published again once GitHub's build machines have Xcode 27.2.
+**2.5.1** is built on GitHub's Xcode 27 machines and ships a macOS download again. A Mac still on 2.3.6 sees it and can **Download and install** it from the app as usual.
 
 ## Why the macOS build is unsigned
 

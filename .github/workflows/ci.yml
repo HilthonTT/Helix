@@ -71,7 +71,7 @@ jobs:
 
   build-maccatalyst:
     name: Build (macOS)
-    runs-on: macos-latest
+    runs-on: xcode-27
 
     env:
       DOTNET_NOLOGO: true
@@ -96,18 +96,22 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nuget-
 
+      - name: Select Xcode
+        run: |
+          XCODE="$(ls -d /Applications/Xcode_*.app | grep -E '/Xcode_[0-9.]+\.app$' | sort -V | tail -1)"
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+
       - name: Install .NET MAUI workload
         run: dotnet workload install maui
 
-      - name: Compile Mac Catalyst head
+      - name: Build Mac Catalyst head
         run: >-
           dotnet build src/Helix.App/Helix.App.csproj
           --configuration Debug
           --framework net11.0-maccatalyst
-          -t:Compile
           -p:EnableCodeSigning=false
           -p:_RequireCodeSigning=false
-          -p:ValidateXcodeVersion=false
 
       - name: Test (Application)
         run: >-
