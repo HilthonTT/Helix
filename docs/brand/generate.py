@@ -91,34 +91,46 @@ def dots(x, y, w, h, step, color, r=1.6, key="dots"):
     ]
 
 
+BANNER = {
+    "dark": dict(line="#26262A", panel="#0B0B0D", word="#F5F5F7", text="#C9C9CF", label="#85858C", dot="#1D1D21",
+                 mark={"front": CRIMSON, "back": "#8A1024"}),
+    "light": dict(line="#DCDCE0", panel="#FFFFFF", word="#0B0B0D", text="#3B3B40", label="#6E6E75", dot="#EBEBEF",
+                  mark={"front": CRIMSON, "back": "#F08DA0"}),
+}
+
+
 def banner(theme):
-    th = THEMES[theme]
-    cells, drift = helix_cells()
-    pitch = 15
+    th = BANNER[theme]
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" width="1500" height="500" role="img" aria-label="Helix: your NAS drives, connected and kept that way">',
         "<title>Helix: your NAS drives, connected and kept that way</title>",
-        f'<rect width="1500" height="500" fill="{th["frame"]}"/>',
-        f'<rect x="10" y="10" width="485" height="480" fill="{th["panel"]}"/>',
-        f'<rect x="505" y="10" width="985" height="82" fill="{th["panel"]}"/>',
-        f'<rect x="505" y="98" width="985" height="310" fill="{th["panel"]}"/>',
-        f'<rect x="505" y="408" width="985" height="82" fill="{th["strip"]}"/>',
+        f'<rect width="1500" height="500" fill="{th["line"]}"/>',
+        f'<rect x="4" y="4" width="488" height="492" fill="{th["panel"]}"/>',
+        f'<rect x="496" y="4" width="1000" height="92" fill="{th["panel"]}"/>',
+        f'<rect x="496" y="100" width="1000" height="296" fill="{th["panel"]}"/>',
+        f'<rect x="496" y="400" width="1000" height="96" fill="{th["panel"]}"/>',
     ]
-    out += dots(505, 98, 985, 310, 22, th["dot"])
-    out += helix_svg(theme, 274 - pitch / 2, 250 - 13 * pitch, pitch, cells, drift)
+    out += dots(4, 4, 488, 492, 24, th["dot"], 1.6, key="dots-left")
+    out += dots(496, 100, 1000, 296, 24, th["dot"], 1.6, key="dots-main")
+    cell, gap = 30, 4
+    x0, y0 = 4 + (488 - cell * MARK_GRID) / 2, 4 + (492 - cell * MARK_GRID) / 2
+    for (c, r), kind in sorted(mark_cells().items(), key=lambda k: (k[0][1], k[0][0])):
+        out.append(
+            f'<rect x="{x0 + c * cell + gap / 2:g}" y="{y0 + r * cell + gap / 2:g}" '
+            f'width="{cell - gap}" height="{cell - gap}" fill="{th["mark"][kind]}"/>'
+        )
     out += [
-        f'<rect x="505" y="10" width="92" height="82" fill="{CRIMSON}"/>',
-        f'<text x="551" y="59" text-anchor="middle" font-family="{MONO}" font-size="22" font-weight="700" letter-spacing="2" fill="#FFFFFF">NAS</text>',
-        f'<text x="627" y="58" font-family="{MONO}" font-size="21" letter-spacing="2" fill="{th["label"]}">SMB · WEBDAV · NFS</text>',
-        f'<text x="1462" y="58" text-anchor="end" font-family="{MONO}" font-size="21" letter-spacing="2" fill="{th["label"]}">WINDOWS · MACOS · MIT</text>',
-        f'<text x="534" y="350" font-family="{SANS}" font-size="224" font-weight="800" letter-spacing="-2" textLength="540" lengthAdjust="spacingAndGlyphs" fill="{th["word"]}">helix</text>',
-        f'<rect x="1092" y="300" width="50" height="50" rx="3" fill="{CRIMSON}"/>',
-        f'<text x="540" y="461" font-family="{MONO}" font-size="26" fill="{th["strip_text"]}">your NAS drives, connected and kept that way</text>',
+        f'<rect x="496" y="4" width="112" height="92" fill="{CRIMSON}"/>',
+        f'<text x="552" y="60" text-anchor="middle" font-family="{MONO}" font-size="26" font-weight="700" letter-spacing="2" fill="#FFFFFF">NAS</text>',
+        f'<text x="640" y="59" font-family="{MONO}" font-size="24" letter-spacing="2" fill="{th["label"]}">SMB · WEBDAV · NFS</text>',
+        f'<text x="1464" y="59" text-anchor="end" font-family="{MONO}" font-size="24" letter-spacing="2" fill="{th["label"]}">WINDOWS · MACOS</text>',
+        f'<text x="536" y="262" font-family="{SANS}" font-size="168" font-weight="800" letter-spacing="-3" textLength="400" lengthAdjust="spacingAndGlyphs" fill="{th["word"]}">helix</text>',
+        f'<rect x="950" y="222" width="40" height="40" fill="{CRIMSON}"/>',
+        f'<text x="540" y="342" font-family="{SANS}" font-size="36" font-weight="500" fill="{th["text"]}">Your NAS drives, connected and kept that way.</text>',
+        f'<text x="540" y="458" font-family="{MONO}" font-size="24" letter-spacing="2" fill="{th["label"]}">RECONNECT · WAKE-ON-LAN · DIAGNOSE</text>',
+        f'<rect x="1408" y="424" width="48" height="48" fill="{CRIMSON}"/>',
+        "</svg>",
     ]
-    for i, s in enumerate([16, 18, 20, 22, 24]):
-        x = 1316 + i * 34 + (24 - s) / 2
-        out.append(f'<rect x="{x:.0f}" y="{450 - s / 2:.0f}" width="{s}" height="{s}" rx="2" fill="{th["ramp"][i]}"/>')
-    out.append("</svg>")
     return "\n".join(out) + "\n"
 
 
