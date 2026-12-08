@@ -14,14 +14,96 @@
 
     <Grid>
 
-        <Grid RowDefinitions="Auto,*" RowSpacing="20" Padding="28,24">
+        <Grid RowDefinitions="Auto,Auto,*" RowSpacing="20" Padding="28,24">
 
             <VerticalStackLayout Spacing="2">
                 <Label Text="{l10n:Translate Auditlogs}" Style="{StaticResource Display}"/>
                 <Label Text="{l10n:Translate AuditlogsSubtitle}" Style="{StaticResource Muted}"/>
             </VerticalStackLayout>
 
-            <Border Grid.Row="1" Style="{StaticResource Card}">
+            <Grid Grid.Row="1" RowDefinitions="Auto,Auto" RowSpacing="16">
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="16">
+                    <Border Style="{StaticResource Card}" Padding="18,14">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{l10n:Translate AllEvents}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
+                            <Label Text="{Binding EventTotalText}" Style="{StaticResource Metric}" FontSize="24"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Card}" Padding="18,14">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{l10n:Translate AverageDailyEvents}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
+                            <Label Text="{Binding EventAverageText}" Style="{StaticResource Metric}" FontSize="24"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource Card}" Padding="18,14">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{l10n:Translate Drops}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
+                            <Label Text="{Binding DropTotalText}" Style="{StaticResource Metric}" FontSize="24" TextColor="{DynamicResource Warning}"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="3" Style="{StaticResource Card}" Padding="18,14">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{l10n:Translate AffectedDrives}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
+                            <Label Text="{Binding AffectedDrivesText}" Style="{StaticResource Metric}" FontSize="24"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="1" ColumnDefinitions="*,2*" ColumnSpacing="16">
+                    <Border Style="{StaticResource Card}" Padding="20,16">
+                        <Grid RowDefinitions="Auto,Auto" RowSpacing="14">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{l10n:Translate EventsByType}" Style="{StaticResource Title2}"/>
+                                <Label Grid.Column="1" Text="{x:Static vm:AuditlogsViewModel.AnalyticsWindow}"
+                                       Style="{StaticResource Caption}" VerticalOptions="Center"/>
+                            </Grid>
+                            <Grid Grid.Row="1" ColumnDefinitions="140,*" ColumnSpacing="18">
+                                <controls:DonutChart WidthRequest="140"
+                                                     HeightRequest="140"
+                                                     VerticalOptions="Center"
+                                                     Thickness="70"
+                                                     Segments="{Binding TypeSegments}"/>
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="7"
+                                                     VerticalOptions="Center"
+                                                     BindableLayout.ItemsSource="{Binding TypeLegend}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="models:LegendRowDisplay">
+                                            <Grid ColumnDefinitions="Auto,*,Auto,44" ColumnSpacing="10">
+                                                <controls:Swatch ColorKey="{Binding ColorKey}"/>
+                                                <Label Grid.Column="1" Text="{Binding Label}" Style="{StaticResource Caption}"
+                                                       VerticalOptions="Center" LineBreakMode="TailTruncation" MaxLines="1"/>
+                                                <Label Grid.Column="2" Text="{Binding Value}" Style="{StaticResource Caption}"
+                                                       FontFamily="{StaticResource FontMonoBold}" TextColor="{DynamicResource Text}"
+                                                       VerticalOptions="Center"/>
+                                                <Label Grid.Column="3" Text="{Binding Detail}" Style="{StaticResource Caption}"
+                                                       FontFamily="{StaticResource FontMono}" TextColor="{DynamicResource TextFaint}"
+                                                       HorizontalTextAlignment="End" VerticalOptions="Center"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource Card}" Padding="20,16">
+                        <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{l10n:Translate EventTrend}" Style="{StaticResource Title2}"/>
+                                <Label Grid.Column="1" Text="{x:Static vm:AuditlogsViewModel.AnalyticsWindow}"
+                                       Style="{StaticResource Caption}" VerticalOptions="Center"/>
+                            </Grid>
+                            <controls:StackedBarChart Grid.Row="1"
+                                                      MinimumHeightRequest="150"
+                                                      Columns="{Binding TrendColumns}"
+                                                      SeriesKeys="{x:Static vm:AuditlogsViewModel.TrendSeriesKeys}"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <Border Grid.Row="2" Style="{StaticResource Card}">
                 <Grid RowDefinitions="Auto,Auto,*" Padding="20">
 
                     <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10" Margin="0,0,0,16">

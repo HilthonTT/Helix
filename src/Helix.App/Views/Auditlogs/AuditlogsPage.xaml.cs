@@ -23,6 +23,8 @@ public sealed partial class AuditlogsPage : ContentPage
     {
         try
         {
+            _ = _viewModel.FetchAnalyticsAsync();
+
             if (_viewModel.GetAuditlogsCommand.CanExecute(null))
             {
                 await _viewModel.GetAuditlogsCommand.ExecuteAsync(null);

@@ -32,6 +32,8 @@ internal sealed partial class AuditlogsViewModel : BaseViewModel
         Auditlogs = [];
         SearchTerm = string.Empty;
         SortOrder = SortOrder.Descending;
+
+        InitializeAnalytics();
     }
 
     [ObservableProperty]

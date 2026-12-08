@@ -186,3 +186,17 @@ the way through it, the matches once a search narrows it. Changing the sort orde
 from the top rather than re-sorting what is loaded, since sorting a hundred of the newest
 rows ascending would present them as the oldest history.
 
+
+## Charts above the audit log
+
+The audit log page opens with four tiles (all events, average per day, drops, drives involved),
+a pie of events by type and a stacked bar per day, all over the past
+`AuditlogsViewModel.AnalyticsDays` days. They come from `GetActivityTrend`, **not** from the
+loaded rows: the list is paged, and charting the hundred rows that happen to be loaded would
+describe the scroll position rather than the history. `GetActivityTrend` reads
+`GetSinceAsNoTrackingAsync` once and buckets by **local** calendar day (its `TimeZone` defaults
+to `TimeZoneInfo.Local`; tests pass UTC), returning every day of the window, empty ones
+included, so the bars line up with the axis. A search narrows the list, not the charts — they
+describe the estate, like the dashboard's tiles. Each action keeps one color everywhere
+(`RecentEventDisplay.ColorFor`): drops `Warning`, reconnects `Success`, failed reconnects
+`Danger`, and the three kinds of edit on series colors.
