@@ -147,6 +147,31 @@
                                TextColor="{DynamicResource TextMuted}"/>
                     </Border>
 
+                    <ContentView IsVisible="{Binding ShowNoDrives, Converter={StaticResource InvertedBoolConverter}}">
+                        <Border Style="{StaticResource Chip}"
+                                HeightRequest="42"
+                                Padding="16,0"
+                                IsVisible="{Binding ShowOverview}"
+                                IsEnabled="{Binding IsNotBusy}"
+                                Opacity="{Binding IsBusy, Converter={StaticResource BoolToOpacityConverter}}"
+                                ToolTipProperties.Text="{l10n:Translate ConnectAll}"
+                                SemanticProperties.Description="{l10n:Translate ConnectAll}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ConnectDrivesCommand}"/>
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="9" InputTransparent="True" VerticalOptions="Center">
+                                <Label Text="{x:Static icons:IconFont.Link}"
+                                       Style="{StaticResource IconSm}"
+                                       VerticalOptions="Center"
+                                       TextColor="{DynamicResource Success}"/>
+                                <Label Text="{l10n:Translate ConnectAll}"
+                                       FontFamily="{StaticResource FontSemibold}"
+                                       FontSize="14"
+                                       VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                        </Border>
+                    </ContentView>
+
                     <Button Text="{l10n:Translate AddDrive}"
                             Command="{Binding OpenCreateDriveModalCommand}"
                             ToolTipProperties.Text="Ctrl+A">

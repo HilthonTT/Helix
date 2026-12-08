@@ -185,6 +185,11 @@ figures (reliability, trend, recent events) are read by `FetchOverviewAsync`, th
 one `Task.Run`, throttled to once per 15 s after an estate refresh and forced when the page
 appears or a drive is added or deleted. A volume that measured nothing reads `–`, never `0 B`.
 
+While the overview is showing and there are drives, the header carries a **Connect all** chip
+beside Add Drive (the same `ConnectDrivesCommand` as the chip on the drive card), so the most
+common action is one click from where the app opens. It hides on the Drives tab, where the
+card's own chip is in view, and while there are no drives.
+
 Tabs and other one-of-many switches (dashboard tabs, Files sections, Insights ranges) are
 `Segment` borders with a `SegmentLabel`, **not** `Button`s. `ButtonSecondary`'s PointerOver
 state paints `SurfaceHover` and its Pressed state scales to 0.98, and both outrank the

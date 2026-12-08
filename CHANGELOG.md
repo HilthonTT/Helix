@@ -20,6 +20,7 @@ Releases before 2.5.0 are described on the
   stacked bar chart of connection activity over the past 14 days. Each NAS gets a card with CPU
   and memory gauges, network throughput and storage use. The drive list is on the **Drives**
   tab, at full width; Helix remembers which tab you left open.
+- **Connect all from the dashboard header**, one click from where Helix opens.
 
 ### Changed
 
