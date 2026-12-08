@@ -188,7 +188,7 @@
                 <VerticalStackLayout Spacing="14">
                     <Grid ColumnDefinitions="*,Auto">
                         <Label Text="{l10n:Translate Reliability}" Style="{StaticResource Title2}" VerticalOptions="Center"/>
-                        <Label Grid.Column="1" Text="{x:Static vm:HomeViewModel.ReliabilityWindow}"
+                        <Label Grid.Column="1" Text="{Binding ReliabilityWindow}"
                                Style="{StaticResource Caption}" VerticalOptions="Center"/>
                     </Grid>
                     <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
@@ -301,7 +301,7 @@
                 <Grid RowDefinitions="Auto,Auto" RowSpacing="14">
                     <Grid ColumnDefinitions="*,Auto">
                         <Label Text="{l10n:Translate DropsByDrive}" Style="{StaticResource Title2}"/>
-                        <Label Grid.Column="1" Text="{x:Static vm:HomeViewModel.ReliabilityWindow}"
+                        <Label Grid.Column="1" Text="{Binding ReliabilityWindow}"
                                Style="{StaticResource Caption}" VerticalOptions="Center"/>
                     </Grid>
                     <Grid Grid.Row="1" ColumnDefinitions="124,*" ColumnSpacing="18">
@@ -337,7 +337,7 @@
                         <Label Text="{Binding ActivitySummary}" Style="{StaticResource Caption}"/>
                     </VerticalStackLayout>
                     <Border Grid.Column="1" Style="{StaticResource PillNeutral}" Padding="10,4" VerticalOptions="Start">
-                        <Label Text="{x:Static vm:HomeViewModel.ActivityWindow}" Style="{StaticResource Caption}"/>
+                        <Label Text="{Binding ActivityWindow}" Style="{StaticResource Caption}"/>
                     </Border>
                 </Grid>
 

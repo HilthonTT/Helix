@@ -130,15 +130,21 @@ internal sealed partial class HomeViewModel
     [ObservableProperty]
     public partial int NasCount { get; set; }
 
-    public static string ReliabilityWindow => string.Format(
+    public string ReliabilityWindow => string.Format(
         CultureInfo.CurrentCulture,
         AppResources.PastDays,
         GetEstateReliability.WindowDays);
 
-    public static string ActivityWindow => string.Format(
+    public string ActivityWindow => string.Format(
         CultureInfo.CurrentCulture,
         AppResources.PastDays,
         GetActivityTrend.DefaultDays);
+
+    private void OnOverviewCultureChanged()
+    {
+        OnPropertyChanged(nameof(ReliabilityWindow));
+        OnPropertyChanged(nameof(ActivityWindow));
+    }
 
     private void InitializeOverview()
     {

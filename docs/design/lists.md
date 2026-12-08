@@ -200,3 +200,15 @@ included, so the bars line up with the axis. A search narrows the list, not the 
 describe the estate, like the dashboard's tiles. Each action keeps one color everywhere
 (`RecentEventDisplay.ColorFor`): drops `Warning`, reconnects `Success`, failed reconnects
 `Danger`, and the three kinds of edit on series colors.
+
+The window starts at local midnight of its first day, and in some zones (Chile, Lebanon, Cuba
+and others) daylight saving begins **at** midnight, so that time does not exist on that day.
+`TimeZoneInfo.ConvertTimeToUtc` throws for it, which used to fail every chart for the whole
+window. `StartOfDayUtc` steps forward to the first valid minute and takes the earlier instant
+of an ambiguous one, as `Schedule.ToUtc` does; the day filter after the query keeps the
+buckets exact either way.
+
+The "past N days" captions are instance properties bound with `{Binding}`, not `x:Static`:
+the language can change at run time, and an `x:Static` is read once. The dashboard re-raises
+them from its `LocalizationResourceManager` handler; the audit page re-raises its caption
+every time it fetches the charts.

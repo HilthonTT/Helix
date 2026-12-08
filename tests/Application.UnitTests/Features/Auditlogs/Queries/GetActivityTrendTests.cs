@@ -122,6 +122,44 @@ public sealed class GetActivityTrendTests
         result.Value.Days.Should().ContainSingle();
     }
 
+    [Fact]
+    public async Task Handle_Should_CountTheFirstDay_WhenItsMidnightIsSkippedByDaylightSaving()
+    {
+        TimeZoneInfo zone = MidnightDaylightSaving(new DateOnly(2026, 12, 2));
+        DateTime firstHourUtc = new(2026, 12, 2, 3, 30, 0, DateTimeKind.Utc);
+
+        HaveHistory(At(AuditAction.DriveDisconnected, Guid.NewGuid(), firstHourUtc));
+
+        Result<ActivityTrend> result = await _getActivityTrend.Handle(new GetActivityTrend.Request(7, zone));
+
+        result.IsSuccess.Should().BeTrue();
+        result.Value.Days[0].Date.Should().Be(new DateOnly(2026, 12, 2));
+        result.Value.Days[0].Count(AuditAction.DriveDisconnected).Should().Be(1);
+
+        await _auditlogRepositoryMock.Received(1).GetSinceAsNoTrackingAsync(
+            UserId,
+            new DateTime(2026, 12, 2, 3, 0, 0, DateTimeKind.Utc),
+            Arg.Any<CancellationToken>());
+    }
+
+    private static TimeZoneInfo MidnightDaylightSaving(DateOnly start)
+    {
+        TimeZoneInfo.AdjustmentRule rule = TimeZoneInfo.AdjustmentRule.CreateAdjustmentRule(
+            new DateTime(start.Year, 1, 1),
+            new DateTime(start.Year, 12, 31),
+            TimeSpan.FromHours(1),
+            TimeZoneInfo.TransitionTime.CreateFixedDateRule(new DateTime(1, 1, 1, 0, 0, 0), start.Month, start.Day),
+            TimeZoneInfo.TransitionTime.CreateFixedDateRule(new DateTime(1, 1, 1, 0, 0, 0), 12, 30));
+
+        return TimeZoneInfo.CreateCustomTimeZone(
+            "Midnight DST",
+            TimeSpan.FromHours(-3),
+            "Midnight DST",
+            "Midnight Standard",
+            "Midnight Daylight",
+            [rule]);
+    }
+
     private static Auditlog At(AuditAction action, Guid driveId, DateTime createdOnUtc)
     {
         Auditlog row = Auditlog.ForDrive(UserId, action, driveId, "Drive", "Z");

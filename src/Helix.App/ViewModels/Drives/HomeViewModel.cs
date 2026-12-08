@@ -52,7 +52,11 @@ internal sealed partial class HomeViewModel : BaseViewModel
         InitializeCountdownEvents();
         InitializeOverview();
 
-        LocalizationResourceManager.Instance.PropertyChanged += (_, _) => DescribeStorageForecasts();
+        LocalizationResourceManager.Instance.PropertyChanged += (_, _) =>
+        {
+            DescribeStorageForecasts();
+            OnOverviewCultureChanged();
+        };
     }
 
     private void WatchSelection(ObservableCollection<DriveDisplay> drives)

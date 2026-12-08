@@ -35,9 +35,7 @@ public sealed class GetActivityTrend(
         DateOnly today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(utcNow, zone));
         DateOnly firstDay = today.AddDays(1 - days);
 
-        DateTime sinceUtc = TimeZoneInfo.ConvertTimeToUtc(
-            firstDay.ToDateTime(TimeOnly.MinValue, DateTimeKind.Unspecified),
-            zone);
+        DateTime sinceUtc = StartOfDayUtc(firstDay, zone);
 
         List<Auditlog> history = await auditlogRepository.GetSinceAsNoTrackingAsync(
             loggedInUser.UserId,
@@ -82,5 +80,24 @@ public sealed class GetActivityTrend(
                     : new Dictionary<AuditAction, int>()))];
 
         return new ActivityTrend(days, series, totals, drives.Count);
+    }
+
+    private static DateTime StartOfDayUtc(DateOnly day, TimeZoneInfo zone)
+    {
+        DateTime local = day.ToDateTime(TimeOnly.MinValue, DateTimeKind.Unspecified);
+
+        while (zone.IsInvalidTime(local))
+        {
+            local = local.AddMinutes(1);
+        }
+
+        if (zone.IsAmbiguousTime(local))
+        {
+            TimeSpan offset = zone.GetAmbiguousTimeOffsets(local).Max();
+
+            return DateTime.SpecifyKind(local - offset, DateTimeKind.Utc);
+        }
+
+        return TimeZoneInfo.ConvertTimeToUtc(local, zone);
     }
 }

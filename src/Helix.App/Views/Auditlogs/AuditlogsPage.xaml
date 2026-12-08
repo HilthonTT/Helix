@@ -54,7 +54,7 @@
                         <Grid RowDefinitions="Auto,Auto" RowSpacing="14">
                             <Grid ColumnDefinitions="*,Auto">
                                 <Label Text="{l10n:Translate EventsByType}" Style="{StaticResource Title2}"/>
-                                <Label Grid.Column="1" Text="{x:Static vm:AuditlogsViewModel.AnalyticsWindow}"
+                                <Label Grid.Column="1" Text="{Binding AnalyticsWindow}"
                                        Style="{StaticResource Caption}" VerticalOptions="Center"/>
                             </Grid>
                             <Grid Grid.Row="1" ColumnDefinitions="140,*" ColumnSpacing="18">
@@ -91,7 +91,7 @@
                         <Grid RowDefinitions="Auto,*" RowSpacing="10">
                             <Grid ColumnDefinitions="*,Auto">
                                 <Label Text="{l10n:Translate EventTrend}" Style="{StaticResource Title2}"/>
-                                <Label Grid.Column="1" Text="{x:Static vm:AuditlogsViewModel.AnalyticsWindow}"
+                                <Label Grid.Column="1" Text="{Binding AnalyticsWindow}"
                                        Style="{StaticResource Caption}" VerticalOptions="Center"/>
                             </Grid>
                             <controls:StackedBarChart Grid.Row="1"

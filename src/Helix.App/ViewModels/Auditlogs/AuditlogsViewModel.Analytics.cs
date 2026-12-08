@@ -26,7 +26,7 @@ internal sealed partial class AuditlogsViewModel
 
     public static IReadOnlyList<string> TrendSeriesKeys { get; } = [.. ChartedActions.Select(RecentEventDisplay.ColorFor)];
 
-    public static string AnalyticsWindow => string.Format(CultureInfo.CurrentCulture, AppResources.PastDays, AnalyticsDays);
+    public string AnalyticsWindow => string.Format(CultureInfo.CurrentCulture, AppResources.PastDays, AnalyticsDays);
 
     [ObservableProperty]
     public partial string EventTotalText { get; set; }
@@ -65,6 +65,8 @@ internal sealed partial class AuditlogsViewModel
 
     public async Task FetchAnalyticsAsync()
     {
+        OnPropertyChanged(nameof(AnalyticsWindow));
+
         try
         {
             Result<ActivityTrend> result = await Task.Run(() => ScopedHandler.HandleAsync(
