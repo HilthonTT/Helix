@@ -25,4 +25,8 @@ public static class NasApiErrors
     public static readonly Error NotSupported = Error.Problem(
         "NasApi.NotSupported",
         "This NAS does not offer that action to Helix.");
+
+    public static readonly Error AddressBlocked = Error.Problem(
+        "NasApi.AddressBlocked",
+        "The NAS has blocked this computer after too many failed sign-ins. Unblock it on the NAS, then search again.");
 }

@@ -1932,7 +1932,7 @@
     <value>Aucun NAS trouvé derrière vos lecteurs</value>
   </data>
   <data name="NasEmptyHint" xml:space="preserve">
-    <value>Helix cherche une interface web QNAP ou UGREEN sur chaque serveur auquel vos lecteurs se connectent. Ajoutez un lecteur sur votre NAS, ou relancez la recherche une fois le NAS allumé.</value>
+    <value>Helix cherche une interface web QNAP, Synology ou UGREEN sur chaque serveur auquel vos lecteurs se connectent. Ajoutez un lecteur sur votre NAS, ou relancez la recherche une fois le NAS allumé.</value>
   </data>
   <data name="NasConnecting" xml:space="preserve">
     <value>Lecture du NAS…</value>
@@ -2133,7 +2133,7 @@
     <value>État du NAS</value>
   </data>
   <data name="NasHealthNone" xml:space="preserve">
-    <value>Helix affiche votre NAS ici dès qu'un de vos lecteurs se connecte à un NAS QNAP ou UGREEN.</value>
+    <value>Helix affiche votre NAS ici dès qu'un de vos lecteurs se connecte à un NAS QNAP, Synology ou UGREEN.</value>
   </data>
   <data name="NasHealthOk" xml:space="preserve">
     <value>Sain</value>
@@ -2182,6 +2182,9 @@
   </data>
   <data name="Error_NasApi_NotSupported" xml:space="preserve">
     <value>Ce NAS ne propose pas cette action à Helix.</value>
+  </data>
+  <data name="Error_NasApi_AddressBlocked" xml:space="preserve">
+    <value>Le NAS a bloqué cet ordinateur après trop d'échecs de connexion. Débloquez-le sur le NAS (sur un Synology : Panneau de configuration → Sécurité → Protection → Liste d'autorisation/de blocage), puis relancez la recherche.</value>
   </data>
   <data name="NasDetecting" xml:space="preserve">
     <value>Recherche d'un NAS derrière vos lecteurs…</value>

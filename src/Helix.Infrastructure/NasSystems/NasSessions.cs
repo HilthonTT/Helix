@@ -14,6 +14,8 @@ internal sealed class NasSessions
 
     private readonly ConcurrentDictionary<(Guid Id, string Address, NasCredential Credential), (DateTime Until, Error Error)> _rejected = new();
 
+    private readonly ConcurrentDictionary<(Guid Id, string Address), DateTime> _blocked = new();
+
     private readonly ConcurrentDictionary<Guid, SemaphoreSlim> _gates = new();
 
     private readonly ConcurrentDictionary<Guid, (DateTime CheckedOnUtc, NasFirmware? Firmware)> _firmware = new();
@@ -50,6 +52,11 @@ internal sealed class NasSessions
                 return Result.Failure<NasSession>(NasSystemErrors.NoCredentials);
             }
 
+            if (IsBlocked(endpoint))
+            {
+                return Result.Failure<NasSession>(NasApiErrors.AddressBlocked);
+            }
+
             Error? refusal = null;
 
             foreach (NasCredential credential in endpoint.Credentials)
@@ -68,6 +75,13 @@ internal sealed class NasSessions
                     _sessions[endpoint.Id] = (endpoint.Address, session);
 
                     return session;
+                }
+
+                if (token.Error == NasApiErrors.AddressBlocked)
+                {
+                    _blocked[(endpoint.Id, endpoint.Address)] = _utcNow() + RejectionLifetime;
+
+                    return Result.Failure<NasSession>(token.Error);
                 }
 
                 if (!IsRefusal(token.Error))
@@ -102,7 +116,7 @@ internal sealed class NasSessions
     }
 
     public bool HasUntriedCredential(NasEndpoint endpoint) =>
-        endpoint.Credentials.Any(credential => RejectionOf(endpoint, credential) is null);
+        !IsBlocked(endpoint) && endpoint.Credentials.Any(credential => RejectionOf(endpoint, credential) is null);
 
     public bool FirmwareIsFresh(Guid id, out NasFirmware? firmware)
     {
@@ -127,6 +141,11 @@ internal sealed class NasSessions
         {
             _rejected.TryRemove(key, out _);
         }
+
+        foreach (var key in _blocked.Keys.Where(key => key.Id == id))
+        {
+            _blocked.TryRemove(key, out _);
+        }
     }
 
     internal static bool IsRefusal(Error error) =>
@@ -140,6 +159,24 @@ internal sealed class NasSessions
         endpoint.Credentials.Contains(entry.Session.Credential)
             ? entry.Session
             : null;
+
+    private bool IsBlocked(NasEndpoint endpoint)
+    {
+        var key = (endpoint.Id, endpoint.Address);
+
+        if (!_blocked.TryGetValue(key, out DateTime until))
+        {
+            return false;
+        }
+
+        if (until > _utcNow())
+        {
+            return true;
+        }
+
+        _blocked.TryRemove(key, out _);
+        return false;
+    }
 
     private void Reject(NasEndpoint endpoint, NasCredential credential, Error error) =>
         _rejected[(endpoint.Id, endpoint.Address, credential)] = (_utcNow() + RejectionLifetime, error);

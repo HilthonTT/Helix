@@ -1932,7 +1932,7 @@
     <value>Tidak ada NAS yang ditemukan di balik drive Anda</value>
   </data>
   <data name="NasEmptyHint" xml:space="preserve">
-    <value>Helix mencari antarmuka web QNAP atau UGREEN di setiap server yang dihubungi drive Anda. Tambahkan drive di NAS Anda, atau cari lagi setelah NAS menyala.</value>
+    <value>Helix mencari antarmuka web QNAP, Synology, atau UGREEN di setiap server yang dihubungi drive Anda. Tambahkan drive di NAS Anda, atau cari lagi setelah NAS menyala.</value>
   </data>
   <data name="NasConnecting" xml:space="preserve">
     <value>Membaca NAS…</value>
@@ -2133,7 +2133,7 @@
     <value>Kesehatan NAS</value>
   </data>
   <data name="NasHealthNone" xml:space="preserve">
-    <value>Helix menampilkan NAS Anda di sini setelah salah satu drive Anda terhubung ke NAS QNAP atau UGREEN.</value>
+    <value>Helix menampilkan NAS Anda di sini setelah salah satu drive Anda terhubung ke NAS QNAP, Synology, atau UGREEN.</value>
   </data>
   <data name="NasHealthOk" xml:space="preserve">
     <value>Sehat</value>
@@ -2182,6 +2182,9 @@
   </data>
   <data name="Error_NasApi_NotSupported" xml:space="preserve">
     <value>NAS ini tidak menyediakan tindakan itu untuk Helix.</value>
+  </data>
+  <data name="Error_NasApi_AddressBlocked" xml:space="preserve">
+    <value>NAS telah memblokir komputer ini setelah terlalu banyak upaya masuk yang gagal. Buka blokirnya di NAS (di Synology: Control Panel → Security → Protection → Allow/Block List), lalu cari lagi.</value>
   </data>
   <data name="NasDetecting" xml:space="preserve">
     <value>Mencari NAS di balik drive Anda…</value>

@@ -9,8 +9,8 @@ Everything else Helix knows about a NAS comes through the mounts: free space as 
 reports it, and whether TCP 445 answers. That cannot say a disk is failing, a RAID pool is
 degraded, the CPU is at 95 °C or a fan has stopped, and those are the things that lose data.
 The NAS's own web interface knows all of them. The Home Assistant integrations for UGREEN
-(`Tom-Bom-badil/home-assistant_ugreen-nas`) and QNAP (`python-qnapstats`, behind HA's `qnap`
-integration) showed which endpoints answer these questions without side effects. The
+(`Tom-Bom-badil/home-assistant_ugreen-nas`), QNAP (`python-qnapstats`, behind HA's `qnap`
+integration) and Synology (`hacf-fr/synologydsm-api`, behind HA's `synology_dsm`) showed which endpoints answer these questions without side effects. The
 clients here follow them closely.
 
 A `NasSystem` is **its own aggregate, not a field on `Drive`**: one NAS carries many drives,
@@ -26,7 +26,10 @@ in to it. So `NasSystem`s are **created only by `DetectNasSystems`**:
   known. `INasSystemClient.DetectAsync` asks every vendor client in parallel. QNAP answers
   `GET /cgi-bin/authLogin.cgi` with a `QDocRoot` on 443, 8081, 8080 or 80. UGREEN answers
   `POST /ugreen/v1/verify/check` with an `x-rsa-token` header (or a JSON `code`) on 9443 or
-  9999. HTTPS ports come first in both lists, so a NAS that offers both is signed in to over
+  9999. Synology answers `GET /webapi/query.cgi?api=SYNO.API.Info…&query=SYNO.API.Auth` with
+  `success: true` and an `SYNO.API.Auth` entry on 5001 or 5000. A 5000 that redirects to HTTPS
+  answers 301; redirects are off, so that reads as "answered, not accepted" and the 5001 probe
+  wins. HTTPS ports come first in every list, so a NAS that offers both is signed in to over
   HTTPS. Each probe has a 3-second timeout.
 - A host that **answered** as neither is remembered as **not a NAS for 30 minutes** in the
   singleton client, so the two-minute health sweep does not keep knocking on a Windows PC.
@@ -64,6 +67,8 @@ first, if one was saved, then the username/password of each drive on that host, 
 `LastConnectedOnUtc` descending and de-duplicated. NFS drives carry no credentials and are
 skipped. `NasSessions` tries them in order and caches the one that worked.
 
+- An **address block** (`AddressBlocked`, Synology's error 407) is not a refusal: see the
+  Synology section. It stops the loop and benches the whole address for 30 minutes.
 - A **refusal** (`SignInRejected`, `TwoStepVerification`, or `ActionRefused`: the session
   opened but the status call was refused, typically a non-admin share user) **benches that
   credential for 30 minutes** and moves to the next. QNAP locks out an IP after a handful of
@@ -84,14 +89,15 @@ skipped. `NasSessions` tries them in order and caches the one that worked.
 
 `INasSystemClient` is a single implementation (`NasSystemClient`), registered outside
 `AddPlatformServices()`: talking HTTP to a NAS is the same on both heads. It dispatches on
-`NasVendor` to an internal `INasVendorClient` (`QnapClient`, `UgreenClient`). The Application
+`NasVendor` to an internal `INasVendorClient` (`QnapClient`, `SynologyClient`, `UgreenClient`). The Application
 layer only sees the vendor-neutral `NasSystemStatus` and the enums (`NasPoolState`,
 `NasDiskState`, `NasDiskKind`). The vendor codes are translated in the parsers
-(`QnapParser`, `UgreenParser`), which are static and tested against sample replies.
+(`QnapParser`, `SynologyParser`, `UgreenParser`), which are static and tested against sample replies.
 
 Adding a vendor means a new `NasVendor` value (appended, since it is stored as an int), a
 default port in `NasVendors.DefaultPort`, a vendor client with a `ProbeAsync` that recognises
-its login page, an entry in `NasSystemClient`'s dictionary, and parser tests.
+its login page, an entry in `NasSystemClient`'s dictionary, a name in `NasSystemsViewModel.VendorName`,
+the vendor in the `NasEmptyHint`/`NasHealthNone` strings and the website page, and parser tests.
 
 ### QNAP (QTS / QuTS hero)
 
@@ -132,9 +138,85 @@ its login page, an entry in `NasSystemClient`'s dictionary, and parser tests.
   calls kept disks from sleeping, and a monitor that stops a NAS spinning down is worse than
   one that does not see reallocated sectors. UGOS's own disk `status` already reflects SMART.
 
+### Synology (DSM)
+
+- **Discovery first.** DSM does not fix where an API lives: `SYNO.API.Info` (`query.cgi`,
+  `query=all`) maps each API name to a `path` and a `minVersion`/`maxVersion`. The client caches
+  that map per NAS id and address, and `Forget` clears it. Each call uses
+  `min(maxVersion, the version the parser was written for)`; an API that is missing, or whose
+  `minVersion` is above that cap, is unavailable: an optional reading comes back empty, the
+  required one is `UnexpectedResponse`, a power action is `NotSupported`.
+- **Sign-in** is `SYNO.API.Auth` `method=login` with `format=sid`, sent as a **POST form**, so the
+  password never sits in a URL (DSM, proxies and debug output log URLs). Only if DSM answers 101
+  or 103 (it did not read the body) is it repeated as a GET, as `QnapClient` does. Helix sends no
+  `enable_device_token`, `otp_code` or `device_name`: it does not do 2-step sign-in and must not
+  register itself as a trusted device. The sid goes on every request as `_sid=`; no cookie and no
+  `SynoToken` is needed when it is passed explicitly. Logout on `Forget` is not sent:
+  `NasSessions` does not hand out the cached sid, and DSM expires idle sessions anyway.
+- **Success is the `success` field**, not the HTTP status (DSM answers 200 either way). The codes
+  live in `SynologyParser`: sign-in 400/401/408–411 → `SignInRejected`, 402 → `ActionRefused`,
+  403/404/406 → `TwoStepVerification`, 407 → `AddressBlocked`; requests 105/160 → `ActionRefused`,
+  102–104 → unavailable, 106/107/119 → the session expired (drop, sign in again, retry once; a
+  second expiry benches the credential like QNAP's).
+- **Auto Block (407).** DSM blocks an address after N failed sign-ins (10 in 5 minutes by
+  default, often stricter). Unlike a wrong password, every further attempt from this PC is
+  pointless and may extend the block, and trying the next drive account counts as an attempt too.
+  So `NasSessions` treats `AddressBlocked` as **not** a refusal (the credential loop stops) and
+  benches the **whole address** for `RejectionLifetime`, so the two-minute sweep does not keep
+  knocking. `Forget` clears it, so **Search again** after unblocking works at once. The banner
+  names DSM 7's *Control Panel → Security → Protection → Allow/Block List*; the error itself is
+  vendor-neutral.
+- **Utilization is the required reading** (`SYNO.Core.System.Utilization/get`), because it is
+  admin-only: a share account signs in but gets 105 there, which surfaces as `ActionRefused`, so
+  the credential is benched and the next drive account tried, exactly like UGREEN's
+  `machine/common`. Only the required reading benches on 105. An optional one (UPS, firmware
+  check) refused to an admin just comes back empty, so one locked-down API cannot bench a
+  working account every sweep. *To verify on a real DSM*: that a non-admin really gets 105 on
+  Utilization; if it does not, `SYNO.Storage.CGI.Storage` becomes the required reading.
+- Optional readings, in parallel: `SYNO.DSM.Info/getinfo` (model, serial, `version_string`,
+  `uptime` in seconds, `temperature`), `SYNO.Core.System/info` (CPU vendor/family/series, and
+  fallbacks: `firmware_ver`, `sys_temp`, `up_time` as `h:mm:ss` with hours past 24),
+  `SYNO.Storage.CGI.Storage/load_info` (sent with `action=load_info` too: the storage handler
+  reads `action`), `SYNO.DSM.Network/list` (`hostname`), `SYNO.Core.ExternalDevice.UPS/get` and
+  `SYNO.Core.Upgrade.Server/check` (cached six hours: it asks Synology's servers).
+- CPU is `user_load + system_load + other_load`, clamped to 100. Memory figures are **KiB**
+  (`total_real`, `avail_real`) and are multiplied by 1024. Network is the `device == "total"`
+  entry. Every number may arrive as a string, so all go through `NasValues`.
+- **Volumes, not storage pools.** A Synology storage pool's `used` is the space *allocated to
+  volumes*, usually about 100 %, so mapping pools to `NasPool` raised the "pool ≥ 97 % used"
+  critical issue on almost every Synology. The fill level that matters is the volume's, so one
+  `NasPool` is built **per volume** (`/volume1` → `Volume 1`). Its parent pool is the one whose
+  `id` is the volume's `pool_path`, or whose `deploy_path` / `pool_child[].id` is the volume's
+  `id` (the reference library's link). The level is the pool's `desc`, else a prettified
+  `device_type` (`shr_with_2_disk_protect` → `SHR-2`, `raid_5` → `RAID 5`). The state is the
+  worse of the volume's and the pool's, by keyword, and `disk_failure_number > 0` raises a
+  normal or busy result to at least degraded. A pool with no volume is skipped.
+- **Disks** map `status` and the cached `smart_status` field of `load_info` by keyword, worst wins
+  (failure > critical > warning > locked > normal), plus a warning for
+  `exceed_bad_sector_thr`/`below_remain_life_thr`. Unused and uninitialized disks are normal.
+  `diskType` NVMe/M.2 or an `nvme…` id is M.2; a `usb`/`esata` container is external, an
+  `ebox` (expansion unit) is not. Models are trimmed (DSM pads them). Power-on hours and sleep
+  are left empty: only SMART has the first, and nothing verified marks the second.
+- **No SMART.** Nothing under `SYNO.Storage.CGI.Smart`, no disk SMART or test methods: they spin
+  disks up. Reading `smart_status` from `load_info` is the NAS's own cached verdict.
+- **No CPU temperature.** DSM reports one system temperature; it is shown as the system
+  temperature. *To verify*: that it stays under the 60 °C system rule on a busy box.
+- **Fans are not read.** `SYNO.Core.Hardware.RemoteFanStatus` has no documented reply shape and
+  the reference library does not call it, so a guessed mapping could invent fan faults. The
+  section stays empty until a captured reply shows a real fault flag.
+- **UPS** is mapped only when the reply carries a `model` or `charge` and `usb_ups_connect` is not
+  false. *To verify* against replies with and without a UPS.
+- Restart and shut down are `SYNO.Core.System` `reboot`/`shutdown`, which exist only in
+  **version 1**, so that version is required exactly. A connection dropped mid-reply stays
+  `Unreachable`.
+- *Still to verify on a real DSM 7.2*: whether polling `load_info` keeps hibernating disks awake
+  (if so, cache Storage for ten minutes like firmware); whether POST sign-in works for accounts
+  DSM wants to use `SYNO.API.Encryption`; and a captured DSM 7 `load_info` reply to replace the
+  hand-written test fixture.
+
 ### Shared behaviour
 
-- **Certificates are not validated.** Both NASes ship self-signed certificates on their
+- **Certificates are not validated.** All three ship self-signed certificates on their
   admin ports, and a monitor that refuses them is a monitor nobody switches HTTPS on for.
   The handler accepts any certificate. That is no worse than plain HTTP, which is the other
   option on a LAN, and the switch is labelled so the user knows. Cookies and redirects are
@@ -143,7 +225,7 @@ its login page, an entry in `NasSystemClient`'s dictionary, and parser tests.
 - Every request has its own 12-second timeout, linked to the caller's token. A timeout is
   `NasApi.Unreachable`. A caller's own cancellation stays a cancellation.
 - Only the first reading of each vendor is **required** (QNAP `sysinfo`, UGREEN
-  `machine/common`). The others are optional and fetched in parallel. A firmware without one
+  `machine/common`, Synology `SYNO.Core.System.Utilization`). The others are optional and fetched in parallel. A firmware without one
   of them shows that section empty rather than failing the whole status.
 - The firmware-update check is cached for **six hours** per NAS, because QNAP's
   `firm_update` asks QNAP's servers each time.

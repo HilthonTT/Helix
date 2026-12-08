@@ -6431,6 +6431,15 @@ namespace Helix.App.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The NAS has blocked this computer after too many failed sign-ins. Unblock it on the NAS (on a Synology: Control Panel → Security → Protection → Allow/Block List), then search again..
+        /// </summary>
+        internal static string Error_NasApi_AddressBlocked {
+            get {
+                return ResourceManager.GetString("Error_NasApi_AddressBlocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Looking for a NAS behind your drives….
         /// </summary>
         internal static string NasDetecting {

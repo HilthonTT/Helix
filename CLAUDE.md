@@ -234,7 +234,7 @@ Each block is the short form; the linked doc has the why.
 - A `NasSystem` is its own aggregate, never a field on `Drive`, and is **only created by `DetectNasSystems`**
   probing drive hosts — no "Add NAS" form. It signs in with the drives' credentials (`NasCredentials`);
   its own `Username`/`Password` are optional. A refused credential is benched 30 min (QNAP IP lockout).
-- Vendors sit behind `INasSystemClient` → `INasVendorClient` (`QnapClient`, `UgreenClient`); only parsers know vendor codes.
+- Vendors sit behind `INasSystemClient` → `INasVendorClient` (`QnapClient`, `SynologyClient`, `UgreenClient`); only parsers know vendor codes.
 - Append new `NasVendor` values (stored as int). Never read SMART endpoints — they keep disks awake.
 - Health thresholds live only in `Core/NasSystems/NasHealth`. `NasHealthService` is the only background
   poller; the dashboard card reads its `NasHealthChangedMessage`. The page polls only while visible.

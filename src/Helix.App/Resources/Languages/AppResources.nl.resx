@@ -1932,7 +1932,7 @@
     <value>Geen NAS gevonden achter uw schijven</value>
   </data>
   <data name="NasEmptyHint" xml:space="preserve">
-    <value>Helix zoekt op elke server waarmee uw schijven verbinden naar een QNAP- of UGREEN-webinterface. Voeg een schijf op uw NAS toe, of zoek opnieuw zodra de NAS aan staat.</value>
+    <value>Helix zoekt op elke server waarmee uw schijven verbinden naar een QNAP-, Synology- of UGREEN-webinterface. Voeg een schijf op uw NAS toe, of zoek opnieuw zodra de NAS aan staat.</value>
   </data>
   <data name="NasConnecting" xml:space="preserve">
     <value>NAS wordt gelezen…</value>
@@ -2133,7 +2133,7 @@
     <value>NAS-gezondheid</value>
   </data>
   <data name="NasHealthNone" xml:space="preserve">
-    <value>Helix toont uw NAS hier zodra een van uw schijven met een QNAP- of UGREEN-NAS verbindt.</value>
+    <value>Helix toont uw NAS hier zodra een van uw schijven met een QNAP-, Synology- of UGREEN-NAS verbindt.</value>
   </data>
   <data name="NasHealthOk" xml:space="preserve">
     <value>Gezond</value>
@@ -2182,6 +2182,9 @@
   </data>
   <data name="Error_NasApi_NotSupported" xml:space="preserve">
     <value>Deze NAS biedt die actie niet aan Helix.</value>
+  </data>
+  <data name="Error_NasApi_AddressBlocked" xml:space="preserve">
+    <value>De NAS heeft deze computer geblokkeerd na te veel mislukte aanmeldingen. Hef de blokkering op de NAS op (op een Synology: Configuratiescherm → Beveiliging → Bescherming → Lijst toestaan/blokkeren) en zoek daarna opnieuw.</value>
   </data>
   <data name="NasDetecting" xml:space="preserve">
     <value>Zoeken naar een NAS achter uw schijven…</value>

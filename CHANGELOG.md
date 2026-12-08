@@ -9,6 +9,12 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+### Added
+
+- **Synology in the NAS monitor.** DSM 7 (and 6.2) systems behind your drives are found
+  and shown like QNAP and UGREEN: CPU, memory, network, temperature, volumes with their
+  RAID type, disks, UPS, firmware updates, restart and shut down.
+
 ## [2.5.1] - 2026-12-07
 
 Signed updates, macOS builds again, and a new look for Helix.

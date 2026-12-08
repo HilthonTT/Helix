@@ -1,4 +1,4 @@
-using Helix.Application.Abstractions.NasSystems;
+﻿using Helix.Application.Abstractions.NasSystems;
 using Helix.Domain.NasSystems;
 using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
@@ -18,6 +18,7 @@ internal sealed class NasSystemClient : INasSystemClient
         {
             [NasVendor.Qnap] = new QnapClient(http, loggerFactory.CreateLogger<QnapClient>()),
             [NasVendor.Ugreen] = new UgreenClient(http, loggerFactory.CreateLogger<UgreenClient>()),
+            [NasVendor.Synology] = new SynologyClient(http, loggerFactory.CreateLogger<SynologyClient>()),
         })
     {
     }

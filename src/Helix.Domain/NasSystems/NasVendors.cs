@@ -10,12 +10,17 @@ public static class NasVendors
 
     public const int UgreenHttpsPort = 9443;
 
+    public const int SynologyHttpPort = 5000;
+
+    public const int SynologyHttpsPort = 5001;
+
     public static bool IsKnown(this NasVendor vendor) => Enum.IsDefined(vendor);
 
     public static int DefaultPort(this NasVendor vendor, bool useHttps) => vendor switch
     {
         NasVendor.Qnap => useHttps ? QnapHttpsPort : QnapHttpPort,
         NasVendor.Ugreen => useHttps ? UgreenHttpsPort : UgreenHttpPort,
+        NasVendor.Synology => useHttps ? SynologyHttpsPort : SynologyHttpPort,
         _ => useHttps ? 443 : 80,
     };
 

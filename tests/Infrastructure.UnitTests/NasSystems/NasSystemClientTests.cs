@@ -35,6 +35,20 @@ public class NasSystemClientTests
     }
 
     [Fact]
+    public async Task Detect_Should_ReturnASynology_WhenOnlyItsProbeAccepts()
+    {
+        var detection = new NasDetection(NasVendor.Synology, 5001, true);
+        var client = new NasSystemClient(new Dictionary<NasVendor, INasVendorClient>
+        {
+            [NasVendor.Qnap] = new FakeVendor(new NasProbe(null, Answered: true)),
+            [NasVendor.Ugreen] = new FakeVendor(NasProbe.Silent),
+            [NasVendor.Synology] = new FakeVendor(new NasProbe(detection, Answered: true)),
+        });
+
+        (await client.DetectAsync("nas.local", force: false)).Should().Be(detection);
+    }
+
+    [Fact]
     public async Task Detect_Should_TryASilentServerAgain_NextTime()
     {
         var qnap = new FakeVendor(NasProbe.Silent);

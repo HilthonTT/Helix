@@ -1932,7 +1932,7 @@
     <value>No NAS found behind your drives</value>
   </data>
   <data name="NasEmptyHint" xml:space="preserve">
-    <value>Helix looks for a QNAP or UGREEN web interface on every server your drives connect to. Add a drive on your NAS, or search again once the NAS is on.</value>
+    <value>Helix looks for a QNAP, Synology or UGREEN web interface on every server your drives connect to. Add a drive on your NAS, or search again once the NAS is on.</value>
   </data>
   <data name="NasConnecting" xml:space="preserve">
     <value>Reading the NAS…</value>
@@ -2133,7 +2133,7 @@
     <value>NAS health</value>
   </data>
   <data name="NasHealthNone" xml:space="preserve">
-    <value>Helix shows your NAS here once one of your drives connects to a QNAP or UGREEN NAS.</value>
+    <value>Helix shows your NAS here once one of your drives connects to a QNAP, Synology or UGREEN NAS.</value>
   </data>
   <data name="NasHealthOk" xml:space="preserve">
     <value>Healthy</value>
@@ -2182,6 +2182,9 @@
   </data>
   <data name="Error_NasApi_NotSupported" xml:space="preserve">
     <value>This NAS does not offer that action to Helix.</value>
+  </data>
+  <data name="Error_NasApi_AddressBlocked" xml:space="preserve">
+    <value>The NAS has blocked this computer after too many failed sign-ins. Unblock it on the NAS (on a Synology: Control Panel → Security → Protection → Allow/Block List), then search again.</value>
   </data>
   <data name="NasDetecting" xml:space="preserve">
     <value>Looking for a NAS behind your drives…</value>

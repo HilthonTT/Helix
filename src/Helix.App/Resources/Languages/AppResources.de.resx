@@ -1932,7 +1932,7 @@
     <value>Kein NAS hinter Ihren Laufwerken gefunden</value>
   </data>
   <data name="NasEmptyHint" xml:space="preserve">
-    <value>Helix sucht auf jedem Server, mit dem Ihre Laufwerke verbunden sind, nach einer QNAP- oder UGREEN-Weboberfläche. Fügen Sie ein Laufwerk auf Ihrem NAS hinzu oder suchen Sie erneut, sobald das NAS eingeschaltet ist.</value>
+    <value>Helix sucht auf jedem Server, mit dem Ihre Laufwerke verbunden sind, nach einer QNAP-, Synology- oder UGREEN-Weboberfläche. Fügen Sie ein Laufwerk auf Ihrem NAS hinzu oder suchen Sie erneut, sobald das NAS eingeschaltet ist.</value>
   </data>
   <data name="NasConnecting" xml:space="preserve">
     <value>NAS wird gelesen…</value>
@@ -2133,7 +2133,7 @@
     <value>NAS-Zustand</value>
   </data>
   <data name="NasHealthNone" xml:space="preserve">
-    <value>Helix zeigt Ihr NAS hier an, sobald eines Ihrer Laufwerke mit einem QNAP- oder UGREEN-NAS verbunden ist.</value>
+    <value>Helix zeigt Ihr NAS hier an, sobald eines Ihrer Laufwerke mit einem QNAP-, Synology- oder UGREEN-NAS verbunden ist.</value>
   </data>
   <data name="NasHealthOk" xml:space="preserve">
     <value>Gesund</value>
@@ -2182,6 +2182,9 @@
   </data>
   <data name="Error_NasApi_NotSupported" xml:space="preserve">
     <value>Dieses NAS bietet Helix diese Aktion nicht an.</value>
+  </data>
+  <data name="Error_NasApi_AddressBlocked" xml:space="preserve">
+    <value>Das NAS hat diesen Computer nach zu vielen fehlgeschlagenen Anmeldungen gesperrt. Heben Sie die Sperre auf dem NAS auf (bei Synology: Systemsteuerung → Sicherheit → Schutz → Zulassen-/Blockierliste) und suchen Sie dann erneut.</value>
   </data>
   <data name="NasDetecting" xml:space="preserve">
     <value>Suche nach einem NAS hinter Ihren Laufwerken…</value>

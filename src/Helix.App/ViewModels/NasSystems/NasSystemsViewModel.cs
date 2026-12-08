@@ -518,6 +518,7 @@ internal sealed partial class NasSystemsViewModel : BaseViewModel
     private static string VendorName(NasVendor vendor) => vendor switch
     {
         NasVendor.Qnap => "QNAP",
+        NasVendor.Synology => "Synology",
         NasVendor.Ugreen => "UGREEN",
         _ => vendor.ToString(),
     };

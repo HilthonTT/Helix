@@ -1932,7 +1932,7 @@
     <value>ドライブの接続先に NAS が見つかりません</value>
   </data>
   <data name="NasEmptyHint" xml:space="preserve">
-    <value>Helix は、ドライブが接続するすべてのサーバーで QNAP または UGREEN の Web 管理画面を探します。NAS 上のドライブを追加するか、NAS の電源が入ってから再検索してください。</value>
+    <value>Helix は、ドライブが接続するすべてのサーバーで QNAP、Synology、UGREEN のいずれかの Web 管理画面を探します。NAS 上のドライブを追加するか、NAS の電源が入ってから再検索してください。</value>
   </data>
   <data name="NasConnecting" xml:space="preserve">
     <value>NAS を読み取っています…</value>
@@ -2133,7 +2133,7 @@
     <value>NAS の状態</value>
   </data>
   <data name="NasHealthNone" xml:space="preserve">
-    <value>ドライブのいずれかが QNAP または UGREEN の NAS に接続すると、ここに NAS が表示されます。</value>
+    <value>ドライブのいずれかが QNAP、Synology、UGREEN のいずれかの NAS に接続すると、ここに NAS が表示されます。</value>
   </data>
   <data name="NasHealthOk" xml:space="preserve">
     <value>正常</value>
@@ -2182,6 +2182,9 @@
   </data>
   <data name="Error_NasApi_NotSupported" xml:space="preserve">
     <value>この NAS はその操作を Helix に提供していません。</value>
+  </data>
+  <data name="Error_NasApi_AddressBlocked" xml:space="preserve">
+    <value>サインインの失敗が多すぎたため、NAS がこのコンピューターをブロックしました。NAS でブロックを解除してから (Synology の場合: コントロール パネル → セキュリティ → 保護 → 許可/ブロック リスト)、再検索してください。</value>
   </data>
   <data name="NasDetecting" xml:space="preserve">
     <value>ドライブの接続先の NAS を探しています…</value>
