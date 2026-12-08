@@ -171,6 +171,14 @@ connected and disconnected counts as a small legend. The caption sits beside the
 than under it, so the cards are short and the drive list — what the page is for — gets the
 height.
 
+Tabs and other one-of-many switches (dashboard tabs, Files sections, Insights ranges) are
+`Segment` borders with a `SegmentLabel`, **not** `Button`s. `ButtonSecondary`'s PointerOver
+state paints `SurfaceHover` and its Pressed state scales to 0.98, and both outrank the
+`DataTrigger` that paints the selected segment in the accent: the segment you just clicked kept
+its hover color and only turned red once the pointer left, a lag no other page had. A segment
+deliberately has no `Hover.Background` either, because that behavior restores the color it saw
+on pointer-enter, which would undo a selection made while hovering.
+
 Import and export are icon buttons beside **Add Drive** rather than buttons of equal weight:
 they are used once per machine, and they are also in the menu bar with Ctrl+I and Ctrl+E. The
 search box and the connect/disconnect-all chips are hidden while there are no drives, since

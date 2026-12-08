@@ -18,6 +18,8 @@ Releases before 2.5.0 are described on the
 ### Changed
 
 - Updated SkiaSharp, xUnit and the documentation website's packages.
+- The section buttons on the Files page (and the Insights ranges) switch instantly; they used
+  to stay grey under the pointer for a moment before turning red.
 
 ## [2.5.1] - 2026-12-07
 

@@ -9,12 +9,6 @@
              x:DataType="vm:FilesViewModel"
              Title="">
 
-    <ContentPage.Resources>
-        <Style x:Key="SectionButton" TargetType="Button" BasedOn="{StaticResource ButtonSecondary}">
-            <Setter Property="Padding" Value="14,6"/>
-            <Setter Property="MinimumHeightRequest" Value="32"/>
-        </Style>
-    </ContentPage.Resources>
 
     <Grid>
 
@@ -27,50 +21,78 @@
                 </VerticalStackLayout>
 
                 <HorizontalStackLayout Spacing="6">
-                    <Button Style="{StaticResource SectionButton}"
-                            Text="{l10n:Translate SyncJobs}"
-                            Command="{Binding ShowSectionCommand}"
-                            CommandParameter="0">
-                        <Button.Triggers>
-                            <DataTrigger TargetType="Button" Binding="{Binding IsSync}" Value="True">
-                                <Setter Property="BackgroundColor" Value="{DynamicResource Accent}"/>
-                                <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                    <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate SyncJobs}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShowSectionCommand}" CommandParameter="0"/>
+                        </Border.GestureRecognizers>
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding IsSync}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                             </DataTrigger>
-                        </Button.Triggers>
-                    </Button>
-                    <Button Style="{StaticResource SectionButton}"
-                            Text="{l10n:Translate FolderSizes}"
-                            Command="{Binding ShowSectionCommand}"
-                            CommandParameter="1">
-                        <Button.Triggers>
-                            <DataTrigger TargetType="Button" Binding="{Binding IsSizes}" Value="True">
-                                <Setter Property="BackgroundColor" Value="{DynamicResource Accent}"/>
-                                <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                        </Border.Triggers>
+                        <Label Text="{l10n:Translate SyncJobs}" Style="{StaticResource SegmentLabel}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsSync}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+                    <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate FolderSizes}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShowSectionCommand}" CommandParameter="1"/>
+                        </Border.GestureRecognizers>
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding IsSizes}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                             </DataTrigger>
-                        </Button.Triggers>
-                    </Button>
-                    <Button Style="{StaticResource SectionButton}"
-                            Text="{l10n:Translate CompareFolders}"
-                            Command="{Binding ShowSectionCommand}"
-                            CommandParameter="2">
-                        <Button.Triggers>
-                            <DataTrigger TargetType="Button" Binding="{Binding IsCompare}" Value="True">
-                                <Setter Property="BackgroundColor" Value="{DynamicResource Accent}"/>
-                                <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                        </Border.Triggers>
+                        <Label Text="{l10n:Translate FolderSizes}" Style="{StaticResource SegmentLabel}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsSizes}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+                    <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate CompareFolders}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShowSectionCommand}" CommandParameter="2"/>
+                        </Border.GestureRecognizers>
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding IsCompare}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                             </DataTrigger>
-                        </Button.Triggers>
-                    </Button>
-                    <Button Style="{StaticResource SectionButton}"
-                            Text="{l10n:Translate Duplicates}"
-                            Command="{Binding ShowSectionCommand}"
-                            CommandParameter="3">
-                        <Button.Triggers>
-                            <DataTrigger TargetType="Button" Binding="{Binding IsDuplicates}" Value="True">
-                                <Setter Property="BackgroundColor" Value="{DynamicResource Accent}"/>
-                                <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                        </Border.Triggers>
+                        <Label Text="{l10n:Translate CompareFolders}" Style="{StaticResource SegmentLabel}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsCompare}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
+                    <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Duplicates}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ShowSectionCommand}" CommandParameter="3"/>
+                        </Border.GestureRecognizers>
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding IsDuplicates}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                             </DataTrigger>
-                        </Button.Triggers>
-                    </Button>
+                        </Border.Triggers>
+                        <Label Text="{l10n:Translate Duplicates}" Style="{StaticResource SegmentLabel}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsDuplicates}" Value="True">
+                                    <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Border>
                 </HorizontalStackLayout>
 
                 <Grid IsVisible="{Binding IsSync}">

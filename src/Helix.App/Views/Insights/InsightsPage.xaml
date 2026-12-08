@@ -10,12 +10,6 @@
              x:DataType="vm:InsightsViewModel"
              Title="">
 
-    <ContentPage.Resources>
-        <Style x:Key="RangeButton" TargetType="Button" BasedOn="{StaticResource ButtonSecondary}">
-            <Setter Property="Padding" Value="14,6"/>
-            <Setter Property="MinimumHeightRequest" Value="32"/>
-        </Style>
-    </ContentPage.Resources>
 
     <Grid>
 
@@ -37,39 +31,60 @@
                             </VerticalStackLayout>
 
                             <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
-                                <Button Style="{StaticResource RangeButton}"
-                                        Text="{l10n:Translate Range30Days}"
-                                        Command="{Binding SetRangeCommand}"
-                                        CommandParameter="30">
-                                    <Button.Triggers>
-                                        <DataTrigger TargetType="Button" Binding="{Binding Is30Days}" Value="True">
-                                            <Setter Property="BackgroundColor" Value="{DynamicResource Accent}"/>
-                                            <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Range30Days}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SetRangeCommand}" CommandParameter="30"/>
+                                    </Border.GestureRecognizers>
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Is30Days}" Value="True">
+                                            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                            <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                                         </DataTrigger>
-                                    </Button.Triggers>
-                                </Button>
-                                <Button Style="{StaticResource RangeButton}"
-                                        Text="{l10n:Translate Range90Days}"
-                                        Command="{Binding SetRangeCommand}"
-                                        CommandParameter="90">
-                                    <Button.Triggers>
-                                        <DataTrigger TargetType="Button" Binding="{Binding Is90Days}" Value="True">
-                                            <Setter Property="BackgroundColor" Value="{DynamicResource Accent}"/>
-                                            <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                    </Border.Triggers>
+                                    <Label Text="{l10n:Translate Range30Days}" Style="{StaticResource SegmentLabel}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Is30Days}" Value="True">
+                                                <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Border>
+                                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Range90Days}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SetRangeCommand}" CommandParameter="90"/>
+                                    </Border.GestureRecognizers>
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Is90Days}" Value="True">
+                                            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                            <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                                         </DataTrigger>
-                                    </Button.Triggers>
-                                </Button>
-                                <Button Style="{StaticResource RangeButton}"
-                                        Text="{l10n:Translate Range365Days}"
-                                        Command="{Binding SetRangeCommand}"
-                                        CommandParameter="365">
-                                    <Button.Triggers>
-                                        <DataTrigger TargetType="Button" Binding="{Binding Is365Days}" Value="True">
-                                            <Setter Property="BackgroundColor" Value="{DynamicResource Accent}"/>
-                                            <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                    </Border.Triggers>
+                                    <Label Text="{l10n:Translate Range90Days}" Style="{StaticResource SegmentLabel}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Is90Days}" Value="True">
+                                                <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Border>
+                                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Range365Days}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SetRangeCommand}" CommandParameter="365"/>
+                                    </Border.GestureRecognizers>
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding Is365Days}" Value="True">
+                                            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                            <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                                         </DataTrigger>
-                                    </Button.Triggers>
-                                </Button>
+                                    </Border.Triggers>
+                                    <Label Text="{l10n:Translate Range365Days}" Style="{StaticResource SegmentLabel}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding Is365Days}" Value="True">
+                                                <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Border>
                             </HorizontalStackLayout>
                         </Grid>
 

@@ -268,6 +268,26 @@
         <Setter Property="behaviors:Hover.Cursor" Value="True"/>
     </Style>
 
+    <Style x:Key="Segment" TargetType="Border">
+        <Setter Property="Background"
+                Value="{DynamicResource SurfaceRaisedBrush}"/>
+        <Setter Property="Stroke"
+                Value="{DynamicResource BorderBrush}"/>
+        <Setter Property="StrokeThickness" Value="1"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="Padding" Value="14,6"/>
+        <Setter Property="MinimumHeightRequest" Value="32"/>
+        <Setter Property="behaviors:Hover.Cursor" Value="True"/>
+    </Style>
+
+    <Style x:Key="SegmentLabel" TargetType="Label" BasedOn="{StaticResource LabelBase}">
+        <Setter Property="FontFamily" Value="{StaticResource FontSemibold}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="HorizontalOptions" Value="Center"/>
+        <Setter Property="VerticalOptions" Value="Center"/>
+        <Setter Property="InputTransparent" Value="True"/>
+    </Style>
+
     <Style x:Key="IconHit" TargetType="Border">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Stroke" Value="Transparent"/>
