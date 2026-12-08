@@ -47,6 +47,7 @@ public static class DependencyInjection
     private static IServiceCollection AddAuditlogsHandlers(this IServiceCollection services)
     {
         services.AddScoped<GetAuditlogs>();
+        services.AddScoped<GetActivityTrend>();
         services.AddScoped<PruneAuditlogs>();
         services.AddScoped<ExportAuditlogs>();
 
