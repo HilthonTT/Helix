@@ -264,8 +264,16 @@
                                            VerticalOptions="Center" TextColor="{DynamicResource Accent}"/>
                                     <Label Text="{l10n:Translate NasCpu}" Style="{StaticResource Overline}" VerticalOptions="Center"/>
                                 </HorizontalStackLayout>
-                                <Label Grid.Row="1" Text="{Binding CpuText}" Style="{StaticResource StatValue}"/>
-                                <controls:Meter Grid.Row="2" FillKey="Accent" Progress="{Binding CpuFraction}"/>
+                                <Grid Grid.Row="1" Grid.RowSpan="2" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                    <Label Text="{Binding CpuText}" Style="{StaticResource StatValue}" VerticalOptions="Center"/>
+                                    <controls:DonutChart Grid.Column="1"
+                                                         WidthRequest="48"
+                                                         HeightRequest="48"
+                                                         Thickness="6"
+                                                         Maximum="1"
+                                                         TrackKey="BorderStrong"
+                                                         Segments="{Binding CpuGauge}"/>
+                                </Grid>
                                 <Label Grid.Row="3" Text="{Binding CpuCaption}" Style="{StaticResource Caption}"
                                        LineBreakMode="TailTruncation" MaxLines="1"/>
                             </Grid>
@@ -278,8 +286,16 @@
                                            VerticalOptions="Center" TextColor="{DynamicResource Success}"/>
                                     <Label Text="{l10n:Translate NasMemory}" Style="{StaticResource Overline}" VerticalOptions="Center"/>
                                 </HorizontalStackLayout>
-                                <Label Grid.Row="1" Text="{Binding MemoryText}" Style="{StaticResource StatValue}"/>
-                                <controls:Meter Grid.Row="2" FillKey="Success" Progress="{Binding MemoryFraction}"/>
+                                <Grid Grid.Row="1" Grid.RowSpan="2" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                    <Label Text="{Binding MemoryText}" Style="{StaticResource StatValue}" VerticalOptions="Center"/>
+                                    <controls:DonutChart Grid.Column="1"
+                                                         WidthRequest="48"
+                                                         HeightRequest="48"
+                                                         Thickness="6"
+                                                         Maximum="1"
+                                                         TrackKey="BorderStrong"
+                                                         Segments="{Binding MemoryGauge}"/>
+                                </Grid>
                                 <Label Grid.Row="3" Text="{Binding MemoryCaption}" Style="{StaticResource Caption}"
                                        LineBreakMode="TailTruncation" MaxLines="1"/>
                             </Grid>

@@ -22,6 +22,7 @@ Releases before 2.5.0 are described on the
   tab, at full width; Helix remembers which tab you left open.
 - **Charts in the audit log.** The page now opens with totals, a pie chart of events by type
   and a daily trend for the past 30 days.
+- **CPU and memory gauges in the NAS monitor.**
 - **Connect all from the dashboard header**, one click from where Helix opens.
 
 ### Changed

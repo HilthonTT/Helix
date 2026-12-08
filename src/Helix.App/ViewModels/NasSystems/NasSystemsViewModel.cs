@@ -143,7 +143,10 @@ internal sealed partial class NasSystemsViewModel : BaseViewModel
     public partial string CpuText { get; set; } = "–";
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CpuGauge))]
     public partial double CpuFraction { get; set; }
+
+    public IReadOnlyList<Helix.App.Controls.ChartSegment> CpuGauge => [new(CpuFraction, "Accent", AppResources.NasCpu)];
 
     [ObservableProperty]
     public partial string CpuCaption { get; set; } = string.Empty;
@@ -152,7 +155,10 @@ internal sealed partial class NasSystemsViewModel : BaseViewModel
     public partial string MemoryText { get; set; } = "–";
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(MemoryGauge))]
     public partial double MemoryFraction { get; set; }
+
+    public IReadOnlyList<Helix.App.Controls.ChartSegment> MemoryGauge => [new(MemoryFraction, "Success", AppResources.NasMemory)];
 
     [ObservableProperty]
     public partial string MemoryCaption { get; set; } = string.Empty;
