@@ -9,27 +9,44 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+## [2.5.2] - 2026-12-08
+
+A dashboard that shows the whole estate at a glance, charts in the audit log, and
+Synology support in the NAS monitor.
+
 ### Added
 
+- **A new dashboard overview.** The dashboard opens on an **Overview** tab:
+  - drive and NAS status at a glance, and the six latest events;
+  - reliability (drops, recoveries, failed reconnects over 30 days) and storage (used,
+    free, capacity) figures;
+  - donut charts for connectivity, storage by volume and drops by drive;
+  - a stacked bar chart of connection activity over the past 14 days;
+  - one card per NAS with CPU and memory gauges, network throughput and storage use.
+
+  The drive list moved to the **Drives** tab, at full width. Helix remembers which tab you
+  left open, and Ctrl+F switches to **Drives** before focusing the search.
+- **Connect all in the dashboard header**, one click from where Helix opens.
+- **Charts in the audit log.** The page opens with four totals (all events, average per day,
+  drops, drives involved), a pie chart of events by type and a daily trend, all over the
+  past 30 days. A search narrows the list, not the charts.
 - **Synology in the NAS monitor.** DSM 7 (and 6.2) systems behind your drives are found
   and shown like QNAP and UGREEN: CPU, memory, network, temperature, volumes with their
   RAID type, disks, UPS, firmware updates, restart and shut down.
-- **A new dashboard overview.** The dashboard opens on
-  an **Overview** tab: drive and NAS status at a glance, the latest events, reliability and
-  storage figures, donut charts for connectivity, storage by volume and drops by drive, and a
-  stacked bar chart of connection activity over the past 14 days. Each NAS gets a card with CPU
-  and memory gauges, network throughput and storage use. The drive list is on the **Drives**
-  tab, at full width; Helix remembers which tab you left open.
-- **Charts in the audit log.** The page now opens with totals, a pie chart of events by type
-  and a daily trend for the past 30 days.
-- **CPU and memory gauges in the NAS monitor.**
-- **Connect all from the dashboard header**, one click from where Helix opens.
+- **CPU and memory gauges** on the NAS monitor page.
 
 ### Changed
 
-- Updated SkiaSharp, xUnit and the documentation website's packages.
 - The section buttons on the Files page (and the Insights ranges) switch instantly; they used
   to stay grey under the pointer for a moment before turning red.
+- Updated SkiaSharp, xUnit and the documentation website's packages.
+- Every screenshot and animation on the documentation site and in the README is re-recorded
+  from this version.
+
+### Upgrading
+
+- Nothing to do: settings, drives and the database are unchanged.
+- The dashboard now opens on **Overview**. Click **Drives** once and Helix keeps opening there.
 
 ## [2.5.1] - 2026-12-07
 
@@ -151,6 +168,7 @@ Helix now watches the NAS itself, not only the drives mounted from it.
   and 9999 for UGREEN) is not found.
 - macOS builds are not attached to this release.
 
-[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.5.1...HEAD
+[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.5.2...HEAD
+[2.5.2]: https://github.com/HilthonTT/Helix/compare/v2.5.1...v2.5.2
 [2.5.1]: https://github.com/HilthonTT/Helix/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/HilthonTT/Helix/compare/v2.4.5...v2.5.0
