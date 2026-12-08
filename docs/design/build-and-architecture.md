@@ -133,7 +133,7 @@ images elsewhere.
 Two repo-root files own the shared MSBuild configuration; keep project files free of anything they already cover:
 
 - `Directory.Build.props` — properties every project inherits (`ImplicitUsings`, `Nullable`).
-- `Directory.Packages.props` — Central Package Management. Every NuGet version lives here and `.csproj` files reference packages *without* a `Version` attribute.
+- `Directory.Packages.props` — Central Package Management. Every NuGet version lives here and `.csproj` files reference packages *without* a `Version` attribute. `Microsoft.Maui.Controls` stays on 11.0.10 for now: 11.0.20 is listed on nuget.org but depends on `Microsoft.Extensions.*` 11.0.1, which is not published, so restore fails. Try it again when those appear.
 
 `Helix.App.csproj` sets `SatelliteResourceLanguages` to the cultures Helix is translated
 into, and `_HelixPruneWindowsAppSdkCultures` finishes the job: the property trims the .NET

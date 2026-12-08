@@ -15,6 +15,10 @@ Releases before 2.5.0 are described on the
   and shown like QNAP and UGREEN: CPU, memory, network, temperature, volumes with their
   RAID type, disks, UPS, firmware updates, restart and shut down.
 
+### Changed
+
+- Updated SkiaSharp, xUnit and the documentation website's packages.
+
 ## [2.5.1] - 2026-12-07
 
 Signed updates, macOS builds again, and a new look for Helix.
