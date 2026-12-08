@@ -228,6 +228,19 @@ def add_drive(name, host, delay=0.0):
     time.sleep(2.5)
 
 
+def row_letters(count):
+    """The first drive letters in the list; which letters Helix assigns depends on the machine."""
+    r = win().rectangle()
+    hits = [
+        c.element_info for c in win().descendants()
+        if c.element_info.control_type == "Text"
+        and len(c.element_info.name) == 1 and c.element_info.name.isupper()
+        and c.element_info.rectangle.width()
+        and c.element_info.rectangle.left > r.left + r.width() // 4
+    ]
+    return [e.name for e in sorted(hits, key=lambda e: e.rectangle.top)[:count]]
+
+
 def click_row_checkbox(letter):
     r = find(letter, "Text").rectangle()
     mouse.click(coords=(r.left - 55, (r.top + r.bottom) // 2))
@@ -255,6 +268,17 @@ def create_group(name, indexes):
     time.sleep(2)
 
 
+def show_tab(name, proof):
+    for _ in range(5):
+        win().set_focus()
+        find(name, "Pane").click_input()
+        try:
+            return find(proof, "Edit" if proof == "Search drives" else None, timeout=3)
+        except LookupError:
+            time.sleep(1)
+    raise LookupError(f"tab {name!r}")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     if "--no-publish" not in sys.argv:
@@ -265,6 +289,8 @@ def main():
     register()
     for name, host in DRIVES:
         add_drive(name, host)
+    show_tab("Drives", "Search drives")
+    time.sleep(1.5)
 
     with Recorder() as r:
         time.sleep(1)
@@ -281,15 +307,17 @@ def main():
     invoke(find("Close", "Button", idx=1))
     time.sleep(1.5)
 
-    invoke(find("Drives", "Button"))
+    search = show_tab("Drives", "Search drives")
     time.sleep(1.5)
-    search = find("Search drives", "Edit")
+    search.click_input()
     with Recorder() as r:
         time.sleep(1)
-        type_into(search, "doc", 0.3)
+        for ch in "doc":
+            search.type_keys(ch)
+            time.sleep(0.5)
         time.sleep(1.5)
-        for i in range(2, -1, -1):
-            search.iface_value.SetValue("doc"[:i])
+        for _ in "doc":
+            search.type_keys("{BACKSPACE}")
             time.sleep(0.15)
         time.sleep(1.2)
         for header in ("Name", "Name", "Letter"):
@@ -298,9 +326,10 @@ def main():
     w, h = r.frames[0].size
     save_gif(deblank(r.frames, (int(w * 0.21), int(h * 0.57), int(w * 0.6), int(h * 0.9))), "search.gif")
 
+    letters = row_letters(3)
     with Recorder() as r:
         time.sleep(1)
-        for letter in ("U", "V", "W"):
+        for letter in letters:
             click_row_checkbox(letter)
             time.sleep(1.3)
         time.sleep(2)
@@ -337,7 +366,7 @@ def main():
 
     find("Dashboard", "RadioButton").click_input()
     time.sleep(2)
-    invoke(find("Overview", "Button"))
+    show_tab("Overview", "Recent events")
     time.sleep(3)
     snap("dashboard.png")
     find("Logout").click_input()
