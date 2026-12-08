@@ -102,6 +102,11 @@ public static class ThemeSwitcher
         resources["AccentPressed"] = palette.AccentPressed;
         resources["AccentSoft"] = palette.AccentSoft;
 
+        for (int i = 0; i < palette.Series.Count; i++)
+        {
+            resources[$"Series{i + 1}"] = palette.Series[i];
+        }
+
         resources["CanvasBrush"] = new SolidColorBrush(palette.Canvas);
         resources["SurfaceBrush"] = new SolidColorBrush(palette.Surface);
         resources["SurfaceAltBrush"] = new SolidColorBrush(palette.SurfaceAlt);

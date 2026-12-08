@@ -75,6 +75,26 @@ resizetizer's Svg.Skia calls an `SKImageFilter` overload its SkiaSharp does not 
 build fails with `MAUIR0001 … MissingMethodException`, while Windows builds the same file
 happily. Soft glows are radial gradients instead.
 
+## Charts
+
+Charts are `Controls/DonutChart` (also the ring gauges, with `Maximum="1"`, and the audit
+log's pie, with a thickness of half its size) and `Controls/StackedBarChart`, both drawn with
+SkiaSharp on `Controls/ChartCanvas`. They take **resource keys**, not colors, and resolve them
+at paint time, repainting on `ThemeSwitcher.Changed`; legend dots are `Controls/Swatch`, which
+binds the same key as a `DynamicResource`. So a theme switch recolors a chart without its
+view model rebuilding anything.
+
+Status meaning uses the status tokens (`Success`, `Warning`, `Danger`). Identity — one volume,
+one drive, one kind of change — uses `Series1`…`Series5` from `ThemePalette.Series`, one set
+for light palettes and one for dark, taken from a categorical palette that passes the
+color-vision-deficiency and contrast checks against both surfaces. They are deliberately not
+derived from the accent: Crimson's accent is red and would read as `Danger`. A legend with
+more entries than slots folds the rest into **Others** in `TextFaint` rather than cycling
+colors. Every chart sits beside a legend table with the numbers, so no value is color alone,
+and hovering a segment or column shows it as a tooltip.
+
+Microcharts still draws the NAS page's CPU/memory history and the Insights storage lines.
+
 ## The tray and taskbar icon
 
 The Windows app icon (`MauiIcon`) has **no background color**: `Color="#050505"` filled
