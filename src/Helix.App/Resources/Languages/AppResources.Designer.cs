@@ -6501,5 +6501,374 @@ namespace Helix.App.Resources.Languages {
                 return ResourceManager.GetString("Error_NasSystem_NoCredentials", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drops, past 7 days.
+        /// </summary>
+        internal static string DropsPastWeek {
+            get {
+                return ResourceManager.GetString("DropsPastWeek", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Critical.
+        /// </summary>
+        internal static string NasStatusCritical {
+            get {
+                return ResourceManager.GetString("NasStatusCritical", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warning.
+        /// </summary>
+        internal static string NasStatusWarning {
+            get {
+                return ResourceManager.GetString("NasStatusWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recent events.
+        /// </summary>
+        internal static string RecentEvents {
+            get {
+                return ResourceManager.GetString("RecentEvents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No events yet. Connections, drops and changes to your drives appear here..
+        /// </summary>
+        internal static string NoRecentEvents {
+            get {
+                return ResourceManager.GetString("NoRecentEvents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reliability.
+        /// </summary>
+        internal static string Reliability {
+            get {
+                return ResourceManager.GetString("Reliability", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drops.
+        /// </summary>
+        internal static string Drops {
+            get {
+                return ResourceManager.GetString("Drops", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recovered.
+        /// </summary>
+        internal static string Recovered {
+            get {
+                return ResourceManager.GetString("Recovered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Failed reconnects.
+        /// </summary>
+        internal static string FailedReconnects {
+            get {
+                return ResourceManager.GetString("FailedReconnects", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Used.
+        /// </summary>
+        internal static string StorageUsed {
+            get {
+                return ResourceManager.GetString("StorageUsed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Free.
+        /// </summary>
+        internal static string StorageFree {
+            get {
+                return ResourceManager.GetString("StorageFree", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Capacity.
+        /// </summary>
+        internal static string StorageCapacity {
+            get {
+                return ResourceManager.GetString("StorageCapacity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Storage by volume.
+        /// </summary>
+        internal static string StorageByVolume {
+            get {
+                return ResourceManager.GetString("StorageByVolume", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to connected.
+        /// </summary>
+        internal static string ConnectedLower {
+            get {
+                return ResourceManager.GetString("ConnectedLower", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to used.
+        /// </summary>
+        internal static string UsedLower {
+            get {
+                return ResourceManager.GetString("UsedLower", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to drops.
+        /// </summary>
+        internal static string DropsLower {
+            get {
+                return ResourceManager.GetString("DropsLower", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect a drive to measure its volume..
+        /// </summary>
+        internal static string NoVolumes {
+            get {
+                return ResourceManager.GetString("NoVolumes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drops by drive.
+        /// </summary>
+        internal static string DropsByDrive {
+            get {
+                return ResourceManager.GetString("DropsByDrive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No drops in this period..
+        /// </summary>
+        internal static string NoDrops {
+            get {
+                return ResourceManager.GetString("NoDrops", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connection activity.
+        /// </summary>
+        internal static string ConnectionActivity {
+            get {
+                return ResourceManager.GetString("ConnectionActivity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Past {0} days.
+        /// </summary>
+        internal static string PastDays {
+            get {
+                return ResourceManager.GetString("PastDays", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Others.
+        /// </summary>
+        internal static string Others {
+            get {
+                return ResourceManager.GetString("Others", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Just now.
+        /// </summary>
+        internal static string TimeJustNow {
+            get {
+                return ResourceManager.GetString("TimeJustNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} min ago.
+        /// </summary>
+        internal static string TimeMinutesAgo {
+            get {
+                return ResourceManager.GetString("TimeMinutesAgo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} h ago.
+        /// </summary>
+        internal static string TimeHoursAgo {
+            get {
+                return ResourceManager.GetString("TimeHoursAgo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} d ago.
+        /// </summary>
+        internal static string TimeDaysAgo {
+            get {
+                return ResourceManager.GetString("TimeDaysAgo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dropped.
+        /// </summary>
+        internal static string ActivityDisconnected {
+            get {
+                return ResourceManager.GetString("ActivityDisconnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reconnected.
+        /// </summary>
+        internal static string ActivityReconnected {
+            get {
+                return ResourceManager.GetString("ActivityReconnected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reconnect failed.
+        /// </summary>
+        internal static string ActivityReconnectFailed {
+            get {
+                return ResourceManager.GetString("ActivityReconnectFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drive changes.
+        /// </summary>
+        internal static string ActivityChanges {
+            get {
+                return ResourceManager.GetString("ActivityChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Added.
+        /// </summary>
+        internal static string ActivityCreated {
+            get {
+                return ResourceManager.GetString("ActivityCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edited.
+        /// </summary>
+        internal static string ActivityUpdated {
+            get {
+                return ResourceManager.GetString("ActivityUpdated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Deleted.
+        /// </summary>
+        internal static string ActivityDeleted {
+            get {
+                return ResourceManager.GetString("ActivityDeleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} events · {1} per day · {2} drives.
+        /// </summary>
+        internal static string ActivitySummary {
+            get {
+                return ResourceManager.GetString("ActivitySummary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Receive.
+        /// </summary>
+        internal static string NasReceive {
+            get {
+                return ResourceManager.GetString("NasReceive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send.
+        /// </summary>
+        internal static string NasTransmit {
+            get {
+                return ResourceManager.GetString("NasTransmit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All events.
+        /// </summary>
+        internal static string AllEvents {
+            get {
+                return ResourceManager.GetString("AllEvents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Average per day.
+        /// </summary>
+        internal static string AverageDailyEvents {
+            get {
+                return ResourceManager.GetString("AverageDailyEvents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drives involved.
+        /// </summary>
+        internal static string AffectedDrives {
+            get {
+                return ResourceManager.GetString("AffectedDrives", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Events by type.
+        /// </summary>
+        internal static string EventsByType {
+            get {
+                return ResourceManager.GetString("EventsByType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Event trend.
+        /// </summary>
+        internal static string EventTrend {
+            get {
+                return ResourceManager.GetString("EventTrend", resourceCulture);
+            }
+        }
     }
 }

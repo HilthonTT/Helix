@@ -2,23 +2,37 @@ export const metadata = { title: "The dashboard" };
 
 # The dashboard
 
-The dashboard is where Helix opens after you sign in: what your NAS holds, which drives are up, and every drive in one list.
+The dashboard is where Helix opens after you sign in. It has two tabs: **Overview**, a summary of your drives and NAS in charts, and **Drives**, the list of every drive. Helix reopens the tab you left.
 
-<Media src="dashboard.png" alt="The Helix dashboard with the storage and connection tiles, the drive list and the connectivity donut" caption="Storage and connection tiles, the drive list, and the connectivity donut on the right." />
+<Media src="dashboard.png" alt="The Helix dashboard overview with status cards, recent events, reliability and storage tiles, donut charts and a connection activity chart" caption="The Overview tab." />
 
-## The layout
+## The overview
 
 | Part | What it shows |
 | --- | --- |
-| **Storage Usage** | total storage of the NAS volumes your connected drives sit on |
-| **Connection** | how many drives are connected, out of how many |
+| **Drives** | how many drives are connected and disconnected, and how often they dropped in the past week |
+| **NAS health** | how many of your NAS systems are critical, warning, healthy or unreachable |
+| **Recent events** | the latest connections, drops and changes from the [audit log](/docs/settings/) |
+| **Reliability** | drops, recoveries and failed reconnects over the past 30 days |
+| **Storage Usage** | used, free and total space of the NAS volumes your connected drives sit on |
+| **Connectivity** | a donut of connected against disconnected drives |
+| **Storage by volume** | a donut of how full each volume is, with a table beside it |
+| **Drops by drive** | which drives dropped most in the past 30 days |
+| **Connection activity** | a bar per day for the past 14 days: drops, reconnects, failed reconnects and drive changes |
+| **NAS health cards** | one card per [NAS](/docs/nas-monitor/), with CPU and memory gauges, network speed and storage use |
+
+Hover a slice or a bar for its numbers. The legends carry the same numbers, so nothing depends on telling colors apart.
+
+## The Drives tab
+
+| Part | What it shows |
+| --- | --- |
 | **Groups** | your [drive groups](/docs/groups/), each with connect and disconnect buttons |
 | **Your drives** | the drive list, with a search box and the all-drives buttons |
-| **Connectivity** | a donut of connected against disconnected drives |
 
 The storage total counts each NAS volume **once**, however many of its shares you have mapped, so thirteen shares of one pool read as one pool. Drives that are not connected are not measured.
 
-Helix also keeps a reading of each volume's free space once a day, for about thirteen months. Once it has a week or more of readings, and a volume is filling up, the storage tile adds a line such as **Full in about 4 months at the current rate**, for the volume that will run out first; hover it for which drives that is and how fast it is filling. A volume that is steady, shrinking, or more than a year from full shows no line. The estimate is a straight line through the last 30 days, so a one-off copy of a large folder moves it, and it settles again as the days pass.
+Helix also keeps a reading of each volume's free space once a day, for about thirteen months. Once it has a week or more of readings, and a volume is filling up, the Storage Usage card adds a line such as **Full in about 4 months at the current rate**, for the volume that will run out first; hover it for which drives that is and how fast it is filling. A volume that is steady, shrinking, or more than a year from full shows no line. The estimate is a straight line through the last 30 days, so a one-off copy of a large folder moves it, and it settles again as the days pass.
 
 The sidebar carries the same essentials on every page: your groups, a connected count and storage total, a low-space warning light, an update badge when a new release exists, and the **Lock** and **Logout** buttons.
 
@@ -40,13 +54,13 @@ A drive nobody has tried yet stays on **Disconnected** rather than being guessed
 
 ### Searching and sorting
 
-The search box filters the list as you type, by letter, name or host. <Kbd>Ctrl</Kbd>+<Kbd>F</Kbd> jumps to it. A search that matches nothing offers to clear itself.
+The search box filters the list as you type, by letter, name or host. <Kbd>Ctrl</Kbd>+<Kbd>F</Kbd> jumps to it, from the Overview tab too. A search that matches nothing offers to clear itself.
 
 Click the **Letter**, **Name** or **Status** column header to sort by it; click again to reverse. Storage usage does not sort.
 
 <Media src="search.gif" alt="Typing in the drive search box, then sorting the list by name and status" caption="Filtering as you type, then sorting by column." />
 
-The tiles and the donut always describe every drive, not just the ones the search leaves on screen.
+The overview always describes every drive, not just the ones the search leaves on screen.
 
 ## Keyboard
 

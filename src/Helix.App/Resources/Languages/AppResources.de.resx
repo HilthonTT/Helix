@@ -2207,4 +2207,127 @@
   <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
     <value>Keines der Laufwerke auf diesem NAS hat einen Benutzernamen und ein Passwort, mit denen Helix sich anmelden kann. Geben Sie ein Administratorkonto dafür ein.</value>
   </data>
+  <data name="DropsPastWeek" xml:space="preserve">
+    <value>Abbrüche, letzte 7 Tage</value>
+  </data>
+  <data name="NasStatusCritical" xml:space="preserve">
+    <value>Kritisch</value>
+  </data>
+  <data name="NasStatusWarning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="RecentEvents" xml:space="preserve">
+    <value>Letzte Ereignisse</value>
+  </data>
+  <data name="NoRecentEvents" xml:space="preserve">
+    <value>Noch keine Ereignisse. Verbindungen, Abbrüche und Änderungen an Ihren Laufwerken erscheinen hier.</value>
+  </data>
+  <data name="Reliability" xml:space="preserve">
+    <value>Zuverlässigkeit</value>
+  </data>
+  <data name="Drops" xml:space="preserve">
+    <value>Abbrüche</value>
+  </data>
+  <data name="Recovered" xml:space="preserve">
+    <value>Wiederhergestellt</value>
+  </data>
+  <data name="FailedReconnects" xml:space="preserve">
+    <value>Fehlgeschlagene Wiederverbindungen</value>
+  </data>
+  <data name="StorageUsed" xml:space="preserve">
+    <value>Belegt</value>
+  </data>
+  <data name="StorageFree" xml:space="preserve">
+    <value>Frei</value>
+  </data>
+  <data name="StorageCapacity" xml:space="preserve">
+    <value>Kapazität</value>
+  </data>
+  <data name="StorageByVolume" xml:space="preserve">
+    <value>Speicher nach Volume</value>
+  </data>
+  <data name="ConnectedLower" xml:space="preserve">
+    <value>verbunden</value>
+  </data>
+  <data name="UsedLower" xml:space="preserve">
+    <value>belegt</value>
+  </data>
+  <data name="DropsLower" xml:space="preserve">
+    <value>Abbrüche</value>
+  </data>
+  <data name="NoVolumes" xml:space="preserve">
+    <value>Verbinden Sie ein Laufwerk, um sein Volume zu messen.</value>
+  </data>
+  <data name="DropsByDrive" xml:space="preserve">
+    <value>Abbrüche nach Laufwerk</value>
+  </data>
+  <data name="NoDrops" xml:space="preserve">
+    <value>Keine Abbrüche in diesem Zeitraum.</value>
+  </data>
+  <data name="ConnectionActivity" xml:space="preserve">
+    <value>Verbindungsaktivität</value>
+  </data>
+  <data name="PastDays" xml:space="preserve">
+    <value>Letzte {0} Tage</value>
+  </data>
+  <data name="Others" xml:space="preserve">
+    <value>Andere</value>
+  </data>
+  <data name="TimeJustNow" xml:space="preserve">
+    <value>Gerade eben</value>
+  </data>
+  <data name="TimeMinutesAgo" xml:space="preserve">
+    <value>vor {0} Min.</value>
+  </data>
+  <data name="TimeHoursAgo" xml:space="preserve">
+    <value>vor {0} Std.</value>
+  </data>
+  <data name="TimeDaysAgo" xml:space="preserve">
+    <value>vor {0} T.</value>
+  </data>
+  <data name="ActivityDisconnected" xml:space="preserve">
+    <value>Abgebrochen</value>
+  </data>
+  <data name="ActivityReconnected" xml:space="preserve">
+    <value>Wiederverbunden</value>
+  </data>
+  <data name="ActivityReconnectFailed" xml:space="preserve">
+    <value>Wiederverbindung fehlgeschlagen</value>
+  </data>
+  <data name="ActivityChanges" xml:space="preserve">
+    <value>Laufwerksänderungen</value>
+  </data>
+  <data name="ActivityCreated" xml:space="preserve">
+    <value>Hinzugefügt</value>
+  </data>
+  <data name="ActivityUpdated" xml:space="preserve">
+    <value>Bearbeitet</value>
+  </data>
+  <data name="ActivityDeleted" xml:space="preserve">
+    <value>Gelöscht</value>
+  </data>
+  <data name="ActivitySummary" xml:space="preserve">
+    <value>{0} Ereignisse · {1} pro Tag · {2} Laufwerke</value>
+  </data>
+  <data name="NasReceive" xml:space="preserve">
+    <value>Empfangen</value>
+  </data>
+  <data name="NasTransmit" xml:space="preserve">
+    <value>Senden</value>
+  </data>
+  <data name="AllEvents" xml:space="preserve">
+    <value>Alle Ereignisse</value>
+  </data>
+  <data name="AverageDailyEvents" xml:space="preserve">
+    <value>Durchschnitt pro Tag</value>
+  </data>
+  <data name="AffectedDrives" xml:space="preserve">
+    <value>Betroffene Laufwerke</value>
+  </data>
+  <data name="EventsByType" xml:space="preserve">
+    <value>Ereignisse nach Typ</value>
+  </data>
+  <data name="EventTrend" xml:space="preserve">
+    <value>Ereignisverlauf</value>
+  </data>
 </root>

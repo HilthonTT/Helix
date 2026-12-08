@@ -160,16 +160,30 @@ the countdown. The events are raised after the lock is released.
 
 ## What the dashboard gives room to
 
-The connectivity donut keeps the right-hand column, with the **NAS health** card under it
-(`Views/NasSystems/NasHealthCard`, see `nas-monitor.md`). The card is the dashboard's only view of
-the NAS itself rather than its shares. It shows a one-line invitation until a NAS is added, because
-the feature is otherwise undiscoverable from the page people actually look at. With no drives it is drawn as one neutral
-ring in `BorderStrong`: it used to be a full ring in `Danger`, so the first thing a new install
-showed was "everything is disconnected". Each stat card also carries a `Controls/Meter` bar
-(connected share in `Success`, used share in `Accent`), and the connection card has the
-connected and disconnected counts as a small legend. The caption sits beside the number rather
-than under it, so the cards are short and the drive list — what the page is for — gets the
-height.
+The dashboard has two tabs under its header, **Overview** and **Drives**, in the same
+section-button style as the Files page. The choice is remembered in MAUI `Preferences`
+(`Dashboard.Tab`); Ctrl+F switches to Drives before it focuses the search box, since the box
+only exists there. Both tabs bind to the one `HomeViewModel`; the overview's properties live
+in `HomeViewModel.Overview.cs` and its view in `Views/Drives/DashboardOverview`.
+
+The overview follows Synology Active Insight's layout, drawn in Helix's own cards and tokens:
+
+- a row of status lists (drives connected / disconnected / dropped in the past week; NAS
+  systems critical / warning / healthy / unreachable) beside **Recent events**, the newest six
+  audit rows with a colored swatch and a relative time;
+- stat tiles for reliability (drops, recoveries, failed reconnects over
+  `GetEstateReliability.WindowDays`) and storage (used, free, capacity, plus the forecast);
+- three donuts with a legend table beside each: connectivity, storage by volume, drops by
+  drive;
+- **Connection activity**, a stacked bar per day for the past `GetActivityTrend.DefaultDays`
+  days (dropped, reconnected, reconnect failed, drive changes);
+- the NAS host cards (`Views/NasSystems/NasHealthCard`, see `nas-monitor.md`).
+
+The estate numbers (counts, volumes) come from `RefreshEstateAsync`, the same single snapshot
+the drive list uses (`lists.md`), so the overview and the list never disagree. The audit-backed
+figures (reliability, trend, recent events) are read by `FetchOverviewAsync`, three handlers in
+one `Task.Run`, throttled to once per 15 s after an estate refresh and forced when the page
+appears or a drive is added or deleted. A volume that measured nothing reads `–`, never `0 B`.
 
 Tabs and other one-of-many switches (dashboard tabs, Files sections, Insights ranges) are
 `Segment` borders with a `SegmentLabel`, **not** `Button`s. `ButtonSecondary`'s PointerOver
@@ -179,6 +193,10 @@ its hover color and only turned red once the pointer left, a lag no other page h
 deliberately has no `Hover.Background` either, because that behavior restores the color it saw
 on pointer-enter, which would undo a selection made while hovering.
 
+The Drives tab is the drive-group strip and the drive card at full width. It no longer carries
+the connection and storage stat cards or the right-hand donut column: they are on the
+overview, and the list — what that tab is for — gets the whole width.
+
 Import and export are icon buttons beside **Add Drive** rather than buttons of equal weight:
 they are used once per machine, and they are also in the menu bar with Ctrl+I and Ctrl+E. The
 search box and the connect/disconnect-all chips are hidden while there are no drives, since
@@ -187,12 +205,10 @@ row actions are borderless icons that take a hover background; the delete icon i
 than red on every row, since it opens a confirmation sheet anyway and a column of red bins read
 as an error state.
 
-The stat row is **two cards, not three**. The auto-minimize countdown used to hold the
-third, level with how much storage the NAS has and how many drives are up — app chrome
-given the same weight as the two facts the page exists to report, and shown even to the
-users who have auto-minimize switched off and will never see it move. It is a chip in the
-page header now, present only while something is counting (`BaseViewModel.ShowCountdown`),
-carrying the same cancel and resume affordances the card had.
+The auto-minimize countdown is a chip in the page header, present only while something is
+counting (`BaseViewModel.ShowCountdown`), carrying cancel and resume. It used to be a stat
+card level with the estate's numbers — app chrome given the weight of the facts the page
+exists to report, shown even to users who have auto-minimize switched off.
 
 `CountdownDisplay` renders it as `m:ss`. It was `$"{SecondsRemaining} seconds"` — English
 in an app translated into five languages, and "1 seconds" on the way past. Digits and a

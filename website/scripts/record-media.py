@@ -281,6 +281,8 @@ def main():
     invoke(find("Close", "Button", idx=1))
     time.sleep(1.5)
 
+    invoke(find("Drives", "Button"))
+    time.sleep(1.5)
     search = find("Search drives", "Edit")
     with Recorder() as r:
         time.sleep(1)
@@ -334,6 +336,8 @@ def main():
     save_gif(rec.frames, "themes.gif", hold_last=1.0)
 
     find("Dashboard", "RadioButton").click_input()
+    time.sleep(2)
+    invoke(find("Overview", "Button"))
     time.sleep(3)
     snap("dashboard.png")
     find("Logout").click_input()

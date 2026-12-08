@@ -2207,4 +2207,127 @@
   <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
     <value>Geen van de schijven op deze NAS heeft een gebruikersnaam en wachtwoord waarmee Helix kan aanmelden. Voer er een beheerdersaccount voor in.</value>
   </data>
+  <data name="DropsPastWeek" xml:space="preserve">
+    <value>Onderbrekingen, afgelopen 7 dagen</value>
+  </data>
+  <data name="NasStatusCritical" xml:space="preserve">
+    <value>Kritiek</value>
+  </data>
+  <data name="NasStatusWarning" xml:space="preserve">
+    <value>Waarschuwing</value>
+  </data>
+  <data name="RecentEvents" xml:space="preserve">
+    <value>Recente gebeurtenissen</value>
+  </data>
+  <data name="NoRecentEvents" xml:space="preserve">
+    <value>Nog geen gebeurtenissen. Verbindingen, onderbrekingen en wijzigingen aan je schijven verschijnen hier.</value>
+  </data>
+  <data name="Reliability" xml:space="preserve">
+    <value>Betrouwbaarheid</value>
+  </data>
+  <data name="Drops" xml:space="preserve">
+    <value>Onderbrekingen</value>
+  </data>
+  <data name="Recovered" xml:space="preserve">
+    <value>Hersteld</value>
+  </data>
+  <data name="FailedReconnects" xml:space="preserve">
+    <value>Mislukte herverbindingen</value>
+  </data>
+  <data name="StorageUsed" xml:space="preserve">
+    <value>Gebruikt</value>
+  </data>
+  <data name="StorageFree" xml:space="preserve">
+    <value>Vrij</value>
+  </data>
+  <data name="StorageCapacity" xml:space="preserve">
+    <value>Capaciteit</value>
+  </data>
+  <data name="StorageByVolume" xml:space="preserve">
+    <value>Opslag per volume</value>
+  </data>
+  <data name="ConnectedLower" xml:space="preserve">
+    <value>verbonden</value>
+  </data>
+  <data name="UsedLower" xml:space="preserve">
+    <value>gebruikt</value>
+  </data>
+  <data name="DropsLower" xml:space="preserve">
+    <value>onderbrekingen</value>
+  </data>
+  <data name="NoVolumes" xml:space="preserve">
+    <value>Verbind een schijf om het volume te meten.</value>
+  </data>
+  <data name="DropsByDrive" xml:space="preserve">
+    <value>Onderbrekingen per schijf</value>
+  </data>
+  <data name="NoDrops" xml:space="preserve">
+    <value>Geen onderbrekingen in deze periode.</value>
+  </data>
+  <data name="ConnectionActivity" xml:space="preserve">
+    <value>Verbindingsactiviteit</value>
+  </data>
+  <data name="PastDays" xml:space="preserve">
+    <value>Afgelopen {0} dagen</value>
+  </data>
+  <data name="Others" xml:space="preserve">
+    <value>Overige</value>
+  </data>
+  <data name="TimeJustNow" xml:space="preserve">
+    <value>Zojuist</value>
+  </data>
+  <data name="TimeMinutesAgo" xml:space="preserve">
+    <value>{0} min geleden</value>
+  </data>
+  <data name="TimeHoursAgo" xml:space="preserve">
+    <value>{0} u geleden</value>
+  </data>
+  <data name="TimeDaysAgo" xml:space="preserve">
+    <value>{0} d geleden</value>
+  </data>
+  <data name="ActivityDisconnected" xml:space="preserve">
+    <value>Onderbroken</value>
+  </data>
+  <data name="ActivityReconnected" xml:space="preserve">
+    <value>Herverbonden</value>
+  </data>
+  <data name="ActivityReconnectFailed" xml:space="preserve">
+    <value>Herverbinden mislukt</value>
+  </data>
+  <data name="ActivityChanges" xml:space="preserve">
+    <value>Schijfwijzigingen</value>
+  </data>
+  <data name="ActivityCreated" xml:space="preserve">
+    <value>Toegevoegd</value>
+  </data>
+  <data name="ActivityUpdated" xml:space="preserve">
+    <value>Bewerkt</value>
+  </data>
+  <data name="ActivityDeleted" xml:space="preserve">
+    <value>Verwijderd</value>
+  </data>
+  <data name="ActivitySummary" xml:space="preserve">
+    <value>{0} gebeurtenissen · {1} per dag · {2} schijven</value>
+  </data>
+  <data name="NasReceive" xml:space="preserve">
+    <value>Ontvangen</value>
+  </data>
+  <data name="NasTransmit" xml:space="preserve">
+    <value>Verzenden</value>
+  </data>
+  <data name="AllEvents" xml:space="preserve">
+    <value>Alle gebeurtenissen</value>
+  </data>
+  <data name="AverageDailyEvents" xml:space="preserve">
+    <value>Gemiddeld per dag</value>
+  </data>
+  <data name="AffectedDrives" xml:space="preserve">
+    <value>Betrokken schijven</value>
+  </data>
+  <data name="EventsByType" xml:space="preserve">
+    <value>Gebeurtenissen per type</value>
+  </data>
+  <data name="EventTrend" xml:space="preserve">
+    <value>Verloop van gebeurtenissen</value>
+  </data>
 </root>

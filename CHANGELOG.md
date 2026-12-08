@@ -14,6 +14,12 @@ Releases before 2.5.0 are described on the
 - **Synology in the NAS monitor.** DSM 7 (and 6.2) systems behind your drives are found
   and shown like QNAP and UGREEN: CPU, memory, network, temperature, volumes with their
   RAID type, disks, UPS, firmware updates, restart and shut down.
+- **A new dashboard overview.** The dashboard opens on
+  an **Overview** tab: drive and NAS status at a glance, the latest events, reliability and
+  storage figures, donut charts for connectivity, storage by volume and drops by drive, and a
+  stacked bar chart of connection activity over the past 14 days. Each NAS gets a card with CPU
+  and memory gauges, network throughput and storage use. The drive list is on the **Drives**
+  tab, at full width; Helix remembers which tab you left open.
 
 ### Changed
 

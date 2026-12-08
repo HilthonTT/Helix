@@ -2207,4 +2207,127 @@
   <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
     <value>Tidak ada drive di NAS ini yang memiliki nama pengguna dan kata sandi yang bisa dipakai Helix untuk masuk. Masukkan akun administrator untuknya.</value>
   </data>
+  <data name="DropsPastWeek" xml:space="preserve">
+    <value>Terputus, 7 hari terakhir</value>
+  </data>
+  <data name="NasStatusCritical" xml:space="preserve">
+    <value>Kritis</value>
+  </data>
+  <data name="NasStatusWarning" xml:space="preserve">
+    <value>Peringatan</value>
+  </data>
+  <data name="RecentEvents" xml:space="preserve">
+    <value>Peristiwa terbaru</value>
+  </data>
+  <data name="NoRecentEvents" xml:space="preserve">
+    <value>Belum ada peristiwa. Koneksi, pemutusan, dan perubahan pada drive Anda muncul di sini.</value>
+  </data>
+  <data name="Reliability" xml:space="preserve">
+    <value>Keandalan</value>
+  </data>
+  <data name="Drops" xml:space="preserve">
+    <value>Terputus</value>
+  </data>
+  <data name="Recovered" xml:space="preserve">
+    <value>Pulih</value>
+  </data>
+  <data name="FailedReconnects" xml:space="preserve">
+    <value>Gagal menyambung ulang</value>
+  </data>
+  <data name="StorageUsed" xml:space="preserve">
+    <value>Terpakai</value>
+  </data>
+  <data name="StorageFree" xml:space="preserve">
+    <value>Kosong</value>
+  </data>
+  <data name="StorageCapacity" xml:space="preserve">
+    <value>Kapasitas</value>
+  </data>
+  <data name="StorageByVolume" xml:space="preserve">
+    <value>Penyimpanan per volume</value>
+  </data>
+  <data name="ConnectedLower" xml:space="preserve">
+    <value>terhubung</value>
+  </data>
+  <data name="UsedLower" xml:space="preserve">
+    <value>terpakai</value>
+  </data>
+  <data name="DropsLower" xml:space="preserve">
+    <value>terputus</value>
+  </data>
+  <data name="NoVolumes" xml:space="preserve">
+    <value>Hubungkan drive untuk mengukur volumenya.</value>
+  </data>
+  <data name="DropsByDrive" xml:space="preserve">
+    <value>Terputus per drive</value>
+  </data>
+  <data name="NoDrops" xml:space="preserve">
+    <value>Tidak ada pemutusan pada periode ini.</value>
+  </data>
+  <data name="ConnectionActivity" xml:space="preserve">
+    <value>Aktivitas koneksi</value>
+  </data>
+  <data name="PastDays" xml:space="preserve">
+    <value>{0} hari terakhir</value>
+  </data>
+  <data name="Others" xml:space="preserve">
+    <value>Lainnya</value>
+  </data>
+  <data name="TimeJustNow" xml:space="preserve">
+    <value>Baru saja</value>
+  </data>
+  <data name="TimeMinutesAgo" xml:space="preserve">
+    <value>{0} mnt lalu</value>
+  </data>
+  <data name="TimeHoursAgo" xml:space="preserve">
+    <value>{0} jam lalu</value>
+  </data>
+  <data name="TimeDaysAgo" xml:space="preserve">
+    <value>{0} hari lalu</value>
+  </data>
+  <data name="ActivityDisconnected" xml:space="preserve">
+    <value>Terputus</value>
+  </data>
+  <data name="ActivityReconnected" xml:space="preserve">
+    <value>Tersambung ulang</value>
+  </data>
+  <data name="ActivityReconnectFailed" xml:space="preserve">
+    <value>Gagal menyambung ulang</value>
+  </data>
+  <data name="ActivityChanges" xml:space="preserve">
+    <value>Perubahan drive</value>
+  </data>
+  <data name="ActivityCreated" xml:space="preserve">
+    <value>Ditambahkan</value>
+  </data>
+  <data name="ActivityUpdated" xml:space="preserve">
+    <value>Diedit</value>
+  </data>
+  <data name="ActivityDeleted" xml:space="preserve">
+    <value>Dihapus</value>
+  </data>
+  <data name="ActivitySummary" xml:space="preserve">
+    <value>{0} peristiwa · {1} per hari · {2} drive</value>
+  </data>
+  <data name="NasReceive" xml:space="preserve">
+    <value>Terima</value>
+  </data>
+  <data name="NasTransmit" xml:space="preserve">
+    <value>Kirim</value>
+  </data>
+  <data name="AllEvents" xml:space="preserve">
+    <value>Semua peristiwa</value>
+  </data>
+  <data name="AverageDailyEvents" xml:space="preserve">
+    <value>Rata-rata per hari</value>
+  </data>
+  <data name="AffectedDrives" xml:space="preserve">
+    <value>Drive terlibat</value>
+  </data>
+  <data name="EventsByType" xml:space="preserve">
+    <value>Peristiwa per jenis</value>
+  </data>
+  <data name="EventTrend" xml:space="preserve">
+    <value>Tren peristiwa</value>
+  </data>
 </root>

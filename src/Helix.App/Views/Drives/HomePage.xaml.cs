@@ -4,7 +4,6 @@ using Helix.App.Messaging.Drives;
 using Helix.App.Messaging.Schedules;
 using Helix.App.Resources.Languages;
 using Helix.App.Services;
-using Helix.App.Theming;
 using Helix.App.ViewModels.Drives;
 using Helix.Application.Abstractions.Authentication;
 using Helix.Application.Abstractions.Connector;
@@ -12,9 +11,7 @@ using Helix.Application.Features.Auditlogs.Commands;
 using Helix.Application.Features.Drives.Commands;
 using Helix.Application.Features.Drives.Queries;
 using Helix.Domain.Drives;
-using Microcharts;
 using Microsoft.Extensions.Logging;
-using SkiaSharp.Views.Maui;
 
 namespace Helix.App.Views.Drives;
 
@@ -91,16 +88,6 @@ public sealed partial class HomePage : ContentPage
 
         DriveCard.SizeChanged += (_, _) => _viewModel.IsCompact = DriveCard.Width < CompactCardWidth;
 
-        _viewModel.PropertyChanged += (_, e) =>
-        {
-            if (e.PropertyName == nameof(HomeViewModel.TotalConnected))
-            {
-                UpdateChart();
-            }
-        };
-
-        ThemeSwitcher.Changed += (_, _) => MainThread.BeginInvokeOnMainThread(UpdateChart);
-
         RegisterMessages();
     }
 
@@ -154,7 +141,9 @@ public sealed partial class HomePage : ContentPage
 
             _nasHealth.Start();
 
-            _ = nasHealth.RefreshAsync();
+            _ = Overview.RefreshNasAsync();
+
+            _ = _viewModel.FetchOverviewAsync(force: true);
 
             _schedules.Start();
 
@@ -236,30 +225,6 @@ public sealed partial class HomePage : ContentPage
         }
     }
 
-    private void UpdateChart()
-    {
-        ThemePalette palette = ThemeSwitcher.Palette;
-        int connected = _viewModel.ConnectedCount;
-        int disconnected = _viewModel.DisconnectedCount;
-
-        ChartEntry[] entries = connected + disconnected == 0
-            ? [new ChartEntry(1) { Color = palette.BorderStrong.ToSKColor() }]
-            :
-            [
-                new ChartEntry(connected) { Color = palette.Success.ToSKColor() },
-                new ChartEntry(disconnected) { Color = palette.Danger.ToSKColor() }
-            ];
-
-        chart.Chart = new DonutChart
-        {
-            Entries = entries,
-            IsAnimated = true,
-            HoleRadius = 0.68f,
-            LabelTextSize = 24,
-            BackgroundColor = Colors.Transparent.ToSKColor(),
-        };
-    }
-
     private void RegisterMessages()
     {
         WeakReferenceMessenger.Default.Register<CreateDriveMessage>(
@@ -337,7 +302,15 @@ public sealed partial class HomePage : ContentPage
         }
     }
 
-    private void Search_Clicked(object? sender, EventArgs e) => DriveSearch.Focus();
+    private void Search_Clicked(object? sender, EventArgs e)
+    {
+        if (_viewModel.ShowOverview)
+        {
+            _viewModel.ShowTabCommand.Execute("drives");
+        }
+
+        DriveSearch.Focus();
+    }
 
     private void DriveGroups_Clicked(object? sender, EventArgs e)
     {

@@ -2207,4 +2207,127 @@
   <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
     <value>Aucun lecteur de ce NAS n'a de nom d'utilisateur et de mot de passe avec lesquels Helix peut se connecter. Saisissez un compte administrateur pour ce NAS.</value>
   </data>
+  <data name="DropsPastWeek" xml:space="preserve">
+    <value>Coupures, 7 derniers jours</value>
+  </data>
+  <data name="NasStatusCritical" xml:space="preserve">
+    <value>Critique</value>
+  </data>
+  <data name="NasStatusWarning" xml:space="preserve">
+    <value>Avertissement</value>
+  </data>
+  <data name="RecentEvents" xml:space="preserve">
+    <value>Événements récents</value>
+  </data>
+  <data name="NoRecentEvents" xml:space="preserve">
+    <value>Aucun événement pour l’instant. Les connexions, coupures et modifications de vos lecteurs apparaissent ici.</value>
+  </data>
+  <data name="Reliability" xml:space="preserve">
+    <value>Fiabilité</value>
+  </data>
+  <data name="Drops" xml:space="preserve">
+    <value>Coupures</value>
+  </data>
+  <data name="Recovered" xml:space="preserve">
+    <value>Rétablies</value>
+  </data>
+  <data name="FailedReconnects" xml:space="preserve">
+    <value>Reconnexions échouées</value>
+  </data>
+  <data name="StorageUsed" xml:space="preserve">
+    <value>Utilisé</value>
+  </data>
+  <data name="StorageFree" xml:space="preserve">
+    <value>Libre</value>
+  </data>
+  <data name="StorageCapacity" xml:space="preserve">
+    <value>Capacité</value>
+  </data>
+  <data name="StorageByVolume" xml:space="preserve">
+    <value>Stockage par volume</value>
+  </data>
+  <data name="ConnectedLower" xml:space="preserve">
+    <value>connectés</value>
+  </data>
+  <data name="UsedLower" xml:space="preserve">
+    <value>utilisé</value>
+  </data>
+  <data name="DropsLower" xml:space="preserve">
+    <value>coupures</value>
+  </data>
+  <data name="NoVolumes" xml:space="preserve">
+    <value>Connectez un lecteur pour mesurer son volume.</value>
+  </data>
+  <data name="DropsByDrive" xml:space="preserve">
+    <value>Coupures par lecteur</value>
+  </data>
+  <data name="NoDrops" xml:space="preserve">
+    <value>Aucune coupure sur cette période.</value>
+  </data>
+  <data name="ConnectionActivity" xml:space="preserve">
+    <value>Activité des connexions</value>
+  </data>
+  <data name="PastDays" xml:space="preserve">
+    <value>{0} derniers jours</value>
+  </data>
+  <data name="Others" xml:space="preserve">
+    <value>Autres</value>
+  </data>
+  <data name="TimeJustNow" xml:space="preserve">
+    <value>À l’instant</value>
+  </data>
+  <data name="TimeMinutesAgo" xml:space="preserve">
+    <value>il y a {0} min</value>
+  </data>
+  <data name="TimeHoursAgo" xml:space="preserve">
+    <value>il y a {0} h</value>
+  </data>
+  <data name="TimeDaysAgo" xml:space="preserve">
+    <value>il y a {0} j</value>
+  </data>
+  <data name="ActivityDisconnected" xml:space="preserve">
+    <value>Coupé</value>
+  </data>
+  <data name="ActivityReconnected" xml:space="preserve">
+    <value>Reconnecté</value>
+  </data>
+  <data name="ActivityReconnectFailed" xml:space="preserve">
+    <value>Reconnexion échouée</value>
+  </data>
+  <data name="ActivityChanges" xml:space="preserve">
+    <value>Modifications de lecteurs</value>
+  </data>
+  <data name="ActivityCreated" xml:space="preserve">
+    <value>Ajouté</value>
+  </data>
+  <data name="ActivityUpdated" xml:space="preserve">
+    <value>Modifié</value>
+  </data>
+  <data name="ActivityDeleted" xml:space="preserve">
+    <value>Supprimé</value>
+  </data>
+  <data name="ActivitySummary" xml:space="preserve">
+    <value>{0} événements · {1} par jour · {2} lecteurs</value>
+  </data>
+  <data name="NasReceive" xml:space="preserve">
+    <value>Réception</value>
+  </data>
+  <data name="NasTransmit" xml:space="preserve">
+    <value>Envoi</value>
+  </data>
+  <data name="AllEvents" xml:space="preserve">
+    <value>Tous les événements</value>
+  </data>
+  <data name="AverageDailyEvents" xml:space="preserve">
+    <value>Moyenne par jour</value>
+  </data>
+  <data name="AffectedDrives" xml:space="preserve">
+    <value>Lecteurs concernés</value>
+  </data>
+  <data name="EventsByType" xml:space="preserve">
+    <value>Événements par type</value>
+  </data>
+  <data name="EventTrend" xml:space="preserve">
+    <value>Tendance des événements</value>
+  </data>
 </root>

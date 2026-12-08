@@ -2207,4 +2207,127 @@
   <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
     <value>None of the drives on this NAS has a user name and password Helix can sign in with. Enter an administrator account for it.</value>
   </data>
+  <data name="DropsPastWeek" xml:space="preserve">
+    <value>Drops, past 7 days</value>
+  </data>
+  <data name="NasStatusCritical" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="NasStatusWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="RecentEvents" xml:space="preserve">
+    <value>Recent events</value>
+  </data>
+  <data name="NoRecentEvents" xml:space="preserve">
+    <value>No events yet. Connections, drops and changes to your drives appear here.</value>
+  </data>
+  <data name="Reliability" xml:space="preserve">
+    <value>Reliability</value>
+  </data>
+  <data name="Drops" xml:space="preserve">
+    <value>Drops</value>
+  </data>
+  <data name="Recovered" xml:space="preserve">
+    <value>Recovered</value>
+  </data>
+  <data name="FailedReconnects" xml:space="preserve">
+    <value>Failed reconnects</value>
+  </data>
+  <data name="StorageUsed" xml:space="preserve">
+    <value>Used</value>
+  </data>
+  <data name="StorageFree" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="StorageCapacity" xml:space="preserve">
+    <value>Capacity</value>
+  </data>
+  <data name="StorageByVolume" xml:space="preserve">
+    <value>Storage by volume</value>
+  </data>
+  <data name="ConnectedLower" xml:space="preserve">
+    <value>connected</value>
+  </data>
+  <data name="UsedLower" xml:space="preserve">
+    <value>used</value>
+  </data>
+  <data name="DropsLower" xml:space="preserve">
+    <value>drops</value>
+  </data>
+  <data name="NoVolumes" xml:space="preserve">
+    <value>Connect a drive to measure its volume.</value>
+  </data>
+  <data name="DropsByDrive" xml:space="preserve">
+    <value>Drops by drive</value>
+  </data>
+  <data name="NoDrops" xml:space="preserve">
+    <value>No drops in this period.</value>
+  </data>
+  <data name="ConnectionActivity" xml:space="preserve">
+    <value>Connection activity</value>
+  </data>
+  <data name="PastDays" xml:space="preserve">
+    <value>Past {0} days</value>
+  </data>
+  <data name="Others" xml:space="preserve">
+    <value>Others</value>
+  </data>
+  <data name="TimeJustNow" xml:space="preserve">
+    <value>Just now</value>
+  </data>
+  <data name="TimeMinutesAgo" xml:space="preserve">
+    <value>{0} min ago</value>
+  </data>
+  <data name="TimeHoursAgo" xml:space="preserve">
+    <value>{0} h ago</value>
+  </data>
+  <data name="TimeDaysAgo" xml:space="preserve">
+    <value>{0} d ago</value>
+  </data>
+  <data name="ActivityDisconnected" xml:space="preserve">
+    <value>Dropped</value>
+  </data>
+  <data name="ActivityReconnected" xml:space="preserve">
+    <value>Reconnected</value>
+  </data>
+  <data name="ActivityReconnectFailed" xml:space="preserve">
+    <value>Reconnect failed</value>
+  </data>
+  <data name="ActivityChanges" xml:space="preserve">
+    <value>Drive changes</value>
+  </data>
+  <data name="ActivityCreated" xml:space="preserve">
+    <value>Added</value>
+  </data>
+  <data name="ActivityUpdated" xml:space="preserve">
+    <value>Edited</value>
+  </data>
+  <data name="ActivityDeleted" xml:space="preserve">
+    <value>Deleted</value>
+  </data>
+  <data name="ActivitySummary" xml:space="preserve">
+    <value>{0} events · {1} per day · {2} drives</value>
+  </data>
+  <data name="NasReceive" xml:space="preserve">
+    <value>Receive</value>
+  </data>
+  <data name="NasTransmit" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="AllEvents" xml:space="preserve">
+    <value>All events</value>
+  </data>
+  <data name="AverageDailyEvents" xml:space="preserve">
+    <value>Average per day</value>
+  </data>
+  <data name="AffectedDrives" xml:space="preserve">
+    <value>Drives involved</value>
+  </data>
+  <data name="EventsByType" xml:space="preserve">
+    <value>Events by type</value>
+  </data>
+  <data name="EventTrend" xml:space="preserve">
+    <value>Event trend</value>
+  </data>
 </root>

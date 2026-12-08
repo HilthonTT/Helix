@@ -13,6 +13,8 @@ public sealed partial class NasHealthCard : ContentView
         _viewModel = new NasHealthViewModel();
 
         BindingContext = _viewModel;
+
+        Hosts.SizeChanged += (_, _) => _viewModel.Fit(Hosts.Width);
     }
 
     public Task RefreshAsync() => _viewModel.RefreshAsync();

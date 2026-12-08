@@ -50,6 +50,7 @@ internal sealed partial class HomeViewModel : BaseViewModel
 
         RegisterMessages();
         InitializeCountdownEvents();
+        InitializeOverview();
 
         LocalizationResourceManager.Instance.PropertyChanged += (_, _) => DescribeStorageForecasts();
     }
@@ -712,6 +713,8 @@ internal sealed partial class HomeViewModel : BaseViewModel
         DisconnectedCount = rows.Length - count;
         TotalConnected = $"{count} / {rows.Length}";
 
+        ShowConnectivity(count, rows.Length - count);
+
         DriveDisplay[] connected = [.. rows.Where((_, i) => up[i])];
 
         foreach (DriveDisplay row in rows.Where((_, i) => !up[i]))
@@ -749,7 +752,11 @@ internal sealed partial class HomeViewModel : BaseViewModel
             StorageFraction = totalBytes <= 0 ? 0 : Math.Clamp((double)usedBytes / totalBytes, 0, 1);
 
             TotalStorage = StorageUsageHelper.FormatCombined(usedBytes, totalBytes);
+
+            ShowVolumes(volumes, rows);
         }
+
+        _ = FetchOverviewAsync(force: false);
     }
 
     private void RegisterMessages()
@@ -776,6 +783,8 @@ internal sealed partial class HomeViewModel : BaseViewModel
                 _ = RefreshTotalsAsync();
 
                 _ = FetchDriveGroupsAsync();
+
+                _ = FetchOverviewAsync(force: true);
             }
         });
 
@@ -796,6 +805,8 @@ internal sealed partial class HomeViewModel : BaseViewModel
             _ = RefreshTotalsAsync();
 
             _ = FetchDriveGroupsAsync();
+
+            _ = FetchOverviewAsync(force: true);
         });
 
         WeakReferenceMessenger.Default.Register<DriveUpdatedMessage>(this, (r, m) =>

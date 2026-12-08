@@ -20,6 +20,7 @@ internal sealed partial class NasHealthViewModel : ObservableObject
         _service = App.ServiceProvider.GetRequiredService<NasHealthService>();
 
         Rows = [];
+        CardWidth = 300;
 
         WeakReferenceMessenger.Default.Register<NasHealthChangedMessage>(this, (r, m) =>
             ((NasHealthViewModel)r).Show(m.Systems));
@@ -41,6 +42,28 @@ internal sealed partial class NasHealthViewModel : ObservableObject
     public partial bool Loaded { get; set; }
 
     public bool ShowEmpty => Loaded && !HasSystems;
+
+    [ObservableProperty]
+    public partial double CardWidth { get; set; }
+
+    public void Fit(double width)
+    {
+        const double minimum = 290;
+        const double spacing = 16;
+
+        if (width <= 0)
+        {
+            return;
+        }
+
+        int columns = Math.Max(1, (int)((width + spacing) / (minimum + spacing)));
+        double fitted = Math.Floor((width - spacing * (columns - 1)) / columns) - 1;
+
+        if (Math.Abs(fitted - CardWidth) >= 1)
+        {
+            CardWidth = fitted;
+        }
+    }
 
     public Task RefreshAsync() => _service.RefreshIfStaleAsync();
 

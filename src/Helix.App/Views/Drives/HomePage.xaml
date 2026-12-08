@@ -9,10 +9,10 @@
              xmlns:models="clr-namespace:Helix.App.Models"
              xmlns:l10n="clr-namespace:Helix.App.Localization"
              xmlns:common="clr-namespace:Helix.App.Common"
-             xmlns:nas="clr-namespace:Helix.App.Views.NasSystems"
-             x:Class="Helix.App.Views.Drives.HomePage"
+                      x:Class="Helix.App.Views.Drives.HomePage"
              x:DataType="vm:HomeViewModel"
              Title="">
+
 
     <ContentPage.MenuBarItems>
         <MenuBarItem Text="{l10n:Translate File}">
@@ -64,13 +64,11 @@
 
     <Grid>
 
-        <Grid RowDefinitions="Auto,Auto,Auto,*"
-              ColumnDefinitions="*,320"
+        <Grid RowDefinitions="Auto,Auto,*"
               RowSpacing="20"
-              ColumnSpacing="20"
               Padding="28,24">
 
-            <Grid Grid.ColumnSpan="2" ColumnDefinitions="*,Auto" VerticalOptions="Center">
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
                 <VerticalStackLayout Spacing="2">
                     <Label Text="{l10n:Translate Dashboard}" Style="{StaticResource Display}"/>
                     <Label Style="{StaticResource Muted}"
@@ -162,531 +160,428 @@
                 </HorizontalStackLayout>
             </Grid>
 
-            <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="16">
-
-                <Border Style="{StaticResource Card}" Padding="20,16">
-                    <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="12">
-                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                            <Border Style="{StaticResource IconTile}" WidthRequest="34" HeightRequest="34">
-                                <Label Text="{x:Static icons:IconFont.Plug}"
-                                       Style="{StaticResource IconSm}"
-                                       FontSize="14"
-                                       TextColor="{DynamicResource Success}"/>
-                            </Border>
-                            <Label Grid.Column="1"
-                                   Text="{l10n:Translate Connection}"
-                                   Style="{StaticResource Overline}"
-                                   VerticalOptions="Center"/>
-                            <HorizontalStackLayout Grid.Column="2" Spacing="14" VerticalOptions="Center">
-                                <HorizontalStackLayout Spacing="6" ToolTipProperties.Text="{l10n:Translate Connected}">
-                                    <Border Style="{StaticResource LegendDot}" Background="{DynamicResource Success}"/>
-                                    <Label Text="{Binding ConnectedCount}"
-                                           Style="{StaticResource Caption}"
-                                           FontFamily="{StaticResource FontMonoBold}"
-                                           VerticalOptions="Center"/>
-                                </HorizontalStackLayout>
-                                <HorizontalStackLayout Spacing="6" ToolTipProperties.Text="{l10n:Translate Disconnected}">
-                                    <Border Style="{StaticResource LegendDot}" Background="{DynamicResource Danger}"/>
-                                    <Label Text="{Binding DisconnectedCount}"
-                                           Style="{StaticResource Caption}"
-                                           FontFamily="{StaticResource FontMonoBold}"
-                                           VerticalOptions="Center"/>
-                                </HorizontalStackLayout>
-                            </HorizontalStackLayout>
-                        </Grid>
-
-                        <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="0,4,0,0">
-                            <Label Text="{Binding TotalConnected}" Style="{StaticResource Metric}"/>
-                            <Label Grid.Column="1"
-                                   Text="{l10n:Translate TotalConnectedDrives}"
-                                   Style="{StaticResource Caption}"
-                                   HorizontalTextAlignment="End"
-                                   VerticalOptions="End"
-                                   LineBreakMode="TailTruncation"
-                                   MaxLines="1"/>
-                        </Grid>
-
-                        <controls:Meter Grid.Row="2"
-                                        FillKey="Success"
-                                        Progress="{Binding ConnectedFraction}"/>
-                    </Grid>
+            <HorizontalStackLayout Grid.Row="1" Spacing="6">
+                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Overview}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ShowTabCommand}" CommandParameter="overview"/>
+                    </Border.GestureRecognizers>
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding ShowOverview}" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                            <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Label Text="{l10n:Translate Overview}" Style="{StaticResource SegmentLabel}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding ShowOverview}" Value="True">
+                                <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
                 </Border>
-
-                <Border Grid.Column="1" Style="{StaticResource Card}" Padding="20,16">
-                    <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="12">
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                            <Border Style="{StaticResource IconTile}" WidthRequest="34" HeightRequest="34">
-                                <Label Text="{x:Static icons:IconFont.Database}"
-                                       Style="{StaticResource IconSm}"
-                                       FontSize="14"
-                                       TextColor="{DynamicResource AccentSoft}"/>
-                            </Border>
-                            <Label Grid.Column="1"
-                                   Text="{l10n:Translate StorageUsage}"
-                                   Style="{StaticResource Overline}"
-                                   VerticalOptions="Center"/>
-                        </Grid>
-
-                        <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="0,4,0,0">
-                            <Label Text="{Binding TotalStorage}" Style="{StaticResource Metric}"/>
-                            <Label Grid.Column="1"
-                                   Text="{l10n:Translate TotalStorageOfNas}"
-                                   Style="{StaticResource Caption}"
-                                   HorizontalTextAlignment="End"
-                                   VerticalOptions="End"
-                                   LineBreakMode="TailTruncation"
-                                   MaxLines="1"/>
-                        </Grid>
-
-                        <controls:Meter Grid.Row="2"
-                                        FillKey="Accent"
-                                        Progress="{Binding StorageFraction}"/>
-
-                        <Label Grid.Row="3"
-                               Text="{Binding StorageForecastText}"
-                               Style="{StaticResource Caption}"
-                               ToolTipProperties.Text="{Binding StorageForecastDetail}"
-                               IsVisible="{Binding HasStorageForecast}"/>
-                    </Grid>
+                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Drives}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ShowTabCommand}" CommandParameter="drives"/>
+                    </Border.GestureRecognizers>
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding ShowDrivesTab}" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                            <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Label Text="{l10n:Translate Drives}" Style="{StaticResource SegmentLabel}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding ShowDrivesTab}" Value="True">
+                                <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
                 </Border>
+            </HorizontalStackLayout>
 
-            </Grid>
+            <ScrollView Grid.Row="2" IsVisible="{Binding ShowOverview}">
+                <views:DashboardOverview x:Name="Overview" Padding="0,0,6,8"/>
+            </ScrollView>
 
-            <Border Grid.Row="2"
-                    Style="{StaticResource Card}"
-                    Padding="20,14"
-                    IsVisible="{Binding DriveGroups.Count, Converter={StaticResource CountToBoolConverter}}">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
-                    <Label Text="{l10n:Translate DriveGroups}"
-                           Style="{StaticResource Overline}"
-                           VerticalOptions="Center"/>
+            <Grid Grid.Row="2" RowDefinitions="Auto,*" IsVisible="{Binding ShowDrivesTab}">
 
-                    <controls:HorizontalWrapLayout Grid.Column="1"
-                                                   Spacing="8"
-                                                   BindableLayout.ItemsSource="{Binding DriveGroups}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="models:DriveGroupDisplay">
-                                <views:DriveGroupTemplate BindingContext="{Binding .}"/>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </controls:HorizontalWrapLayout>
-                </Grid>
-            </Border>
-
-            <Border x:Name="DriveCard" Grid.Row="3" Style="{StaticResource Card}">
-                <Grid RowDefinitions="Auto,Auto,*" Padding="20">
-
-                    <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto" ColumnSpacing="10" Margin="0,0,0,16">
-                        <Label Text="{l10n:Translate YourDrives}"
-                               Style="{StaticResource Title1}"
+                <Border Style="{StaticResource Card}"
+                        Padding="20,14"
+                        Margin="0,0,0,20"
+                        IsVisible="{Binding DriveGroups.Count, Converter={StaticResource CountToBoolConverter}}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Label Text="{l10n:Translate DriveGroups}"
+                               Style="{StaticResource Overline}"
                                VerticalOptions="Center"/>
 
-                        <Border Grid.Column="1" Style="{StaticResource PillNeutral}" Padding="9,3">
-                            <Label Text="{Binding Drives.Count}"
-                                   Style="{StaticResource Caption}"
-                                   FontFamily="{StaticResource FontMonoBold}"/>
-                        </Border>
+                        <controls:HorizontalWrapLayout Grid.Column="1"
+                                                       Spacing="8"
+                                                       BindableLayout.ItemsSource="{Binding DriveGroups}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:DriveGroupDisplay">
+                                    <views:DriveGroupTemplate BindingContext="{Binding .}"/>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </controls:HorizontalWrapLayout>
+                    </Grid>
+                </Border>
 
-                        <Border Grid.Column="2"
-                                Style="{StaticResource Pill}"
-                                Padding="10,3"
-                                HorizontalOptions="Start"
-                                Margin="4,0,0,0"
-                                Background="{DynamicResource AccentWashBrush}"
-                                IsVisible="{Binding HasSelection}">
-                            <Label Text="{Binding SelectionSummary}"
-                                   Style="{StaticResource BrandText}"
-                                   FontSize="12"/>
-                        </Border>
+                <Border x:Name="DriveCard" Grid.Row="1" Style="{StaticResource Card}">
+                    <Grid RowDefinitions="Auto,Auto,*" Padding="20">
 
-                        <Border Grid.Column="4"
-                                Style="{StaticResource Field}"
-                                MaximumWidthRequest="300"
-                                HorizontalOptions="End"
-                                VerticalOptions="Center"
-                                IsVisible="{Binding ShowNoDrives, Converter={StaticResource InvertedBoolConverter}}">
-                            <Grid ColumnDefinitions="Auto,*,Auto">
-                                <Label Text="{x:Static icons:IconFont.Search}"
-                                       Style="{StaticResource IconSm}"
-                                       Margin="12,0,0,0"
-                                       VerticalOptions="Center"
-                                       TextColor="{DynamicResource TextFaint}"/>
+                        <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto" ColumnSpacing="10" Margin="0,0,0,16">
+                            <Label Text="{l10n:Translate YourDrives}"
+                                   Style="{StaticResource Title1}"
+                                   VerticalOptions="Center"/>
 
-                                <Entry x:Name="DriveSearch"
-                                       Grid.Column="1"
-                                       Margin="8,0,10,0"
-                                       Placeholder="{l10n:Translate SearchDrives}"
-                                       Text="{Binding SearchTerm}"/>
+                            <Border Grid.Column="1" Style="{StaticResource PillNeutral}" Padding="9,3">
+                                <Label Text="{Binding Drives.Count}"
+                                       Style="{StaticResource Caption}"
+                                       FontFamily="{StaticResource FontMonoBold}"/>
+                            </Border>
 
-                                <Border Grid.Column="2"
-                                        Style="{StaticResource IconHit}"
-                                        Margin="0,0,8,0"
-                                        IsVisible="{Binding HasSearchTerm}"
-                                        ToolTipProperties.Text="{l10n:Translate ClearSearch}">
-                                    <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding ClearSearchCommand}"/>
-                                    </Border.GestureRecognizers>
-                                    <Label Text="{x:Static icons:IconFont.Times}"
+                            <Border Grid.Column="2"
+                                    Style="{StaticResource Pill}"
+                                    Padding="10,3"
+                                    HorizontalOptions="Start"
+                                    Margin="4,0,0,0"
+                                    Background="{DynamicResource AccentWashBrush}"
+                                    IsVisible="{Binding HasSelection}">
+                                <Label Text="{Binding SelectionSummary}"
+                                       Style="{StaticResource BrandText}"
+                                       FontSize="12"/>
+                            </Border>
+
+                            <Border Grid.Column="4"
+                                    Style="{StaticResource Field}"
+                                    MaximumWidthRequest="300"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Center"
+                                    IsVisible="{Binding ShowNoDrives, Converter={StaticResource InvertedBoolConverter}}">
+                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                    <Label Text="{x:Static icons:IconFont.Search}"
                                            Style="{StaticResource IconSm}"
-                                           FontSize="12"
-                                           InputTransparent="True"
-                                           HorizontalOptions="Center"
+                                           Margin="12,0,0,0"
                                            VerticalOptions="Center"
-                                           TextColor="{DynamicResource TextMuted}"/>
-                                </Border>
-                            </Grid>
-                        </Border>
+                                           TextColor="{DynamicResource TextFaint}"/>
 
-                        <ActivityIndicator Grid.Column="3"
-                                           HorizontalOptions="Start"
-                                           VerticalOptions="Center"
-                                           WidthRequest="18"
-                                           HeightRequest="18"
-                                           IsRunning="{Binding IsBusy}"
-                                           IsVisible="{Binding IsBusy}"/>
+                                    <Entry x:Name="DriveSearch"
+                                           Grid.Column="1"
+                                           Margin="8,0,10,0"
+                                           Placeholder="{l10n:Translate SearchDrives}"
+                                           Text="{Binding SearchTerm}"/>
 
-                        <ContentView Grid.Column="5"
-                                     IsVisible="{Binding ShowNoDrives, Converter={StaticResource InvertedBoolConverter}}">
-                            <HorizontalStackLayout Spacing="8"
-                                                   IsVisible="{Binding HasSelection, Converter={StaticResource InvertedBoolConverter}}">
+                                    <Border Grid.Column="2"
+                                            Style="{StaticResource IconHit}"
+                                            Margin="0,0,8,0"
+                                            IsVisible="{Binding HasSearchTerm}"
+                                            ToolTipProperties.Text="{l10n:Translate ClearSearch}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding ClearSearchCommand}"/>
+                                        </Border.GestureRecognizers>
+                                        <Label Text="{x:Static icons:IconFont.Times}"
+                                               Style="{StaticResource IconSm}"
+                                               FontSize="12"
+                                               InputTransparent="True"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"
+                                               TextColor="{DynamicResource TextMuted}"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <ActivityIndicator Grid.Column="3"
+                                               HorizontalOptions="Start"
+                                               VerticalOptions="Center"
+                                               WidthRequest="18"
+                                               HeightRequest="18"
+                                               IsRunning="{Binding IsBusy}"
+                                               IsVisible="{Binding IsBusy}"/>
+
+                            <ContentView Grid.Column="5"
+                                         IsVisible="{Binding ShowNoDrives, Converter={StaticResource InvertedBoolConverter}}">
+                                <HorizontalStackLayout Spacing="8"
+                                                       IsVisible="{Binding HasSelection, Converter={StaticResource InvertedBoolConverter}}">
+                                    <Border Style="{StaticResource Chip}"
+                                            IsEnabled="{Binding IsNotBusy}"
+                                            Opacity="{Binding IsBusy, Converter={StaticResource BoolToOpacityConverter}}"
+                                            ToolTipProperties.Text="{l10n:Translate ConnectAll}"
+                                            SemanticProperties.Description="{l10n:Translate ConnectAll}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding ConnectDrivesCommand}"/>
+                                        </Border.GestureRecognizers>
+                                        <HorizontalStackLayout Spacing="9" InputTransparent="True">
+                                            <Label Text="{x:Static icons:IconFont.Link}"
+                                                   Style="{StaticResource IconSm}"
+                                                   TextColor="{DynamicResource Success}"/>
+                                            <Label Text="{l10n:Translate ConnectAll}"
+                                                   FontSize="13"
+                                                   VerticalOptions="Center"
+                                                   IsVisible="{Binding ShowChipLabels}"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+
+                                    <Border Style="{StaticResource Chip}"
+                                            IsEnabled="{Binding IsNotBusy}"
+                                            Opacity="{Binding IsBusy, Converter={StaticResource BoolToOpacityConverter}}"
+                                            ToolTipProperties.Text="{l10n:Translate DisconnectAll}"
+                                            SemanticProperties.Description="{l10n:Translate DisconnectAll}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding DisconnectDrivesCommand}"/>
+                                        </Border.GestureRecognizers>
+                                        <HorizontalStackLayout Spacing="9" InputTransparent="True">
+                                            <Label Text="{x:Static icons:IconFont.Unlink}"
+                                                   Style="{StaticResource IconSm}"
+                                                   TextColor="{DynamicResource Danger}"/>
+                                            <Label Text="{l10n:Translate DisconnectAll}"
+                                                   FontSize="13"
+                                                   VerticalOptions="Center"
+                                                   IsVisible="{Binding ShowChipLabels}"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+
+                                    <Border Style="{StaticResource Chip}"
+                                            ToolTipProperties.Text="{l10n:Translate DriveGroups}"
+                                            SemanticProperties.Description="{l10n:Translate DriveGroups}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding OpenDriveGroupsModalCommand}"/>
+                                        </Border.GestureRecognizers>
+                                        <HorizontalStackLayout Spacing="9" InputTransparent="True">
+                                            <Label Text="{x:Static icons:IconFont.LayerGroup}"
+                                                   Style="{StaticResource IconSm}"
+                                                   TextColor="{DynamicResource TextMuted}"/>
+                                            <Label Text="{l10n:Translate DriveGroups}"
+                                                   FontSize="13"
+                                                   VerticalOptions="Center"
+                                                   IsVisible="{Binding ShowChipLabels}"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+
+                                </HorizontalStackLayout>
+                            </ContentView>
+
+                            <HorizontalStackLayout Grid.Column="5"
+                                                   Spacing="8"
+                                                   IsVisible="{Binding HasSelection}">
                                 <Border Style="{StaticResource Chip}"
                                         IsEnabled="{Binding IsNotBusy}"
-                                        Opacity="{Binding IsBusy, Converter={StaticResource BoolToOpacityConverter}}"
-                                        ToolTipProperties.Text="{l10n:Translate ConnectAll}"
-                                        SemanticProperties.Description="{l10n:Translate ConnectAll}">
+                                        Opacity="{Binding IsBusy, Converter={StaticResource BoolToOpacityConverter}}">
                                     <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding ConnectDrivesCommand}"/>
+                                        <TapGestureRecognizer Command="{Binding ConnectSelectedCommand}"/>
                                     </Border.GestureRecognizers>
                                     <HorizontalStackLayout Spacing="9" InputTransparent="True">
                                         <Label Text="{x:Static icons:IconFont.Link}"
                                                Style="{StaticResource IconSm}"
                                                TextColor="{DynamicResource Success}"/>
-                                        <Label Text="{l10n:Translate ConnectAll}"
-                                               FontSize="13"
-                                               VerticalOptions="Center"
-                                               IsVisible="{Binding ShowChipLabels}"/>
+                                        <Label Text="{l10n:Translate Connect}" FontSize="13" VerticalOptions="Center"/>
                                     </HorizontalStackLayout>
                                 </Border>
 
                                 <Border Style="{StaticResource Chip}"
                                         IsEnabled="{Binding IsNotBusy}"
-                                        Opacity="{Binding IsBusy, Converter={StaticResource BoolToOpacityConverter}}"
-                                        ToolTipProperties.Text="{l10n:Translate DisconnectAll}"
-                                        SemanticProperties.Description="{l10n:Translate DisconnectAll}">
+                                        Opacity="{Binding IsBusy, Converter={StaticResource BoolToOpacityConverter}}">
                                     <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding DisconnectDrivesCommand}"/>
+                                        <TapGestureRecognizer Command="{Binding DisconnectSelectedCommand}"/>
                                     </Border.GestureRecognizers>
                                     <HorizontalStackLayout Spacing="9" InputTransparent="True">
                                         <Label Text="{x:Static icons:IconFont.Unlink}"
                                                Style="{StaticResource IconSm}"
                                                TextColor="{DynamicResource Danger}"/>
-                                        <Label Text="{l10n:Translate DisconnectAll}"
-                                               FontSize="13"
-                                               VerticalOptions="Center"
-                                               IsVisible="{Binding ShowChipLabels}"/>
+                                        <Label Text="{l10n:Translate Disconnect}" FontSize="13" VerticalOptions="Center"/>
                                     </HorizontalStackLayout>
                                 </Border>
 
-                                <Border Style="{StaticResource Chip}"
-                                        ToolTipProperties.Text="{l10n:Translate DriveGroups}"
-                                        SemanticProperties.Description="{l10n:Translate DriveGroups}">
+                                <Border Style="{StaticResource Chip}">
                                     <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding OpenDriveGroupsModalCommand}"/>
+                                        <TapGestureRecognizer Command="{Binding ClearSelectionCommand}"/>
                                     </Border.GestureRecognizers>
                                     <HorizontalStackLayout Spacing="9" InputTransparent="True">
-                                        <Label Text="{x:Static icons:IconFont.LayerGroup}"
+                                        <Label Text="{x:Static icons:IconFont.Times}"
                                                Style="{StaticResource IconSm}"
                                                TextColor="{DynamicResource TextMuted}"/>
-                                        <Label Text="{l10n:Translate DriveGroups}"
-                                               FontSize="13"
-                                               VerticalOptions="Center"
-                                               IsVisible="{Binding ShowChipLabels}"/>
+                                        <Label Text="{l10n:Translate ClearSelection}" FontSize="13" VerticalOptions="Center"/>
                                     </HorizontalStackLayout>
                                 </Border>
-
                             </HorizontalStackLayout>
-                        </ContentView>
+                        </Grid>
 
-                        <HorizontalStackLayout Grid.Column="5"
-                                               Spacing="8"
-                                               IsVisible="{Binding HasSelection}">
-                            <Border Style="{StaticResource Chip}"
-                                    IsEnabled="{Binding IsNotBusy}"
-                                    Opacity="{Binding IsBusy, Converter={StaticResource BoolToOpacityConverter}}">
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding ConnectSelectedCommand}"/>
-                                </Border.GestureRecognizers>
-                                <HorizontalStackLayout Spacing="9" InputTransparent="True">
-                                    <Label Text="{x:Static icons:IconFont.Link}"
-                                           Style="{StaticResource IconSm}"
-                                           TextColor="{DynamicResource Success}"/>
-                                    <Label Text="{l10n:Translate Connect}" FontSize="13" VerticalOptions="Center"/>
-                                </HorizontalStackLayout>
-                            </Border>
+                        <VerticalStackLayout Grid.Row="1"
+                                             Spacing="10"
+                                             IsVisible="{Binding Drives.Count, Converter={StaticResource CountToBoolConverter}}">
+                            <Grid ColumnSpacing="12" Padding="12,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="28"/>
+                                    <ColumnDefinition Width="52"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="{Binding Source={x:Static common:DriveListLayout.Instance}, Path=StorageColumnWidth, x:DataType=common:DriveListLayout}"/>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="152"/>
+                                </Grid.ColumnDefinitions>
 
-                            <Border Style="{StaticResource Chip}"
-                                    IsEnabled="{Binding IsNotBusy}"
-                                    Opacity="{Binding IsBusy, Converter={StaticResource BoolToOpacityConverter}}">
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding DisconnectSelectedCommand}"/>
-                                </Border.GestureRecognizers>
-                                <HorizontalStackLayout Spacing="9" InputTransparent="True">
-                                    <Label Text="{x:Static icons:IconFont.Unlink}"
-                                           Style="{StaticResource IconSm}"
-                                           TextColor="{DynamicResource Danger}"/>
-                                    <Label Text="{l10n:Translate Disconnect}" FontSize="13" VerticalOptions="Center"/>
-                                </HorizontalStackLayout>
-                            </Border>
+                                <Grid VerticalOptions="Center"
+                                      HorizontalOptions="Center"
+                                      ToolTipProperties.Text="{l10n:Translate SelectAll}">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding ToggleSelectAllCommand}"/>
+                                    </Grid.GestureRecognizers>
 
-                            <Border Style="{StaticResource Chip}">
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding ClearSelectionCommand}"/>
-                                </Border.GestureRecognizers>
-                                <HorizontalStackLayout Spacing="9" InputTransparent="True">
-                                    <Label Text="{x:Static icons:IconFont.Times}"
-                                           Style="{StaticResource IconSm}"
-                                           TextColor="{DynamicResource TextMuted}"/>
-                                    <Label Text="{l10n:Translate ClearSelection}" FontSize="13" VerticalOptions="Center"/>
-                                </HorizontalStackLayout>
-                            </Border>
-                        </HorizontalStackLayout>
-                    </Grid>
+                                    <Border Style="{StaticResource Tick}"
+                                            IsVisible="{Binding AllSelected, Converter={StaticResource InvertedBoolConverter}}"
+                                            behaviors:Hover.Cursor="True"/>
 
-                    <VerticalStackLayout Grid.Row="1"
-                                         Spacing="10"
-                                         IsVisible="{Binding Drives.Count, Converter={StaticResource CountToBoolConverter}}">
-                        <Grid ColumnSpacing="12" Padding="12,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="28"/>
-                                <ColumnDefinition Width="52"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="{Binding Source={x:Static common:DriveListLayout.Instance}, Path=StorageColumnWidth, x:DataType=common:DriveListLayout}"/>
-                                <ColumnDefinition Width="140"/>
-                                <ColumnDefinition Width="152"/>
-                            </Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource TickChecked}"
+                                            IsVisible="{Binding AllSelected}"
+                                            behaviors:Hover.Cursor="True">
+                                        <Label Text="{x:Static icons:IconFont.Check}"
+                                               FontFamily="{StaticResource FontIcon}"
+                                               FontSize="10"
+                                               InputTransparent="True"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"
+                                               TextColor="{StaticResource OnAccent}"/>
+                                    </Border>
+                                </Grid>
 
-                            <Grid VerticalOptions="Center"
-                                  HorizontalOptions="Center"
-                                  ToolTipProperties.Text="{l10n:Translate SelectAll}">
-                                <Grid.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding ToggleSelectAllCommand}"/>
-                                </Grid.GestureRecognizers>
-
-                                <Border Style="{StaticResource Tick}"
-                                        IsVisible="{Binding AllSelected, Converter={StaticResource InvertedBoolConverter}}"
-                                        behaviors:Hover.Cursor="True"/>
-
-                                <Border Style="{StaticResource TickChecked}"
-                                        IsVisible="{Binding AllSelected}"
-                                        behaviors:Hover.Cursor="True">
-                                    <Label Text="{x:Static icons:IconFont.Check}"
+                                <HorizontalStackLayout Grid.Column="1"
+                                                       Spacing="5"
+                                                       behaviors:Hover.Cursor="True">
+                                    <HorizontalStackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SortByCommand}"
+                                                              CommandParameter="{x:Static models:DriveSortField.Letter}"/>
+                                    </HorizontalStackLayout.GestureRecognizers>
+                                    <Label Text="{l10n:Translate Letter}" Style="{StaticResource Overline}"/>
+                                    <Label Text="{Binding SortGlyph}"
+                                           Style="{StaticResource Overline}"
                                            FontFamily="{StaticResource FontIcon}"
-                                           FontSize="10"
-                                           InputTransparent="True"
-                                           HorizontalOptions="Center"
-                                           VerticalOptions="Center"
-                                           TextColor="{StaticResource OnAccent}"/>
-                                </Border>
+                                           IsVisible="{Binding SortedByLetter}"/>
+                                </HorizontalStackLayout>
+
+                                <HorizontalStackLayout Grid.Column="2"
+                                                       Spacing="5"
+                                                       behaviors:Hover.Cursor="True">
+                                    <HorizontalStackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SortByCommand}"
+                                                              CommandParameter="{x:Static models:DriveSortField.Name}"/>
+                                    </HorizontalStackLayout.GestureRecognizers>
+                                    <Label Text="{l10n:Translate Name}" Style="{StaticResource Overline}"/>
+                                    <Label Text="{Binding SortGlyph}"
+                                           Style="{StaticResource Overline}"
+                                           FontFamily="{StaticResource FontIcon}"
+                                           IsVisible="{Binding SortedByName}"/>
+                                </HorizontalStackLayout>
+
+                                <Label Grid.Column="3"
+                                       Text="{l10n:Translate StorageUsage}"
+                                       Style="{StaticResource Overline}"
+                                       IsVisible="{Binding Source={x:Static common:DriveListLayout.Instance}, Path=ShowStorage, x:DataType=common:DriveListLayout}"/>
+
+                                <HorizontalStackLayout Grid.Column="4"
+                                                       Spacing="5"
+                                                       behaviors:Hover.Cursor="True">
+                                    <HorizontalStackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SortByCommand}"
+                                                              CommandParameter="{x:Static models:DriveSortField.Status}"/>
+                                    </HorizontalStackLayout.GestureRecognizers>
+                                    <Label Text="{l10n:Translate Status}" Style="{StaticResource Overline}"/>
+                                    <Label Text="{Binding SortGlyph}"
+                                           Style="{StaticResource Overline}"
+                                           FontFamily="{StaticResource FontIcon}"
+                                           IsVisible="{Binding SortedByStatus}"/>
+                                </HorizontalStackLayout>
+
+                                <Label Grid.Column="5"
+                                       Text="{l10n:Translate Actions}"
+                                       Style="{StaticResource Overline}"
+                                       HorizontalTextAlignment="End"/>
                             </Grid>
 
-                            <HorizontalStackLayout Grid.Column="1"
-                                                   Spacing="5"
-                                                   behaviors:Hover.Cursor="True">
-                                <HorizontalStackLayout.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding SortByCommand}"
-                                                          CommandParameter="{x:Static models:DriveSortField.Letter}"/>
-                                </HorizontalStackLayout.GestureRecognizers>
-                                <Label Text="{l10n:Translate Letter}" Style="{StaticResource Overline}"/>
-                                <Label Text="{Binding SortGlyph}"
-                                       Style="{StaticResource Overline}"
-                                       FontFamily="{StaticResource FontIcon}"
-                                       IsVisible="{Binding SortedByLetter}"/>
-                            </HorizontalStackLayout>
+                            <BoxView Style="{StaticResource Divider}"/>
+                        </VerticalStackLayout>
 
-                            <HorizontalStackLayout Grid.Column="2"
-                                                   Spacing="5"
-                                                   behaviors:Hover.Cursor="True">
-                                <HorizontalStackLayout.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding SortByCommand}"
-                                                          CommandParameter="{x:Static models:DriveSortField.Name}"/>
-                                </HorizontalStackLayout.GestureRecognizers>
-                                <Label Text="{l10n:Translate Name}" Style="{StaticResource Overline}"/>
-                                <Label Text="{Binding SortGlyph}"
-                                       Style="{StaticResource Overline}"
-                                       FontFamily="{StaticResource FontIcon}"
-                                       IsVisible="{Binding SortedByName}"/>
-                            </HorizontalStackLayout>
+                        <CollectionView Grid.Row="2"
+                                        Margin="0,8,0,0"
+                                        ItemsSource="{Binding Drives}"
+                                        SelectionMode="None"
+                                        IsVisible="{Binding Drives.Count, Converter={StaticResource CountToBoolConverter}}">
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Vertical" ItemSpacing="2"/>
+                            </CollectionView.ItemsLayout>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:DriveDisplay">
+                                    <views:DriveTemplate/>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
 
-                            <Label Grid.Column="3"
-                                   Text="{l10n:Translate StorageUsage}"
-                                   Style="{StaticResource Overline}"
-                                   IsVisible="{Binding Source={x:Static common:DriveListLayout.Instance}, Path=ShowStorage, x:DataType=common:DriveListLayout}"/>
+                        <VerticalStackLayout Grid.Row="1"
+                                             Grid.RowSpan="2"
+                                             Spacing="10"
+                                             VerticalOptions="Center"
+                                             HorizontalOptions="Center"
+                                             IsVisible="{Binding ShowNoMatches}">
+                            <Border Style="{StaticResource IconTile}"
+                                    WidthRequest="56"
+                                    HeightRequest="56"
+                                    HorizontalOptions="Center">
+                                <Label Text="{x:Static icons:IconFont.Search}"
+                                       Style="{StaticResource IconLg}"
+                                       TextColor="{DynamicResource TextMuted}"/>
+                            </Border>
 
-                            <HorizontalStackLayout Grid.Column="4"
-                                                   Spacing="5"
-                                                   behaviors:Hover.Cursor="True">
-                                <HorizontalStackLayout.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding SortByCommand}"
-                                                          CommandParameter="{x:Static models:DriveSortField.Status}"/>
-                                </HorizontalStackLayout.GestureRecognizers>
-                                <Label Text="{l10n:Translate Status}" Style="{StaticResource Overline}"/>
-                                <Label Text="{Binding SortGlyph}"
-                                       Style="{StaticResource Overline}"
-                                       FontFamily="{StaticResource FontIcon}"
-                                       IsVisible="{Binding SortedByStatus}"/>
-                            </HorizontalStackLayout>
+                            <Label Text="{l10n:Translate NoDrivesMatchTitle}"
+                                   Style="{StaticResource Title2}"
+                                   HorizontalTextAlignment="Center"/>
 
-                            <Label Grid.Column="5"
-                                   Text="{l10n:Translate Actions}"
-                                   Style="{StaticResource Overline}"
-                                   HorizontalTextAlignment="End"/>
-                        </Grid>
+                            <Label Text="{l10n:Translate NoDrivesMatchMessage}"
+                                   Style="{StaticResource Caption}"
+                                   HorizontalTextAlignment="Center"
+                                   MaximumWidthRequest="360"/>
 
-                        <BoxView Style="{StaticResource Divider}"/>
-                    </VerticalStackLayout>
-
-                    <CollectionView Grid.Row="2"
-                                    Margin="0,8,0,0"
-                                    ItemsSource="{Binding Drives}"
-                                    SelectionMode="None"
-                                    IsVisible="{Binding Drives.Count, Converter={StaticResource CountToBoolConverter}}">
-                        <CollectionView.ItemsLayout>
-                            <LinearItemsLayout Orientation="Vertical" ItemSpacing="2"/>
-                        </CollectionView.ItemsLayout>
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate x:DataType="models:DriveDisplay">
-                                <views:DriveTemplate/>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
-
-                    <VerticalStackLayout Grid.Row="1"
-                                         Grid.RowSpan="2"
-                                         Spacing="10"
-                                         VerticalOptions="Center"
-                                         HorizontalOptions="Center"
-                                         IsVisible="{Binding ShowNoMatches}">
-                        <Border Style="{StaticResource IconTile}"
-                                WidthRequest="56"
-                                HeightRequest="56"
-                                HorizontalOptions="Center">
-                            <Label Text="{x:Static icons:IconFont.Search}"
-                                   Style="{StaticResource IconLg}"
-                                   TextColor="{DynamicResource TextMuted}"/>
-                        </Border>
-
-                        <Label Text="{l10n:Translate NoDrivesMatchTitle}"
-                               Style="{StaticResource Title2}"
-                               HorizontalTextAlignment="Center"/>
-
-                        <Label Text="{l10n:Translate NoDrivesMatchMessage}"
-                               Style="{StaticResource Caption}"
-                               HorizontalTextAlignment="Center"
-                               MaximumWidthRequest="360"/>
-
-                        <Button Text="{l10n:Translate ClearSearch}"
-                                Style="{StaticResource ButtonSecondary}"
-                                Margin="0,6,0,0"
-                                HorizontalOptions="Center"
-                                Command="{Binding ClearSearchCommand}"/>
-                    </VerticalStackLayout>
-
-                    <VerticalStackLayout Grid.Row="1"
-                                         Grid.RowSpan="2"
-                                         Spacing="10"
-                                         VerticalOptions="Center"
-                                         HorizontalOptions="Center"
-                                         IsVisible="{Binding ShowNoDrives}">
-                        <Border Style="{StaticResource IconTile}"
-                                WidthRequest="56"
-                                HeightRequest="56"
-                                HorizontalOptions="Center">
-                            <Label Text="{x:Static icons:IconFont.Server}"
-                                   Style="{StaticResource IconLg}"
-                                   TextColor="{DynamicResource Accent}"/>
-                        </Border>
-
-                        <Label Text="{l10n:Translate NoDrivesTitle}"
-                               Style="{StaticResource Title2}"
-                               HorizontalTextAlignment="Center"/>
-
-                        <Label Text="{l10n:Translate NoDrivesMessage}"
-                               Style="{StaticResource Caption}"
-                               HorizontalTextAlignment="Center"
-                               MaximumWidthRequest="360"/>
-
-                        <HorizontalStackLayout Spacing="10" Margin="0,6,0,0" HorizontalOptions="Center">
-                            <Button Text="{l10n:Translate AdoptMappings}"
+                            <Button Text="{l10n:Translate ClearSearch}"
                                     Style="{StaticResource ButtonSecondary}"
-                                    IsVisible="{Binding SupportsAdoptingMappings}"
-                                    Command="{Binding OpenAdoptMappingsModalCommand}"/>
+                                    Margin="0,6,0,0"
+                                    HorizontalOptions="Center"
+                                    Command="{Binding ClearSearchCommand}"/>
+                        </VerticalStackLayout>
 
-                            <Button Text="{l10n:Translate AddDrive}"
-                                    Command="{Binding OpenCreateDriveModalCommand}"/>
-                        </HorizontalStackLayout>
-                    </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="1"
+                                             Grid.RowSpan="2"
+                                             Spacing="10"
+                                             VerticalOptions="Center"
+                                             HorizontalOptions="Center"
+                                             IsVisible="{Binding ShowNoDrives}">
+                            <Border Style="{StaticResource IconTile}"
+                                    WidthRequest="56"
+                                    HeightRequest="56"
+                                    HorizontalOptions="Center">
+                                <Label Text="{x:Static icons:IconFont.Server}"
+                                       Style="{StaticResource IconLg}"
+                                       TextColor="{DynamicResource Accent}"/>
+                            </Border>
 
-                </Grid>
-            </Border>
+                            <Label Text="{l10n:Translate NoDrivesTitle}"
+                                   Style="{StaticResource Title2}"
+                                   HorizontalTextAlignment="Center"/>
 
-            <Grid Grid.Row="1" Grid.RowSpan="3" Grid.Column="1" RowDefinitions="*,Auto" RowSpacing="16">
-            <Border Style="{StaticResource Card}">
-                <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="20" RowSpacing="16">
-                    <Label Text="{l10n:Translate Connectivity}" Style="{StaticResource Title1}"/>
-
-                    <BoxView Grid.Row="1" Style="{StaticResource Divider}"/>
-
-                    <controls:ChartView x:Name="chart"
-                                     Grid.Row="2"
-                                     MinimumHeightRequest="220"
-                                     HorizontalOptions="Fill"
-                                     VerticalOptions="Fill"/>
-
-                    <VerticalStackLayout Grid.Row="3" Spacing="10">
-                        <Grid ColumnDefinitions="Auto,*,Auto">
-                            <Border WidthRequest="10"
-                                    HeightRequest="10"
-                                    Background="{DynamicResource Success}"
-                                    Stroke="Transparent"
-                                    StrokeThickness="0"
-                                    StrokeShape="{RoundRectangle CornerRadius=2}"
-                                    VerticalOptions="Center"/>
-                            <Label Grid.Column="1"
-                                   Text="{l10n:Translate Connected}"
+                            <Label Text="{l10n:Translate NoDrivesMessage}"
                                    Style="{StaticResource Caption}"
-                                   Margin="10,0,0,0"
-                                   VerticalOptions="Center"/>
-                            <Label Grid.Column="2"
-                                   Text="{Binding ConnectedCount}"
-                                   Style="{StaticResource Caption}"
-                                   FontFamily="{StaticResource FontMonoBold}"
-                                   VerticalOptions="Center"/>
-                        </Grid>
+                                   HorizontalTextAlignment="Center"
+                                   MaximumWidthRequest="360"/>
 
-                        <Grid ColumnDefinitions="Auto,*,Auto">
-                            <Border WidthRequest="10"
-                                    HeightRequest="10"
-                                    Background="{DynamicResource Danger}"
-                                    Stroke="Transparent"
-                                    StrokeThickness="0"
-                                    StrokeShape="{RoundRectangle CornerRadius=2}"
-                                    VerticalOptions="Center"/>
-                            <Label Grid.Column="1"
-                                   Text="{l10n:Translate Disconnected}"
-                                   Style="{StaticResource Caption}"
-                                   Margin="10,0,0,0"
-                                   VerticalOptions="Center"/>
-                            <Label Grid.Column="2"
-                                   Text="{Binding DisconnectedCount}"
-                                   Style="{StaticResource Caption}"
-                                   FontFamily="{StaticResource FontMonoBold}"
-                                   VerticalOptions="Center"/>
-                        </Grid>
-                    </VerticalStackLayout>
-                </Grid>
-            </Border>
+                            <HorizontalStackLayout Spacing="10" Margin="0,6,0,0" HorizontalOptions="Center">
+                                <Button Text="{l10n:Translate AdoptMappings}"
+                                        Style="{StaticResource ButtonSecondary}"
+                                        IsVisible="{Binding SupportsAdoptingMappings}"
+                                        Command="{Binding OpenAdoptMappingsModalCommand}"/>
 
-            <nas:NasHealthCard x:Name="nasHealth" Grid.Row="1"/>
+                                <Button Text="{l10n:Translate AddDrive}"
+                                        Command="{Binding OpenCreateDriveModalCommand}"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </Border>
+
             </Grid>
         </Grid>
 

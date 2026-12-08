@@ -29,7 +29,7 @@ the word.
 
 Each page keeps a master list (`_allDrives`, `_allAuditlogs`) and `Drives`/`Auditlogs` is
 the filtered, sorted view onto it. **Anything that describes the estate rather than the
-list reads the master**: the storage and connection tiles, the connectivity donut, group
+list reads the master**: the overview's tiles and donuts, group
 membership, and the count "disconnect all" confirms against. A search box narrowing the
 list below them is not the NAS getting smaller.
 
