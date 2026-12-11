@@ -23,6 +23,8 @@ internal sealed class UpdateInstaller : IUpdateInstaller
 
     private const string HelperDirectoryName = "helper";
 
+    private static readonly TimeSpan StallTimeout = TimeSpan.FromSeconds(60);
+
     private readonly HttpClient _httpClient;
     private readonly ILogger<UpdateInstaller> _logger;
     private readonly Func<string> _installDirectory;
@@ -264,8 +266,13 @@ internal sealed class UpdateInstaller : IUpdateInstaller
             long copied = 0;
             int read;
 
-            while ((read = await source.ReadAsync(buffer, cancellationToken)) > 0)
+            using CancellationTokenSource stall = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            stall.CancelAfter(StallTimeout);
+
+            while ((read = await source.ReadAsync(buffer, stall.Token)) > 0)
             {
+                stall.CancelAfter(StallTimeout);
+
                 await target.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
 
                 digest.AppendData(buffer, 0, read);

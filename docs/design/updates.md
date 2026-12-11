@@ -76,7 +76,10 @@ whole of what keeps that safe.
 downloads, checks the bytes against the digest GitHub published, unpacks, and checks that
 what came down contains `Helix.App.exe` (or a `.app` bundle), all while Helix runs and with
 the install untouched — every failure before this point costs nothing, and none of them
-leave the download behind. `Apply` writes a helper script, starts it and returns; the caller
+leave the download behind. The download reads with `ResponseHeadersRead`, so
+`HttpClient.Timeout` stops guarding it once the headers arrive; each read therefore runs under
+a 60-second stall timeout, and a connection that goes quiet mid-body fails as `DownloadFailed`
+instead of leaving Settings on "Downloading NN %" until a restart. `Apply` writes a helper script, starts it and returns; the caller
 **must quit immediately**, because the helper is waiting on this process to exit before it
 moves anything. The helper moves the install aside rather than writing over it, so a
 failure halfway puts back exactly what was there; the moved-aside copy is deleted only once

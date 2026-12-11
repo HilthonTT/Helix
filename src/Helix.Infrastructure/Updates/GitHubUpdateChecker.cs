@@ -35,7 +35,7 @@ internal sealed class GitHubUpdateChecker : IUpdateChecker
         {
             response = await _httpClient.GetAsync(UpdateConfiguration.LatestReleaseUrl, cancellationToken);
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+        catch (Exception ex) when ((ex is HttpRequestException or TaskCanceledException) && !cancellationToken.IsCancellationRequested)
         {
             _logger.LogWarning(ex, "The update check could not reach GitHub.");
 
