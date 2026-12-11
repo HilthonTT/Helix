@@ -15,23 +15,6 @@
                HorizontalOptions="Fill"
                VerticalOptions="Fill"/>
 
-        <Image Source="brand_helix.png"
-               Aspect="AspectFit"
-               HorizontalOptions="End"
-               VerticalOptions="Fill"
-               Margin="0,24,40,24"/>
-
-        <BoxView VerticalOptions="Fill"
-                 HorizontalOptions="Fill"
-                 InputTransparent="True">
-            <BoxView.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                    <GradientStop Color="#000C0A0B" Offset="0.5"/>
-                    <GradientStop Color="#EB0C0A0B" Offset="1.0"/>
-                </LinearGradientBrush>
-            </BoxView.Background>
-        </BoxView>
-
         <Border Style="{StaticResource Sheet}"
                 WidthRequest="380"
                 HorizontalOptions="Center"
