@@ -109,7 +109,13 @@ internal sealed class TrayIconService
 
     private async Task RetryShowAsync()
     {
-        _showRetry?.Cancel();
+        try
+        {
+            _showRetry?.Cancel();
+        }
+        catch (ObjectDisposedException)
+        {
+        }
 
         var retry = new CancellationTokenSource();
         _showRetry = retry;
