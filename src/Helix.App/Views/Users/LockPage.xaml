@@ -15,6 +15,12 @@
                HorizontalOptions="Fill"
                VerticalOptions="Fill"/>
 
+        <Image Source="brand_helix.png"
+               Aspect="AspectFit"
+               HorizontalOptions="End"
+               VerticalOptions="Fill"
+               Margin="0,0,56,0"/>
+
         <Border Style="{StaticResource Sheet}"
                 WidthRequest="380"
                 HorizontalOptions="Center"

@@ -20,7 +20,7 @@ import { CopyCommand } from "@/components/copy-command";
 import { DownloadButton } from "@/components/download-button";
 import { GithubIcon } from "@/components/github-icon";
 import { Media } from "@/components/media";
-import { PixelHelix } from "@/components/brand";
+import { HeroHelix } from "@/components/brand";
 import { ScreenGallery } from "@/components/screen-gallery";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -196,7 +196,7 @@ function Hero() {
             aria-hidden
             className="absolute inset-0 bg-[radial-gradient(circle_at_55%_45%,rgb(240_25_61/0.16),transparent_60%)]"
           />
-          <PixelHelix className="relative h-[34rem] w-auto" />
+          <HeroHelix className="relative h-[34rem] w-auto" />
         </div>
       </div>
     </section>

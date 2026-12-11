@@ -1,6 +1,6 @@
 import { asset } from "@/lib/site";
 
-/** The sticker double helix, drawn by `docs/brand/generate.py` into `public/logo.svg`. */
+/** The line-art double helix, drawn by `docs/brand/generate.py` into `public/logo.svg`. */
 export function LogoMark({ className = "size-7" }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element

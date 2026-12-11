@@ -11,25 +11,48 @@
                HorizontalOptions="Fill"
                VerticalOptions="Fill"/>
 
-        <Image Source="brand_wordmark.png"
+        <Image Source="brand_helix.png"
                Aspect="AspectFit"
-               HorizontalOptions="Center"
-               VerticalOptions="Center"
-               MaximumWidthRequest="420"
-               Margin="48,0,48,96"/>
+               HorizontalOptions="End"
+               VerticalOptions="Fill"
+               Margin="0,0,56,0"/>
 
         <VerticalStackLayout VerticalOptions="End"
                              HorizontalOptions="Start"
-                             Margin="48"
-                             Spacing="8">
+                             Margin="48,0,48,48"
+                             Spacing="0">
+            <HorizontalStackLayout Spacing="14">
+                <Image Source="helix_logo_on_dark.png"
+                       Aspect="AspectFit"
+                       WidthRequest="44"
+                       HeightRequest="44"
+                       VerticalOptions="Center"/>
+                <Label Text="HELIX"
+                       FontFamily="{StaticResource FontRegular}"
+                       FontSize="32"
+                       CharacterSpacing="10"
+                       TextColor="#FFFFFF"
+                       VerticalOptions="Center"/>
+            </HorizontalStackLayout>
             <Label Text="{l10n:Translate NasManager}"
-                   FontSize="15"
-                   TextColor="#F2FFFFFF"
-                   MaximumWidthRequest="340"/>
+                   FontFamily="{StaticResource FontMono}"
+                   FontSize="12"
+                   CharacterSpacing="2"
+                   TextTransform="Uppercase"
+                   TextColor="#C9BFC1"
+                   MaximumWidthRequest="340"
+                   Margin="0,22,0,0"/>
+            <BoxView Color="{StaticResource Brand}"
+                     WidthRequest="32"
+                     HeightRequest="3"
+                     HorizontalOptions="Start"
+                     Margin="0,14,0,0"/>
             <Label x:Name="VersionLabel"
                    FontFamily="{StaticResource FontMono}"
                    FontSize="12"
-                   TextColor="{StaticResource BrandLabel}"/>
+                   CharacterSpacing="1"
+                   TextColor="{StaticResource BrandLabel}"
+                   Margin="0,12,0,0"/>
         </VerticalStackLayout>
     </Grid>
 
