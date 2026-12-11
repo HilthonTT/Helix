@@ -9,6 +9,50 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+## [2.5.3] - 2026-12-11
+
+A new look for Helix, and fixes for the NAS monitor, updates, connecting and the dashboard
+charts.
+
+### Changed
+
+- **A new logo and sign-in screen.** The pixel helix is replaced by a line-art double helix:
+  in the app, the tray and the taskbar, on the sign-in, register and lock screens, in the
+  README and on the documentation site. The sign-in screen shows a tall helix over a fine
+  crimson grid, fading out at both ends.
+- Every screenshot and animation on the documentation site and in the README is re-recorded
+  from this version.
+
+### Fixed
+
+- **QNAP and UGREEN accounts are no longer locked out by the NAS monitor.** When a NAS
+  refused one optional reading (such as the firmware check), Helix set aside the account
+  that had just worked and signed in with the next drive's account, which on QNAP counts
+  towards its IP lockout. Only the main status reading does that now, as on Synology.
+- **An update download that stalls no longer hangs.** If the connection went quiet mid-way,
+  Settings stayed on "Downloading NN %" until Helix was restarted. It now gives up after
+  60 seconds of silence and says the download failed, so you can try again.
+- **No more "timed out" banner over a drive that connected.** Connecting a drive from its
+  row, the tray or the command line could report a timeout when the mount had completed a
+  moment later.
+- **No duplicate reconnects after signing out and back in.** A reconnect still running from
+  the previous session could make the watchdog start a second one for the same drive.
+- **Dashboard and audit log charts:**
+  - Charts removed from the page (such as the NAS gauges, rebuilt every two minutes) no
+    longer stay in memory.
+  - Hovering the donut charts only shows a tooltip over the ring itself.
+  - Very small bars no longer draw upside down.
+  - Deleting a drive while the overview was loading no longer leaves it in "Drops by drive".
+  - The audit log's percentages add up to 100% again; old entries from before 2.3 were
+    counted but not shown.
+- The tray icon could fail to come back when Windows Explorer restarted twice in quick
+  succession.
+- Cancelling an update check is no longer reported as "GitHub could not be reached".
+
+### Upgrading
+
+- Nothing to do: settings, drives and the database are unchanged.
+
 ## [2.5.2] - 2026-12-08
 
 A dashboard that shows the whole estate at a glance, charts in the audit log, and
@@ -168,7 +212,8 @@ Helix now watches the NAS itself, not only the drives mounted from it.
   and 9999 for UGREEN) is not found.
 - macOS builds are not attached to this release.
 
-[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.5.2...HEAD
+[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.5.3...HEAD
+[2.5.3]: https://github.com/HilthonTT/Helix/compare/v2.5.2...v2.5.3
 [2.5.2]: https://github.com/HilthonTT/Helix/compare/v2.5.1...v2.5.2
 [2.5.1]: https://github.com/HilthonTT/Helix/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/HilthonTT/Helix/compare/v2.4.5...v2.5.0
