@@ -30,7 +30,7 @@
                 <Label Text="HELIX"
                        FontFamily="{StaticResource FontRegular}"
                        FontSize="32"
-                       CharacterSpacing="10"
+                       CharacterSpacing="3"
                        TextColor="#FFFFFF"
                        VerticalOptions="Center"/>
             </HorizontalStackLayout>
