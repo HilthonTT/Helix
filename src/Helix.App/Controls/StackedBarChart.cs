@@ -120,6 +120,12 @@ internal sealed class StackedBarChart : ChartCanvas
                 float segmentTop = baseline - height;
                 float drawnBottom = baseline - (baseline < _plot.Bottom ? Gap * Density : 0);
 
+                if (drawnBottom <= segmentTop)
+                {
+                    baseline = segmentTop;
+                    continue;
+                }
+
                 fill.Color = Resolve(s < keys.Count ? keys[s] : "TextFaint");
 
                 if (s == last)
@@ -128,7 +134,7 @@ internal sealed class StackedBarChart : ChartCanvas
                     canvas.DrawRoundRect(new SKRect(left, segmentTop, right, drawnBottom), radius, radius, fill);
                     canvas.DrawRect(new SKRect(left, Math.Min(drawnBottom, segmentTop + radius), right, drawnBottom), fill);
                 }
-                else if (drawnBottom > segmentTop)
+                else
                 {
                     canvas.DrawRect(new SKRect(left, segmentTop, right, drawnBottom), fill);
                 }

@@ -112,6 +112,22 @@ public sealed class GetActivityTrendTests
     }
 
     [Fact]
+    public async Task Handle_Should_LeaveOutLegacyRows()
+    {
+        Guid drive = Guid.NewGuid();
+
+        HaveHistory(
+            At(AuditAction.Legacy, Guid.NewGuid(), UtcNow.AddHours(-2)),
+            At(AuditAction.DriveDisconnected, drive, UtcNow.AddHours(-1)));
+
+        Result<ActivityTrend> result = await _getActivityTrend.Handle(new GetActivityTrend.Request(7, TimeZoneInfo.Utc));
+
+        result.Value.Total.Should().Be(1);
+        result.Value.AffectedDrives.Should().Be(1);
+        result.Value.Days[^1].Total.Should().Be(1);
+    }
+
+    [Fact]
     public async Task Handle_Should_ClampTheWindow()
     {
         HaveHistory();

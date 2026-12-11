@@ -133,7 +133,7 @@ internal sealed class DonutChart : ChartCanvas
         float y = (float)point.Y * Density - _center.Y;
         double distance = Math.Sqrt(x * x + y * y);
 
-        if (Math.Abs(distance - _radius) > _stroke)
+        if (Math.Abs(distance - _radius) > _stroke / 2)
         {
             return -1;
         }

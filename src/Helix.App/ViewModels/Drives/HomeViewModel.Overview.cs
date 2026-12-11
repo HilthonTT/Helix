@@ -34,6 +34,7 @@ internal sealed partial class HomeViewModel
 
     private readonly SemaphoreSlim _overviewGate = new(1, 1);
     private DateTime _overviewFetchedOnUtc = DateTime.MinValue;
+    private int _overviewPending;
 
     public static IReadOnlyList<string> ActivitySeriesKeys { get; } = ["Warning", "Success", "Danger", "Series1"];
 
@@ -230,37 +231,48 @@ internal sealed partial class HomeViewModel
 
         if (!await _overviewGate.WaitAsync(0))
         {
+            if (force)
+            {
+                Interlocked.Exchange(ref _overviewPending, 1);
+            }
+
             return;
         }
 
         try
         {
-            _overviewFetchedOnUtc = DateTime.UtcNow;
-
-            (Result<List<DriveReliabilityEntry>> reliability,
-             Result<ActivityTrend> trend,
-             Result<AuditlogPage> recent) = await Task.Run(async () => (
-                await ScopedHandler.HandleAsync((GetEstateReliability h) => h.Handle()),
-                await ScopedHandler.HandleAsync((GetActivityTrend h) => h.Handle(new GetActivityTrend.Request())),
-                await ScopedHandler.HandleAsync((GetAuditlogs h) => h.Handle(new GetAuditlogs.Request(0, RecentEventCount)))));
-
-            if (reliability.IsSuccess)
+            do
             {
-                ShowReliability(reliability.Value);
-            }
+                Interlocked.Exchange(ref _overviewPending, 0);
 
-            if (trend.IsSuccess)
-            {
-                ShowActivity(trend.Value);
-            }
+                _overviewFetchedOnUtc = DateTime.UtcNow;
 
-            if (recent.IsSuccess)
-            {
-                DateTime utcNow = DateTime.UtcNow;
+                (Result<List<DriveReliabilityEntry>> reliability,
+                 Result<ActivityTrend> trend,
+                 Result<AuditlogPage> recent) = await Task.Run(async () => (
+                    await ScopedHandler.HandleAsync((GetEstateReliability h) => h.Handle()),
+                    await ScopedHandler.HandleAsync((GetActivityTrend h) => h.Handle(new GetActivityTrend.Request())),
+                    await ScopedHandler.HandleAsync((GetAuditlogs h) => h.Handle(new GetAuditlogs.Request(0, RecentEventCount)))));
 
-                RecentEvents = [.. recent.Value.Items.Select(row => new RecentEventDisplay(row, utcNow))];
-                HasRecentEvents = RecentEvents.Count > 0;
+                if (reliability.IsSuccess)
+                {
+                    ShowReliability(reliability.Value);
+                }
+
+                if (trend.IsSuccess)
+                {
+                    ShowActivity(trend.Value);
+                }
+
+                if (recent.IsSuccess)
+                {
+                    DateTime utcNow = DateTime.UtcNow;
+
+                    RecentEvents = [.. recent.Value.Items.Select(row => new RecentEventDisplay(row, utcNow))];
+                    HasRecentEvents = RecentEvents.Count > 0;
+                }
             }
+            while (Interlocked.Exchange(ref _overviewPending, 0) == 1);
         }
         catch (Exception ex)
         {

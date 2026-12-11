@@ -27,15 +27,13 @@ internal abstract class ChartCanvas : SKCanvasView
         pointer.PointerExited += (_, _) => Hover(-1);
         GestureRecognizers.Add(pointer);
 
-        HandlerChanged += (_, _) =>
+        Loaded += (_, _) =>
         {
             ThemeSwitcher.Changed -= OnThemeChanged;
-
-            if (Handler is not null)
-            {
-                ThemeSwitcher.Changed += OnThemeChanged;
-            }
+            ThemeSwitcher.Changed += OnThemeChanged;
+            InvalidateSurface();
         };
+        Unloaded += (_, _) => ThemeSwitcher.Changed -= OnThemeChanged;
     }
 
     protected double Reveal { get; private set; } = 1;

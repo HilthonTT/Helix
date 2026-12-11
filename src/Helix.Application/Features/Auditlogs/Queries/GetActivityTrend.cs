@@ -48,6 +48,11 @@ public sealed class GetActivityTrend(
 
         foreach (Auditlog row in history)
         {
+            if (row.Action == AuditAction.Legacy)
+            {
+                continue;
+            }
+
             DateTime createdUtc = DateTime.SpecifyKind(row.CreatedOnUtc, DateTimeKind.Utc);
             DateOnly day = DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(createdUtc, zone));
 
