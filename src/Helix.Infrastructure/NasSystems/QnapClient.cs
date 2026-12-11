@@ -32,11 +32,11 @@ internal sealed class QnapClient(HttpClient http, ILogger<QnapClient> logger) : 
 
     public async Task<Result<NasSystemStatus>> GetStatusAsync(NasEndpoint endpoint, CancellationToken cancellationToken)
     {
-        Result<XElement> sysinfo = await RequestAsync(endpoint, SysInfo, cancellationToken);
+        Result<XElement> sysinfo = await RequestAsync(endpoint, SysInfo, cancellationToken, required: true);
 
         while (sysinfo.IsFailure && sysinfo.Error == NasApiErrors.ActionRefused && _sessions.HasUntriedCredential(endpoint))
         {
-            sysinfo = await RequestAsync(endpoint, SysInfo, cancellationToken);
+            sysinfo = await RequestAsync(endpoint, SysInfo, cancellationToken, required: true);
         }
 
         if (sysinfo.IsFailure)
@@ -124,7 +124,8 @@ internal sealed class QnapClient(HttpClient http, ILogger<QnapClient> logger) : 
         NasEndpoint endpoint,
         string path,
         CancellationToken cancellationToken,
-        bool tolerateEmpty = false)
+        bool tolerateEmpty = false,
+        bool required = false)
     {
         for (int attempt = 0; attempt < 2; attempt++)
         {
@@ -143,7 +144,7 @@ internal sealed class QnapClient(HttpClient http, ILogger<QnapClient> logger) : 
             Result<string> body = await SendAsync(new HttpRequestMessage(HttpMethod.Get, uri), cancellationToken);
             if (body.IsFailure)
             {
-                if (body.Error == NasApiErrors.ActionRefused)
+                if (required && body.Error == NasApiErrors.ActionRefused)
                 {
                     _sessions.Refuse(endpoint, session.Value);
                 }

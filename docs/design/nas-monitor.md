@@ -171,7 +171,11 @@ the vendor in the `NasEmptyHint`/`NasHealthNone` strings and the website page, a
   the credential is benched and the next drive account tried, exactly like UGREEN's
   `machine/common`. Only the required reading benches on 105. An optional one (UPS, firmware
   check) refused to an admin just comes back empty, so one locked-down API cannot bench a
-  working account every sweep. *To verify on a real DSM*: that a non-admin really gets 105 on
+  working account every sweep. QNAP (`sysinfoReq`) and UGREEN (`machine/common`) follow the
+  same rule through `RequestAsync(required: true)`: before, a 401/403 on any optional reading
+  (SMART summary, firmware check, pools) benched the account that had just passed, and the
+  parallel optional calls then signed in with the next drive account, which on QNAP counts
+  toward the IP lockout. A session that expires twice in a row still benches on any reading. *To verify on a real DSM*: that a non-admin really gets 105 on
   Utilization; if it does not, `SYNO.Storage.CGI.Storage` becomes the required reading.
 - Optional readings, in parallel: `SYNO.DSM.Info/getinfo` (model, serial, `version_string`,
   `uptime` in seconds, `temperature`), `SYNO.Core.System/info` (CPU vendor/family/series, and

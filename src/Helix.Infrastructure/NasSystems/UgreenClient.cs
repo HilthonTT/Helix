@@ -40,11 +40,11 @@ internal sealed class UgreenClient(HttpClient http, ILogger<UgreenClient> logger
 
     public async Task<Result<NasSystemStatus>> GetStatusAsync(NasEndpoint endpoint, CancellationToken cancellationToken)
     {
-        Result<JsonElement> machine = await RequestAsync(endpoint, HttpMethod.Get, Machine, cancellationToken);
+        Result<JsonElement> machine = await RequestAsync(endpoint, HttpMethod.Get, Machine, cancellationToken, required: true);
 
         while (machine.IsFailure && machine.Error == NasApiErrors.ActionRefused && _sessions.HasUntriedCredential(endpoint))
         {
-            machine = await RequestAsync(endpoint, HttpMethod.Get, Machine, cancellationToken);
+            machine = await RequestAsync(endpoint, HttpMethod.Get, Machine, cancellationToken, required: true);
         }
 
         if (machine.IsFailure)
@@ -130,7 +130,8 @@ internal sealed class UgreenClient(HttpClient http, ILogger<UgreenClient> logger
         HttpMethod method,
         string path,
         CancellationToken cancellationToken,
-        bool requireData = true)
+        bool requireData = true,
+        bool required = false)
     {
         for (int attempt = 0; attempt < 2; attempt++)
         {
@@ -156,7 +157,7 @@ internal sealed class UgreenClient(HttpClient http, ILogger<UgreenClient> logger
             Result<JsonElement> reply = await SendAsync(request, cancellationToken);
             if (reply.IsFailure)
             {
-                if (reply.Error == NasApiErrors.ActionRefused)
+                if (required && reply.Error == NasApiErrors.ActionRefused)
                 {
                     _sessions.Refuse(endpoint, session.Value);
                 }
