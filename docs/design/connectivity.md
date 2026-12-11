@@ -95,8 +95,10 @@ answered**. The per-host gate serializes thirteen shares, so the first drive's t
 while the other twelve are still mounting, `Notifier.Retract` finds no banner to take its line
 out of, and the batch's aggregated failure (still carrying that line) is posted afterwards.
 `DriveMountBatch.SettledLate` therefore re-checks every `ConnectionTimedOut` against
-`IsLiveFrom` before the failure list is composed, in the batch, in `ConnectAllDrives` and in
-`ReconnectDrive`, and a drive that has since come up counts as connected. In `ReconnectDrive`
+`IsLiveFrom` before the failure list is composed, in the batch, in `ConnectAllDrives`, in
+`ConnectDrive` (the row button, the tray and the command line, which otherwise posted a
+"timed out" banner over a drive that was up) and in `ReconnectDrive`, and a drive that has
+since come up counts as connected. In `ReconnectDrive`
 that is also what keeps the audit log honest: without it a reconnect that landed while the
 handler was still answering was recorded as `DriveReconnectFailed` with no `DriveReconnected`
 after it, and the reliability figures counted a failure and never a recovery.

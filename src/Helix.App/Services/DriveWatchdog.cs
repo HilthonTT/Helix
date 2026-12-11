@@ -619,7 +619,10 @@ internal sealed class DriveWatchdog
         {
             lock (_gate)
             {
-                _inFlight.Remove(driveId);
+                if (generation == _generation)
+                {
+                    _inFlight.Remove(driveId);
+                }
             }
         }
     }

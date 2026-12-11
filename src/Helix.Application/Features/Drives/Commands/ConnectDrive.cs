@@ -2,6 +2,7 @@ using Helix.Application.Abstractions.Authentication;
 using Helix.Application.Abstractions.Connector;
 using Helix.Application.Abstractions.Data;
 using Helix.Application.Abstractions.Handlers;
+using Helix.Application.Core.Drives;
 using Helix.Domain.Drives;
 using Helix.Domain.Users;
 
@@ -38,7 +39,7 @@ public sealed class ConnectDrive(
         using IDisposable suppression = driveMonitor.Suppress([drive.Letter]);
 
         Result result = await nasConnector.ConnectAsync(drive, cancellationToken);
-        if (result.IsFailure)
+        if (result.IsFailure && !DriveMountBatch.SettledLate(drive, result, nasConnector))
         {
             return result;
         }
