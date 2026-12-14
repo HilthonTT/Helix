@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
 
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
@@ -1422,7 +1422,7 @@
     <value>Wählen Sie mindestens einen Tag für den Zeitplan aus.</value>
   </data>
   <data name="Error_Schedule_UnknownAction" xml:space="preserve">
-    <value>Ein Zeitplan kann nur verbinden oder trennen.</value>
+    <value>Ein Zeitplan kann verbinden, trennen oder einen Sync-Auftrag ausführen.</value>
   </data>
   <data name="Error_Settings_NotFound" xml:space="preserve">
     <value>Für Sie wurden keine Einstellungen gefunden.</value>
@@ -2329,5 +2329,26 @@
   </data>
   <data name="EventTrend" xml:space="preserve">
     <value>Ereignisverlauf</value>
+  </data>
+  <data name="ScheduleActionRunSyncJob" xml:space="preserve">
+    <value>Sync-Auftrag ausführen</value>
+  </data>
+  <data name="ScheduleRunSyncJob" xml:space="preserve">
+    <value>„{0}“ ausführen</value>
+  </data>
+  <data name="ScheduleSyncDeletionsLeft" xml:space="preserve">
+    <value>{0} Datei(en) im Ziel belassen: Ein geplanter Spiegel kopiert nur. Führen Sie den Auftrag unter „Dateien“ aus, um sie zu löschen.</value>
+  </data>
+  <data name="ScheduleNoSyncJobs" xml:space="preserve">
+    <value>Es gibt noch keine Sync-Aufträge. Legen Sie zuerst einen auf der Seite „Dateien“ an.</value>
+  </data>
+  <data name="ScheduleSyncJobHint" xml:space="preserve">
+    <value>Der Auftrag läuft im Hintergrund. Ein Spiegel-Auftrag aus einem Zeitplan kopiert, löscht aber nie; führen Sie ihn unter „Dateien“ aus, um Löschungen anzuwenden.</value>
+  </data>
+  <data name="Error_Schedule_SyncJobRequired" xml:space="preserve">
+    <value>Wählen Sie den Sync-Auftrag, den der Zeitplan ausführt.</value>
+  </data>
+  <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
+    <value>Dieser Sync-Auftrag läuft bereits.</value>
   </data>
 </root>

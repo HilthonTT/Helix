@@ -22,4 +22,8 @@ public static class SyncJobErrors
     public static readonly Error UnknownComparison = Error.Problem(
         "SyncJob.UnknownComparison",
         "Files are compared either by size and time or by checksum.");
+
+    public static readonly Error AlreadyRunning = Error.Conflict(
+        "SyncJob.AlreadyRunning",
+        "This sync job is already running.");
 }

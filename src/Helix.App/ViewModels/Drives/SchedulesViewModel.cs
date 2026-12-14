@@ -12,9 +12,11 @@ using Helix.Application.Features.DriveGroups.Queries;
 using Helix.Application.Features.Drives.Queries;
 using Helix.Application.Features.Schedules.Commands;
 using Helix.Application.Features.Schedules.Queries;
+using Helix.Application.Features.SyncJobs.Queries;
 using Helix.Domain.DriveGroups;
 using Helix.Domain.Drives;
 using Helix.Domain.Schedules;
+using Helix.Domain.SyncJobs;
 using Microsoft.Extensions.Logging;
 using System.Collections.ObjectModel;
 
@@ -30,6 +32,12 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
 
     private Dictionary<Guid, IReadOnlyCollection<Guid>> _groupMembers = [];
 
+    private Dictionary<Guid, string> _syncJobNames = [];
+
+    private List<ScheduleTargetOption> _driveTargets = [];
+
+    private List<ScheduleTargetOption> _syncJobTargets = [];
+
     private IDispatcherTimer? _refreshTimer;
 
     private bool _visible;
@@ -39,7 +47,7 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
         Schedules = [];
         Targets = [];
         Days = [];
-        Actions = [AppResources.ScheduleActionConnect, AppResources.ScheduleActionDisconnect];
+        Actions = ScheduleText.ActionNames();
         Time = DefaultTime;
         ClashWarning = string.Empty;
 
@@ -59,7 +67,15 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
     public partial List<string> Actions { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(RunsSyncJob))]
+    [NotifyPropertyChangedFor(nameof(HasNoSyncJobs))]
     public partial int SelectedActionIndex { get; set; }
+
+    public bool RunsSyncJob => SelectedAction == ScheduleAction.RunSyncJob;
+
+    public bool HasNoSyncJobs => RunsSyncJob && _syncJobTargets.Count == 0;
+
+    private ScheduleAction SelectedAction => ScheduleText.ActionAt(SelectedActionIndex);
 
     [ObservableProperty]
     public partial TimeSpan? Time { get; set; }
@@ -97,7 +113,7 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
             IsBusy = true;
 
             int selectedAction = SelectedActionIndex;
-            Actions = [AppResources.ScheduleActionConnect, AppResources.ScheduleActionDisconnect];
+            Actions = ScheduleText.ActionNames();
             SelectedActionIndex = selectedAction;
 
             Result<List<DriveGroup>> groups = await Task.Run(() => ScopedHandler.HandleAsync((GetDriveGroups h) => h.Handle()));
@@ -112,11 +128,24 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
                 group => group.Id,
                 group => (IReadOnlyCollection<Guid>)group.DriveIds.ToArray());
 
-            Targets =
+            Result<List<SyncJob>> syncJobs = await Task.Run(() => ScopedHandler.HandleAsync((GetSyncJobs h) => h.Handle()));
+            if (syncJobs.IsFailure)
+            {
+                await DisplayErrorAsync(syncJobs.Error);
+                return;
+            }
+
+            _syncJobNames = syncJobs.Value.ToDictionary(job => job.Id, job => job.Name);
+
+            _driveTargets =
             [
                 new ScheduleTargetOption(null, AppResources.ScheduleEveryDrive),
                 .. groups.Value.Select(group => new ScheduleTargetOption(group.Id, group.Name)),
             ];
+
+            _syncJobTargets = [.. syncJobs.Value.Select(job => new ScheduleTargetOption(null, job.Name, job.Id))];
+
+            ShowTargetsFor(SelectedAction, null);
 
             await ReloadSchedulesAsync();
 
@@ -134,7 +163,7 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
         Editing = null;
 
         SelectedActionIndex = 0;
-        SelectedTarget = Targets.FirstOrDefault();
+        ShowTargetsFor(ScheduleAction.Connect, null);
         Time = DefaultTime;
 
         SetDays(ScheduleDays.Weekdays);
@@ -150,9 +179,8 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
 
         Editing = schedule;
 
-        SelectedActionIndex = schedule.Action == ScheduleAction.Disconnect ? 1 : 0;
-        SelectedTarget = Targets.FirstOrDefault(target => target.DriveGroupId == schedule.DriveGroupId)
-            ?? Targets.FirstOrDefault();
+        SelectedActionIndex = ScheduleText.IndexOf(schedule.Action);
+        ShowTargetsFor(schedule.Action, schedule);
         Time = schedule.TimeOfDay.ToTimeSpan();
 
         SetDays(schedule.Days);
@@ -166,8 +194,9 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
             return;
         }
 
-        ScheduleAction action = SelectedActionIndex == 1 ? ScheduleAction.Disconnect : ScheduleAction.Connect;
+        ScheduleAction action = SelectedAction;
         Guid? groupId = SelectedTarget?.DriveGroupId;
+        Guid? syncJobId = SelectedTarget?.SyncJobId;
         TimeOnly time = TimeOnly.FromTimeSpan(Time ?? DefaultTime);
         ScheduleDays days = SelectedDays();
 
@@ -179,9 +208,9 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
 
             Result result = editing is null
                 ? await Task.Run(() => ScopedHandler.HandleAsync((CreateSchedule h) =>
-                    h.Handle(new CreateSchedule.Request(groupId, action, time, days))))
+                    h.Handle(new CreateSchedule.Request(groupId, action, time, days, syncJobId))))
                 : await Task.Run(() => ScopedHandler.HandleAsync((UpdateSchedule h) =>
-                    h.Handle(new UpdateSchedule.Request(editing.Id, groupId, action, time, days, editing.IsEnabled))));
+                    h.Handle(new UpdateSchedule.Request(editing.Id, groupId, action, time, days, editing.IsEnabled, syncJobId))));
 
             if (result.IsFailure)
             {
@@ -280,7 +309,17 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
         WeakReferenceMessenger.Default.Send(new SchedulesMessage(false));
     }
 
-    partial void OnSelectedActionIndexChanged(int value) => UpdateClashWarning();
+    partial void OnSelectedActionIndexChanged(int oldValue, int newValue)
+    {
+        bool wasSyncJob = ScheduleText.ActionAt(oldValue) == ScheduleAction.RunSyncJob;
+
+        if (wasSyncJob != RunsSyncJob)
+        {
+            ShowTargetsFor(SelectedAction, null);
+        }
+
+        UpdateClashWarning();
+    }
 
     partial void OnSelectedTargetChanged(ScheduleTargetOption? value) => UpdateClashWarning();
 
@@ -302,7 +341,7 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
             Schedules.Select(display => display.Schedule),
             Editing?.Id,
             SelectedTarget?.DriveGroupId,
-            SelectedActionIndex == 1 ? ScheduleAction.Disconnect : ScheduleAction.Connect,
+            SelectedAction,
             TimeOnly.FromTimeSpan(Time ?? DefaultTime),
             SelectedDays(),
             _groupMembers);
@@ -383,7 +422,8 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
             schedule.Action,
             schedule.TimeOfDay,
             schedule.Days,
-            wanted);
+            wanted,
+            schedule.SyncJobId);
 
         Result result = await Task.Run(() => ScopedHandler.HandleAsync((UpdateSchedule h) => h.Handle(request)));
         if (result.IsFailure)
@@ -395,7 +435,13 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
             return;
         }
 
-        schedule.Schedule.Update(schedule.DriveGroupId, schedule.Action, schedule.TimeOfDay, schedule.Days, wanted);
+        schedule.Schedule.Update(
+            schedule.DriveGroupId,
+            schedule.Action,
+            schedule.TimeOfDay,
+            schedule.Days,
+            wanted,
+            schedule.SyncJobId);
 
         UpdateClashWarning();
     }
@@ -414,7 +460,7 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
 
         Schedules = [.. result.Value.Select(schedule => new ScheduleDisplay(
             schedule,
-            schedule.DriveGroupId is Guid id ? _groupNames.GetValueOrDefault(id) : null,
+            TargetName(schedule),
             utcNow,
             zone,
             ToggleEnabledAsync))];
@@ -424,6 +470,31 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
         {
             Editing = reloaded;
         }
+    }
+
+    private string? TargetName(Schedule schedule) => schedule switch
+    {
+        { SyncJobId: Guid jobId } => _syncJobNames.GetValueOrDefault(jobId),
+        { DriveGroupId: Guid groupId } => _groupNames.GetValueOrDefault(groupId),
+        _ => null,
+    };
+
+    private void ShowTargetsFor(ScheduleAction action, ScheduleDisplay? schedule)
+    {
+        List<ScheduleTargetOption> targets = action == ScheduleAction.RunSyncJob ? _syncJobTargets : _driveTargets;
+
+        if (!ReferenceEquals(Targets, targets))
+        {
+            Targets = targets;
+        }
+
+        SelectedTarget = schedule is null
+            ? targets.FirstOrDefault()
+            : targets.FirstOrDefault(target =>
+                target.DriveGroupId == schedule.DriveGroupId && target.SyncJobId == schedule.SyncJobId)
+              ?? targets.FirstOrDefault();
+
+        OnPropertyChanged(nameof(HasNoSyncJobs));
     }
 
     private void SetDays(ScheduleDays days)

@@ -6,6 +6,7 @@ using Helix.Application.Features.Schedules.Contracts;
 using Helix.Domain.DriveGroups;
 using Helix.Domain.Drives;
 using Helix.Domain.Schedules;
+using Helix.Domain.SyncJobs;
 
 namespace Helix.Application.Core.Schedules;
 
@@ -24,8 +25,14 @@ internal sealed class ScheduleRunner(
         Schedule schedule,
         IReadOnlyList<Drive> drives,
         IReadOnlyDictionary<Guid, DriveGroup> groups,
+        IReadOnlyDictionary<Guid, SyncJob> syncJobs,
         CancellationToken cancellationToken)
     {
+        if (schedule.RunsSyncJob)
+        {
+            return SyncJobRun(schedule, syncJobs);
+        }
+
         DriveGroup? group = null;
 
         if (schedule.DriveGroupId is Guid groupId && !groups.TryGetValue(groupId, out group))
@@ -78,6 +85,15 @@ internal sealed class ScheduleRunner(
             group?.Name,
             [.. members.Select(drive => drive.Id)],
             outcome);
+    }
+
+    private static ScheduleRun SyncJobRun(Schedule schedule, IReadOnlyDictionary<Guid, SyncJob> syncJobs)
+    {
+        Guid jobId = schedule.SyncJobId ?? Guid.Empty;
+
+        return syncJobs.TryGetValue(jobId, out SyncJob? job)
+            ? new ScheduleRun(schedule.Id, schedule.Action, null, [], Result.Success(), job.Id, job.Name)
+            : new ScheduleRun(schedule.Id, schedule.Action, null, [], Result.Failure(SyncJobErrors.NotFound(jobId)));
     }
 
     private static bool IsPinnedWithoutAwayAddress(Drive drive) =>

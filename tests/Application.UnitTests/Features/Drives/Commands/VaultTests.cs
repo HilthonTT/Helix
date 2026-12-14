@@ -144,6 +144,23 @@ public sealed class VaultTests : IDisposable
     }
 
     [Fact]
+    public async Task Export_Should_LeaveOut_SchedulesThatRunASyncJob()
+    {
+        var connect = Schedule.Create(UserId, null, ScheduleAction.Connect, new TimeOnly(7, 0), ScheduleDays.Weekdays);
+        var sync = Schedule.Create(UserId, null, ScheduleAction.RunSyncJob, new TimeOnly(2, 0), ScheduleDays.Everyday, Guid.NewGuid());
+
+        string file = await ExportAsync([_media], [], [connect, sync]);
+
+        var schedules = new List<Schedule>();
+        _scheduleRepositoryMock.Insert(Arg.Do<Schedule>(schedules.Add));
+
+        Result<VaultImport> result = await ImportAsync(file);
+
+        result.IsSuccess.Should().BeTrue();
+        schedules.Should().ContainSingle().Which.Action.Should().Be(ScheduleAction.Connect);
+    }
+
+    [Fact]
     public async Task Import_Should_PointGroupsAtExistingDrives_WhenTheirLettersAreAlreadyThere()
     {
         var office = DriveGroup.Create(UserId, "Office", [_media.Id]);

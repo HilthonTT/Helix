@@ -129,6 +129,7 @@ public sealed class ExportDrives(
             .ToList();
 
         List<ScheduleImportDto> exportedSchedules = schedules
+            .Where(s => !s.RunsSyncJob)
             .Where(s => s.DriveGroupId is null || groupNames.ContainsKey(s.DriveGroupId.Value))
             .Select(s => new ScheduleImportDto(
                 s.DriveGroupId is Guid groupId ? groupNames[groupId] : null,

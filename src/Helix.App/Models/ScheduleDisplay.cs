@@ -14,19 +14,20 @@ internal sealed partial class ScheduleDisplay : ObservableObject
 
     public ScheduleDisplay(
         Schedule schedule,
-        string? groupName,
+        string? targetName,
         DateTime utcNow,
         TimeZoneInfo zone,
         Func<ScheduleDisplay, Task>? onEnabledChanged)
     {
         Id = schedule.Id;
         DriveGroupId = schedule.DriveGroupId;
+        SyncJobId = schedule.SyncJobId;
         Action = schedule.Action;
         TimeOfDay = schedule.TimeOfDay;
         Days = schedule.Days;
         IsEnabled = schedule.IsEnabled;
 
-        Title = ScheduleText.Title(schedule.Action, groupName);
+        Title = ScheduleText.Title(schedule.Action, targetName);
         When = ScheduleText.When(schedule.Days, schedule.TimeOfDay);
 
         _schedule = schedule;
@@ -43,6 +44,8 @@ internal sealed partial class ScheduleDisplay : ObservableObject
     public Guid Id { get; }
 
     public Guid? DriveGroupId { get; }
+
+    public Guid? SyncJobId { get; }
 
     public ScheduleAction Action { get; }
 

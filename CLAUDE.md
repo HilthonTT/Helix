@@ -227,7 +227,8 @@ Each block is the short form; the linked doc has the why.
 - Only `IFileStore` touches the file system; diffing, planning and duplicate grouping stay in the
   Application layer. It is a single implementation, not a platform seam.
 - Mirror never deletes when part of the source was unreadable, refuses an empty source over a
-  non-empty destination, and asks before every run. **Keep all three.**
+  non-empty destination, and asks before every run. **Keep all three.** A schedule cannot ask, so an
+  unattended run (`RunSyncJob.Request.Unattended`) copies and never deletes.
 - `RemoveDuplicates` re-checks location, length and hash of every copy before deleting it.
 
 **NAS monitor** (`nas-monitor.md`)

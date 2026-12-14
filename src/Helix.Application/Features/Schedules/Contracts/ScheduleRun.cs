@@ -7,4 +7,9 @@ public sealed record ScheduleRun(
     ScheduleAction Action,
     string? GroupName,
     IReadOnlyList<Guid> DriveIds,
-    Result Outcome);
+    Result Outcome,
+    Guid? SyncJobId = null,
+    string? SyncJobName = null)
+{
+    public bool StartsSyncJob => SyncJobId is not null && Outcome.IsSuccess;
+}

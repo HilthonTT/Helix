@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
 
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
@@ -1422,7 +1422,7 @@
     <value>Choose at least one day for the schedule.</value>
   </data>
   <data name="Error_Schedule_UnknownAction" xml:space="preserve">
-    <value>A schedule either connects or disconnects.</value>
+    <value>A schedule connects, disconnects or runs a sync job.</value>
   </data>
   <data name="Error_Settings_NotFound" xml:space="preserve">
     <value>No settings were found for you.</value>
@@ -2329,5 +2329,26 @@
   </data>
   <data name="EventTrend" xml:space="preserve">
     <value>Event trend</value>
+  </data>
+  <data name="ScheduleActionRunSyncJob" xml:space="preserve">
+    <value>Run a sync job</value>
+  </data>
+  <data name="ScheduleRunSyncJob" xml:space="preserve">
+    <value>Run “{0}”</value>
+  </data>
+  <data name="ScheduleSyncDeletionsLeft" xml:space="preserve">
+    <value>{0} file(s) were left in the destination: a scheduled mirror only copies. Run the job from Files to delete them.</value>
+  </data>
+  <data name="ScheduleNoSyncJobs" xml:space="preserve">
+    <value>There are no sync jobs yet. Create one on the Files page first.</value>
+  </data>
+  <data name="ScheduleSyncJobHint" xml:space="preserve">
+    <value>The job runs in the background. A mirror job run by a schedule copies but never deletes; run it from Files to apply its deletions.</value>
+  </data>
+  <data name="Error_Schedule_SyncJobRequired" xml:space="preserve">
+    <value>Choose the sync job the schedule runs.</value>
+  </data>
+  <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
+    <value>This sync job is already running.</value>
   </data>
 </root>

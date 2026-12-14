@@ -13,6 +13,11 @@ public static class ScheduleClashes
         ScheduleDays days,
         IReadOnlyDictionary<Guid, IReadOnlyCollection<Guid>> groupMembers)
     {
+        if (action == ScheduleAction.RunSyncJob)
+        {
+            return [];
+        }
+
         var minute = new TimeOnly(timeOfDay.Hour, timeOfDay.Minute);
         ScheduleDays selected = days & ScheduleDays.Everyday;
 
@@ -21,6 +26,7 @@ public static class ScheduleClashes
             .. schedules.Where(schedule =>
                 schedule.Id != exceptScheduleId &&
                 schedule.IsEnabled &&
+                !schedule.RunsSyncJob &&
                 schedule.Action != action &&
                 schedule.TimeOfDay == minute &&
                 (schedule.Days & selected) != ScheduleDays.None &&

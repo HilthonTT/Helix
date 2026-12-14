@@ -13,5 +13,9 @@ public static class ScheduleErrors
 
     public static readonly Error UnknownAction = Error.Problem(
         "Schedule.UnknownAction",
-        "A schedule either connects or disconnects.");
+        "A schedule connects, disconnects or runs a sync job.");
+
+    public static readonly Error SyncJobRequired = Error.Problem(
+        "Schedule.SyncJobRequired",
+        "Choose the sync job the schedule runs.");
 }

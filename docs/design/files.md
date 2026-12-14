@@ -75,6 +75,20 @@ disconnected share would have quietly built its folder tree on the local disk. O
 allowed, so a job can create its own `Backups\Photos` inside an existing `Backups`. Folders emptied by a mirror are removed only if the source does not have them, so an empty
 folder that exists in the source survives.
 
+**Unattended runs leave deletions alone.** A schedule runs a job with `RunSyncJob.Request.Unattended`.
+Nobody is there to answer the mirror question, and the rule is that a mirror deletes only after being
+asked, so an unattended mirror plans its deletions, performs none of them, and reports the count as
+`SyncJobRun.DeletionsLeft`. It is a copy with a reminder. Letting a schedule delete because the user
+"agreed when they wrote it" would mean a share that mounted with half its folders missing at 02:00
+— not unreadable, just absent, which the unreadable-source guard cannot see — empties the backup
+with no one watching. Running the job from the Files page applies the deletions after the usual
+question.
+
+**One run per job at a time.** `Core/Files/SyncJobGate` refuses a second non-preview run of a job that
+is already running (`SyncJobErrors.AlreadyRunning`). A schedule can now start a job while the user
+runs it by hand, and two runs writing the same `.helix-partial` names would trip over each other. The
+gate is in-process and keyed by job id; a preview is not gated, since it writes nothing.
+
 **Preview** (`RunSyncJob.Request.DryRun`) runs the comparison and returns the plan without touching
 anything or stamping the job's last run.
 
@@ -93,9 +107,6 @@ would make the same button mean two things.
 
 ## What is not here yet
 
-- **Schedules do not run sync jobs.** A `Schedule` targets a drive group, and the vault carries
-  schedules by group name. Adding a sync-job target means a second kind of target in the entity, the
-  vault, clash detection and the sheet, so it was left for its own change.
 - **Sync jobs are not in the vault.** They hold local paths, which rarely mean the same thing on
   another machine.
 - **No bandwidth limit or parallel transfers.** Copies run one at a time through the OS's SMB/NFS

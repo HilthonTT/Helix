@@ -2,7 +2,7 @@ export const metadata = { title: "Schedules" };
 
 # Schedules
 
-A schedule connects or disconnects a group, or every drive, at a time of day on chosen days: "connect *Office* at 07:00 on weekdays", "disconnect everything at 23:00".
+A schedule connects or disconnects a group, or every drive, or runs a [sync job](/docs/files/), at a time of day on chosen days: "connect *Office* at 07:00 on weekdays", "disconnect everything at 23:00", "run *Photos backup* at 02:00 every day".
 
 ## Creating a schedule
 
@@ -10,8 +10,8 @@ Open **Drives → Schedules** (<Kbd>Ctrl</Kbd>+<Kbd>T</Kbd>) and press **New sch
 
 | Field | Choices |
 | --- | --- |
-| **Action** | Connect or Disconnect |
-| **Drives** | **Every drive**, or one of your [groups](/docs/groups/) |
+| **Action** | Connect, Disconnect or Run a sync job |
+| **Drives** / **Sync job** | **Every drive** or one of your [groups](/docs/groups/); for **Run a sync job**, one of your [sync jobs](/docs/files/) |
 | **Time** | a time of day |
 | **Days** | tick the days of the week it runs on |
 
@@ -41,10 +41,20 @@ A scheduled run is the same as pressing a group button: every drive in the targe
 
 The one exception is the home-network pin. On a **connect**, a drive [pinned to its home network](/docs/away-from-home/) with no away address is left out when this computer is elsewhere, so a 07:00 "connect Office" on a Saturday at home does not try to reach — or wake — a NAS across town. A **disconnect** ignores the pin: a drive mounted over a VPN still comes down at 23:00.
 
+## Running a sync job
+
+A schedule that runs a sync job starts it in the background and carries on; the drive schedules due at the same time do not wait for it. Make sure the drives the job reads and writes are connected by then: a schedule that connects them a few minutes earlier does that. If the source or destination is not there, the run is reported as failed and nothing is created on the local disk.
+
+<Callout type="warn">
+A **mirror** job run by a schedule **copies but never deletes**. Helix asks before every mirror run that deletes, and nobody is there to answer at 02:00, so the files a mirror would remove are left in the destination and the notification says how many. Run the job from the **Files** page to delete them.
+</Callout>
+
+A job that is already running, from the Files page or an earlier schedule, is not started a second time; that run is reported as failed.
+
 ## Being told
 
 Each run says what it did — "Office was connected on schedule" — through a tray notification when the tray icon is up, or a banner in the window otherwise. If some drives could not be reached, it says so.
 
 <Callout>
-Schedules and groups travel in a [drive export](/docs/import-export/), so restoring a vault on another machine brings them back with the drives.
+Schedules and groups travel in a [drive export](/docs/import-export/), so restoring a vault on another machine brings them back with the drives. Schedules that run a sync job stay behind, like the sync jobs themselves. Deleting a sync job deletes the schedules that run it.
 </Callout>

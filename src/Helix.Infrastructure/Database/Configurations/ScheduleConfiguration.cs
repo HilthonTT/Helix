@@ -1,5 +1,6 @@
 using Helix.Domain.DriveGroups;
 using Helix.Domain.Schedules;
+using Helix.Domain.SyncJobs;
 using Helix.Domain.Users;
 using Helix.Infrastructure.Database.Constants;
 using Microsoft.EntityFrameworkCore;
@@ -27,11 +28,19 @@ internal sealed class ScheduleConfiguration : IEntityTypeConfiguration<Schedule>
             .IsRequired(false)
             .OnDelete(DeleteBehavior.Cascade);
 
+        builder.HasOne<SyncJob>()
+            .WithMany()
+            .HasForeignKey(s => s.SyncJobId)
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.Cascade);
+
         builder.Property(s => s.Action).HasConversion<int>();
 
         builder.Property(s => s.Days).HasConversion<int>();
 
         builder.Ignore(s => s.Disconnects);
+
+        builder.Ignore(s => s.RunsSyncJob);
 
         builder.HasIndex(s => s.UserId);
     }

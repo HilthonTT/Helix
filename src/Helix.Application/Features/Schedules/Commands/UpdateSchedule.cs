@@ -3,6 +3,7 @@ using Helix.Application.Abstractions.Data;
 using Helix.Application.Abstractions.Handlers;
 using Helix.Domain.DriveGroups;
 using Helix.Domain.Schedules;
+using Helix.Domain.SyncJobs;
 using Helix.Domain.Users;
 
 namespace Helix.Application.Features.Schedules.Commands;
@@ -10,6 +11,7 @@ namespace Helix.Application.Features.Schedules.Commands;
 public sealed class UpdateSchedule(
     IScheduleRepository scheduleRepository,
     IDriveGroupRepository driveGroupRepository,
+    ISyncJobRepository syncJobRepository,
     IUnitOfWork unitOfWork,
     ILoggedInUser loggedInUser) : IHandler
 {
@@ -19,11 +21,12 @@ public sealed class UpdateSchedule(
         ScheduleAction Action,
         TimeOnly TimeOfDay,
         ScheduleDays Days,
-        bool IsEnabled);
+        bool IsEnabled,
+        Guid? SyncJobId = null);
 
     public async Task<Result<Schedule>> Handle(Request request, CancellationToken cancellationToken = default)
     {
-        Result validationResult = CreateSchedule.Validate(request.Action, request.Days);
+        Result validationResult = CreateSchedule.Validate(request.Action, request.Days, request.SyncJobId);
         if (validationResult.IsFailure)
         {
             return Result.Failure<Schedule>(validationResult.Error);
@@ -45,13 +48,27 @@ public sealed class UpdateSchedule(
             return Result.Failure<Schedule>(AuthenticationErrors.InvalidPermissions);
         }
 
-        if (request.DriveGroupId is Guid groupId &&
-            !await CreateSchedule.IsOwnedGroupAsync(driveGroupRepository, loggedInUser, groupId, cancellationToken))
+        Result targetResult = await CreateSchedule.ValidateTargetAsync(
+            driveGroupRepository,
+            syncJobRepository,
+            loggedInUser,
+            request.Action,
+            request.DriveGroupId,
+            request.SyncJobId,
+            cancellationToken);
+
+        if (targetResult.IsFailure)
         {
-            return Result.Failure<Schedule>(DriveGroupErrors.NotFound(groupId));
+            return Result.Failure<Schedule>(targetResult.Error);
         }
 
-        schedule.Update(request.DriveGroupId, request.Action, request.TimeOfDay, request.Days, request.IsEnabled);
+        schedule.Update(
+            request.DriveGroupId,
+            request.Action,
+            request.TimeOfDay,
+            request.Days,
+            request.IsEnabled,
+            request.SyncJobId);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 

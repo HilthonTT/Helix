@@ -104,4 +104,13 @@ public class ScheduleClashesTests
     {
         Find(Existing(groupId: Office), groupId: Backups).Should().BeEmpty();
     }
+
+    [Fact]
+    public void Find_Should_NeverReport_ASyncJobSchedule()
+    {
+        var syncJob = Schedule.Create(UserId, null, ScheduleAction.RunSyncJob, TimeOnly.Parse("07:00"), ScheduleDays.Weekdays, Guid.NewGuid());
+
+        Find(syncJob).Should().BeEmpty();
+        Find(Existing(), action: ScheduleAction.RunSyncJob).Should().BeEmpty();
+    }
 }

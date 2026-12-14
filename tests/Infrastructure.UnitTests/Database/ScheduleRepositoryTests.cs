@@ -1,6 +1,7 @@
 using FluentAssertions;
 using Helix.Domain.DriveGroups;
 using Helix.Domain.Schedules;
+using Helix.Domain.SyncJobs;
 using Helix.Domain.Users;
 using Helix.Infrastructure.Database;
 using Helix.Infrastructure.Database.Repositories;
@@ -108,5 +109,43 @@ public sealed class ScheduleRepositoryTests : IDisposable
         List<Schedule> remaining = await new ScheduleRepository(fresh).GetAsNoTrackingAsync(userId);
 
         remaining.Should().ContainSingle().Which.DriveGroupId.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task DeletingASyncJob_Should_DeleteTheSchedulesThatRunIt()
+    {
+        Guid userId;
+        Guid jobId;
+
+        using (AppDbContext context = CreateContext())
+        {
+            userId = await SeedUserAsync(context);
+
+            var job = SyncJob.Create(userId, "Photos", @"C:\Photos", @"Z:\Photos", SyncMode.Copy, FileComparison.SizeAndTime);
+            new SyncJobRepository(context).Insert(job);
+            jobId = job.Id;
+
+            var repository = new ScheduleRepository(context);
+            repository.Insert(Schedule.Create(userId, null, ScheduleAction.RunSyncJob, new TimeOnly(2, 0), ScheduleDays.Everyday, jobId));
+            repository.Insert(Schedule.Create(userId, null, ScheduleAction.Disconnect, new TimeOnly(23, 0), ScheduleDays.Everyday));
+
+            await context.SaveChangesAsync(CancellationToken.None);
+        }
+
+        using (AppDbContext context = CreateContext())
+        {
+            var repository = new SyncJobRepository(context);
+            SyncJob job = (await repository.GetByIdAsync(jobId))!;
+
+            repository.Remove(job);
+
+            await context.SaveChangesAsync(CancellationToken.None);
+        }
+
+        using AppDbContext fresh = CreateContext();
+
+        List<Schedule> remaining = await new ScheduleRepository(fresh).GetAsNoTrackingAsync(userId);
+
+        remaining.Should().ContainSingle().Which.SyncJobId.Should().BeNull();
     }
 }

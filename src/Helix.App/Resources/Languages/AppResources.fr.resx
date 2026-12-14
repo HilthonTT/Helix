@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
 
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
@@ -1422,7 +1422,7 @@
     <value>Choisissez au moins un jour pour la planification.</value>
   </data>
   <data name="Error_Schedule_UnknownAction" xml:space="preserve">
-    <value>Une planification connecte ou déconnecte, rien d'autre.</value>
+    <value>Une planification connecte, déconnecte ou exécute une synchronisation.</value>
   </data>
   <data name="Error_Settings_NotFound" xml:space="preserve">
     <value>Aucun paramètre n'a été trouvé pour vous.</value>
@@ -2329,5 +2329,26 @@
   </data>
   <data name="EventTrend" xml:space="preserve">
     <value>Tendance des événements</value>
+  </data>
+  <data name="ScheduleActionRunSyncJob" xml:space="preserve">
+    <value>Exécuter une synchronisation</value>
+  </data>
+  <data name="ScheduleRunSyncJob" xml:space="preserve">
+    <value>Exécuter « {0} »</value>
+  </data>
+  <data name="ScheduleSyncDeletionsLeft" xml:space="preserve">
+    <value>{0} fichier(s) laissé(s) dans la destination : un miroir planifié ne fait que copier. Exécutez la tâche depuis Fichiers pour les supprimer.</value>
+  </data>
+  <data name="ScheduleNoSyncJobs" xml:space="preserve">
+    <value>Aucune synchronisation pour l'instant. Créez-en une d'abord dans la page Fichiers.</value>
+  </data>
+  <data name="ScheduleSyncJobHint" xml:space="preserve">
+    <value>La tâche s'exécute en arrière-plan. Un miroir lancé par une planification copie mais ne supprime jamais ; exécutez-le depuis Fichiers pour appliquer les suppressions.</value>
+  </data>
+  <data name="Error_Schedule_SyncJobRequired" xml:space="preserve">
+    <value>Choisissez la synchronisation que la planification exécute.</value>
+  </data>
+  <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
+    <value>Cette synchronisation est déjà en cours.</value>
   </data>
 </root>

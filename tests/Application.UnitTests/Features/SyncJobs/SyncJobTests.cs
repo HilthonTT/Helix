@@ -233,4 +233,49 @@ public class SyncJobTests
         result.Value.SourcePath.Should().Be(Source);
         _repository.Received(1).Insert(result.Value);
     }
+
+    [Fact]
+    public async Task Mirror_Should_LeaveDeletionsForAManualRun_WhenUnattended()
+    {
+        _store
+            .File(In(Source, "a.txt"), "new")
+            .File(In(Destination, "extra.txt"), "keep me");
+
+        SyncJob job = GivenJob(SyncMode.Mirror);
+
+        Result<SyncJobRun> result = await Handler().Handle(new RunSyncJob.Request(job.Id, Unattended: true));
+
+        result.Value.Copied.Should().Be(1);
+        result.Value.Deleted.Should().Be(0);
+        result.Value.DeletionsLeft.Should().Be(1);
+        _store.Has(In(Destination, "extra.txt")).Should().BeTrue();
+        job.LastRunOnUtc.Should().Be(FakeFileStore.Noon);
+    }
+
+    [Fact]
+    public async Task Run_Should_RefuseAJob_ThatIsAlreadyRunning()
+    {
+        _store.File(In(Source, "a.txt"), "a");
+
+        SyncJob job = GivenJob(SyncMode.Copy);
+
+        var gate = new TaskCompletionSource();
+        var slowStore = new BlockingFileStore(_store, gate.Task);
+        var first = new RunSyncJob(_repository, _unitOfWork, _loggedInUser, slowStore, _clock, NullLogger<RunSyncJob>.Instance);
+
+        Task<Result<SyncJobRun>> running = Task.Run(() => first.Handle(new RunSyncJob.Request(job.Id)));
+
+        await slowStore.Entered;
+
+        Result<SyncJobRun> second = await Handler().Handle(new RunSyncJob.Request(job.Id));
+
+        gate.SetResult();
+        Result<SyncJobRun> firstResult = await running;
+
+        second.Error.Should().Be(SyncJobErrors.AlreadyRunning);
+        firstResult.IsSuccess.Should().BeTrue();
+
+        Result<SyncJobRun> afterwards = await Handler().Handle(new RunSyncJob.Request(job.Id));
+        afterwards.IsSuccess.Should().BeTrue();
+    }
 }

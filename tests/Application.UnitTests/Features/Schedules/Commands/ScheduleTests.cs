@@ -8,6 +8,7 @@ using Helix.Application.Features.Schedules.Contracts;
 using Helix.Domain.DriveGroups;
 using Helix.Domain.Drives;
 using Helix.Domain.Schedules;
+using Helix.Domain.SyncJobs;
 using Helix.Domain.Users;
 using NSubstitute;
 
@@ -27,6 +28,7 @@ public class ScheduleTests
     private readonly IScheduleRepository _scheduleRepositoryMock;
     private readonly IDriveGroupRepository _driveGroupRepositoryMock;
     private readonly IDriveRepository _driveRepositoryMock;
+    private readonly ISyncJobRepository _syncJobRepositoryMock;
     private readonly IUnitOfWork _unitOfWorkMock;
     private readonly ILoggedInUser _loggedInUserMock;
     private readonly INasConnector _nasConnectorMock;
@@ -43,6 +45,7 @@ public class ScheduleTests
         _scheduleRepositoryMock = Substitute.For<IScheduleRepository>();
         _driveGroupRepositoryMock = Substitute.For<IDriveGroupRepository>();
         _driveRepositoryMock = Substitute.For<IDriveRepository>();
+        _syncJobRepositoryMock = Substitute.For<ISyncJobRepository>();
         _unitOfWorkMock = Substitute.For<IUnitOfWork>();
         _loggedInUserMock = Substitute.For<ILoggedInUser>();
         _nasConnectorMock = Substitute.For<INasConnector>();
@@ -90,6 +93,7 @@ public class ScheduleTests
             _scheduleRepositoryMock,
             _driveGroupRepositoryMock,
             _driveRepositoryMock,
+            _syncJobRepositoryMock,
             _unitOfWorkMock,
             _loggedInUserMock,
             _nasConnectorMock,
@@ -369,6 +373,7 @@ public class ScheduleTests
         var create = new CreateSchedule(
             _scheduleRepositoryMock,
             _driveGroupRepositoryMock,
+            _syncJobRepositoryMock,
             _unitOfWorkMock,
             _loggedInUserMock);
 
@@ -388,6 +393,7 @@ public class ScheduleTests
         var create = new CreateSchedule(
             _scheduleRepositoryMock,
             _driveGroupRepositoryMock,
+            _syncJobRepositoryMock,
             _unitOfWorkMock,
             _loggedInUserMock);
 
@@ -406,6 +412,7 @@ public class ScheduleTests
             _scheduleRepositoryMock,
             _driveGroupRepositoryMock,
             _driveRepositoryMock,
+            _syncJobRepositoryMock,
             _unitOfWorkMock,
             _loggedInUserMock,
             _nasConnectorMock,
@@ -453,5 +460,116 @@ public class ScheduleTests
 
         result.Error.Should().Be(AuthenticationErrors.InvalidPermissions);
         await _nasConnectorMock.DidNotReceiveWithAnyArgs().ConnectAsync(default!, default);
+    }
+
+    private SyncJob GivenSyncJob(Guid? userId = null)
+    {
+        var job = SyncJob.Create(userId ?? UserId, "Photos", @"C:\Photos", @"Z:\Photos", SyncMode.Mirror, FileComparison.SizeAndTime);
+
+        _syncJobRepositoryMock.GetByIdAsync(job.Id, Arg.Any<CancellationToken>()).Returns(job);
+        _syncJobRepositoryMock.GetAsNoTrackingAsync(UserId, Arg.Any<CancellationToken>()).Returns([job]);
+
+        return job;
+    }
+
+    [Fact]
+    public async Task Due_SyncJobSchedule_Should_NameTheJob_AndTouchNoDrive()
+    {
+        SyncJob job = GivenSyncJob();
+        var schedule = Schedule.Create(UserId, null, ScheduleAction.RunSyncJob, TimeOnly.Parse("08:00"), ScheduleDays.Weekdays, job.Id);
+        schedule.CreatedOnUtc = MondayMorning.AddDays(-7);
+        schedule.ModifiedOnUtc = schedule.CreatedOnUtc;
+
+        Result<List<ScheduleRun>> result = await Run(MondayMorning.AddMinutes(1), schedule).Handle();
+
+        ScheduleRun run = result.Value.Should().ContainSingle().Subject;
+        run.StartsSyncJob.Should().BeTrue();
+        run.SyncJobId.Should().Be(job.Id);
+        run.SyncJobName.Should().Be("Photos");
+        run.DriveIds.Should().BeEmpty();
+        schedule.LastRunOnUtc.Should().Be(MondayMorning);
+
+        await _nasConnectorMock.DidNotReceiveWithAnyArgs().ConnectAsync(default!, default);
+        await _nasConnectorMock.DidNotReceiveWithAnyArgs().DisconnectAsync(default!, default);
+    }
+
+    [Fact]
+    public async Task RunNow_SyncJobSchedule_Should_Fail_WhenTheJobIsGone()
+    {
+        var schedule = Schedule.Create(UserId, null, ScheduleAction.RunSyncJob, TimeOnly.Parse("08:00"), ScheduleDays.Weekdays, Guid.NewGuid());
+        _syncJobRepositoryMock.GetAsNoTrackingAsync(UserId, Arg.Any<CancellationToken>()).Returns([]);
+
+        Result<ScheduleRun> result = await RunNow(schedule).Handle(new RunSchedule.Request(schedule.Id));
+
+        result.Value.StartsSyncJob.Should().BeFalse();
+        result.Value.Outcome.Error.Code.Should().Be("SyncJob.NotFound");
+    }
+
+    [Fact]
+    public void SyncJobSchedule_Should_DropAnyGroup()
+    {
+        var schedule = Schedule.Create(UserId, Guid.NewGuid(), ScheduleAction.RunSyncJob, TimeOnly.Parse("08:00"), ScheduleDays.Weekdays, Guid.NewGuid());
+
+        schedule.DriveGroupId.Should().BeNull();
+
+        schedule.Update(Guid.NewGuid(), ScheduleAction.Connect, TimeOnly.Parse("08:00"), ScheduleDays.Weekdays, true, Guid.NewGuid());
+
+        schedule.SyncJobId.Should().BeNull();
+        schedule.DriveGroupId.Should().NotBeNull();
+    }
+
+    [Fact]
+    public async Task Create_Should_Refuse_ASyncJobSchedule_WithoutAJob()
+    {
+        var create = new CreateSchedule(
+            _scheduleRepositoryMock,
+            _driveGroupRepositoryMock,
+            _syncJobRepositoryMock,
+            _unitOfWorkMock,
+            _loggedInUserMock);
+
+        Result<Schedule> result = await create.Handle(
+            new CreateSchedule.Request(null, ScheduleAction.RunSyncJob, TimeOnly.Parse("08:00"), ScheduleDays.Weekdays));
+
+        result.Error.Should().Be(ScheduleErrors.SyncJobRequired);
+    }
+
+    [Fact]
+    public async Task Create_Should_Refuse_ASyncJobThatIsNotTheUsers()
+    {
+        SyncJob theirs = GivenSyncJob(Guid.NewGuid());
+
+        var create = new CreateSchedule(
+            _scheduleRepositoryMock,
+            _driveGroupRepositoryMock,
+            _syncJobRepositoryMock,
+            _unitOfWorkMock,
+            _loggedInUserMock);
+
+        Result<Schedule> result = await create.Handle(
+            new CreateSchedule.Request(null, ScheduleAction.RunSyncJob, TimeOnly.Parse("08:00"), ScheduleDays.Weekdays, theirs.Id));
+
+        result.Error.Should().Be(SyncJobErrors.NotFound(theirs.Id));
+        _scheduleRepositoryMock.DidNotReceiveWithAnyArgs().Insert(default!);
+    }
+
+    [Fact]
+    public async Task Create_Should_SaveASyncJobSchedule()
+    {
+        SyncJob job = GivenSyncJob();
+
+        var create = new CreateSchedule(
+            _scheduleRepositoryMock,
+            _driveGroupRepositoryMock,
+            _syncJobRepositoryMock,
+            _unitOfWorkMock,
+            _loggedInUserMock);
+
+        Result<Schedule> result = await create.Handle(
+            new CreateSchedule.Request(null, ScheduleAction.RunSyncJob, TimeOnly.Parse("02:00"), ScheduleDays.Everyday, job.Id));
+
+        result.Value.SyncJobId.Should().Be(job.Id);
+        result.Value.RunsSyncJob.Should().BeTrue();
+        _scheduleRepositoryMock.Received(1).Insert(result.Value);
     }
 }

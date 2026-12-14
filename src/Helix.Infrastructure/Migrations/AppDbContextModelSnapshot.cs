@@ -15,12 +15,12 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206001500_Added_Nas_Systems";
+    public override string LastMigrationId => "20261214173427_Added_Schedule_Sync_Jobs";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
-        modelBuilder.HasAnnotation("ProductVersion", "11.0.0");
+        modelBuilder.HasAnnotation("ProductVersion", "11.0.1");
 
         modelBuilder.Entity("Helix.Domain.Auditlogs.Auditlog", b =>
             {
@@ -251,6 +251,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTime?>("ModifiedOnUtc")
                     .HasColumnType("TEXT");
 
+                b.Property<Guid?>("SyncJobId")
+                    .HasColumnType("TEXT");
+
                 b.Property<TimeOnly>("TimeOfDay")
                     .HasColumnType("TEXT");
 
@@ -260,6 +263,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.HasIndex("DriveGroupId");
+
+                b.HasIndex("SyncJobId");
 
                 b.HasIndex("UserId");
 
@@ -485,6 +490,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasOne("Helix.Domain.DriveGroups.DriveGroup", null)
                     .WithMany()
                     .HasForeignKey("DriveGroupId")
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                b.HasOne("Helix.Domain.SyncJobs.SyncJob", null)
+                    .WithMany()
+                    .HasForeignKey("SyncJobId")
                     .OnDelete(DeleteBehavior.Cascade);
 
                 b.HasOne("Helix.Domain.Users.User", null)

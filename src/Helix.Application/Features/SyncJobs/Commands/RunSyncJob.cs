@@ -20,7 +20,7 @@ public sealed class RunSyncJob(
     IDateTimeProvider dateTimeProvider,
     ILogger<RunSyncJob> logger) : IHandler
 {
-    public sealed record Request(Guid SyncJobId, bool DryRun = false);
+    public sealed record Request(Guid SyncJobId, bool DryRun = false, bool Unattended = false);
 
     public async Task<Result<SyncJobRun>> Handle(
         Request request,
@@ -43,6 +43,32 @@ public sealed class RunSyncJob(
             return Result.Failure<SyncJobRun>(AuthenticationErrors.InvalidPermissions);
         }
 
+        if (request.DryRun)
+        {
+            return await RunAsync(job, request, progress, cancellationToken);
+        }
+
+        if (!SyncJobGate.TryEnter(job.Id))
+        {
+            return Result.Failure<SyncJobRun>(SyncJobErrors.AlreadyRunning);
+        }
+
+        try
+        {
+            return await RunAsync(job, request, progress, cancellationToken);
+        }
+        finally
+        {
+            SyncJobGate.Exit(job.Id);
+        }
+    }
+
+    private async Task<Result<SyncJobRun>> RunAsync(
+        SyncJob job,
+        Request request,
+        IProgress<FileProgress>? progress,
+        CancellationToken cancellationToken)
+    {
         Result<(string Source, string Destination)> paths = FilePairs.Validate(
             fileStore,
             job.SourcePath,
@@ -112,6 +138,13 @@ public sealed class RunSyncJob(
             deletions = [];
         }
 
+        int deletionsLeft = 0;
+        if (request.Unattended && deletions.Count > 0)
+        {
+            deletionsLeft = deletions.Count;
+            deletions = [];
+        }
+
         if (request.DryRun)
         {
             return new SyncJobRun(
@@ -125,7 +158,8 @@ public sealed class RunSyncJob(
                 comparison.SourceUnreadable + comparison.DestinationUnreadable,
                 deletionsHeld,
                 [.. copies.Select(copy => copy.RelativePath)],
-                [.. deletions.Select(deletion => deletion.RelativePath)]);
+                [.. deletions.Select(deletion => deletion.RelativePath)],
+                deletionsLeft);
         }
 
         var outcome = new Outcome();
@@ -146,12 +180,13 @@ public sealed class RunSyncJob(
         await unitOfWork.SaveChangesAsync(CancellationToken.None);
 
         logger.LogInformation(
-            "Sync job ran: {Copied} copied, {Deleted} deleted, {Failed} failed, cancelled {Cancelled}, deletions held {Held}.",
+            "Sync job ran: {Copied} copied, {Deleted} deleted, {Failed} failed, cancelled {Cancelled}, deletions held {Held}, left for a manual run {Left}.",
             outcome.Copied,
             outcome.Deleted,
             outcome.Failed,
             outcome.Cancelled,
-            deletionsHeld);
+            deletionsHeld,
+            deletionsLeft);
 
         return new SyncJobRun(
             false,
@@ -164,7 +199,8 @@ public sealed class RunSyncJob(
             comparison.SourceUnreadable + comparison.DestinationUnreadable,
             deletionsHeld,
             [.. copies.Select(copy => copy.RelativePath)],
-            [.. deletions.Select(deletion => deletion.RelativePath)]);
+            [.. deletions.Select(deletion => deletion.RelativePath)],
+            deletionsLeft);
     }
 
     private async Task CopyAsync(

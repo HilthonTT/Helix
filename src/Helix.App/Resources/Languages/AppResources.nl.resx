@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
 
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
@@ -1422,7 +1422,7 @@
     <value>Kies minstens één dag voor het schema.</value>
   </data>
   <data name="Error_Schedule_UnknownAction" xml:space="preserve">
-    <value>Een schema verbindt of verbreekt, niets anders.</value>
+    <value>Een schema verbindt, verbreekt of voert een synctaak uit.</value>
   </data>
   <data name="Error_Settings_NotFound" xml:space="preserve">
     <value>Er zijn geen instellingen voor je gevonden.</value>
@@ -2329,5 +2329,26 @@
   </data>
   <data name="EventTrend" xml:space="preserve">
     <value>Verloop van gebeurtenissen</value>
+  </data>
+  <data name="ScheduleActionRunSyncJob" xml:space="preserve">
+    <value>Synctaak uitvoeren</value>
+  </data>
+  <data name="ScheduleRunSyncJob" xml:space="preserve">
+    <value>“{0}” uitvoeren</value>
+  </data>
+  <data name="ScheduleSyncDeletionsLeft" xml:space="preserve">
+    <value>{0} bestand(en) in de bestemming gelaten: een geplande spiegeling kopieert alleen. Voer de taak uit via Bestanden om ze te verwijderen.</value>
+  </data>
+  <data name="ScheduleNoSyncJobs" xml:space="preserve">
+    <value>Er zijn nog geen synctaken. Maak er eerst een aan op de pagina Bestanden.</value>
+  </data>
+  <data name="ScheduleSyncJobHint" xml:space="preserve">
+    <value>De taak draait op de achtergrond. Een spiegeltaak vanuit een schema kopieert maar verwijdert nooit; voer hem uit via Bestanden om verwijderingen toe te passen.</value>
+  </data>
+  <data name="Error_Schedule_SyncJobRequired" xml:space="preserve">
+    <value>Kies de synctaak die het schema uitvoert.</value>
+  </data>
+  <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
+    <value>Deze synctaak wordt al uitgevoerd.</value>
   </data>
 </root>

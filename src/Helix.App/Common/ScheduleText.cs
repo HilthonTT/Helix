@@ -6,21 +6,44 @@ namespace Helix.App.Common;
 
 internal static class ScheduleText
 {
-    public static string Title(ScheduleAction action, string? groupName) => (action, groupName) switch
+    public static string Title(ScheduleAction action, string? targetName) => (action, targetName) switch
     {
+        (ScheduleAction.RunSyncJob, _) => string.Format(AppResources.ScheduleRunSyncJob, targetName ?? string.Empty),
         (ScheduleAction.Disconnect, null) => AppResources.ScheduleDisconnectAll,
-        (ScheduleAction.Disconnect, _) => string.Format(AppResources.ScheduleDisconnectGroup, groupName),
+        (ScheduleAction.Disconnect, _) => string.Format(AppResources.ScheduleDisconnectGroup, targetName),
         (_, null) => AppResources.ScheduleConnectAll,
-        _ => string.Format(AppResources.ScheduleConnectGroup, groupName),
+        _ => string.Format(AppResources.ScheduleConnectGroup, targetName),
     };
 
     public static string Ran(ScheduleAction action, string? groupName) => (action, groupName) switch
     {
+        (ScheduleAction.RunSyncJob, _) => Title(action, groupName),
         (ScheduleAction.Disconnect, null) => AppResources.ScheduleRanDisconnectAll,
         (ScheduleAction.Disconnect, _) => string.Format(AppResources.ScheduleRanDisconnectGroup, groupName),
         (_, null) => AppResources.ScheduleRanConnectAll,
         _ => string.Format(AppResources.ScheduleRanConnectGroup, groupName),
     };
+
+    public static ScheduleAction ActionAt(int index) => index switch
+    {
+        1 => ScheduleAction.Disconnect,
+        2 => ScheduleAction.RunSyncJob,
+        _ => ScheduleAction.Connect,
+    };
+
+    public static int IndexOf(ScheduleAction action) => action switch
+    {
+        ScheduleAction.Disconnect => 1,
+        ScheduleAction.RunSyncJob => 2,
+        _ => 0,
+    };
+
+    public static List<string> ActionNames() =>
+    [
+        AppResources.ScheduleActionConnect,
+        AppResources.ScheduleActionDisconnect,
+        AppResources.ScheduleActionRunSyncJob,
+    ];
 
     public static string When(ScheduleDays days, TimeOnly time) =>
         string.Format(AppResources.ScheduleWhen, Days(days), time.ToString("t", CultureInfo.CurrentCulture));

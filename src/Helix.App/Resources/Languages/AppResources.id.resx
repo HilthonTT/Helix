@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
 
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
@@ -1422,7 +1422,7 @@
     <value>Pilih setidaknya satu hari untuk jadwal ini.</value>
   </data>
   <data name="Error_Schedule_UnknownAction" xml:space="preserve">
-    <value>Jadwal hanya dapat menyambungkan atau memutuskan.</value>
+    <value>Jadwal dapat menyambungkan, memutuskan, atau menjalankan tugas sinkronisasi.</value>
   </data>
   <data name="Error_Settings_NotFound" xml:space="preserve">
     <value>Tidak ada pengaturan yang ditemukan untuk Anda.</value>
@@ -2329,5 +2329,26 @@
   </data>
   <data name="EventTrend" xml:space="preserve">
     <value>Tren peristiwa</value>
+  </data>
+  <data name="ScheduleActionRunSyncJob" xml:space="preserve">
+    <value>Jalankan tugas sinkronisasi</value>
+  </data>
+  <data name="ScheduleRunSyncJob" xml:space="preserve">
+    <value>Jalankan “{0}”</value>
+  </data>
+  <data name="ScheduleSyncDeletionsLeft" xml:space="preserve">
+    <value>{0} file dibiarkan di tujuan: cermin terjadwal hanya menyalin. Jalankan tugas dari Berkas untuk menghapusnya.</value>
+  </data>
+  <data name="ScheduleNoSyncJobs" xml:space="preserve">
+    <value>Belum ada tugas sinkronisasi. Buat dulu di halaman Berkas.</value>
+  </data>
+  <data name="ScheduleSyncJobHint" xml:space="preserve">
+    <value>Tugas berjalan di latar belakang. Tugas cermin dari jadwal menyalin tetapi tidak pernah menghapus; jalankan dari Berkas untuk menerapkan penghapusan.</value>
+  </data>
+  <data name="Error_Schedule_SyncJobRequired" xml:space="preserve">
+    <value>Pilih tugas sinkronisasi yang dijalankan jadwal.</value>
+  </data>
+  <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
+    <value>Tugas sinkronisasi ini sedang berjalan.</value>
   </data>
 </root>

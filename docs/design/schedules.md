@@ -4,8 +4,9 @@ Design rationale moved out of CLAUDE.md. Read before changing this area; update 
 
 ## Schedules
 
-A `Schedule` connects or disconnects a group, or every drive, at a time of day on chosen
-weekdays — "connect *Office* at 07:00 on weekdays", "disconnect everything at 23:00". The
+A `Schedule` connects or disconnects a group, or every drive, or runs a sync job, at a time of day
+on chosen weekdays — "connect *Office* at 07:00 on weekdays", "disconnect everything at 23:00",
+"run *Photos* at 02:00". The
 command line and Task Scheduler could always do this; next to nobody sets that up, and it
 cannot run behind the idle lock. The sheet is under **Drives → Schedules** (Ctrl+T).
 
@@ -107,6 +108,34 @@ rule. It is a warning, not a refusal: "disconnect everything at 23:00, then conn
 23:00" is a legitimate way to leave only Backups up, and the run order above makes it
 deterministic. The warning says which one wins rather than calling it wrong. Toggling a row's
 switch updates the loaded snapshot so the warning follows it without a reload.
+
+## Schedules that run a sync job
+
+`ScheduleAction.RunSyncJob` targets a sync job through `Schedule.SyncJobId`, a nullable foreign key
+that **cascades** like the group one: deleting a job deletes the schedules that run it. The entity
+keeps exactly one kind of target — a sync-job schedule drops any group id and a drive schedule drops
+any job id (`Schedule.Target`) — so nothing downstream has to decide which one wins.
+
+`ScheduleRunner` does not run the job. It resolves the name and returns a `ScheduleRun` whose
+`StartsSyncJob` is set, and `ScheduleService` starts `RunSyncJob` on its own `Task.Run` with its own
+scope. A job can take hours; run inside `RunDueSchedules` it would hold that pass's scope, the twenty-
+second loop and every drive schedule due behind it. `LastRunOnUtc` is still stamped before anything
+starts, so a job that runs past its grace is not started again. A job that is still running when the
+next one is due is refused by `SyncJobGate` and reported as failed rather than queued.
+
+The job runs **unattended**: a mirror copies and leaves its deletions (see `files.md`, Mirror safety).
+**Run now** does the same, so a test run behaves like the scheduled one and the sheet never deletes
+without the Files page's question. The report is the Files page's summary line, plus the count of
+deletions left; it is a warning rather than a success when anything was left, failed or held.
+
+Clash detection ignores sync-job schedules in both directions: connect/disconnect clashes are about
+two schedules fighting over a drive, and a job does not mount anything. The vault does not carry
+them, because it does not carry sync jobs (local paths rarely mean the same thing on another machine);
+`ExportDrives` leaves them out, and `CreateSchedule.Validate` refuses a `RunSyncJob` without a job id,
+which is how an import from a hand-edited vault drops one.
+
+The sheet's target picker swaps between drive targets and sync jobs when the action crosses that line,
+setting `Targets` before `SelectedTarget` (a `Picker` needs its `ItemsSource` first).
 
 Each run says what it did, through the tray balloon when the icon is up and the banner
 otherwise — the `HotkeyService` rule. A scheduled disconnect that just happens, with nothing

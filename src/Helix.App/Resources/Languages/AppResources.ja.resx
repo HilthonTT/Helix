@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
 
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
@@ -1422,7 +1422,7 @@
     <value>スケジュールの曜日を 1 つ以上選択してください。</value>
   </data>
   <data name="Error_Schedule_UnknownAction" xml:space="preserve">
-    <value>スケジュールで実行できるのは接続か切断のみです。</value>
+    <value>スケジュールで実行できるのは接続、切断、同期ジョブの実行のみです。</value>
   </data>
   <data name="Error_Settings_NotFound" xml:space="preserve">
     <value>設定が見つかりません。</value>
@@ -2329,5 +2329,26 @@
   </data>
   <data name="EventTrend" xml:space="preserve">
     <value>イベントの推移</value>
+  </data>
+  <data name="ScheduleActionRunSyncJob" xml:space="preserve">
+    <value>同期ジョブを実行</value>
+  </data>
+  <data name="ScheduleRunSyncJob" xml:space="preserve">
+    <value>「{0}」を実行</value>
+  </data>
+  <data name="ScheduleSyncDeletionsLeft" xml:space="preserve">
+    <value>{0} 件を保存先に残しました。スケジュールによるミラーはコピーのみ行います。削除するには「ファイル」からジョブを実行してください。</value>
+  </data>
+  <data name="ScheduleNoSyncJobs" xml:space="preserve">
+    <value>同期ジョブがまだありません。先に「ファイル」ページで作成してください。</value>
+  </data>
+  <data name="ScheduleSyncJobHint" xml:space="preserve">
+    <value>ジョブはバックグラウンドで実行されます。スケジュールで実行したミラーはコピーのみで削除はしません。削除を反映するには「ファイル」から実行してください。</value>
+  </data>
+  <data name="Error_Schedule_SyncJobRequired" xml:space="preserve">
+    <value>スケジュールで実行する同期ジョブを選択してください。</value>
+  </data>
+  <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
+    <value>この同期ジョブはすでに実行中です。</value>
   </data>
 </root>

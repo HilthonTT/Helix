@@ -7,6 +7,7 @@ using Helix.Application.Features.Schedules.Contracts;
 using Helix.Domain.DriveGroups;
 using Helix.Domain.Drives;
 using Helix.Domain.Schedules;
+using Helix.Domain.SyncJobs;
 using Helix.Domain.Users;
 
 namespace Helix.Application.Features.Schedules.Commands;
@@ -15,6 +16,7 @@ public sealed class RunSchedule(
     IScheduleRepository scheduleRepository,
     IDriveGroupRepository driveGroupRepository,
     IDriveRepository driveRepository,
+    ISyncJobRepository syncJobRepository,
     IUnitOfWork unitOfWork,
     ILoggedInUser loggedInUser,
     INasConnector nasConnector,
@@ -49,8 +51,13 @@ public sealed class RunSchedule(
                 .ToDictionary(group => group.Id)
             : [];
 
+        Dictionary<Guid, SyncJob> syncJobs = schedule.RunsSyncJob
+            ? (await syncJobRepository.GetAsNoTrackingAsync(loggedInUser.UserId, cancellationToken))
+                .ToDictionary(job => job.Id)
+            : [];
+
         var runner = new ScheduleRunner(nasConnector, driveMonitor, networkLocation, unitOfWork, dateTimeProvider);
 
-        return await runner.RunAsync(schedule, drives, groups, cancellationToken);
+        return await runner.RunAsync(schedule, drives, groups, syncJobs, cancellationToken);
     }
 }
