@@ -9,6 +9,48 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+## [2.5.4] - 2026-12-14
+
+Backups on a timetable, one place to change a NAS password, and a map of what fills a folder.
+
+### Added
+
+- **Schedules can run sync jobs.** A schedule now has a third action, **Run a sync job**:
+  "run *Photos backup* at 02:00 every day". The job runs in the background, so drive
+  schedules due at the same time don't wait for it, and the result arrives as a tray
+  notification or a banner. **Run now** in the schedule sheet tries it straight away.
+  - A **mirror** job run by a schedule copies but **never deletes**. Helix asks before a
+    mirror deletes anything, and nobody is there to answer at 02:00, so files the mirror
+    would remove stay in the destination and the notification says how many. Run the job
+    from **Files** to delete them.
+  - Deleting a sync job deletes the schedules that run it. These schedules are not included
+    in a vault export, just as sync jobs aren't.
+- **Change server password.** Changed your password on the NAS? Right-click any drive on
+  that server and choose **Change server password…**. Every drive on that server that signs
+  in with the same account gets the new password; drives using another account, such as a
+  guest share, are left alone. The sheet lists the letters it will change.
+  - Helix checks the new password with the server before saving, so a typo is caught on
+    the spot. While drives on that server are connected, Windows can't check it; Helix then
+    saves it and says it wasn't checked. If the server can't be reached at all, **Save
+    without checking** stores it anyway.
+  - If the NAS monitor has its own sign-in for that server with the same old account, it
+    is updated too.
+- **Folder size map.** **Files → Folder sizes** now draws the folder's contents as a map
+  of blocks sized by how much space each subfolder takes, above the list. Hover over a
+  block for its name and size; click it to open that folder.
+
+### Changed
+
+- The same sync job can no longer run twice at once. Starting a job that is already
+  running, from the Files page or a schedule, is refused with a message.
+- Updated CommunityToolkit.Maui to 18.0.0.
+
+### Upgrading
+
+- The database gains a column linking schedules to sync jobs. The upgrade runs by itself
+  on first start; there is nothing to do. Existing schedules, drives and sync jobs are
+  unchanged.
+
 ## [2.5.3] - 2026-12-11
 
 A new look for Helix, and fixes for the NAS monitor, updates, connecting and the dashboard
@@ -212,7 +254,8 @@ Helix now watches the NAS itself, not only the drives mounted from it.
   and 9999 for UGREEN) is not found.
 - macOS builds are not attached to this release.
 
-[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.5.3...HEAD
+[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.5.4...HEAD
+[2.5.4]: https://github.com/HilthonTT/Helix/compare/v2.5.3...v2.5.4
 [2.5.3]: https://github.com/HilthonTT/Helix/compare/v2.5.2...v2.5.3
 [2.5.2]: https://github.com/HilthonTT/Helix/compare/v2.5.1...v2.5.2
 [2.5.1]: https://github.com/HilthonTT/Helix/compare/v2.5.0...v2.5.1
