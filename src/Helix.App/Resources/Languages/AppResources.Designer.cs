@@ -6933,5 +6933,122 @@ namespace Helix.App.Resources.Languages {
                 return ResourceManager.GetString("Error_SyncJob_AlreadyRunning", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This drive signs in without a username or password..
+        /// </summary>
+        internal static string Error_Drive_NoCredentials {
+            get {
+                return ResourceManager.GetString("Error_Drive_NoCredentials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change server password….
+        /// </summary>
+        internal static string ChangeServerPassword {
+            get {
+                return ResourceManager.GetString("ChangeServerPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change server password.
+        /// </summary>
+        internal static string ServerCredentialsTitle {
+            get {
+                return ResourceManager.GetString("ServerCredentialsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On {0}.
+        /// </summary>
+        internal static string ServerCredentialsSubtitle {
+            get {
+                return ResourceManager.GetString("ServerCredentialsSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use this after changing your password on the NAS. Every drive on this server that signs in with the same account is updated; drives that use another account are left alone..
+        /// </summary>
+        internal static string ServerCredentialsHint {
+            get {
+                return ResourceManager.GetString("ServerCredentialsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New password.
+        /// </summary>
+        internal static string ServerCredentialsNewPassword {
+            get {
+                return ResourceManager.GetString("ServerCredentialsNewPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Applies to {0}.
+        /// </summary>
+        internal static string ServerCredentialsAppliesTo {
+            get {
+                return ResourceManager.GetString("ServerCredentialsAppliesTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking the new password with the server….
+        /// </summary>
+        internal static string ServerCredentialsChecking {
+            get {
+                return ResourceManager.GetString("ServerCredentialsChecking", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check and save.
+        /// </summary>
+        internal static string ServerCredentialsSave {
+            get {
+                return ResourceManager.GetString("ServerCredentialsSave", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save without checking.
+        /// </summary>
+        internal static string ServerCredentialsSaveUnchecked {
+            get {
+                return ResourceManager.GetString("ServerCredentialsSaveUnchecked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to If the server is only out of reach right now, you can save the new password anyway; it is used on the next connect..
+        /// </summary>
+        internal static string ServerCredentialsSaveUncheckedHint {
+            get {
+                return ResourceManager.GetString("ServerCredentialsSaveUncheckedHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New password saved for {0}..
+        /// </summary>
+        internal static string ServerCredentialsChanged {
+            get {
+                return ResourceManager.GetString("ServerCredentialsChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New password saved for {0}, without checking it: drives on this server are connected, or the check was skipped. It is used on the next connect..
+        /// </summary>
+        internal static string ServerCredentialsChangedUnchecked {
+            get {
+                return ResourceManager.GetString("ServerCredentialsChangedUnchecked", resourceCulture);
+            }
+        }
     }
 }

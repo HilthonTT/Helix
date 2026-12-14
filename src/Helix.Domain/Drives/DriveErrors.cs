@@ -122,6 +122,10 @@ public static class DriveErrors
         "Drive.WakeNotSent",
         "The wake-up packet could not be sent from this machine.");
 
+    public static readonly Error NoCredentials = Error.Problem(
+        "Drive.NoCredentials",
+        "This drive signs in without a username or password.");
+
     public static readonly Error NotALetter = Error.Problem(
         "Drive.NotALetter",
         "The drive letter must be a single character.");

@@ -647,6 +647,14 @@
                                   AbsoluteLayout.LayoutFlags="PositionProportional"/>
         </AbsoluteLayout>
 
+        <AbsoluteLayout x:Name="ServerCredentialsLayout" IsVisible="False">
+            <views:ServerCredentialsModal x:Name="ServerCredentialsView"
+                                          WidthRequest="440"
+                                          MaximumHeightRequest="600"
+                                          AbsoluteLayout.LayoutBounds="0.5,0.5,-1,-1"
+                                          AbsoluteLayout.LayoutFlags="PositionProportional"/>
+        </AbsoluteLayout>
+
         <AbsoluteLayout x:Name="DiagnoseDriveLayout" IsVisible="False">
             <views:DiagnoseDriveModal x:Name="DiagnoseDriveView"
                                           AbsoluteLayout.LayoutBounds="0.5,0.5,-1,-1"

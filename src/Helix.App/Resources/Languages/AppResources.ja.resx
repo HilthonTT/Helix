@@ -2351,4 +2351,43 @@
   <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
     <value>この同期ジョブはすでに実行中です。</value>
   </data>
+  <data name="Error_Drive_NoCredentials" xml:space="preserve">
+    <value>このドライブはユーザー名とパスワードを使わずに接続します。</value>
+  </data>
+  <data name="ChangeServerPassword" xml:space="preserve">
+    <value>サーバーのパスワードを変更…</value>
+  </data>
+  <data name="ServerCredentialsTitle" xml:space="preserve">
+    <value>サーバーのパスワードを変更</value>
+  </data>
+  <data name="ServerCredentialsSubtitle" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="ServerCredentialsHint" xml:space="preserve">
+    <value>NAS でパスワードを変更した後に使用します。このサーバー上で同じアカウントを使うドライブがすべて更新されます。別のアカウントを使うドライブは変更されません。</value>
+  </data>
+  <data name="ServerCredentialsNewPassword" xml:space="preserve">
+    <value>新しいパスワード</value>
+  </data>
+  <data name="ServerCredentialsAppliesTo" xml:space="preserve">
+    <value>対象: {0}</value>
+  </data>
+  <data name="ServerCredentialsChecking" xml:space="preserve">
+    <value>新しいパスワードをサーバーで確認しています…</value>
+  </data>
+  <data name="ServerCredentialsSave" xml:space="preserve">
+    <value>確認して保存</value>
+  </data>
+  <data name="ServerCredentialsSaveUnchecked" xml:space="preserve">
+    <value>確認せずに保存</value>
+  </data>
+  <data name="ServerCredentialsSaveUncheckedHint" xml:space="preserve">
+    <value>サーバーに一時的に接続できないだけの場合は、そのまま保存できます。次回の接続時に使用されます。</value>
+  </data>
+  <data name="ServerCredentialsChanged" xml:space="preserve">
+    <value>{0} の新しいパスワードを保存しました。</value>
+  </data>
+  <data name="ServerCredentialsChangedUnchecked" xml:space="preserve">
+    <value>{0} の新しいパスワードを確認せずに保存しました。このサーバーのドライブが接続中か、確認を省略したためです。次回の接続時に使用されます。</value>
+  </data>
 </root>

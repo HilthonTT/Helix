@@ -101,6 +101,14 @@ If you change the share or the address of a drive that is mounted through it, He
 
 When you change the username or password of a drive whose server has other drives in Helix, the edit sheet offers **Use these credentials for the other drives on this server**. It is off by default, because a NAS often has an admin share and a guest share under different accounts. "The same server" means the same address string, so a NAS added once by IP and once by name counts as two.
 
+### Changed your password on the NAS?
+
+Right-click any drive on that server and choose **Change server password…**. Type the new password, and Helix updates every drive on that server that signs in with **the same account**. Drives using another account, such as a guest share, are left alone. The sheet lists the letters it will change.
+
+Helix checks the new password with the server before it saves anything, so a typo is caught there and then. While drives on that server are connected, Windows answers with the session it already has, so the password cannot be checked. Helix saves it anyway, says it was not checked, and uses it on the next connect. If the server cannot be reached at all, **Save without checking** stores it regardless.
+
+If the [NAS monitor](/docs/nas-monitor/) has its own sign-in for that server with the same old account and password, it is updated too.
+
 <Callout>
 While other shares of a NAS are mounted, Windows reuses their session for a new mount and the stored password is not actually checked. Editing a password and reconnecting one drive may appear to work whatever you type. See [Troubleshooting](/docs/troubleshooting/).
 </Callout>

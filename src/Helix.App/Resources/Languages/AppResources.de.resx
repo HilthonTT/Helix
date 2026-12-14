@@ -2351,4 +2351,43 @@
   <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
     <value>Dieser Sync-Auftrag läuft bereits.</value>
   </data>
+  <data name="Error_Drive_NoCredentials" xml:space="preserve">
+    <value>Dieses Laufwerk meldet sich ohne Benutzername und Passwort an.</value>
+  </data>
+  <data name="ChangeServerPassword" xml:space="preserve">
+    <value>Server-Passwort ändern…</value>
+  </data>
+  <data name="ServerCredentialsTitle" xml:space="preserve">
+    <value>Server-Passwort ändern</value>
+  </data>
+  <data name="ServerCredentialsSubtitle" xml:space="preserve">
+    <value>Auf {0}</value>
+  </data>
+  <data name="ServerCredentialsHint" xml:space="preserve">
+    <value>Verwenden Sie dies, nachdem Sie Ihr Passwort auf dem NAS geändert haben. Jedes Laufwerk auf diesem Server, das sich mit demselben Konto anmeldet, wird aktualisiert; Laufwerke mit einem anderen Konto bleiben unverändert.</value>
+  </data>
+  <data name="ServerCredentialsNewPassword" xml:space="preserve">
+    <value>Neues Passwort</value>
+  </data>
+  <data name="ServerCredentialsAppliesTo" xml:space="preserve">
+    <value>Gilt für {0}</value>
+  </data>
+  <data name="ServerCredentialsChecking" xml:space="preserve">
+    <value>Neues Passwort wird beim Server geprüft…</value>
+  </data>
+  <data name="ServerCredentialsSave" xml:space="preserve">
+    <value>Prüfen und speichern</value>
+  </data>
+  <data name="ServerCredentialsSaveUnchecked" xml:space="preserve">
+    <value>Ohne Prüfung speichern</value>
+  </data>
+  <data name="ServerCredentialsSaveUncheckedHint" xml:space="preserve">
+    <value>Wenn der Server gerade nur nicht erreichbar ist, können Sie das neue Passwort trotzdem speichern; es wird beim nächsten Verbinden verwendet.</value>
+  </data>
+  <data name="ServerCredentialsChanged" xml:space="preserve">
+    <value>Neues Passwort für {0} gespeichert.</value>
+  </data>
+  <data name="ServerCredentialsChangedUnchecked" xml:space="preserve">
+    <value>Neues Passwort für {0} ohne Prüfung gespeichert: Laufwerke auf diesem Server sind verbunden, oder die Prüfung wurde übersprungen. Es wird beim nächsten Verbinden verwendet.</value>
+  </data>
 </root>

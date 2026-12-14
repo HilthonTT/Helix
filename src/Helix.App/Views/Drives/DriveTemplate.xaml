@@ -28,6 +28,9 @@
                                 Clicked="HandleWake"/>
                 <MenuFlyoutSeparator/>
                 <MenuFlyoutItem Text="{l10n:Translate UpdateDrive}" Clicked="HandleUpdate"/>
+                <MenuFlyoutItem Text="{l10n:Translate ChangeServerPassword}"
+                                IsEnabled="{Binding UsesCredentials}"
+                                Clicked="HandleServerCredentials"/>
                 <MenuFlyoutItem Text="{l10n:Translate DuplicateDrive}" Clicked="HandleDuplicate"/>
                 <MenuFlyoutSeparator/>
                 <MenuFlyoutItem Text="{l10n:Translate DeleteDrive}" Clicked="HandleDelete"/>

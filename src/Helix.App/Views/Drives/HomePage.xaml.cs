@@ -25,6 +25,7 @@ public sealed partial class HomePage : ContentPage
     private const string Schedules = "schedules";
     private const string AdoptMappings = "adopt-mappings";
     private const string Passphrase = "passphrase";
+    private const string ServerCredentials = "server-credentials";
 
     private static bool _isFirstView = true;
     private static bool _prunedAuditlogs;
@@ -68,6 +69,7 @@ public sealed partial class HomePage : ContentPage
         _modals.Register(Schedules, SchedulesLayout, SchedulesView);
         _modals.Register(AdoptMappings, AdoptMappingsLayout, AdoptMappingsView);
         _modals.Register(Passphrase, PassphraseLayout, PassphraseView);
+        _modals.Register(ServerCredentials, ServerCredentialsLayout, ServerCredentialsView);
         _modals.Hidden += key =>
         {
             if (key == Passphrase)
@@ -238,6 +240,9 @@ public sealed partial class HomePage : ContentPage
 
         WeakReferenceMessenger.Default.Register<DiagnoseDriveMessage>(
             this, async (r, m) => await _modals.ToggleAsync(DiagnoseDrive, m.Value));
+
+        WeakReferenceMessenger.Default.Register<ServerCredentialsMessage>(
+            this, async (r, m) => await _modals.ToggleAsync(ServerCredentials, m.Value));
 
         WeakReferenceMessenger.Default.Register<DriveGroupsMessage>(
             this, async (r, m) => await _modals.ToggleAsync(DriveGroups, m.Show));

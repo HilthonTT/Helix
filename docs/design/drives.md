@@ -270,6 +270,28 @@ the host string, case-insensitive — two spellings of one NAS are two servers h
 errs towards changing too little.
 
 
+### Changing the password for a whole server
+
+`ChangeServerCredentials` is the "I changed my password on the NAS" flow, reached from a drive's
+right-click menu. It differs from the edit sheet's switch above in two ways, both on purpose:
+
+- **It changes only the drives that sign in as the same account** (`Core/Drives/ServerAccounts`:
+  same host string, credential-bearing protocol, same username case-insensitively). The edit sheet's
+  switch overwrites every sibling, which is why it is off by default; here the old username *is* the
+  account being changed, so the guest share stays out without a question. The new username may differ
+  from the old one, for a renamed account.
+- **It tests before it saves.** `INasConnector.TestAsync` runs with the new credentials against the
+  chosen drive's share. A refusal saves nothing. `Drive.SessionConflict` (1219) is the one failure that
+  still saves: while other shares of that server are mounted Windows answers from the live session, so
+  the password cannot be checked — the result says `Checked = false` and the banner says so. A server
+  out of reach is reported in the sheet, which then offers **Save without checking** (`SkipCheck`).
+  Mounted drives keep their session; the new password is used from the next connect.
+
+A `NasSystem` with its own credentials is updated only when they were exactly the old account and
+password; one with a different account is someone else's choice. Borrowed credentials need nothing:
+they are read from the drives on every poll, and the refusal bench is per credential, so the new one is
+not benched.
+
 ## Protocols other than SMB
 
 A drive is SMB unless `Drive.Protocol` says **WebDAV** or **NFS**. `Drive.Name` is then a path

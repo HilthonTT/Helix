@@ -99,6 +99,7 @@ public static class DependencyInjection
         services.AddScoped<DisconnectAllDrives>();
         services.AddScoped<ReconnectDrive>();
         services.AddScoped<TestDriveConnection>();
+        services.AddScoped<ChangeServerCredentials>();
         services.AddScoped<WakeDrive>();
 
         services.AddScoped<ExportDrives>();

@@ -2351,4 +2351,43 @@
   <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
     <value>This sync job is already running.</value>
   </data>
+  <data name="Error_Drive_NoCredentials" xml:space="preserve">
+    <value>This drive signs in without a username or password.</value>
+  </data>
+  <data name="ChangeServerPassword" xml:space="preserve">
+    <value>Change server password…</value>
+  </data>
+  <data name="ServerCredentialsTitle" xml:space="preserve">
+    <value>Change server password</value>
+  </data>
+  <data name="ServerCredentialsSubtitle" xml:space="preserve">
+    <value>On {0}</value>
+  </data>
+  <data name="ServerCredentialsHint" xml:space="preserve">
+    <value>Use this after changing your password on the NAS. Every drive on this server that signs in with the same account is updated; drives that use another account are left alone.</value>
+  </data>
+  <data name="ServerCredentialsNewPassword" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="ServerCredentialsAppliesTo" xml:space="preserve">
+    <value>Applies to {0}</value>
+  </data>
+  <data name="ServerCredentialsChecking" xml:space="preserve">
+    <value>Checking the new password with the server…</value>
+  </data>
+  <data name="ServerCredentialsSave" xml:space="preserve">
+    <value>Check and save</value>
+  </data>
+  <data name="ServerCredentialsSaveUnchecked" xml:space="preserve">
+    <value>Save without checking</value>
+  </data>
+  <data name="ServerCredentialsSaveUncheckedHint" xml:space="preserve">
+    <value>If the server is only out of reach right now, you can save the new password anyway; it is used on the next connect.</value>
+  </data>
+  <data name="ServerCredentialsChanged" xml:space="preserve">
+    <value>New password saved for {0}.</value>
+  </data>
+  <data name="ServerCredentialsChangedUnchecked" xml:space="preserve">
+    <value>New password saved for {0}, without checking it: drives on this server are connected, or the check was skipped. It is used on the next connect.</value>
+  </data>
 </root>

@@ -220,6 +220,16 @@ public sealed partial class DriveTemplate : ContentView, IRowKeys
         WeakReferenceMessenger.Default.Send(new DiagnoseDriveMessage(true, drive));
     }
 
+    private void HandleServerCredentials(object? sender, EventArgs e)
+    {
+        if (BindingContext is not DriveDisplay drive)
+        {
+            return;
+        }
+
+        WeakReferenceMessenger.Default.Send(new ServerCredentialsMessage(true, drive));
+    }
+
     private void HandleWake(object? sender, EventArgs e) => Wake();
 
     private async void Wake()

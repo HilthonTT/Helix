@@ -2351,4 +2351,43 @@
   <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
     <value>Tugas sinkronisasi ini sedang berjalan.</value>
   </data>
+  <data name="Error_Drive_NoCredentials" xml:space="preserve">
+    <value>Drive ini masuk tanpa nama pengguna atau kata sandi.</value>
+  </data>
+  <data name="ChangeServerPassword" xml:space="preserve">
+    <value>Ubah kata sandi server…</value>
+  </data>
+  <data name="ServerCredentialsTitle" xml:space="preserve">
+    <value>Ubah kata sandi server</value>
+  </data>
+  <data name="ServerCredentialsSubtitle" xml:space="preserve">
+    <value>Di {0}</value>
+  </data>
+  <data name="ServerCredentialsHint" xml:space="preserve">
+    <value>Gunakan ini setelah mengubah kata sandi di NAS. Setiap drive di server ini yang masuk dengan akun yang sama akan diperbarui; drive dengan akun lain tidak diubah.</value>
+  </data>
+  <data name="ServerCredentialsNewPassword" xml:space="preserve">
+    <value>Kata sandi baru</value>
+  </data>
+  <data name="ServerCredentialsAppliesTo" xml:space="preserve">
+    <value>Berlaku untuk {0}</value>
+  </data>
+  <data name="ServerCredentialsChecking" xml:space="preserve">
+    <value>Memeriksa kata sandi baru ke server…</value>
+  </data>
+  <data name="ServerCredentialsSave" xml:space="preserve">
+    <value>Periksa dan simpan</value>
+  </data>
+  <data name="ServerCredentialsSaveUnchecked" xml:space="preserve">
+    <value>Simpan tanpa memeriksa</value>
+  </data>
+  <data name="ServerCredentialsSaveUncheckedHint" xml:space="preserve">
+    <value>Jika server hanya sedang tidak terjangkau, Anda tetap dapat menyimpan kata sandi baru; kata sandi itu dipakai saat menyambung berikutnya.</value>
+  </data>
+  <data name="ServerCredentialsChanged" xml:space="preserve">
+    <value>Kata sandi baru disimpan untuk {0}.</value>
+  </data>
+  <data name="ServerCredentialsChangedUnchecked" xml:space="preserve">
+    <value>Kata sandi baru disimpan untuk {0} tanpa diperiksa: ada drive di server ini yang tersambung, atau pemeriksaan dilewati. Kata sandi dipakai saat menyambung berikutnya.</value>
+  </data>
 </root>

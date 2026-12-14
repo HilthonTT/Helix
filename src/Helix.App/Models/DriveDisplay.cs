@@ -24,7 +24,10 @@ internal sealed partial class DriveDisplay : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Subtitle))]
+    [NotifyPropertyChangedFor(nameof(UsesCredentials))]
     public partial DriveProtocol Protocol { get; set; }
+
+    public bool UsesCredentials => Protocol.UsesCredentials();
 
     public int? Port { get; set; }
 

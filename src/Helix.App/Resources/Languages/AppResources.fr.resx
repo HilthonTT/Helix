@@ -2351,4 +2351,43 @@
   <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
     <value>Cette synchronisation est déjà en cours.</value>
   </data>
+  <data name="Error_Drive_NoCredentials" xml:space="preserve">
+    <value>Ce lecteur se connecte sans nom d'utilisateur ni mot de passe.</value>
+  </data>
+  <data name="ChangeServerPassword" xml:space="preserve">
+    <value>Changer le mot de passe du serveur…</value>
+  </data>
+  <data name="ServerCredentialsTitle" xml:space="preserve">
+    <value>Changer le mot de passe du serveur</value>
+  </data>
+  <data name="ServerCredentialsSubtitle" xml:space="preserve">
+    <value>Sur {0}</value>
+  </data>
+  <data name="ServerCredentialsHint" xml:space="preserve">
+    <value>À utiliser après avoir changé votre mot de passe sur le NAS. Chaque lecteur de ce serveur qui se connecte avec le même compte est mis à jour ; ceux qui utilisent un autre compte ne changent pas.</value>
+  </data>
+  <data name="ServerCredentialsNewPassword" xml:space="preserve">
+    <value>Nouveau mot de passe</value>
+  </data>
+  <data name="ServerCredentialsAppliesTo" xml:space="preserve">
+    <value>S'applique à {0}</value>
+  </data>
+  <data name="ServerCredentialsChecking" xml:space="preserve">
+    <value>Vérification du nouveau mot de passe auprès du serveur…</value>
+  </data>
+  <data name="ServerCredentialsSave" xml:space="preserve">
+    <value>Vérifier et enregistrer</value>
+  </data>
+  <data name="ServerCredentialsSaveUnchecked" xml:space="preserve">
+    <value>Enregistrer sans vérifier</value>
+  </data>
+  <data name="ServerCredentialsSaveUncheckedHint" xml:space="preserve">
+    <value>Si le serveur est seulement injoignable pour le moment, vous pouvez enregistrer le nouveau mot de passe quand même ; il servira à la prochaine connexion.</value>
+  </data>
+  <data name="ServerCredentialsChanged" xml:space="preserve">
+    <value>Nouveau mot de passe enregistré pour {0}.</value>
+  </data>
+  <data name="ServerCredentialsChangedUnchecked" xml:space="preserve">
+    <value>Nouveau mot de passe enregistré pour {0} sans vérification : des lecteurs de ce serveur sont connectés, ou la vérification a été ignorée. Il servira à la prochaine connexion.</value>
+  </data>
 </root>

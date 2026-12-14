@@ -2351,4 +2351,43 @@
   <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
     <value>Deze synctaak wordt al uitgevoerd.</value>
   </data>
+  <data name="Error_Drive_NoCredentials" xml:space="preserve">
+    <value>Deze schijf meldt zich aan zonder gebruikersnaam of wachtwoord.</value>
+  </data>
+  <data name="ChangeServerPassword" xml:space="preserve">
+    <value>Serverwachtwoord wijzigen…</value>
+  </data>
+  <data name="ServerCredentialsTitle" xml:space="preserve">
+    <value>Serverwachtwoord wijzigen</value>
+  </data>
+  <data name="ServerCredentialsSubtitle" xml:space="preserve">
+    <value>Op {0}</value>
+  </data>
+  <data name="ServerCredentialsHint" xml:space="preserve">
+    <value>Gebruik dit nadat u uw wachtwoord op de NAS hebt gewijzigd. Elke schijf op deze server die met hetzelfde account aanmeldt, wordt bijgewerkt; schijven met een ander account blijven ongemoeid.</value>
+  </data>
+  <data name="ServerCredentialsNewPassword" xml:space="preserve">
+    <value>Nieuw wachtwoord</value>
+  </data>
+  <data name="ServerCredentialsAppliesTo" xml:space="preserve">
+    <value>Geldt voor {0}</value>
+  </data>
+  <data name="ServerCredentialsChecking" xml:space="preserve">
+    <value>Nieuw wachtwoord wordt bij de server gecontroleerd…</value>
+  </data>
+  <data name="ServerCredentialsSave" xml:space="preserve">
+    <value>Controleren en opslaan</value>
+  </data>
+  <data name="ServerCredentialsSaveUnchecked" xml:space="preserve">
+    <value>Opslaan zonder controle</value>
+  </data>
+  <data name="ServerCredentialsSaveUncheckedHint" xml:space="preserve">
+    <value>Is de server alleen nu onbereikbaar, dan kunt u het nieuwe wachtwoord toch opslaan; het wordt gebruikt bij de volgende verbinding.</value>
+  </data>
+  <data name="ServerCredentialsChanged" xml:space="preserve">
+    <value>Nieuw wachtwoord opgeslagen voor {0}.</value>
+  </data>
+  <data name="ServerCredentialsChangedUnchecked" xml:space="preserve">
+    <value>Nieuw wachtwoord opgeslagen voor {0} zonder controle: schijven op deze server zijn verbonden, of de controle is overgeslagen. Het wordt gebruikt bij de volgende verbinding.</value>
+  </data>
 </root>
