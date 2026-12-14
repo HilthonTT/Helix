@@ -4,6 +4,7 @@
              xmlns:vm="clr-namespace:Helix.App.ViewModels.Files"
              xmlns:models="clr-namespace:Helix.App.Models"
              xmlns:icons="clr-namespace:Helix.App.Icons"
+             xmlns:controls="clr-namespace:Helix.App.Controls"
              xmlns:l10n="clr-namespace:Helix.App.Localization"
              x:Class="Helix.App.Views.Files.FolderSizesView"
              x:DataType="vm:FolderSizesViewModel">
@@ -93,6 +94,11 @@
                                InputTransparent="True" TextColor="{DynamicResource TextMuted}"/>
                     </Border>
                 </Grid>
+
+                <controls:TreemapChart HeightRequest="240"
+                                       Items="{Binding Rows}"
+                                       OpenCommand="{Binding OpenCommand}"
+                                       SemanticProperties.Description="{l10n:Translate FolderSizesTreemap}"/>
 
                 <VerticalStackLayout Spacing="2" BindableLayout.ItemsSource="{Binding Rows}">
                     <BindableLayout.ItemTemplate>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
 
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
@@ -2389,5 +2389,8 @@
   </data>
   <data name="ServerCredentialsChangedUnchecked" xml:space="preserve">
     <value>New password saved for {0}, without checking it: drives on this server are connected, or the check was skipped. It is used on the next connect.</value>
+  </data>
+  <data name="FolderSizesTreemap" xml:space="preserve">
+    <value>Folder size map</value>
   </data>
 </root>

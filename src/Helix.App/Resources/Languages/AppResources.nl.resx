@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
 
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
@@ -2389,5 +2389,8 @@
   </data>
   <data name="ServerCredentialsChangedUnchecked" xml:space="preserve">
     <value>Nieuw wachtwoord opgeslagen voor {0} zonder controle: schijven op deze server zijn verbonden, of de controle is overgeslagen. Het wordt gebruikt bij de volgende verbinding.</value>
+  </data>
+  <data name="FolderSizesTreemap" xml:space="preserve">
+    <value>Kaart van mapgroottes</value>
   </data>
 </root>

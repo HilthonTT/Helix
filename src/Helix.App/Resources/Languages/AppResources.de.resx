@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
 
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
@@ -2389,5 +2389,8 @@
   </data>
   <data name="ServerCredentialsChangedUnchecked" xml:space="preserve">
     <value>Neues Passwort für {0} ohne Prüfung gespeichert: Laufwerke auf diesem Server sind verbunden, oder die Prüfung wurde übersprungen. Es wird beim nächsten Verbinden verwendet.</value>
+  </data>
+  <data name="FolderSizesTreemap" xml:space="preserve">
+    <value>Ordnergrößen-Karte</value>
   </data>
 </root>

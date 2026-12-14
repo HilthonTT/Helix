@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
 
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
@@ -2389,5 +2389,8 @@
   </data>
   <data name="ServerCredentialsChangedUnchecked" xml:space="preserve">
     <value>Kata sandi baru disimpan untuk {0} tanpa diperiksa: ada drive di server ini yang tersambung, atau pemeriksaan dilewati. Kata sandi dipakai saat menyambung berikutnya.</value>
+  </data>
+  <data name="FolderSizesTreemap" xml:space="preserve">
+    <value>Peta ukuran folder</value>
   </data>
 </root>

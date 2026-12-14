@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
 
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
@@ -2389,5 +2389,8 @@
   </data>
   <data name="ServerCredentialsChangedUnchecked" xml:space="preserve">
     <value>Nouveau mot de passe enregistré pour {0} sans vérification : des lecteurs de ce serveur sont connectés, ou la vérification a été ignorée. Il servira à la prochaine connexion.</value>
+  </data>
+  <data name="FolderSizesTreemap" xml:space="preserve">
+    <value>Carte des tailles de dossiers</value>
   </data>
 </root>

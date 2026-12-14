@@ -92,6 +92,21 @@ gate is in-process and keyed by job id; a preview is not gated, since it writes 
 **Preview** (`RunSyncJob.Request.DryRun`) runs the comparison and returns the plan without touching
 anything or stamping the job's last run.
 
+## Folder size map
+
+Folder sizes draws the current folder's children as a squarified treemap (`Controls/TreemapLayout`,
+`Controls/TreemapChart`) above the list. A list answers "which is biggest"; only an area chart answers
+"how much bigger", and the one 80 GB folder among a hundred small ones is the reason anyone opens this
+tool. Squarified (Bruls, Huizing, van Wijk) keeps the blocks close to square, so names fit and areas
+are comparable; slice-and-dice gives slivers.
+
+The map reads the same `FolderSizeRow`s as the list, so the two cannot disagree, and tapping a block
+opens it exactly as tapping the row does. It draws at most 120 blocks: the rows are already sorted by
+size, and the 121st folder of a big tree would be a few pixels. Those blocks then fill the area between
+them, a small overstatement that is only visible on folders with hundreds of children. Loose files
+are drawn in `TextFaint` and cannot be opened. Colours cycle through the five `Series` keys, so they
+follow the theme; the label colour is `Surface`, which reads on every series colour in both themes.
+
 ## Duplicates
 
 Files are grouped by size first (free: it comes from the listing). Then by a hash of the first
