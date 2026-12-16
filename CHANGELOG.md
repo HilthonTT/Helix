@@ -9,6 +9,33 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+## [2.5.5] - 2026-12-16
+
+Fixes for changing a server password, mirror backups and sync jobs.
+
+### Fixed
+
+- **Change server password could save a mistyped password as checked.** While a drive on
+  that server was connected and only the password changed, Windows answered from the
+  existing connection without ever trying the new password, so a typo was reported as
+  checked and saved on every drive on that server. Helix now says the password wasn't
+  checked whenever a drive on that server is connected.
+- **Save without checking appeared after the NAS turned the password down.** It now only
+  appears when the server can't be reached; a wrong password is never saved.
+- **A mirror could delete backed-up files after a folder was moved.** A folder replaced by
+  a shortcut (a junction or symbolic link), or a OneDrive file made online-only, was
+  quietly left out of the source, and the mirror then deleted its copy from the backup.
+  These now count as unreadable, so the mirror keeps its deletions for later and says so.
+- Deleting a sync job while a schedule is running it is refused with a message. It used to
+  make the run report a failure after its files were copied.
+- A sync job whose destination folder can't be created now says the folder is unavailable
+  instead of showing an unexpected error.
+- The dashboard storage card showed the same storage in two different units, both labelled
+  TB (for example 4.0 TB and 3.6 TB for one 4 TB volume). The whole card now uses the units
+  Windows Explorer uses.
+- On macOS, a file name containing a backslash no longer shows as an extra folder in the
+  folder size map.
+
 ## [2.5.4] - 2026-12-14
 
 Backups on a timetable, one place to change a NAS password, and a map of what fills a folder.
@@ -254,7 +281,8 @@ Helix now watches the NAS itself, not only the drives mounted from it.
   and 9999 for UGREEN) is not found.
 - macOS builds are not attached to this release.
 
-[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.5.4...HEAD
+[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.5.5...HEAD
+[2.5.5]: https://github.com/HilthonTT/Helix/compare/v2.5.4...v2.5.5
 [2.5.4]: https://github.com/HilthonTT/Helix/compare/v2.5.3...v2.5.4
 [2.5.3]: https://github.com/HilthonTT/Helix/compare/v2.5.2...v2.5.3
 [2.5.2]: https://github.com/HilthonTT/Helix/compare/v2.5.1...v2.5.2
