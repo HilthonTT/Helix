@@ -54,11 +54,13 @@ public sealed class ChangeServerCredentials(
 
         if (!request.SkipCheck)
         {
+            bool joinsSession = nasConnector.IsLiveFrom(drive) || nasConnector.HasOtherMountsOn(drive);
+
             Result test = await TestAsync(drive, request, cancellationToken);
 
             if (test.IsSuccess)
             {
-                checkedOnServer = true;
+                checkedOnServer = !joinsSession;
             }
             else if (test.Error.Code != DriveErrors.SessionConflictCode)
             {

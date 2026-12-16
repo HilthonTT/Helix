@@ -111,7 +111,7 @@ internal sealed partial class ServerCredentialsViewModel : BaseViewModel
                     "The new server credentials were not accepted: {Reason}", result.Error.Code);
 
                 Problem = ErrorText.For(result.Error);
-                CanSaveUnchecked = true;
+                CanSaveUnchecked = ServerAccounts.IsOutOfReach(result.Error);
 
                 return;
             }

@@ -311,9 +311,9 @@ internal sealed partial class HomeViewModel
         HasVolumes = volumes.Count > 0 && total > 0;
         StorageTotalBytes = total;
         StorageUsedShare = total <= 0 ? "–" : Share(used, total);
-        StorageUsedText = total <= 0 ? "–" : NasText.Bytes(used);
-        StorageFreeText = total <= 0 ? "–" : NasText.Bytes(Math.Max(0, total - used));
-        StorageCapacityText = total <= 0 ? "–" : NasText.Bytes(total);
+        StorageUsedText = total <= 0 ? "–" : ByteText.Format(used);
+        StorageFreeText = total <= 0 ? "–" : ByteText.Format(Math.Max(0, total - used));
+        StorageCapacityText = total <= 0 ? "–" : ByteText.Format(total);
 
         VolumeUsage[] ordered = [.. volumes.OrderByDescending(volume => volume.UsedBytes)];
 

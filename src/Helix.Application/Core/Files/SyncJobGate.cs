@@ -8,5 +8,7 @@ internal static class SyncJobGate
 
     public static bool TryEnter(Guid syncJobId) => Running.TryAdd(syncJobId, 0);
 
+    public static bool IsRunning(Guid syncJobId) => Running.ContainsKey(syncJobId);
+
     public static void Exit(Guid syncJobId) => Running.TryRemove(syncJobId, out _);
 }

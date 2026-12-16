@@ -96,7 +96,17 @@ internal sealed class FakeFileStore : IFileStore
         return Task.CompletedTask;
     }
 
-    public void CreateDirectory(string path) => Folder(path);
+    public bool RefuseNewFolders { get; set; }
+
+    public void CreateDirectory(string path)
+    {
+        if (RefuseNewFolders)
+        {
+            throw new UnauthorizedAccessException();
+        }
+
+        Folder(path);
+    }
 
     public void DeleteFile(string path)
     {

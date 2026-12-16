@@ -2,6 +2,7 @@ using FluentAssertions;
 using Helix.Application.Abstractions.Authentication;
 using Helix.Application.Abstractions.Connector;
 using Helix.Application.Abstractions.Data;
+using Helix.Application.Core.Drives;
 using Helix.Application.Features.Drives.Commands;
 using Helix.Application.Features.Drives.Contracts;
 using Helix.Domain.Drives;
@@ -91,6 +92,42 @@ public sealed class ChangeServerCredentialsTests
 
         result.Value.Checked.Should().BeFalse();
         _media.Password.Should().Be("new");
+    }
+
+    [Fact]
+    public async Task Handle_Should_NotClaimTheCheck_WhenTheDriveIsLive()
+    {
+        _nasConnectorMock.IsLiveFrom(_media).Returns(true);
+
+        Result<ServerCredentialChange> result = await Handler().Handle(
+            new ChangeServerCredentials.Request(_media.Id, "hans", "new"));
+
+        result.Value.Checked.Should().BeFalse();
+        _media.Password.Should().Be("new");
+    }
+
+    [Fact]
+    public async Task Handle_Should_NotClaimTheCheck_WhenAnotherShareOfTheServerIsMounted()
+    {
+        _nasConnectorMock.HasOtherMountsOn(_media).Returns(true);
+
+        Result<ServerCredentialChange> result = await Handler().Handle(
+            new ChangeServerCredentials.Request(_media.Id, "hans", "new"));
+
+        result.Value.Checked.Should().BeFalse();
+    }
+
+    [Fact]
+    public void IsOutOfReach_Should_OnlyAcceptFailuresWhereTheServerWasNotAsked()
+    {
+        ServerAccounts.IsOutOfReach(DriveErrors.HostUnreachable("nas.local")).Should().BeTrue();
+        ServerAccounts.IsOutOfReach(DriveErrors.ConnectionTimedOut).Should().BeTrue();
+        ServerAccounts.IsOutOfReach(DriveErrors.FailedToConnect(MountErrors.ServerNotResponding)).Should().BeTrue();
+
+        ServerAccounts.IsOutOfReach(DriveErrors.FailedToConnect(MountErrors.LogonFailure)).Should().BeFalse();
+        ServerAccounts.IsOutOfReach(DriveErrors.FailedToConnect(MountErrors.PasswordIncorrect)).Should().BeFalse();
+        ServerAccounts.IsOutOfReach(DriveErrors.FailedToConnect(MountErrors.AccessDenied)).Should().BeFalse();
+        ServerAccounts.IsOutOfReach(DriveErrors.FailedToConnect("The user name or password is incorrect.")).Should().BeFalse();
     }
 
     [Fact]

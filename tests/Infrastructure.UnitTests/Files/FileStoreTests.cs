@@ -54,6 +54,27 @@ public sealed class FileStoreTests : IDisposable
     }
 
     [Fact]
+    public void List_Should_CountALinkedFolder_AsUnreadable_InsteadOfDroppingIt()
+    {
+        Write(Path.Combine("src", "a.txt"), "a");
+        Write(Path.Combine("elsewhere", "b.txt"), "b");
+
+        try
+        {
+            Directory.CreateSymbolicLink(Path.Combine(_root, "src", "moved"), Path.Combine(_root, "elsewhere"));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Assert.Skip("Creating a symbolic link needs Developer Mode or elevation here.");
+        }
+
+        FileListing listing = _store.List(Path.Combine(_root, "src"));
+
+        listing.Files.Select(file => file.RelativePath).Should().Equal("a.txt");
+        listing.Unreadable.Should().Be(1);
+    }
+
+    [Fact]
     public void List_Should_Throw_WhenTheRootIsMissing()
     {
         Action act = () => _store.List(Path.Combine(_root, "missing"));

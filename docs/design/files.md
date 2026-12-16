@@ -47,9 +47,13 @@ the network.
 
 `FileStore.CopyAsync` writes to `<name>.helix-partial` and renames over the target, so an interrupted
 copy never leaves a half-written file under the real name. It then sets the source's modified time on
-the copy, so the next run sees the two as equal. Listing skips `.helix-partial` files, along with
-reparse points (no junction loops) and System-attributed folders (`System Volume Information` and
-`$RECYCLE.BIN` would otherwise count as unreadable on every drive root).
+the copy, so the next run sees the two as equal. Listing skips `.helix-partial` files and System-attributed
+entries (`System Volume Information` and `$RECYCLE.BIN` would otherwise count as unreadable on every
+drive root). It does not follow reparse points (junctions, symlinks, OneDrive online-only files),
+which also avoids junction loops, but it **counts each one as unreadable** rather than dropping it
+silently. A folder moved elsewhere and replaced by a junction, or a file made online-only, used to
+vanish from the source listing; with nothing unreadable the mirror then deleted its backup. Counted,
+it holds the deletions like any unreadable folder.
 
 A file that cannot be hashed in Checksum mode (locked by another program, removed mid-run, an SMB
 hiccup) is counted as unreadable on its side and is neither copied nor counted identical; it used

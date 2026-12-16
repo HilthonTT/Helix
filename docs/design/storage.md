@@ -78,3 +78,11 @@ which is the same code `GetDriveReliability` runs for the diagnosis sheet — so
 sheet cannot count a drop differently. Only drives that dropped are listed; a list of thirteen
 rows saying "no drops" buries the one that did.
 
+
+## Units
+
+Drive storage — the dashboard card's used/free/capacity figures, its legend, the total and each
+drive row — is binary (1 TB = 1024⁴ bytes, `ByteText` / `StorageUsageHelper`), as Windows Explorer
+shows it. The card's headline figures once went through `NasText.Bytes` (decimal) while its legend
+used binary, so one 4 TB volume read "4.0 TB" and "3.6 TB" side by side. `NasText.Bytes` stays
+decimal for the NAS monitor, which shows what the NAS itself reports.

@@ -5,7 +5,7 @@ namespace Helix.Application.Core.Files;
 
 public static class FolderTree
 {
-    private static readonly char[] Separators = ['/', '\\'];
+    private static readonly char[] Separators = [Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar];
 
     public static FolderNode Build(string rootPath, FileListing listing, StringComparison comparison)
     {

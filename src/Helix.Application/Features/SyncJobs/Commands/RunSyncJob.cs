@@ -162,6 +162,20 @@ public sealed class RunSyncJob(
                 deletionsLeft);
         }
 
+        if (copies.Count > 0)
+        {
+            try
+            {
+                fileStore.CreateDirectory(destination);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                logger.LogWarning("The destination folder could not be created: {ExceptionType}.", ex.GetType().Name);
+
+                return Result.Failure<SyncJobRun>(FileErrors.FolderUnavailable);
+            }
+        }
+
         var outcome = new Outcome();
 
         try
@@ -215,8 +229,6 @@ public sealed class RunSyncJob(
         {
             return;
         }
-
-        fileStore.CreateDirectory(destination);
 
         long bytesTotal = copies.Sum(copy => copy.SourceLength ?? 0);
         int done = 0;

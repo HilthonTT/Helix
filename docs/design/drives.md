@@ -283,8 +283,14 @@ right-click menu. It differs from the edit sheet's switch above in two ways, bot
 - **It tests before it saves.** `INasConnector.TestAsync` runs with the new credentials against the
   chosen drive's share. A refusal saves nothing. `Drive.SessionConflict` (1219) is the one failure that
   still saves: while other shares of that server are mounted Windows answers from the live session, so
-  the password cannot be checked — the result says `Checked = false` and the banner says so. A server
-  out of reach is reported in the sheet, which then offers **Save without checking** (`SkipCheck`).
+  the password cannot be checked — the result says `Checked = false` and the banner says so. A test
+  that *succeeds* while the drive itself or another share of the server is mounted (`IsLiveFrom`,
+  `HasOtherMountsOn`) is also `Checked = false`: when only the password changed, Windows answers from
+  the live session and never sends the new password, so a mistyped one would otherwise read as
+  verified — the same reason `DiagnoseDrive` reports `CredentialsUntested`. A server out of reach
+  (`ServerAccounts.IsOutOfReach`: unreachable host, timeout, server down or not responding, no
+  network, bad network path) is reported in the sheet, which then offers **Save without checking**
+  (`SkipCheck`). Any other failure — a wrong password above all — offers nothing: the server said no.
   Mounted drives keep their session; the new password is used from the next connect.
 
 A `NasSystem` with its own credentials is updated only when they were exactly the old account and

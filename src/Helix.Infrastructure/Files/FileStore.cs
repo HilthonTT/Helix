@@ -13,7 +13,7 @@ internal sealed class FileStore : IFileStore
     {
         RecurseSubdirectories = false,
         IgnoreInaccessible = false,
-        AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.System,
+        AttributesToSkip = FileAttributes.System,
         ReturnSpecialDirectories = false,
     };
 
@@ -67,6 +67,12 @@ internal sealed class FileStore : IFileStore
 
             foreach (FileSystemInfo entry in entries)
             {
+                if (entry.Attributes.HasFlag(FileAttributes.ReparsePoint))
+                {
+                    unreadable++;
+                    continue;
+                }
+
                 if (entry is DirectoryInfo child)
                 {
                     pending.Push(child);

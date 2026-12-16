@@ -278,4 +278,46 @@ public class SyncJobTests
         Result<SyncJobRun> afterwards = await Handler().Handle(new RunSyncJob.Request(job.Id));
         afterwards.IsSuccess.Should().BeTrue();
     }
+
+    [Fact]
+    public async Task Run_Should_ReportFolderUnavailable_WhenTheDestinationCannotBeCreated()
+    {
+        _store.File(In(Source, "a.txt"), "a");
+        _store.RefuseNewFolders = true;
+
+        SyncJob job = GivenJob(SyncMode.Copy);
+
+        Result<SyncJobRun> result = await Handler().Handle(new RunSyncJob.Request(job.Id));
+
+        result.Error.Should().Be(FileErrors.FolderUnavailable);
+        _store.Copied.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task Delete_Should_RefuseAJob_ThatIsRunning()
+    {
+        _store.File(In(Source, "a.txt"), "a");
+
+        SyncJob job = GivenJob(SyncMode.Copy);
+
+        var gate = new TaskCompletionSource();
+        var slowStore = new BlockingFileStore(_store, gate.Task);
+        var runner = new RunSyncJob(_repository, _unitOfWork, _loggedInUser, slowStore, _clock, NullLogger<RunSyncJob>.Instance);
+
+        Task<Result<SyncJobRun>> running = Task.Run(() => runner.Handle(new RunSyncJob.Request(job.Id)));
+
+        await slowStore.Entered;
+
+        var delete = new DeleteSyncJob(_repository, _unitOfWork, _loggedInUser);
+        Result whileRunning = await delete.Handle(new DeleteSyncJob.Request(job.Id));
+
+        gate.SetResult();
+        await running;
+
+        whileRunning.Error.Should().Be(SyncJobErrors.AlreadyRunning);
+        _repository.DidNotReceive().Remove(job);
+
+        Result afterwards = await delete.Handle(new DeleteSyncJob.Request(job.Id));
+        afterwards.IsSuccess.Should().BeTrue();
+    }
 }

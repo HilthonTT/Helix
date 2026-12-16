@@ -2,6 +2,7 @@ using Helix.Application.Abstractions.Authentication;
 using Helix.Application.Abstractions.Data;
 using Helix.Application.Abstractions.Handlers;
 using Helix.Application.Core.Errors;
+using Helix.Application.Core.Files;
 using Helix.Domain.SyncJobs;
 using Helix.Domain.Users;
 
@@ -35,6 +36,11 @@ public sealed class DeleteSyncJob(
         if (job.UserId != loggedInUser.UserId)
         {
             return Result.Failure(AuthenticationErrors.InvalidPermissions);
+        }
+
+        if (SyncJobGate.IsRunning(job.Id))
+        {
+            return Result.Failure(SyncJobErrors.AlreadyRunning);
         }
 
         syncJobRepository.Remove(job);
