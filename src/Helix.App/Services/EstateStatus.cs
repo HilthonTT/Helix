@@ -124,11 +124,14 @@ public sealed partial class EstateStatus : ObservableObject
 
             IReadOnlyList<VolumeUsage> volumes = await _storageProbe.ProbeAsync(connected);
 
-            string? storage = connected.Length > 0 && volumes.Count == 0
-                ? null
-                : StorageUsageHelper.FormatCombined(
+            string? storage = (connected.Length, volumes.Count) switch
+            {
+                (0, _) => "–",
+                (_, 0) => null,
+                _ => StorageUsageHelper.FormatCombined(
                     volumes.Sum(volume => volume.UsedBytes),
-                    volumes.Sum(volume => volume.TotalBytes));
+                    volumes.Sum(volume => volume.TotalBytes)),
+            };
 
             if (!_isRunning)
             {

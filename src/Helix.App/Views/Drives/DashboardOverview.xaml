@@ -11,18 +11,19 @@
              x:DataType="vm:HomeViewModel">
 
     <ContentView.Resources>
-        <Style x:Key="StatusRow" TargetType="Grid">
-            <Setter Property="ColumnDefinitions" Value="Auto,*,Auto"/>
+        <Style x:Key="CardHeader" TargetType="Grid">
+            <Setter Property="ColumnDefinitions" Value="*,Auto"/>
             <Setter Property="ColumnSpacing" Value="10"/>
-            <Setter Property="MinimumHeightRequest" Value="22"/>
+            <Setter Property="MinimumHeightRequest" Value="26"/>
         </Style>
 
-        <Style x:Key="StatTile" TargetType="Border" BasedOn="{StaticResource CardInset}">
-            <Setter Property="Padding" Value="14,12"/>
+        <Style x:Key="CardFooter" TargetType="Grid">
+            <Setter Property="ColumnDefinitions" Value="*,*,*"/>
+            <Setter Property="ColumnSpacing" Value="10"/>
         </Style>
 
         <Style x:Key="StatValue" TargetType="Label" BasedOn="{StaticResource Metric}">
-            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontSize" Value="17"/>
         </Style>
 
         <Style x:Key="CenterValue" TargetType="Label" BasedOn="{StaticResource Metric}">
@@ -56,11 +57,11 @@
 
     <VerticalStackLayout Spacing="16">
 
-        <Grid ColumnDefinitions="*,*,2*" ColumnSpacing="16">
+        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="16">
 
             <Border Style="{StaticResource Card}" Padding="20,16">
-                <VerticalStackLayout Spacing="12">
-                    <Grid ColumnDefinitions="*,Auto">
+                <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" RowSpacing="12">
+                    <Grid Style="{StaticResource CardHeader}">
                         <Label Text="{l10n:Translate Drives}" Style="{StaticResource Title2}" VerticalOptions="Center"/>
                         <Label Grid.Column="1"
                                Text="{Binding TotalConnected}"
@@ -68,81 +69,126 @@
                                FontFamily="{StaticResource FontMonoBold}"
                                VerticalOptions="Center"/>
                     </Grid>
-                    <BoxView Style="{StaticResource Divider}"/>
-                    <Grid Style="{StaticResource StatusRow}">
-                        <Label Text="{x:Static icons:IconFont.CheckCircle}" Style="{StaticResource IconSm}"
-                               VerticalOptions="Center" TextColor="{DynamicResource Success}"/>
-                        <Label Grid.Column="1" Text="{l10n:Translate Connected}" Style="{StaticResource Caption}" VerticalOptions="Center"/>
-                        <Label Grid.Column="2" Text="{Binding ConnectedCount}" Style="{StaticResource BodyStrong}"
-                               FontFamily="{StaticResource FontMonoBold}" VerticalOptions="Center"/>
+                    <Grid Grid.Row="1" ColumnDefinitions="124,*" ColumnSpacing="20">
+                        <Grid WidthRequest="124" HeightRequest="124" VerticalOptions="Center">
+                            <controls:DonutChart Thickness="12" Segments="{Binding ConnectivitySegments}"/>
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="0" InputTransparent="True">
+                                <Label Text="{Binding ConnectedShare}" Style="{StaticResource CenterValue}"/>
+                                <Label Text="{l10n:Translate ConnectedLower}" Style="{StaticResource CenterCaption}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                        <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                            <controls:StatusLine Glyph="{x:Static icons:IconFont.CheckCircle}"
+                                                 ColorKey="Success"
+                                                 Text="{l10n:Translate Connected}"
+                                                 Count="{Binding ConnectedCount}"/>
+                            <controls:StatusLine Glyph="{x:Static icons:IconFont.TimesCircle}"
+                                                 ColorKey="Danger"
+                                                 Text="{l10n:Translate Disconnected}"
+                                                 Count="{Binding DisconnectedCount}"/>
+                            <controls:StatusLine Glyph="{x:Static icons:IconFont.ExclamationTriangle}"
+                                                 ColorKey="Warning"
+                                                 Text="{l10n:Translate DropsPastWeek}"
+                                                 Count="{Binding DropsLastWeek}"/>
+                        </VerticalStackLayout>
                     </Grid>
-                    <Grid Style="{StaticResource StatusRow}">
-                        <Label Text="{x:Static icons:IconFont.TimesCircle}" Style="{StaticResource IconSm}"
-                               VerticalOptions="Center" TextColor="{DynamicResource Danger}"/>
-                        <Label Grid.Column="1" Text="{l10n:Translate Disconnected}" Style="{StaticResource Caption}" VerticalOptions="Center"/>
-                        <Label Grid.Column="2" Text="{Binding DisconnectedCount}" Style="{StaticResource BodyStrong}"
-                               FontFamily="{StaticResource FontMonoBold}" VerticalOptions="Center"/>
+                    <BoxView Grid.Row="2" Style="{StaticResource Divider}"/>
+                    <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="10" HeightRequest="18">
+                        <Label Text="{l10n:Translate Reliability}" Style="{StaticResource Overline}" VerticalOptions="Center"/>
+                        <Label Grid.Column="1" Text="{Binding ReliabilityWindow}" Style="{StaticResource Faint}" VerticalOptions="Center"/>
                     </Grid>
-                    <Grid Style="{StaticResource StatusRow}">
-                        <Label Text="{x:Static icons:IconFont.ExclamationTriangle}" Style="{StaticResource IconSm}"
-                               VerticalOptions="Center" TextColor="{DynamicResource Warning}"/>
-                        <Label Grid.Column="1" Text="{l10n:Translate DropsPastWeek}" Style="{StaticResource Caption}" VerticalOptions="Center"/>
-                        <Label Grid.Column="2" Text="{Binding DropsLastWeek}" Style="{StaticResource BodyStrong}"
-                               FontFamily="{StaticResource FontMonoBold}" VerticalOptions="Center"/>
+                    <Grid Grid.Row="4" Style="{StaticResource CardFooter}">
+                        <VerticalStackLayout Spacing="2" ToolTipProperties.Text="{l10n:Translate Drops}">
+                            <Label Text="{l10n:Translate Drops}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation" MaxLines="1"/>
+                            <Label Text="{Binding DropCount}" Style="{StaticResource StatValue}" TextColor="{DynamicResource Warning}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding DropCount}" Value="0">
+                                        <Setter Property="TextColor" Value="{DynamicResource Text}"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" ToolTipProperties.Text="{l10n:Translate Recovered}">
+                            <Label Text="{l10n:Translate Recovered}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation" MaxLines="1"/>
+                            <Label Text="{Binding RecoveryCount}" Style="{StaticResource StatValue}" LineBreakMode="NoWrap"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2" Spacing="2" ToolTipProperties.Text="{l10n:Translate FailedReconnects}">
+                            <Label Text="{l10n:Translate FailedReconnects}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation" MaxLines="1"/>
+                            <Label Text="{Binding FailedReconnectCount}" Style="{StaticResource StatValue}" TextColor="{DynamicResource Danger}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding FailedReconnectCount}" Value="0">
+                                        <Setter Property="TextColor" Value="{DynamicResource Text}"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
                     </Grid>
-                </VerticalStackLayout>
+                </Grid>
             </Border>
 
             <Border Grid.Column="1" Style="{StaticResource Card}" Padding="20,16">
-                <VerticalStackLayout Spacing="12">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="{l10n:Translate NasHealthTitle}" Style="{StaticResource Title2}" VerticalOptions="Center"/>
+                <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" RowSpacing="12">
+                    <Grid Style="{StaticResource CardHeader}">
+                        <Label Text="{l10n:Translate StorageByVolume}" Style="{StaticResource Title2}" VerticalOptions="Center"/>
+                    </Grid>
+                    <Grid Grid.Row="1" ColumnDefinitions="124,*" ColumnSpacing="20">
+                        <Grid WidthRequest="124" HeightRequest="124" VerticalOptions="Center">
+                            <controls:DonutChart Thickness="12"
+                                                 Maximum="{Binding StorageTotalBytes}"
+                                                 Segments="{Binding StorageSegments}"/>
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="0" InputTransparent="True">
+                                <Label Text="{Binding StorageUsedShare}" Style="{StaticResource CenterValue}"/>
+                                <Label Text="{l10n:Translate UsedLower}" Style="{StaticResource CenterCaption}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                        <VerticalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                            <Label Text="{l10n:Translate NoVolumes}"
+                                   Style="{StaticResource Caption}"
+                                   LineBreakMode="WordWrap"
+                                   IsVisible="{Binding HasVolumes, Converter={StaticResource InvertedBoolConverter}}"/>
+                            <VerticalStackLayout Spacing="10"
+                                                 BindableLayout.ItemsSource="{Binding StorageLegend}"
+                                                 BindableLayout.ItemTemplate="{StaticResource LegendRow}"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <BoxView Grid.Row="2" Style="{StaticResource Divider}"/>
+                    <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="10" HeightRequest="18">
+                        <Label Text="{l10n:Translate StorageUsage}" Style="{StaticResource Overline}" VerticalOptions="Center"/>
                         <Label Grid.Column="1"
-                               Text="{Binding NasCount}"
-                               Style="{StaticResource Caption}"
-                               FontFamily="{StaticResource FontMonoBold}"
-                               VerticalOptions="Center"/>
+                               Text="{Binding StorageForecastText}"
+                               Style="{StaticResource Faint}"
+                               TextColor="{DynamicResource Warning}"
+                               VerticalOptions="Center"
+                               LineBreakMode="TailTruncation"
+                               MaxLines="1"
+                               ToolTipProperties.Text="{Binding StorageForecastDetail}"
+                               IsVisible="{Binding HasStorageForecast}"/>
                     </Grid>
-                    <BoxView Style="{StaticResource Divider}"/>
-                    <Grid Style="{StaticResource StatusRow}">
-                        <Label Text="{x:Static icons:IconFont.ExclamationCircle}" Style="{StaticResource IconSm}"
-                               VerticalOptions="Center" TextColor="{DynamicResource Danger}"/>
-                        <Label Grid.Column="1" Text="{l10n:Translate NasStatusCritical}" Style="{StaticResource Caption}" VerticalOptions="Center"/>
-                        <Label Grid.Column="2" Text="{Binding NasCriticalCount}" Style="{StaticResource BodyStrong}"
-                               FontFamily="{StaticResource FontMonoBold}" VerticalOptions="Center"/>
+                    <Grid Grid.Row="4" Style="{StaticResource CardFooter}">
+                        <VerticalStackLayout Spacing="2" ToolTipProperties.Text="{l10n:Translate StorageUsed}">
+                            <Label Text="{l10n:Translate StorageUsed}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation" MaxLines="1"/>
+                            <Label Text="{Binding StorageUsedText}" Style="{StaticResource StatValue}" LineBreakMode="NoWrap"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" ToolTipProperties.Text="{l10n:Translate StorageFree}">
+                            <Label Text="{l10n:Translate StorageFree}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation" MaxLines="1"/>
+                            <Label Text="{Binding StorageFreeText}" Style="{StaticResource StatValue}" LineBreakMode="NoWrap"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2" Spacing="2" ToolTipProperties.Text="{l10n:Translate StorageCapacity}">
+                            <Label Text="{l10n:Translate StorageCapacity}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation" MaxLines="1"/>
+                            <Label Text="{Binding StorageCapacityText}" Style="{StaticResource StatValue}" LineBreakMode="NoWrap"/>
+                        </VerticalStackLayout>
                     </Grid>
-                    <Grid Style="{StaticResource StatusRow}">
-                        <Label Text="{x:Static icons:IconFont.ExclamationTriangle}" Style="{StaticResource IconSm}"
-                               VerticalOptions="Center" TextColor="{DynamicResource Warning}"/>
-                        <Label Grid.Column="1" Text="{l10n:Translate NasStatusWarning}" Style="{StaticResource Caption}" VerticalOptions="Center"/>
-                        <Label Grid.Column="2" Text="{Binding NasWarningCount}" Style="{StaticResource BodyStrong}"
-                               FontFamily="{StaticResource FontMonoBold}" VerticalOptions="Center"/>
-                    </Grid>
-                    <Grid Style="{StaticResource StatusRow}">
-                        <Label Text="{x:Static icons:IconFont.CheckCircle}" Style="{StaticResource IconSm}"
-                               VerticalOptions="Center" TextColor="{DynamicResource Success}"/>
-                        <Label Grid.Column="1" Text="{l10n:Translate NasHealthOk}" Style="{StaticResource Caption}" VerticalOptions="Center"/>
-                        <Label Grid.Column="2" Text="{Binding NasHealthyCount}" Style="{StaticResource BodyStrong}"
-                               FontFamily="{StaticResource FontMonoBold}" VerticalOptions="Center"/>
-                    </Grid>
-                    <Grid Style="{StaticResource StatusRow}">
-                        <Label Text="{x:Static icons:IconFont.Unlink}" Style="{StaticResource IconSm}"
-                               VerticalOptions="Center" TextColor="{DynamicResource TextFaint}"/>
-                        <Label Grid.Column="1" Text="{l10n:Translate NasHealthOffline}" Style="{StaticResource Caption}" VerticalOptions="Center"/>
-                        <Label Grid.Column="2" Text="{Binding NasOfflineCount}" Style="{StaticResource BodyStrong}"
-                               FontFamily="{StaticResource FontMonoBold}" VerticalOptions="Center"/>
-                    </Grid>
-                </VerticalStackLayout>
+                </Grid>
             </Border>
 
             <Border Grid.Column="2" Style="{StaticResource Card}" Padding="20,16">
                 <VerticalStackLayout Spacing="12">
-                    <Grid ColumnDefinitions="*,Auto">
+                    <Grid Style="{StaticResource CardHeader}">
                         <Label Text="{l10n:Translate RecentEvents}" Style="{StaticResource Title2}" VerticalOptions="Center"/>
                         <Border Grid.Column="1"
                                 Style="{StaticResource IconHit}"
-                                VerticalOptions="Center"
-                                ToolTipProperties.Text="{l10n:Translate Auditlogs}">
+                                ToolTipProperties.Text="{l10n:Translate Auditlogs}"
+                                SemanticProperties.Description="{l10n:Translate Auditlogs}">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding OpenAuditlogsCommand}"/>
                             </Border.GestureRecognizers>
@@ -152,12 +198,11 @@
                                    TextColor="{DynamicResource TextMuted}"/>
                         </Border>
                     </Grid>
-                    <BoxView Style="{StaticResource Divider}"/>
                     <Label Text="{l10n:Translate NoRecentEvents}"
                            Style="{StaticResource Caption}"
                            LineBreakMode="WordWrap"
                            IsVisible="{Binding HasRecentEvents, Converter={StaticResource InvertedBoolConverter}}"/>
-                    <VerticalStackLayout Spacing="9" BindableLayout.ItemsSource="{Binding RecentEvents}">
+                    <VerticalStackLayout Spacing="14" BindableLayout.ItemsSource="{Binding RecentEvents}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="models:RecentEventDisplay">
                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" ToolTipProperties.Text="{Binding Timestamp}">
@@ -180,191 +225,107 @@
                     </VerticalStackLayout>
                 </VerticalStackLayout>
             </Border>
-        </Grid>
 
-        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+            <Border Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource Card}" Padding="20,16">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="14">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{l10n:Translate ConnectionActivity}" Style="{StaticResource Title2}"/>
+                            <Label Text="{Binding ActivitySummary}" Style="{StaticResource Caption}"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="{Binding ActivityWindow}" Style="{StaticResource Faint}" Margin="0,4,0,0"/>
+                    </Grid>
 
-            <Border Style="{StaticResource Card}" Padding="20,16">
-                <VerticalStackLayout Spacing="14">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="{l10n:Translate Reliability}" Style="{StaticResource Title2}" VerticalOptions="Center"/>
-                        <Label Grid.Column="1" Text="{Binding ReliabilityWindow}"
-                               Style="{StaticResource Caption}" VerticalOptions="Center"/>
-                    </Grid>
-                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
-                        <Border Style="{StaticResource StatTile}">
-                            <VerticalStackLayout Spacing="6">
-                                <Label Text="{l10n:Translate Drops}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
-                                <Label Text="{Binding DropCount}" Style="{StaticResource StatValue}" TextColor="{DynamicResource Warning}"/>
-                            </VerticalStackLayout>
-                        </Border>
-                        <Border Grid.Column="1" Style="{StaticResource StatTile}">
-                            <VerticalStackLayout Spacing="6">
-                                <Label Text="{l10n:Translate Recovered}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
-                                <Label Text="{Binding RecoveryCount}" Style="{StaticResource StatValue}"/>
-                            </VerticalStackLayout>
-                        </Border>
-                        <Border Grid.Column="2" Style="{StaticResource StatTile}">
-                            <VerticalStackLayout Spacing="6">
-                                <Label Text="{l10n:Translate FailedReconnects}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
-                                <Label Text="{Binding FailedReconnectCount}" Style="{StaticResource StatValue}" TextColor="{DynamicResource Danger}"/>
-                            </VerticalStackLayout>
-                        </Border>
-                    </Grid>
-                </VerticalStackLayout>
-            </Border>
+                    <controls:StackedBarChart Grid.Row="1"
+                                              MinimumHeightRequest="220"
+                                              Columns="{Binding ActivityColumns}"
+                                              SeriesKeys="{x:Static vm:HomeViewModel.ActivitySeriesKeys}"/>
 
-            <Border Grid.Column="1" Style="{StaticResource Card}" Padding="20,16">
-                <VerticalStackLayout Spacing="14">
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
-                        <Label Text="{l10n:Translate StorageUsage}" Style="{StaticResource Title2}" VerticalOptions="Center"/>
-                        <Label Grid.Column="1"
-                               Text="{Binding StorageForecastText}"
-                               Style="{StaticResource Caption}"
-                               TextColor="{DynamicResource Warning}"
-                               VerticalOptions="Center"
-                               LineBreakMode="TailTruncation"
-                               ToolTipProperties.Text="{Binding StorageForecastDetail}"
-                               IsVisible="{Binding HasStorageForecast}"/>
-                    </Grid>
-                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
-                        <Border Style="{StaticResource StatTile}">
-                            <VerticalStackLayout Spacing="6">
-                                <Label Text="{l10n:Translate StorageUsed}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
-                                <Label Text="{Binding StorageUsedText}" Style="{StaticResource StatValue}" LineBreakMode="NoWrap"/>
-                            </VerticalStackLayout>
-                        </Border>
-                        <Border Grid.Column="1" Style="{StaticResource StatTile}">
-                            <VerticalStackLayout Spacing="6">
-                                <Label Text="{l10n:Translate StorageFree}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
-                                <Label Text="{Binding StorageFreeText}" Style="{StaticResource StatValue}" LineBreakMode="NoWrap"/>
-                            </VerticalStackLayout>
-                        </Border>
-                        <Border Grid.Column="2" Style="{StaticResource StatTile}">
-                            <VerticalStackLayout Spacing="6">
-                                <Label Text="{l10n:Translate StorageCapacity}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
-                                <Label Text="{Binding StorageCapacityText}" Style="{StaticResource StatValue}" LineBreakMode="NoWrap"/>
-                            </VerticalStackLayout>
-                        </Border>
-                    </Grid>
-                </VerticalStackLayout>
-            </Border>
-        </Grid>
-
-        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="16">
-
-            <Border Style="{StaticResource Card}" Padding="20,16">
-                <Grid RowDefinitions="Auto,Auto" RowSpacing="14">
-                    <Label Text="{l10n:Translate Connectivity}" Style="{StaticResource Title2}"/>
-                    <Grid Grid.Row="1" ColumnDefinitions="124,*" ColumnSpacing="18">
-                        <Grid WidthRequest="124" HeightRequest="124" VerticalOptions="Start">
-                            <controls:DonutChart Thickness="12" Segments="{Binding ConnectivitySegments}"/>
-                            <VerticalStackLayout VerticalOptions="Center" Spacing="0" InputTransparent="True">
-                                <Label Text="{Binding ConnectedShare}" Style="{StaticResource CenterValue}"/>
-                                <Label Text="{l10n:Translate ConnectedLower}" Style="{StaticResource CenterCaption}"/>
-                            </VerticalStackLayout>
-                        </Grid>
-                        <VerticalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center"
-                                             BindableLayout.ItemsSource="{Binding ConnectivityLegend}"
-                                             BindableLayout.ItemTemplate="{StaticResource LegendRow}"/>
-                    </Grid>
+                    <HorizontalStackLayout Grid.Row="2"
+                                           Spacing="22"
+                                           HorizontalOptions="Center"
+                                           BindableLayout.ItemsSource="{Binding ActivityLegend}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:LegendRowDisplay">
+                                <HorizontalStackLayout Spacing="8">
+                                    <controls:Swatch ColorKey="{Binding ColorKey}"/>
+                                    <Label Text="{Binding Label}" Style="{StaticResource Caption}" VerticalOptions="Center"/>
+                                    <Label Text="{Binding Value}"
+                                           Style="{StaticResource Caption}"
+                                           FontFamily="{StaticResource FontMonoBold}"
+                                           TextColor="{DynamicResource Text}"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
                 </Grid>
             </Border>
 
-            <Border Grid.Column="1" Style="{StaticResource Card}" Padding="20,16">
-                <Grid RowDefinitions="Auto,Auto" RowSpacing="14">
-                    <Label Text="{l10n:Translate StorageByVolume}" Style="{StaticResource Title2}"/>
-                    <Grid Grid.Row="1" ColumnDefinitions="124,*" ColumnSpacing="18">
-                        <Grid WidthRequest="124" HeightRequest="124" VerticalOptions="Start">
-                            <controls:DonutChart Thickness="12"
-                                                 Maximum="{Binding StorageTotalBytes}"
-                                                 Segments="{Binding StorageSegments}"/>
-                            <VerticalStackLayout VerticalOptions="Center" Spacing="0" InputTransparent="True">
-                                <Label Text="{Binding StorageUsedShare}" Style="{StaticResource CenterValue}"/>
-                                <Label Text="{l10n:Translate UsedLower}" Style="{StaticResource CenterCaption}"/>
-                            </VerticalStackLayout>
-                        </Grid>
-                        <VerticalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
-                            <Label Text="{l10n:Translate NoVolumes}"
+            <Grid Grid.Row="1" Grid.Column="2" RowDefinitions="Auto,*" RowSpacing="16">
+                <Border Style="{StaticResource Card}" Padding="20,16">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid Style="{StaticResource CardHeader}">
+                            <Label Text="{l10n:Translate NasHealthTitle}" Style="{StaticResource Title2}" VerticalOptions="Center"/>
+                            <Label Grid.Column="1"
+                                   Text="{Binding NasCount}"
                                    Style="{StaticResource Caption}"
-                                   LineBreakMode="WordWrap"
-                                   IsVisible="{Binding HasVolumes, Converter={StaticResource InvertedBoolConverter}}"/>
-                            <VerticalStackLayout Spacing="10"
-                                                 BindableLayout.ItemsSource="{Binding StorageLegend}"
-                                                 BindableLayout.ItemTemplate="{StaticResource LegendRow}"/>
-                        </VerticalStackLayout>
-                    </Grid>
-                </Grid>
-            </Border>
-
-            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="20,16">
-                <Grid RowDefinitions="Auto,Auto" RowSpacing="14">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="{l10n:Translate DropsByDrive}" Style="{StaticResource Title2}"/>
-                        <Label Grid.Column="1" Text="{Binding ReliabilityWindow}"
-                               Style="{StaticResource Caption}" VerticalOptions="Center"/>
-                    </Grid>
-                    <Grid Grid.Row="1" ColumnDefinitions="124,*" ColumnSpacing="18">
-                        <Grid WidthRequest="124" HeightRequest="124" VerticalOptions="Start">
-                            <controls:DonutChart Thickness="12" Segments="{Binding DropSegments}"/>
-                            <VerticalStackLayout VerticalOptions="Center" Spacing="0" InputTransparent="True">
-                                <Label Text="{Binding DropCount}" Style="{StaticResource CenterValue}"/>
-                                <Label Text="{l10n:Translate DropsLower}" Style="{StaticResource CenterCaption}"/>
-                            </VerticalStackLayout>
+                                   FontFamily="{StaticResource FontMonoBold}"
+                                   VerticalOptions="Center"/>
                         </Grid>
-                        <VerticalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
-                            <HorizontalStackLayout Spacing="8"
-                                                   IsVisible="{Binding HasDrops, Converter={StaticResource InvertedBoolConverter}}">
-                                <Label Text="{x:Static icons:IconFont.CheckCircle}" Style="{StaticResource IconSm}"
-                                       VerticalOptions="Center" TextColor="{DynamicResource Success}"/>
-                                <Label Text="{l10n:Translate NoDrops}" Style="{StaticResource Caption}"
-                                       VerticalOptions="Center" LineBreakMode="WordWrap"/>
-                            </HorizontalStackLayout>
-                            <VerticalStackLayout Spacing="10"
-                                                 BindableLayout.ItemsSource="{Binding DropLegend}"
-                                                 BindableLayout.ItemTemplate="{StaticResource LegendRow}"/>
+                        <Label Text="{l10n:Translate NasHealthNone}"
+                               Style="{StaticResource Caption}"
+                               LineBreakMode="WordWrap"
+                               IsVisible="{Binding HasNoNas}"/>
+                        <VerticalStackLayout Spacing="8"
+                                             IsVisible="{Binding HasNoNas, Converter={StaticResource InvertedBoolConverter}}">
+                            <controls:StatusLine Glyph="{x:Static icons:IconFont.ExclamationCircle}"
+                                                 ColorKey="Danger"
+                                                 Text="{l10n:Translate NasStatusCritical}"
+                                                 Count="{Binding NasCriticalCount}"/>
+                            <controls:StatusLine Glyph="{x:Static icons:IconFont.ExclamationTriangle}"
+                                                 ColorKey="Warning"
+                                                 Text="{l10n:Translate NasStatusWarning}"
+                                                 Count="{Binding NasWarningCount}"/>
+                            <controls:StatusLine Glyph="{x:Static icons:IconFont.CheckCircle}"
+                                                 ColorKey="Success"
+                                                 Text="{l10n:Translate NasHealthOk}"
+                                                 Count="{Binding NasHealthyCount}"/>
+                            <controls:StatusLine Glyph="{x:Static icons:IconFont.Unlink}"
+                                                 ColorKey="TextMuted"
+                                                 Text="{l10n:Translate NasHealthOffline}"
+                                                 Count="{Binding NasOfflineCount}"/>
                         </VerticalStackLayout>
-                    </Grid>
-                </Grid>
-            </Border>
-        </Grid>
-
-        <Border Style="{StaticResource Card}" Padding="20,16">
-            <Grid RowDefinitions="Auto,220,Auto" RowSpacing="14">
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                    <VerticalStackLayout Spacing="2">
-                        <Label Text="{l10n:Translate ConnectionActivity}" Style="{StaticResource Title2}"/>
-                        <Label Text="{Binding ActivitySummary}" Style="{StaticResource Caption}"/>
                     </VerticalStackLayout>
-                    <Border Grid.Column="1" Style="{StaticResource PillNeutral}" Padding="10,4" VerticalOptions="Start">
-                        <Label Text="{Binding ActivityWindow}" Style="{StaticResource Caption}"/>
-                    </Border>
-                </Grid>
+                </Border>
 
-                <controls:StackedBarChart Grid.Row="1"
-                                          Columns="{Binding ActivityColumns}"
-                                          SeriesKeys="{x:Static vm:HomeViewModel.ActivitySeriesKeys}"/>
-
-                <HorizontalStackLayout Grid.Row="2"
-                                       Spacing="22"
-                                       HorizontalOptions="Center"
-                                       BindableLayout.ItemsSource="{Binding ActivityLegend}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="models:LegendRowDisplay">
-                            <HorizontalStackLayout Spacing="8">
-                                <controls:Swatch ColorKey="{Binding ColorKey}"/>
-                                <Label Text="{Binding Label}" Style="{StaticResource Caption}" VerticalOptions="Center"/>
-                                <Label Text="{Binding Value}"
-                                       Style="{StaticResource Caption}"
-                                       FontFamily="{StaticResource FontMonoBold}"
-                                       TextColor="{DynamicResource Text}"
-                                       VerticalOptions="Center"/>
-                            </HorizontalStackLayout>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </HorizontalStackLayout>
+                <Border Grid.Row="1" Style="{StaticResource Card}" Padding="20,16">
+                    <VerticalStackLayout Spacing="12">
+                        <Grid Style="{StaticResource CardHeader}">
+                            <Label Text="{l10n:Translate DropsByDrive}" Style="{StaticResource Title2}" VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="{Binding ReliabilityWindow}" Style="{StaticResource Faint}" VerticalOptions="Center"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="16,*"
+                              ColumnSpacing="10"
+                              IsVisible="{Binding HasDrops, Converter={StaticResource InvertedBoolConverter}}">
+                            <Label Text="{x:Static icons:IconFont.CheckCircle}"
+                                   Style="{StaticResource IconSm}"
+                                   VerticalOptions="Center"
+                                   TextColor="{DynamicResource Success}"/>
+                            <Label Grid.Column="1"
+                                   Text="{l10n:Translate NoDrops}"
+                                   Style="{StaticResource Caption}"
+                                   VerticalOptions="Center"
+                                   LineBreakMode="WordWrap"/>
+                        </Grid>
+                        <VerticalStackLayout Spacing="10"
+                                             IsVisible="{Binding HasDrops}"
+                                             BindableLayout.ItemsSource="{Binding DropLegend}"
+                                             BindableLayout.ItemTemplate="{StaticResource LegendRow}"/>
+                    </VerticalStackLayout>
+                </Border>
             </Grid>
-        </Border>
+        </Grid>
 
         <nas:NasHealthCard x:Name="NasHealth"/>
 

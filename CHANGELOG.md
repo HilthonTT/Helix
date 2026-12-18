@@ -9,6 +9,21 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+### Changed
+
+- **Clearer dashboard overview.** Drives and storage each have one card instead of being
+  spread over three, and the activity chart and NAS health moved up beside them.
+- A count of zero is no longer shown in red or yellow, so color on the dashboard means
+  something needs attention.
+- Tabs use a quiet outline instead of solid red, so the main button on a page stands out.
+- The selected page in the sidebar is highlighted across its full width.
+- The drive search box is wider, and drop-down lists no longer show a box inside a box.
+
+### Fixed
+
+- The sidebar showed "0 TB" of storage while no drive was connected; it now shows "–".
+- "Signed in" wrapped in the middle of the word in the sidebar in some languages.
+
 ## [2.5.5] - 2026-12-16
 
 Fixes for changing a server password, mirror backups and sync jobs.

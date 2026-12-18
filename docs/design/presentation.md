@@ -166,18 +166,37 @@ section-button style as the Files page. The choice is remembered in MAUI `Prefer
 only exists there. Both tabs bind to the one `HomeViewModel`; the overview's properties live
 in `HomeViewModel.Overview.cs` and its view in `Views/Drives/DashboardOverview`.
 
-The overview follows Synology Active Insight's layout, drawn in Helix's own cards and tokens:
+The overview is one three-column grid of Helix's own cards and tokens, two rows deep:
 
-- a row of status lists (drives connected / disconnected / dropped in the past week; NAS
-  systems critical / warning / healthy / unreachable) beside **Recent events**, the newest six
-  audit rows with a colored swatch and a relative time;
-- stat tiles for reliability (drops, recoveries, failed reconnects over
-  `GetEstateReliability.WindowDays`) and storage (used, free, capacity, plus the forecast);
-- three donuts with a legend table beside each: connectivity, storage by volume, drops by
-  drive;
-- **Connection activity**, a stacked bar per day for the past `GetActivityTrend.DefaultDays`
-  days (dropped, reconnected, reconnect failed, drive changes);
-- the NAS host cards (`Views/NasSystems/NasHealthCard`, see `nas-monitor.md`).
+- **Drives**: a connectivity donut, the connected / disconnected / dropped-this-week lines
+  beside it, and the reliability figures (drops, recoveries, failed reconnects over
+  `GetEstateReliability.WindowDays`) under a rule;
+- **Storage by volume**: the same shape, with a legend per volume and used / free / capacity
+  under the rule, where the forecast also sits;
+- **Recent events**: the newest six audit rows with a colored swatch and a relative time;
+- **Connection activity**, two columns wide: a stacked bar per day for the past
+  `GetActivityTrend.DefaultDays` days (dropped, reconnected, reconnect failed, drive changes);
+- **NAS health** counts above **Drops by drive**, sharing the third column;
+- below the grid, the NAS host cards (`Views/NasSystems/NasHealthCard`, see `nas-monitor.md`).
+
+It used to be four rows, following Synology Active Insight: status lists, then stat tiles, then
+donuts, then the chart. The connected count appeared in a list and again in a donut, the
+storage total in tiles and again in a donut, and the chart was below the fold. Each subject now
+has one card. The footers of the two donut cards have a fixed-height heading so their rules line
+up.
+
+**Zero is never colored.** The counts are `Controls/StatusLine`, which paints its icon and
+number `TextFaint` at zero and the status color only above it, and the drop and failure figures
+fall back to `Text`. "Failed reconnects 0" in red read as a fault on a healthy estate. The icon
+column is a fixed 16px because the glyphs differ in width and the labels did not line up.
+
+With no NAS, the NAS health card shows the hint instead of four zeros, and `NasHealthCard` hides
+itself: it repeated the same title and hint further down the page.
+
+The scrolling area runs through the page padding to the window's edge (a negative right and
+bottom margin, given back as padding inside), here and on the settings page. The cards then
+share the header's right edge, the scrollbar sits in the gutter, and the content is not cut off
+24px above the bottom of the window.
 
 The estate numbers (counts, volumes) come from `RefreshEstateAsync`, the same single snapshot
 the drive list uses (`lists.md`), so the overview and the list never disagree. The audit-backed
@@ -193,10 +212,13 @@ card's own chip is in view, and while there are no drives.
 Tabs and other one-of-many switches (dashboard tabs, Files sections, Insights ranges) are
 `Segment` borders with a `SegmentLabel`, **not** `Button`s. `ButtonSecondary`'s PointerOver
 state paints `SurfaceHover` and its Pressed state scales to 0.98, and both outrank the
-`DataTrigger` that paints the selected segment in the accent: the segment you just clicked kept
-its hover color and only turned red once the pointer left, a lag no other page had. A segment
+`DataTrigger` that paints the selected segment: the segment you just clicked kept
+its hover color and only changed once the pointer left, a lag no other page had. A segment
 deliberately has no `Hover.Background` either, because that behavior restores the color it saw
-on pointer-enter, which would undo a selection made while hovering.
+on pointer-enter, which would undo a selection made while hovering. The selected segment is an
+accent outline over `AccentWashBrush` with accent text, like the sidebar's selected page, and not
+solid accent: a filled tab looked the same as **Add Drive**, and the page's one primary action
+had to compete with it. `SegmentTemplate` on the settings page matches it.
 
 The Drives tab is the drive-group strip and the drive card at full width. It no longer carries
 the connection and storage stat cards or the right-hand donut column: they are on the

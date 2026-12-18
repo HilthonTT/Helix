@@ -27,14 +27,14 @@
                         </Border.GestureRecognizers>
                         <Border.Triggers>
                             <DataTrigger TargetType="Border" Binding="{Binding IsSync}" Value="True">
-                                <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Background" Value="{DynamicResource AccentWashBrush}"/>
                                 <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                             </DataTrigger>
                         </Border.Triggers>
                         <Label Text="{l10n:Translate SyncJobs}" Style="{StaticResource SegmentLabel}">
                             <Label.Triggers>
                                 <DataTrigger TargetType="Label" Binding="{Binding IsSync}" Value="True">
-                                    <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                    <Setter Property="TextColor" Value="{DynamicResource Accent}"/>
                                 </DataTrigger>
                             </Label.Triggers>
                         </Label>
@@ -45,14 +45,14 @@
                         </Border.GestureRecognizers>
                         <Border.Triggers>
                             <DataTrigger TargetType="Border" Binding="{Binding IsSizes}" Value="True">
-                                <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Background" Value="{DynamicResource AccentWashBrush}"/>
                                 <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                             </DataTrigger>
                         </Border.Triggers>
                         <Label Text="{l10n:Translate FolderSizes}" Style="{StaticResource SegmentLabel}">
                             <Label.Triggers>
                                 <DataTrigger TargetType="Label" Binding="{Binding IsSizes}" Value="True">
-                                    <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                    <Setter Property="TextColor" Value="{DynamicResource Accent}"/>
                                 </DataTrigger>
                             </Label.Triggers>
                         </Label>
@@ -63,14 +63,14 @@
                         </Border.GestureRecognizers>
                         <Border.Triggers>
                             <DataTrigger TargetType="Border" Binding="{Binding IsCompare}" Value="True">
-                                <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Background" Value="{DynamicResource AccentWashBrush}"/>
                                 <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                             </DataTrigger>
                         </Border.Triggers>
                         <Label Text="{l10n:Translate CompareFolders}" Style="{StaticResource SegmentLabel}">
                             <Label.Triggers>
                                 <DataTrigger TargetType="Label" Binding="{Binding IsCompare}" Value="True">
-                                    <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                    <Setter Property="TextColor" Value="{DynamicResource Accent}"/>
                                 </DataTrigger>
                             </Label.Triggers>
                         </Label>
@@ -81,14 +81,14 @@
                         </Border.GestureRecognizers>
                         <Border.Triggers>
                             <DataTrigger TargetType="Border" Binding="{Binding IsDuplicates}" Value="True">
-                                <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Background" Value="{DynamicResource AccentWashBrush}"/>
                                 <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                             </DataTrigger>
                         </Border.Triggers>
                         <Label Text="{l10n:Translate Duplicates}" Style="{StaticResource SegmentLabel}">
                             <Label.Triggers>
                                 <DataTrigger TargetType="Label" Binding="{Binding IsDuplicates}" Value="True">
-                                    <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                    <Setter Property="TextColor" Value="{DynamicResource Accent}"/>
                                 </DataTrigger>
                             </Label.Triggers>
                         </Label>

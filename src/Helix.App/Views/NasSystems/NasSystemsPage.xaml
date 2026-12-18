@@ -49,7 +49,8 @@
                                 </Border.GestureRecognizers>
                                 <Border.Triggers>
                                     <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
-                                        <Setter Property="Background" Value="{DynamicResource Accent}"/>
+                                        <Setter Property="Background" Value="{DynamicResource AccentWashBrush}"/>
+                                        <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                                     </DataTrigger>
                                 </Border.Triggers>
                                 <HorizontalStackLayout Spacing="6" InputTransparent="True">

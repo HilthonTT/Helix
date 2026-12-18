@@ -64,6 +64,7 @@ public static class MauiProgram
             {
 #if WINDOWS
                 ModifyEntry();
+                ModifyPicker();
                 ModifyCheckBox();
 #endif
             });
@@ -351,6 +352,12 @@ public static class MauiProgram
             handler.PlatformView.Background = null;
             handler.PlatformView.Padding = new Microsoft.UI.Xaml.Thickness(0);
         });
+    }
+
+    private static void ModifyPicker()
+    {
+        PickerHandler.Mapper.AppendToMapping("HelixPickerChrome", (handler, view) =>
+            handler.PlatformView.BorderThickness = new Microsoft.UI.Xaml.Thickness(0));
     }
 
     private static void ModifyCheckBox()

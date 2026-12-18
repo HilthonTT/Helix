@@ -283,6 +283,7 @@
     <Style x:Key="SegmentLabel" TargetType="Label" BasedOn="{StaticResource LabelBase}">
         <Setter Property="FontFamily" Value="{StaticResource FontSemibold}"/>
         <Setter Property="FontSize" Value="14"/>
+        <Setter Property="TextColor" Value="{DynamicResource TextMuted}"/>
         <Setter Property="HorizontalOptions" Value="Center"/>
         <Setter Property="VerticalOptions" Value="Center"/>
         <Setter Property="InputTransparent" Value="True"/>

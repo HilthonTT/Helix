@@ -123,7 +123,7 @@
                                    Margin="26,0,0,2"
                                    IsVisible="{Binding Estate.HasDrives}"/>
 
-                            <Grid ColumnDefinitions="Auto,*,Auto"
+                            <Grid ColumnDefinitions="16,*,Auto"
                                   ColumnSpacing="10"
                                   Margin="26,0,20,0"
                                   IsVisible="{Binding Estate.HasDrives}">
@@ -143,7 +143,7 @@
                                        VerticalOptions="Center"/>
                             </Grid>
 
-                            <Grid ColumnDefinitions="Auto,*,Auto"
+                            <Grid ColumnDefinitions="16,*,Auto"
                                   ColumnSpacing="10"
                                   Margin="26,0,20,0"
                                   IsVisible="{Binding Estate.HasDrives}">
@@ -241,7 +241,7 @@
                             Style="{StaticResource CardInset}"
                             Margin="16,0,16,4"
                             Padding="10,10,8,10">
-                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="4">
                             <Border WidthRequest="34"
                                     HeightRequest="34"
                                     Background="{DynamicResource AccentWashBrush}"
@@ -257,12 +257,15 @@
                                        TextColor="{DynamicResource Accent}"/>
                             </Border>
 
-                            <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                            <VerticalStackLayout Grid.Column="1" Spacing="0" Margin="6,0,0,0" VerticalOptions="Center">
                                 <Label Text="{Binding Username}"
                                        Style="{StaticResource Title3}"
                                        LineBreakMode="TailTruncation"
                                        MaxLines="1"/>
-                                <Label Text="{l10n:Translate SignedIn}" Style="{StaticResource Faint}"/>
+                                <Label Text="{l10n:Translate SignedIn}"
+                                       Style="{StaticResource Faint}"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="1"/>
                             </VerticalStackLayout>
 
                             <Border Grid.Column="2"

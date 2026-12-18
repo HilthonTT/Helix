@@ -6,7 +6,7 @@
                     x:Class="Helix.App.Resources.Styles.ControlTemplates">
 
     <ControlTemplate x:Key="NavItemTemplate" x:DataType="controls:NavItem">
-        <Grid Padding="10,3" behaviors:Hover.Cursor="True">
+        <Grid Padding="10,3" WidthRequest="235" behaviors:Hover.Cursor="True">
             <VisualStateManager.VisualStateGroups>
                 <VisualStateGroupList>
                     <VisualStateGroup x:Name="CheckedStates">
@@ -74,32 +74,30 @@
 
     <ControlTemplate x:Key="SegmentTemplate" x:DataType="RadioButton">
         <Border x:Name="Segment"
-                Stroke="{DynamicResource BorderControl}"
+                Stroke="{DynamicResource BorderBrush}"
                 StrokeThickness="1"
                 StrokeShape="{RoundRectangle CornerRadius=2}"
-                Background="Transparent"
+                Background="{DynamicResource SurfaceRaisedBrush}"
+                MinimumHeightRequest="32"
                 behaviors:Hover.Cursor="True">
             <VisualStateManager.VisualStateGroups>
                 <VisualStateGroupList>
                     <VisualStateGroup x:Name="CheckedStates">
                         <VisualState x:Name="Checked">
                             <VisualState.Setters>
-                                <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Background" Value="{DynamicResource AccentWashBrush}"/>
                                 <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
-                                <Setter TargetName="SegmentLabel" Property="Label.TextColor" Value="#FFFFFF"/>
-                                <Setter TargetName="SegmentLabel" Property="Label.FontFamily" Value="{StaticResource FontSemibold}"/>
+                                <Setter TargetName="SegmentLabel" Property="Label.TextColor" Value="{DynamicResource Accent}"/>
                             </VisualState.Setters>
                         </VisualState>
 
                         <VisualState x:Name="Unchecked">
                             <VisualState.Setters>
-                                <Setter Property="Background" Value="Transparent"/>
-                                <Setter Property="Stroke"
-                                        Value="{DynamicResource BorderControl}"/>
+                                <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
+                                <Setter Property="Stroke" Value="{DynamicResource BorderBrush}"/>
                                 <Setter TargetName="SegmentLabel"
                                         Property="Label.TextColor"
                                         Value="{DynamicResource TextMuted}"/>
-                                <Setter TargetName="SegmentLabel" Property="Label.FontFamily" Value="{StaticResource FontRegular}"/>
                             </VisualState.Setters>
                         </VisualState>
                     </VisualStateGroup>
@@ -108,8 +106,10 @@
 
             <Label x:Name="SegmentLabel"
                    Text="{TemplateBinding Content}"
-                   Margin="18,9"
-                   FontSize="13"
+                   Margin="14,6"
+                   FontFamily="{StaticResource FontSemibold}"
+                   FontSize="14"
+                   VerticalOptions="Center"
                    HorizontalTextAlignment="Center"/>
         </Border>
     </ControlTemplate>

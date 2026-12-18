@@ -34,14 +34,7 @@ internal sealed partial class NasHealthViewModel : ObservableObject
     public ObservableCollection<NasHealthRowDisplay> Rows { get; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowEmpty))]
     public partial bool HasSystems { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowEmpty))]
-    public partial bool Loaded { get; set; }
-
-    public bool ShowEmpty => Loaded && !HasSystems;
 
     [ObservableProperty]
     public partial double CardWidth { get; set; }
@@ -92,6 +85,5 @@ internal sealed partial class NasHealthViewModel : ObservableObject
         }
 
         HasSystems = Rows.Count > 0;
-        Loaded = true;
     }
 }

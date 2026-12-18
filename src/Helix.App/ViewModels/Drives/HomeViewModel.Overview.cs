@@ -90,9 +90,6 @@ internal sealed partial class HomeViewModel
     public partial int DropsLastWeek { get; set; }
 
     [ObservableProperty]
-    public partial IReadOnlyList<ChartSegment> DropSegments { get; set; }
-
-    [ObservableProperty]
     public partial IReadOnlyList<LegendRowDisplay> DropLegend { get; set; }
 
     [ObservableProperty]
@@ -131,6 +128,9 @@ internal sealed partial class HomeViewModel
     [ObservableProperty]
     public partial int NasCount { get; set; }
 
+    [ObservableProperty]
+    public partial bool HasNoNas { get; set; }
+
     public string ReliabilityWindow => string.Format(
         CultureInfo.CurrentCulture,
         AppResources.PastDays,
@@ -159,7 +159,6 @@ internal sealed partial class HomeViewModel
         StorageUsedText = "–";
         StorageFreeText = "–";
         StorageCapacityText = "–";
-        DropSegments = [];
         DropLegend = [];
         ActivityColumns = [];
         ActivityLegend = [];
@@ -378,7 +377,6 @@ internal sealed partial class HomeViewModel
             .Where(entry => entry.Reliability.Drops > 0)
             .OrderByDescending(entry => entry.Reliability.Drops)];
 
-        List<ChartSegment> segments = [];
         List<LegendRowDisplay> legend = [];
 
         for (int i = 0; i < dropped.Length && i < LegendSlots; i++)
@@ -387,7 +385,6 @@ internal sealed partial class HomeViewModel
             string key = $"Series{i + 1}";
             string label = $"{entry.Letter}: {entry.Name}";
 
-            segments.Add(new ChartSegment(entry.Reliability.Drops, key, label));
             legend.Add(new LegendRowDisplay(key, label, Count(entry.Reliability.Drops)));
         }
 
@@ -395,11 +392,9 @@ internal sealed partial class HomeViewModel
         {
             int rest = dropped[LegendSlots..].Sum(entry => entry.Reliability.Drops);
 
-            segments.Add(new ChartSegment(rest, "TextFaint", AppResources.Others));
             legend.Add(new LegendRowDisplay("TextFaint", AppResources.Others, Count(rest)));
         }
 
-        DropSegments = segments;
         DropLegend = legend;
         HasDrops = dropped.Length > 0;
     }
@@ -458,6 +453,7 @@ internal sealed partial class HomeViewModel
     private void ShowNasSummary(IReadOnlyList<NasSystemHealth> systems)
     {
         NasCount = systems.Count;
+        HasNoNas = systems.Count == 0;
         NasOfflineCount = systems.Count(system => !system.IsReachable);
         NasCriticalCount = systems.Count(system =>
             system.IsReachable && system.Issues.Any(issue => issue.Severity == NasIssueSeverity.Critical));

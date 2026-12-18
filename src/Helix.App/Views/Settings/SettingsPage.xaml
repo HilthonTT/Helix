@@ -31,7 +31,7 @@
             </VerticalStackLayout>
 
             <HorizontalStackLayout Grid.Row="1"
-                                   Spacing="8"
+                                   Spacing="6"
                                    RadioButtonGroup.GroupName="Sections"
                                    RadioButtonGroup.SelectedValue="{Binding CurrentSection, Mode=TwoWay}">
                 <RadioButton Value="account"
@@ -42,8 +42,8 @@
                              ControlTemplate="{StaticResource SegmentTemplate}"/>
             </HorizontalStackLayout>
 
-            <ScrollView Grid.Row="2">
-                <Grid MaximumWidthRequest="920" HorizontalOptions="Start" Padding="0,0,12,8">
+            <ScrollView Grid.Row="2" Margin="0,0,-28,-24">
+                <Grid MaximumWidthRequest="948" HorizontalOptions="Start" Padding="0,0,28,24">
                     <VerticalStackLayout Spacing="16" IsVisible="False">
                         <VerticalStackLayout.Triggers>
                             <DataTrigger TargetType="VerticalStackLayout" Binding="{Binding CurrentSection}" Value="account">

@@ -192,14 +192,14 @@
                     </Border.GestureRecognizers>
                     <Border.Triggers>
                         <DataTrigger TargetType="Border" Binding="{Binding ShowOverview}" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                            <Setter Property="Background" Value="{DynamicResource AccentWashBrush}"/>
                             <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                         </DataTrigger>
                     </Border.Triggers>
                     <Label Text="{l10n:Translate Overview}" Style="{StaticResource SegmentLabel}">
                         <Label.Triggers>
                             <DataTrigger TargetType="Label" Binding="{Binding ShowOverview}" Value="True">
-                                <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                <Setter Property="TextColor" Value="{DynamicResource Accent}"/>
                             </DataTrigger>
                         </Label.Triggers>
                     </Label>
@@ -210,22 +210,22 @@
                     </Border.GestureRecognizers>
                     <Border.Triggers>
                         <DataTrigger TargetType="Border" Binding="{Binding ShowDrivesTab}" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                            <Setter Property="Background" Value="{DynamicResource AccentWashBrush}"/>
                             <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                         </DataTrigger>
                     </Border.Triggers>
                     <Label Text="{l10n:Translate Drives}" Style="{StaticResource SegmentLabel}">
                         <Label.Triggers>
                             <DataTrigger TargetType="Label" Binding="{Binding ShowDrivesTab}" Value="True">
-                                <Setter Property="TextColor" Value="{StaticResource OnAccent}"/>
+                                <Setter Property="TextColor" Value="{DynamicResource Accent}"/>
                             </DataTrigger>
                         </Label.Triggers>
                     </Label>
                 </Border>
             </HorizontalStackLayout>
 
-            <ScrollView Grid.Row="2" IsVisible="{Binding ShowOverview}">
-                <views:DashboardOverview x:Name="Overview" Padding="0,0,6,8"/>
+            <ScrollView Grid.Row="2" Margin="0,0,-28,-24" IsVisible="{Binding ShowOverview}">
+                <views:DashboardOverview x:Name="Overview" Padding="0,0,28,24"/>
             </ScrollView>
 
             <Grid Grid.Row="2" RowDefinitions="Auto,*" IsVisible="{Binding ShowDrivesTab}">
@@ -279,6 +279,7 @@
 
                             <Border Grid.Column="4"
                                     Style="{StaticResource Field}"
+                                    MinimumWidthRequest="240"
                                     MaximumWidthRequest="300"
                                     HorizontalOptions="End"
                                     VerticalOptions="Center"

@@ -92,6 +92,10 @@ with a manifest in place resolves to whatever that manifest says; this one produ
 folders are still there. A copy of the app built that way keeps its account and drives in a
 folder the published builds never look in, so updating it to a release comes up with an
 empty database and the register page, while the Windows mappings it made are still up.
+The manifest also beats `-p:Company` and `-p:AssemblyTitle`, so on such a machine those two
+isolate nothing: `record-media.py` once registered its demo account in the developer's own
+database. It now builds from a copy of the files git would commit, which leaves the ignored
+manifest out, and stops before registering unless its own data folder is in use.
 **Do not add a manifest, or a `Company`/`AssemblyTitle`, without deciding what happens to
 the data in the old folder.**
 

@@ -23,6 +23,7 @@ import sys
 import tempfile
 import threading
 import time
+import winreg
 from pathlib import Path
 
 import pywinauto.mouse as mouse
@@ -32,6 +33,7 @@ from pywinauto import Application
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "website" / "public" / "media"
 APP_DIR = Path(tempfile.gettempdir()) / "helix-media-app"
+SOURCE_DIR = Path(tempfile.gettempdir()) / "helix-media-source"
 DATA_DIR = Path(os.environ["LOCALAPPDATA"]) / "HelixMedia"
 
 USERNAME = "demo"
@@ -48,9 +50,14 @@ DRIVES = [
 GIF_WIDTH = 1100
 PNG_WIDTH = 1600
 
+LINK_KEY = r"Software\Classes\helix\shell\open\command"
+
+app = None
+
 user32 = ctypes.windll.user32
 gdi32 = ctypes.windll.gdi32
 user32.SetProcessDPIAware()
+SCALE = user32.GetDpiForSystem() / 96
 
 
 class BITMAPINFOHEADER(ctypes.Structure):
@@ -62,29 +69,67 @@ class BITMAPINFOHEADER(ctypes.Structure):
     ]
 
 
+def copy_source():
+    """Copies what git would commit. An ignored Package.appxmanifest in the working tree
+    overrides Company and AssemblyTitle, and the recording would land in a real data folder."""
+    shutil.rmtree(SOURCE_DIR, ignore_errors=True)
+    listed = subprocess.run(
+        ["git", "ls-files", "-z", "-co", "--exclude-standard", "--", "src", "*.props", "*.targets", "global.json", "nuget.config"],
+        cwd=ROOT, check=True, capture_output=True,
+    ).stdout.decode("utf-8")
+    for name in filter(None, listed.split("\0")):
+        source = ROOT / name
+        if source.is_file():
+            target = SOURCE_DIR / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+
+
 def publish():
     shutil.rmtree(APP_DIR, ignore_errors=True)
+    copy_source()
     subprocess.run(
         [
-            "dotnet", "publish", str(ROOT / "src" / "Helix.App" / "Helix.App.csproj"),
+            "dotnet", "publish", str(SOURCE_DIR / "src" / "Helix.App" / "Helix.App.csproj"),
             "-c", "Release", "-f", "net11.0-windows10.0.19041.0",
             "-p:RuntimeIdentifierOverride=win-x64",
             "-p:Company=HelixMedia", "-p:AssemblyTitle=HelixMedia",
-            "-o", str(APP_DIR), "-v", "q", "-nologo",
+            "-o", str(APP_DIR), "-v", "q", "-nologo", "-clp:ErrorsOnly",
         ],
         check=True,
     )
+    shutil.rmtree(SOURCE_DIR, ignore_errors=True)
 
 
 def launch():
     shutil.rmtree(DATA_DIR, ignore_errors=True)
     exe = APP_DIR / "Helix.App.exe"
-    subprocess.Popen([str(exe)], cwd=str(APP_DIR))
+    global app
+    app = subprocess.Popen([str(exe)], cwd=str(APP_DIR))
     time.sleep(8)
+    if app.poll() is not None:
+        raise SystemExit("Helix exited at once. Quit any running Helix first.")
+    if not DATA_DIR.exists():
+        raise SystemExit(f"Helix did not use {DATA_DIR}: stopping before it writes to a real data folder.")
+
+
+def stop():
+    if app is not None and app.poll() is None:
+        app.kill()
+        app.wait()
+    time.sleep(2)
+    shutil.rmtree(DATA_DIR, ignore_errors=True)
+
+
+def link_command():
+    try:
+        return winreg.QueryValue(winreg.HKEY_CURRENT_USER, LINK_KEY)
+    except OSError:
+        return None
 
 
 def win():
-    return Application(backend="uia").connect(path="Helix.App.exe", timeout=20).top_window()
+    return Application(backend="uia").connect(process=app.pid, timeout=20).top_window()
 
 
 def grab(hwnd):
@@ -104,7 +149,8 @@ def grab(hwnd):
     user32.ReleaseDC(hwnd, hdc)
     frame = Image.frombuffer("RGB", (w, h), buf, "raw", "BGRX", 0, 1)
     # Drop the resize border and the title bar.
-    return frame.crop((11, 48, frame.width - 11, frame.height - 11))
+    side, top = round(7.5 * SCALE), round(32 * SCALE)
+    return frame.crop((side, top, frame.width - side, frame.height - side))
 
 
 def find(name=None, ctype=None, idx=0, timeout=10):
@@ -204,7 +250,8 @@ def save_gif(frames, name, fps=8, hold_last=1.5):
 
 
 def save_png(frame, name):
-    frame.resize((PNG_WIDTH, round(frame.height * PNG_WIDTH / frame.width)), Image.LANCZOS).save(OUT / name, optimize=True)
+    width = min(PNG_WIDTH, frame.width)
+    frame.resize((width, round(frame.height * width / frame.width)), Image.LANCZOS).save(OUT / name, optimize=True)
 
 
 def snap(name):
@@ -236,14 +283,14 @@ def row_letters(count):
         if c.element_info.control_type == "Text"
         and len(c.element_info.name) == 1 and c.element_info.name.isupper()
         and c.element_info.rectangle.width()
-        and c.element_info.rectangle.left > r.left + r.width() // 4
+        and c.element_info.rectangle.left > r.left + r.width() // 5
     ]
     return [e.name for e in sorted(hits, key=lambda e: e.rectangle.top)[:count]]
 
 
 def click_row_checkbox(letter):
     r = find(letter, "Text").rectangle()
-    mouse.click(coords=(r.left - 55, (r.top + r.bottom) // 2))
+    mouse.click(coords=(r.left - round(37 * SCALE), (r.top + r.bottom) // 2))
 
 
 def register():
@@ -283,6 +330,16 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     if "--no-publish" not in sys.argv:
         publish()
+    previous_link = link_command()
+    try:
+        record()
+    finally:
+        stop()
+        if previous_link:
+            winreg.SetValue(winreg.HKEY_CURRENT_USER, LINK_KEY, winreg.REG_SZ, previous_link)
+
+
+def record():
     launch()
     win().set_focus()
 
@@ -324,7 +381,7 @@ def main():
             find(header, "Text").click_input()
             time.sleep(1.5)
     w, h = r.frames[0].size
-    save_gif(deblank(r.frames, (int(w * 0.21), int(h * 0.57), int(w * 0.6), int(h * 0.9))), "search.gif")
+    save_gif(deblank(r.frames, (int(w * 0.21), int(h * 0.35), int(w * 0.6), int(h * 0.5))), "search.gif")
 
     letters = row_letters(3)
     with Recorder() as r:
@@ -385,10 +442,6 @@ def main():
             find(page, "RadioButton").click_input()
             time.sleep(wait)
     save_gif(r.frames, "overview.gif", hold_last=1.0)
-
-    subprocess.run(["taskkill", "/IM", "Helix.App.exe", "/F"], capture_output=True)
-    time.sleep(2)
-    shutil.rmtree(DATA_DIR, ignore_errors=True)
 
 
 if __name__ == "__main__":

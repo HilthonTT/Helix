@@ -38,7 +38,13 @@
                     <Border Grid.Column="2" Style="{StaticResource Card}" Padding="18,14">
                         <VerticalStackLayout Spacing="6">
                             <Label Text="{l10n:Translate Drops}" Style="{StaticResource Caption}" LineBreakMode="TailTruncation"/>
-                            <Label Text="{Binding DropTotalText}" Style="{StaticResource Metric}" FontSize="24" TextColor="{DynamicResource Warning}"/>
+                            <Label Text="{Binding DropTotalText}" Style="{StaticResource Metric}" FontSize="24" TextColor="{DynamicResource Warning}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding DropTotalText}" Value="0">
+                                        <Setter Property="TextColor" Value="{DynamicResource Text}"/>
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
                         </VerticalStackLayout>
                     </Border>
                     <Border Grid.Column="3" Style="{StaticResource Card}" Padding="18,14">

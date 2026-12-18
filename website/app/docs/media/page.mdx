@@ -12,11 +12,11 @@ The recordings run against a throwaway account with invented drives. Their addre
 
 `website/scripts/record-media.py` does the whole run:
 
-1. publishes Helix with `-p:Company=HelixMedia -p:AssemblyTitle=HelixMedia`, which moves its data folder to `%LOCALAPPDATA%\HelixMedia` so a real install's account and drives are never touched,
-2. starts it, registers the demo account and adds the demo drives and groups,
+1. publishes a clean copy of the source with `-p:Company=HelixMedia -p:AssemblyTitle=HelixMedia`, which moves its data folder to `%LOCALAPPDATA%\HelixMedia` so a real install's account and drives are never touched,
+2. starts it, stops at once if that folder is not the one in use, registers the demo account and adds the demo drives and groups,
 3. drives the window through Windows UI Automation, and captures it with `PrintWindow`, so other windows on the desktop never end up in a frame,
 4. assembles the frames into GIFs with Pillow and saves the stills as PNGs in `website/public/media`,
-5. stops the app and deletes the demo data folder.
+5. stops the app, deletes the demo data folder and puts the `helix://` link handler back.
 
 ```powershell
 python -m venv .venv
