@@ -69,19 +69,19 @@
     <value>Préférences</value>
   </data>
   <data name="AddDrive" xml:space="preserve">
-    <value>Ajouter un disque</value>
+    <value>Ajouter un lecteur</value>
   </data>
   <data name="ExportDrives" xml:space="preserve">
-    <value>Exporter les disques</value>
+    <value>Exporter les lecteurs</value>
   </data>
   <data name="ImportDrives" xml:space="preserve">
-    <value>Importer les disques</value>
+    <value>Importer les lecteurs</value>
   </data>
   <data name="Dashboard" xml:space="preserve">
     <value>Tableau de bord</value>
   </data>
   <data name="Drives" xml:space="preserve">
-    <value>Les disques</value>
+    <value>Lecteurs</value>
   </data>
   <data name="StorageUsage" xml:space="preserve">
     <value>Utilisation du stockage</value>
@@ -93,22 +93,22 @@
     <value>Connexion</value>
   </data>
   <data name="TotalConnectedDrives" xml:space="preserve">
-    <value>Total des disques connectés</value>
+    <value>Total des lecteurs connectés</value>
   </data>
   <data name="Timer" xml:space="preserve">
     <value>Minuteur</value>
   </data>
   <data name="TimeBeforeMinimize" xml:space="preserve">
-    <value>Temps avant de minimiser</value>
+    <value>Temps avant la réduction</value>
   </data>
   <data name="YourDrives" xml:space="preserve">
-    <value>Tes disques</value>
+    <value>Vos lecteurs</value>
   </data>
   <data name="Filter" xml:space="preserve">
     <value>Filtrer</value>
   </data>
   <data name="Letter" xml:space="preserve">
-    <value>Lèttre</value>
+    <value>Lettre</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Nom</value>
@@ -120,7 +120,7 @@
     <value>Connectivité</value>
   </data>
   <data name="WelcomeMessage" xml:space="preserve">
-    <value>Bienvenue à Helix !</value>
+    <value>Bon retour sur Helix !</value>
   </data>
   <data name="Username" xml:space="preserve">
     <value>Nom d'utilisateur</value>
@@ -129,7 +129,7 @@
     <value>Mot de passe</value>
   </data>
   <data name="DontHaveAnAccount" xml:space="preserve">
-    <value>Vous n'avez pas de compte?</value>
+    <value>Vous n'avez pas de compte ?</value>
   </data>
   <data name="RegisterMessage" xml:space="preserve">
     <value>Inscrivez-vous à Helix !</value>
@@ -138,10 +138,10 @@
     <value>Confirmer le mot de passe</value>
   </data>
   <data name="Register" xml:space="preserve">
-    <value>Inscrivez-vous</value>
+    <value>S'inscrire</value>
   </data>
   <data name="AlreadyHaveAnAccount" xml:space="preserve">
-    <value>Déjà un compte?</value>
+    <value>Déjà un compte ?</value>
   </data>
   <data name="AccountInformation" xml:space="preserve">
     <value>Informations sur le compte</value>
@@ -153,31 +153,31 @@
     <value>Gérez vos préférences.</value>
   </data>
   <data name="UsernameField" xml:space="preserve">
-    <value>Nom d'utilisateur: </value>
+    <value>Nom d'utilisateur : </value>
   </data>
   <data name="PasswordField" xml:space="preserve">
-    <value>Mot de passe: </value>
+    <value>Mot de passe : </value>
   </data>
   <data name="AutoConnectDrivesOnLaunch" xml:space="preserve">
-    <value>Connexion automatique des disques au lancement</value>
+    <value>Connexion automatique des lecteurs au lancement</value>
   </data>
   <data name="AutoMinimizeApp" xml:space="preserve">
-    <value>Application de réduction automatique</value>
+    <value>Réduire automatiquement l'application</value>
   </data>
   <data name="SetOnStartup" xml:space="preserve">
-    <value>Définir au démarrage</value>
+    <value>Lancer au démarrage</value>
   </data>
   <data name="Languages" xml:space="preserve">
     <value>Langues</value>
   </data>
   <data name="TimerCountInSeconds" xml:space="preserve">
-    <value>Nombre de minuteries en secondes</value>
+    <value>Durée du minuteur en secondes</value>
   </data>
   <data name="Auditlogs" xml:space="preserve">
-    <value>Journaux d'audit</value>
+    <value>Journal d'audit</value>
   </data>
   <data name="YourAuditlogs" xml:space="preserve">
-    <value>Vos journaux d'audit</value>
+    <value>Votre journal d'audit</value>
   </data>
   <data name="Message" xml:space="preserve">
     <value>Message</value>
@@ -186,7 +186,7 @@
     <value>Date</value>
   </data>
   <data name="SearchDrives" xml:space="preserve">
-    <value>Rechercher des disques</value>
+    <value>Rechercher des lecteurs</value>
   </data>
   <data name="YourSortOrder" xml:space="preserve">
     <value>Votre ordre de tri</value>
@@ -195,19 +195,19 @@
     <value>Fermer</value>
   </data>
   <data name="Search" xml:space="preserve">
-    <value>Chercher</value>
+    <value>Rechercher</value>
   </data>
   <data name="Ascending" xml:space="preserve">
-    <value>Ascendant</value>
+    <value>Croissant</value>
   </data>
   <data name="Descending" xml:space="preserve">
-    <value>Descendant</value>
+    <value>Décroissant</value>
   </data>
   <data name="SearchAuditlogs" xml:space="preserve">
-    <value>Rechercher des journaux d'audit</value>
+    <value>Rechercher dans le journal</value>
   </data>
   <data name="AddNetworkDriveLetterPlaceholder" xml:space="preserve">
-    <value>Ajouter la lettre de lecteur du réseau</value>
+    <value>Ajouter la lettre du lecteur réseau</value>
   </data>
   <data name="NasHost" xml:space="preserve">
     <value>Adresse du NAS</value>
@@ -216,13 +216,13 @@
     <value>Adresse IP ou nom d'hôte</value>
   </data>
   <data name="DriveName" xml:space="preserve">
-    <value>Nom du disque</value>
+    <value>Nom du lecteur</value>
   </data>
   <data name="AddDriveNamePlaceholder" xml:space="preserve">
-    <value>Ajouter le nom de votre disque</value>
+    <value>Ajouter le nom de votre lecteur</value>
   </data>
   <data name="NasUsername" xml:space="preserve">
-    <value>Nom d'utilisateur NAS</value>
+    <value>Nom d'utilisateur du NAS</value>
   </data>
   <data name="AddNasUsernamePlaceholder" xml:space="preserve">
     <value>Ajouter le nom d'utilisateur de votre NAS</value>
@@ -234,16 +234,16 @@
     <value>Ajouter le mot de passe de votre NAS</value>
   </data>
   <data name="DeleteDrive" xml:space="preserve">
-    <value>Supprimer le disque</value>
+    <value>Supprimer le lecteur</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>Supprimer</value>
   </data>
   <data name="UpdateDrive" xml:space="preserve">
-    <value>Mettre à jour le lecteur</value>
+    <value>Modifier le lecteur</value>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>Sauvegarder</value>
+    <value>Enregistrer</value>
   </data>
   <data name="UpdatePassword" xml:space="preserve">
     <value>Mettre à jour votre mot de passe</value>
@@ -276,10 +276,10 @@
     <value>Veuillez entrer votre nouveau nom d'utilisateur</value>
   </data>
   <data name="Logout" xml:space="preserve">
-    <value>Déconnexion</value>
+    <value>Se déconnecter</value>
   </data>
   <data name="Login" xml:space="preserve">
-    <value>Connectez-vous</value>
+    <value>Se connecter</value>
   </data>
   <data name="PressCtrlEnter" xml:space="preserve">
     <value>Appuyez sur CTRL + ENTRÉE</value>
@@ -291,7 +291,7 @@
     <value>Connecté</value>
   </data>
   <data name="SetDesktopShortcut" xml:space="preserve">
-    <value>Définir un raccourci sur le bureau</value>
+    <value>Créer un raccourci sur le bureau</value>
   </data>
   <data name="Connect" xml:space="preserve">
     <value>Connecter</value>
@@ -321,7 +321,7 @@
     <value>Ajoutez votre premier lecteur réseau pour accéder à votre NAS en un clic.</value>
   </data>
   <data name="NoAuditlogsTitle" xml:space="preserve">
-    <value>Aucun journal</value>
+    <value>Aucune entrée pour l'instant</value>
   </data>
   <data name="NoAuditlogsMessage" xml:space="preserve">
     <value>Vos actions dans Helix apparaîtront ici.</value>
@@ -381,7 +381,7 @@
     <value>Lecteur reconnecté</value>
   </data>
   <data name="StorageAlertThreshold" xml:space="preserve">
-    <value>Alerte espace faible</value>
+    <value>Alerte d'espace faible</value>
   </data>
   <data name="StorageAlertThresholdDescription" xml:space="preserve">
     <value>M'avertir lorsqu'un volume dispose de moins que ce pourcentage d'espace libre. 0 désactive l'alerte.</value>
@@ -450,7 +450,7 @@
     <value>Verrouiller après inactivité</value>
   </data>
   <data name="IdleLockDescription" xml:space="preserve">
-    <value>Redemander le mot de passe après ce nombre de minutes sans activité. 0 ne verrouille jamais. Les lecteurs restent connectés.</value>
+    <value>Redemander le mot de passe après ce nombre de minutes sans activité. 0 ne verrouille jamais. Les lecteurs restent connectés pendant le verrouillage.</value>
   </data>
   <data name="LockTitle" xml:space="preserve">
     <value>Verrouillé</value>
@@ -537,7 +537,7 @@
     <value>Prévenir lors du masquage dans la zone de notification</value>
   </data>
   <data name="NotifyOnMinimizeToTrayDescription" xml:space="preserve">
-    <value>Afficher une notification la première fois qu'Helix se masque dans la zone de notification à chaque session.</value>
+    <value>Afficher une notification la première fois que Helix se masque dans la zone de notification à chaque session.</value>
   </data>
   <data name="Connecting" xml:space="preserve">
     <value>Connexion…</value>
@@ -645,7 +645,7 @@
     <value>Tout sélectionner</value>
   </data>
   <data name="ClearSelection" xml:space="preserve">
-    <value>Effacer</value>
+    <value>Désélectionner</value>
   </data>
   <data name="DrivesSelected" xml:space="preserve">
     <value>{0} sélectionné(s)</value>
@@ -780,7 +780,7 @@
     <value>Parcourir les partages</value>
   </data>
   <data name="ShareAlreadyAdded" xml:space="preserve">
-    <value>déjà ajouté en {0}:</value>
+    <value>déjà ajouté comme {0}:</value>
   </data>
   <data name="NoSharesFound" xml:space="preserve">
     <value>Le serveur n'a listé aucun partage pour ces identifiants.</value>
@@ -804,7 +804,7 @@
     <value>Reconnecter automatiquement uniquement sur ce réseau</value>
   </data>
   <data name="StatusAway" xml:space="preserve">
-    <value>Hors réseau</value>
+    <value>Autre réseau</value>
   </data>
   <data name="StatusAwayHint" xml:space="preserve">
     <value>Cet ordinateur n'est pas sur le réseau d'origine du lecteur ; il n'est donc pas reconnecté automatiquement. Cliquez pour le connecter quand même.</value>
@@ -876,7 +876,7 @@
     <value>nas.example.ts.net ou 100.64.0.5</value>
   </data>
   <data name="RemoteHostDescription" xml:space="preserve">
-    <value>L’adresse à laquelle Helix se connecte quand le NAS ne répond pas à l’adresse ci-dessus, ou dès que vous êtes hors de son réseau domestique si le lecteur y est épinglé. Utilisez l’adresse que lui donne votre VPN ou Tailscale. Laissez vide pour n’utiliser que l’adresse ci-dessus.</value>
+    <value>L’adresse à laquelle Helix se connecte quand le NAS ne répond pas à l’adresse ci-dessus, ou dès que vous êtes hors de son réseau d’origine si le lecteur est limité à un réseau. Utilisez l’adresse que lui donne votre VPN ou Tailscale. Laissez vide pour n’utiliser que l’adresse ci-dessus.</value>
   </data>
   <data name="RecoveryKey" xml:space="preserve">
     <value>Clé de récupération</value>
@@ -1041,7 +1041,7 @@
     <value>{0} a été déconnecté comme prévu.</value>
   </data>
   <data name="ScheduleRunFailed" xml:space="preserve">
-    <value>Planifié : {0} — certains lecteurs n’ont pas abouti.</value>
+    <value>Planifié : {0} — certains lecteurs n’ont pas pu être atteints.</value>
   </data>
   <data name="ScheduleNotification" xml:space="preserve">
     <value>Planification</value>
@@ -1065,22 +1065,22 @@
     <value>{0} derniers jours</value>
   </data>
   <data name="ReliabilityNoDrops" xml:space="preserve">
-    <value>Aucune perte de connexion enregistrée.</value>
+    <value>Aucune coupure enregistrée.</value>
   </data>
   <data name="ReliabilityDropsOne" xml:space="preserve">
     <value>A perdu sa connexion une fois, le {0}.</value>
   </data>
   <data name="ReliabilityDropsMany" xml:space="preserve">
-    <value>A perdu sa connexion {0} fois, dont {1} la semaine dernière. La dernière fois le {2}.</value>
+    <value>A perdu sa connexion {0} fois, dont {1} au cours des 7 derniers jours. La dernière fois, le {2}.</value>
   </data>
   <data name="ReliabilityRecovered" xml:space="preserve">
-    <value>Est revenu de lui-même après {0} sur {1}, généralement en {2}.</value>
+    <value>Est revenu de lui-même {0} fois sur {1}, généralement en {2}.</value>
   </data>
   <data name="ReliabilityNeverRecovered" xml:space="preserve">
     <value>Il n’est revenu de lui-même après aucune d’entre elles.</value>
   </data>
   <data name="ReliabilityHint" xml:space="preserve">
-    <value>Lu dans le journal d’audit ; les pertes ne sont détectées que pendant l’exécution de Helix.</value>
+    <value>Lu dans le journal d’audit ; les coupures ne sont détectées que pendant l’exécution de Helix.</value>
   </data>
   <data name="DurationSeconds" xml:space="preserve">
     <value>{0} s</value>
@@ -1179,10 +1179,10 @@
     <value>Historique exporté vers {0}.</value>
   </data>
   <data name="Insights" xml:space="preserve">
-    <value>Aperçus</value>
+    <value>Analyses</value>
   </data>
   <data name="StorageHistoryTitle" xml:space="preserve">
-    <value>Stockage dans le temps</value>
+    <value>Évolution du stockage</value>
   </data>
   <data name="Range30Days" xml:space="preserve">
     <value>30 jours</value>
@@ -1215,7 +1215,7 @@
     <value>Fiabilité des lecteurs, {0} derniers jours</value>
   </data>
   <data name="ReliabilityEstateNoDrops" xml:space="preserve">
-    <value>Aucun lecteur n’a décroché sur cette période.</value>
+    <value>Aucune coupure de lecteur sur cette période.</value>
   </data>
   <data name="FindServers" xml:space="preserve">
     <value>Rechercher sur le réseau</value>
@@ -1275,7 +1275,7 @@
     <value>La lettre de lecteur '{0}' est déjà utilisée sur cet ordinateur. Choisissez-en une libre.</value>
   </data>
   <data name="Error_Drive_MacAddressNotFound" xml:space="preserve">
-    <value>L'adresse matérielle de '{0}' n'a pas pu être lue. Elle ne répond que sur ce réseau, lorsqu'il est allumé.</value>
+    <value>L'adresse matérielle de '{0}' n'a pas pu être lue. L'appareil ne répond que sur ce réseau, lorsqu'il n'est pas en veille.</value>
   </data>
   <data name="Error_Drive_InvalidRemoteHost" xml:space="preserve">
     <value>L'adresse hors domicile doit être une adresse IP ou un nom d'hôte, par exemple nas.example.ts.net.</value>
@@ -1422,7 +1422,7 @@
     <value>Choisissez au moins un jour pour la planification.</value>
   </data>
   <data name="Error_Schedule_UnknownAction" xml:space="preserve">
-    <value>Une planification connecte, déconnecte ou exécute une synchronisation.</value>
+    <value>Une planification connecte, déconnecte ou exécute une tâche de synchronisation.</value>
   </data>
   <data name="Error_Settings_NotFound" xml:space="preserve">
     <value>Aucun paramètre n'a été trouvé pour vous.</value>
@@ -1488,7 +1488,7 @@
     <value>La mise à jour téléchargée ne correspond pas à la somme de contrôle publiée par GitHub ; elle n'a donc pas été installée.</value>
   </data>
   <data name="Error_Update_SignatureMissing" xml:space="preserve">
-    <value>Cette version n'est pas signée, et cette build de Helix n'installe que des mises à jour signées. Ouvrez la page de la version pour la récupérer manuellement.</value>
+    <value>Cette version n'est pas signée, et votre version de Helix n'installe que des mises à jour signées. Ouvrez la page de la version pour la récupérer manuellement.</value>
   </data>
   <data name="Error_Update_SignatureInvalid" xml:space="preserve">
     <value>La signature de la mise à jour téléchargée ne correspond pas ; elle n'a donc pas été installée. Elle n'a pas été produite par l'éditeur de Helix.</value>
@@ -1581,7 +1581,7 @@
     <value>Apparence</value>
   </data>
   <data name="SettingsSectionLimits" xml:space="preserve">
-    <value>Minuteries et limites</value>
+    <value>Minuteurs et limites</value>
   </data>
   <data name="SettingsSectionMaintenance" xml:space="preserve">
     <value>Maintenance</value>
@@ -1860,7 +1860,7 @@
     <value>Source</value>
   </data>
   <data name="Error_SyncJob_NotFound" xml:space="preserve">
-    <value>La tâche de synchronisation avec l'Id '{0}' est introuvable.</value>
+    <value>La tâche de synchronisation avec l'identifiant '{0}' est introuvable.</value>
   </data>
   <data name="Error_SyncJob_NameRequired" xml:space="preserve">
     <value>Donnez à la tâche de synchronisation un nom de 100 caractères au maximum.</value>
@@ -2229,7 +2229,7 @@
     <value>Coupures</value>
   </data>
   <data name="Recovered" xml:space="preserve">
-    <value>Rétablies</value>
+    <value>Reconnexions</value>
   </data>
   <data name="FailedReconnects" xml:space="preserve">
     <value>Reconnexions échouées</value>
@@ -2331,7 +2331,7 @@
     <value>Tendance des événements</value>
   </data>
   <data name="ScheduleActionRunSyncJob" xml:space="preserve">
-    <value>Exécuter une synchronisation</value>
+    <value>Exécuter une tâche de synchronisation</value>
   </data>
   <data name="ScheduleRunSyncJob" xml:space="preserve">
     <value>Exécuter « {0} »</value>
@@ -2340,16 +2340,16 @@
     <value>{0} fichier(s) laissé(s) dans la destination : un miroir planifié ne fait que copier. Exécutez la tâche depuis Fichiers pour les supprimer.</value>
   </data>
   <data name="ScheduleNoSyncJobs" xml:space="preserve">
-    <value>Aucune synchronisation pour l'instant. Créez-en une d'abord dans la page Fichiers.</value>
+    <value>Aucune tâche de synchronisation pour l'instant. Créez-en une d'abord dans la page Fichiers.</value>
   </data>
   <data name="ScheduleSyncJobHint" xml:space="preserve">
     <value>La tâche s'exécute en arrière-plan. Un miroir lancé par une planification copie mais ne supprime jamais ; exécutez-le depuis Fichiers pour appliquer les suppressions.</value>
   </data>
   <data name="Error_Schedule_SyncJobRequired" xml:space="preserve">
-    <value>Choisissez la synchronisation que la planification exécute.</value>
+    <value>Choisissez la tâche de synchronisation que la planification exécute.</value>
   </data>
   <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
-    <value>Cette synchronisation est déjà en cours.</value>
+    <value>Cette tâche de synchronisation est déjà en cours.</value>
   </data>
   <data name="Error_Drive_NoCredentials" xml:space="preserve">
     <value>Ce lecteur se connecte sans nom d'utilisateur ni mot de passe.</value>
@@ -2392,5 +2392,23 @@
   </data>
   <data name="FolderSizesTreemap" xml:space="preserve">
     <value>Carte des tailles de dossiers</value>
+  </data>
+  <data name="StatusDropped" xml:space="preserve">
+    <value>Coupé</value>
+  </data>
+  <data name="StatusDroppedHint" xml:space="preserve">
+    <value>La connexion a été perdue de façon inattendue.</value>
+  </data>
+  <data name="NeedsAttention" xml:space="preserve">
+    <value>À vérifier</value>
+  </data>
+  <data name="SelectDrive" xml:space="preserve">
+    <value>Sélectionner le lecteur</value>
+  </data>
+  <data name="ShowPassword" xml:space="preserve">
+    <value>Afficher le mot de passe</value>
+  </data>
+  <data name="LetterColumn" xml:space="preserve">
+    <value>Lettre</value>
   </data>
 </root>

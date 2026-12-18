@@ -16,6 +16,19 @@ internal static class RowFocus
 
     public static void SetOwner(BindableObject view, object? value) => view.SetValue(OwnerProperty, value);
 
+    public static bool IsInsideRow(Element element)
+    {
+        for (Element? parent = element.Parent; parent is not null; parent = parent.Parent)
+        {
+            if (GetOwner(parent) is not null)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private static void OnOwnerChanged(BindableObject bindable, object oldValue, object newValue)
     {
         if (bindable is not VisualElement element)
@@ -90,13 +103,11 @@ internal static class RowFocus
         switch (e.Key)
         {
             case Windows.System.VirtualKey.Up:
-                e.Handled = Microsoft.UI.Xaml.Input.FocusManager.TryMoveFocus(
-                    Microsoft.UI.Xaml.Input.FocusNavigationDirection.Up);
+                e.Handled = MoveToRow(sender, step: -1);
                 return;
 
             case Windows.System.VirtualKey.Down:
-                e.Handled = Microsoft.UI.Xaml.Input.FocusManager.TryMoveFocus(
-                    Microsoft.UI.Xaml.Input.FocusNavigationDirection.Down);
+                e.Handled = MoveToRow(sender, step: 1);
                 return;
         }
 
@@ -127,6 +138,70 @@ internal static class RowFocus
         }
 
         e.Handled = row.OnRowKey(key.Value);
+    }
+
+    private static bool MoveToRow(object sender, int step)
+    {
+        if (sender is not Microsoft.UI.Xaml.FrameworkElement current || ListAround(current) is not { } list)
+        {
+            return false;
+        }
+
+        double from = TopOf(current, list);
+
+        Microsoft.UI.Xaml.FrameworkElement? next = Descendants(list)
+            .OfType<Microsoft.UI.Xaml.FrameworkElement>()
+            .Where(element => element.ActualHeight > 0 && Rows.TryGetValue(element, out _))
+            .Select(element => (Element: element, Distance: (TopOf(element, list) - from) * step))
+            .Where(row => row.Distance > 1 && row.Distance < current.ActualHeight * NeighborReach)
+            .OrderBy(row => row.Distance)
+            .Select(row => row.Element)
+            .FirstOrDefault();
+
+        if (next is not null)
+        {
+            next.Focus(Microsoft.UI.Xaml.FocusState.Keyboard);
+            next.StartBringIntoView();
+        }
+
+        return true;
+    }
+
+    private const int NeighborReach = 3;
+
+    private static double TopOf(Microsoft.UI.Xaml.UIElement element, Microsoft.UI.Xaml.UIElement list) =>
+        element.TransformToVisual(list).TransformPoint(default).Y;
+
+    private static Microsoft.UI.Xaml.UIElement? ListAround(Microsoft.UI.Xaml.DependencyObject row)
+    {
+        for (Microsoft.UI.Xaml.DependencyObject? element = row;
+             element is not null;
+             element = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetParent(element))
+        {
+            if (element is Microsoft.UI.Xaml.Controls.ScrollViewer or Microsoft.UI.Xaml.Controls.ScrollView)
+            {
+                return (Microsoft.UI.Xaml.UIElement)element;
+            }
+        }
+
+        return null;
+    }
+
+    private static IEnumerable<Microsoft.UI.Xaml.DependencyObject> Descendants(Microsoft.UI.Xaml.DependencyObject element)
+    {
+        int count = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(element);
+
+        for (int i = 0; i < count; i++)
+        {
+            Microsoft.UI.Xaml.DependencyObject child = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(element, i);
+
+            yield return child;
+
+            foreach (Microsoft.UI.Xaml.DependencyObject inner in Descendants(child))
+            {
+                yield return inner;
+            }
+        }
     }
 
     private static bool IsDown(Windows.System.VirtualKey key)

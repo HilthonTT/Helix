@@ -289,6 +289,15 @@
         <Setter Property="InputTransparent" Value="True"/>
     </Style>
 
+    <Style x:Key="TapArea" TargetType="Border">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Stroke" Value="Transparent"/>
+        <Setter Property="StrokeThickness" Value="0"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="behaviors:Hover.Cursor" Value="True"/>
+    </Style>
+
     <Style x:Key="IconHit" TargetType="Border">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Stroke" Value="Transparent"/>

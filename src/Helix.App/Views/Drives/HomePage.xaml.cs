@@ -90,10 +90,30 @@ public sealed partial class HomePage : ContentPage
 
         DriveCard.SizeChanged += (_, _) => _viewModel.IsCompact = DriveCard.Width < CompactCardWidth;
 
+        HeaderBar.SizeChanged += (_, _) => ArrangeHeader(HeaderBar.Width);
+
         RegisterMessages();
     }
 
     private const double CompactCardWidth = 850;
+
+    private const double StackedHeaderWidth = 600;
+
+    private void ArrangeHeader(double width)
+    {
+        if (width <= 0)
+        {
+            return;
+        }
+
+        bool stacked = width < StackedHeaderWidth;
+
+        Grid.SetRow(HeaderActions, stacked ? 1 : 0);
+        Grid.SetColumn(HeaderActions, stacked ? 0 : 1);
+        Grid.SetColumnSpan(HeaderActions, stacked ? 2 : 1);
+
+        HeaderActions.Margin = new Thickness(0, stacked ? 14 : 0, 0, 0);
+    }
 
     private bool _reappearedWhileInitializing;
 

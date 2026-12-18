@@ -10,16 +10,15 @@ The dashboard is where Helix opens after you sign in. It has two tabs: **Overvie
 
 | Part | What it shows |
 | --- | --- |
-| **Drives** | how many drives are connected and disconnected, and how often they dropped in the past week |
-| **NAS health** | how many of your NAS systems are critical, warning, healthy or unreachable |
+| **Drives** | how many drives are connected, need attention or are simply disconnected, and drops, recoveries and failed reconnects over the past 30 days |
+| **Storage by volume** | how full each volume is, and the used, free and total space of the NAS volumes your connected drives sit on |
 | **Recent events** | the latest connections, drops and changes from the [audit log](/docs/settings/) |
-| **Reliability** | drops, recoveries and failed reconnects over the past 30 days |
-| **Storage Usage** | used, free and total space of the NAS volumes your connected drives sit on |
-| **Connectivity** | a donut of connected against disconnected drives |
-| **Storage by volume** | a donut of how full each volume is, with a table beside it |
+| **NAS health** | how many of your NAS systems are critical, warning, healthy or unreachable |
 | **Drops by drive** | which drives dropped most in the past 30 days |
 | **Connection activity** | a bar per day for the past 14 days: drops, reconnects, failed reconnects and drive changes |
 | **NAS health cards** | one card per [NAS](/docs/nas-monitor/), with CPU and memory gauges, network speed and storage use |
+
+Red means something is wrong. A drive that dropped, was refused or can't be reached **needs attention**; one you disconnected yourself, or never connected, is grey. In a narrow window the cards move into two columns or one.
 
 Hover a slice or a bar for its numbers. The legends carry the same numbers, so nothing depends on telling colors apart.
 
@@ -32,7 +31,7 @@ Hover a slice or a bar for its numbers. The legends carry the same numbers, so n
 
 The storage total counts each NAS volume **once**, however many of its shares you have mapped, so thirteen shares of one pool read as one pool. Drives that are not connected are not measured.
 
-Helix also keeps a reading of each volume's free space once a day, for about thirteen months. Once it has a week or more of readings, and a volume is filling up, the Storage Usage card adds a line such as **Full in about 4 months at the current rate**, for the volume that will run out first; hover it for which drives that is and how fast it is filling. A volume that is steady, shrinking, or more than a year from full shows no line. The estimate is a straight line through the last 30 days, so a one-off copy of a large folder moves it, and it settles again as the days pass.
+Helix also keeps a reading of each volume's free space once a day, for about thirteen months. Once it has a week or more of readings, and a volume is filling up, the Storage by volume card adds a line such as **Full in about 4 months at the current rate**, for the volume that will run out first; hover it for which drives that is and how fast it is filling. A volume that is steady, shrinking, or more than a year from full shows no line. The estimate is a straight line through the last 30 days, so a one-off copy of a large folder moves it, and it settles again as the days pass.
 
 The sidebar carries the same essentials on every page: your groups, a connected count and storage total, a low-space warning light, an update badge when a new release exists, and the **Lock** and **Logout** buttons.
 
@@ -46,11 +45,12 @@ Each row shows the letter, the drive's name, its host and when it last connected
 | --- | --- | --- |
 | **Connected** | mounted and live | disconnect |
 | **Disconnected** | not mounted, and nothing has gone wrong | connect |
+| **Dropped** | the connection was lost without you disconnecting it | reconnect |
 | **Unreachable** | the last attempt found the NAS not answering — off, asleep or on another network. Helix keeps trying | connect now |
 | **Failed** | the NAS answered but refused the mount, for example a wrong password or a missing share. Hover for the reason | try again |
 | **Away** | the drive is pinned to a home network and this computer is elsewhere, so it is not reconnected automatically | connect anyway |
 
-A drive nobody has tried yet stays on **Disconnected** rather than being guessed at, and a successful connect clears an old Unreachable or Failed. See [Away from home](/docs/away-from-home/) for the pin.
+A drive nobody has tried yet stays on **Disconnected** rather than being guessed at, and a successful connect clears an old Dropped, Unreachable or Failed. See [Away from home](/docs/away-from-home/) for the pin.
 
 ### Searching and sorting
 

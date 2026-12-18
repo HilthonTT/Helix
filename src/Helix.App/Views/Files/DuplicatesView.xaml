@@ -4,6 +4,7 @@
              xmlns:vm="clr-namespace:Helix.App.ViewModels.Files"
              xmlns:models="clr-namespace:Helix.App.Models"
              xmlns:icons="clr-namespace:Helix.App.Icons"
+             xmlns:behaviors="clr-namespace:Helix.App.Behaviors"
              xmlns:l10n="clr-namespace:Helix.App.Localization"
              x:Class="Helix.App.Views.Files.DuplicatesView"
              x:DataType="vm:DuplicatesViewModel">
@@ -108,37 +109,39 @@
                                     <VerticalStackLayout Spacing="2" BindableLayout.ItemsSource="{Binding Copies}">
                                         <BindableLayout.ItemTemplate>
                                             <DataTemplate x:DataType="models:DuplicateCopyDisplay">
-                                                <Grid ColumnDefinitions="20,*,Auto" ColumnSpacing="8" Padding="0,2">
-                                                    <Grid.GestureRecognizers>
+                                                <Border Style="{StaticResource TapArea}" behaviors:Tap.Selected="{Binding IsKept}" SemanticProperties.Description="{Binding Path}">
+                                                    <Border.GestureRecognizers>
                                                         <TapGestureRecognizer
                                                             Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DuplicatesViewModel}}, Path=KeepCommand, x:DataType=vm:DuplicatesViewModel}"
                                                             CommandParameter="{Binding .}"/>
-                                                    </Grid.GestureRecognizers>
-                                                    <Label Text="{x:Static icons:IconFont.CheckCircle}"
-                                                           Style="{StaticResource IconSm}"
-                                                           VerticalOptions="Center"
-                                                           TextColor="{DynamicResource Success}"
-                                                           IsVisible="{Binding IsKept}"/>
-                                                    <Label Text="{x:Static icons:IconFont.TimesCircle}"
-                                                           Style="{StaticResource IconSm}"
-                                                           VerticalOptions="Center"
-                                                           TextColor="{DynamicResource Danger}"
-                                                           IsVisible="{Binding IsRemoved}"/>
-                                                    <Label Grid.Column="1"
-                                                           Text="{Binding Path}"
-                                                           Style="{StaticResource Caption}"
-                                                           FontFamily="{StaticResource FontMono}"
-                                                           LineBreakMode="MiddleTruncation"
-                                                           MaxLines="1"
-                                                           VerticalOptions="Center"/>
-                                                    <Label Grid.Column="2"
-                                                           Text="{l10n:Translate DuplicatesKept}"
-                                                           Style="{StaticResource Caption}"
-                                                           FontSize="11"
-                                                           TextColor="{DynamicResource Success}"
-                                                           IsVisible="{Binding IsKept}"
-                                                           VerticalOptions="Center"/>
-                                                </Grid>
+                                                    </Border.GestureRecognizers>
+                                                    <Grid ColumnDefinitions="20,*,Auto" ColumnSpacing="8" Padding="0,2" InputTransparent="True">
+                                                        <Label Text="{x:Static icons:IconFont.CheckCircle}"
+                                                               Style="{StaticResource IconSm}"
+                                                               VerticalOptions="Center"
+                                                               TextColor="{DynamicResource Success}"
+                                                               IsVisible="{Binding IsKept}"/>
+                                                        <Label Text="{x:Static icons:IconFont.TimesCircle}"
+                                                               Style="{StaticResource IconSm}"
+                                                               VerticalOptions="Center"
+                                                               TextColor="{DynamicResource Danger}"
+                                                               IsVisible="{Binding IsRemoved}"/>
+                                                        <Label Grid.Column="1"
+                                                               Text="{Binding Path}"
+                                                               Style="{StaticResource Caption}"
+                                                               FontFamily="{StaticResource FontMono}"
+                                                               LineBreakMode="MiddleTruncation"
+                                                               MaxLines="1"
+                                                               VerticalOptions="Center"/>
+                                                        <Label Grid.Column="2"
+                                                               Text="{l10n:Translate DuplicatesKept}"
+                                                               Style="{StaticResource Caption}"
+                                                               FontSize="11"
+                                                               TextColor="{DynamicResource Success}"
+                                                               IsVisible="{Binding IsKept}"
+                                                               VerticalOptions="Center"/>
+                                                    </Grid>
+                                                </Border>
                                             </DataTemplate>
                                         </BindableLayout.ItemTemplate>
                                     </VerticalStackLayout>

@@ -69,19 +69,19 @@
     <value>Einstellungen</value>
   </data>
   <data name="AddDrive" xml:space="preserve">
-    <value>Hinzufügen eines Laufwerks</value>
+    <value>Laufwerk hinzufügen</value>
   </data>
   <data name="ExportDrives" xml:space="preserve">
-    <value>Exportieren von Laufwerken</value>
+    <value>Laufwerke exportieren</value>
   </data>
   <data name="ImportDrives" xml:space="preserve">
-    <value>Importieren von Laufwerken</value>
+    <value>Laufwerke importieren</value>
   </data>
   <data name="Dashboard" xml:space="preserve">
-    <value>Instrumententafel</value>
+    <value>Dashboard</value>
   </data>
   <data name="Drives" xml:space="preserve">
-    <value>Laufwerken</value>
+    <value>Laufwerke</value>
   </data>
   <data name="StorageUsage" xml:space="preserve">
     <value>Speichernutzung</value>
@@ -93,16 +93,16 @@
     <value>Verbindung</value>
   </data>
   <data name="TotalConnectedDrives" xml:space="preserve">
-    <value>Vernetzte Laufwerke insgesamt</value>
+    <value>Verbundene Laufwerke insgesamt</value>
   </data>
   <data name="Timer" xml:space="preserve">
-    <value>Zeitschaltuhr</value>
+    <value>Timer</value>
   </data>
   <data name="TimeBeforeMinimize" xml:space="preserve">
-    <value>Zeit vor der Minimierung</value>
+    <value>Zeit bis zum Minimieren</value>
   </data>
   <data name="YourDrives" xml:space="preserve">
-    <value>Ihre Laufwerkes</value>
+    <value>Ihre Laufwerke</value>
   </data>
   <data name="Filter" xml:space="preserve">
     <value>Filter</value>
@@ -123,7 +123,7 @@
     <value>Willkommen zurück bei Helix!</value>
   </data>
   <data name="Username" xml:space="preserve">
-    <value>Nutzername</value>
+    <value>Benutzername</value>
   </data>
   <data name="Password" xml:space="preserve">
     <value>Passwort</value>
@@ -153,7 +153,7 @@
     <value>Verwalten Sie Ihre Einstellungen.</value>
   </data>
   <data name="UsernameField" xml:space="preserve">
-    <value>Nutzername: </value>
+    <value>Benutzername: </value>
   </data>
   <data name="PasswordField" xml:space="preserve">
     <value>Passwort: </value>
@@ -165,28 +165,28 @@
     <value>App automatisch minimieren</value>
   </data>
   <data name="SetOnStartup" xml:space="preserve">
-    <value>Beim Start festlegen</value>
+    <value>Automatisch starten</value>
   </data>
   <data name="Languages" xml:space="preserve">
     <value>Sprachen</value>
   </data>
   <data name="TimerCountInSeconds" xml:space="preserve">
-    <value>Timer-Zählung in Sekunden</value>
+    <value>Timerdauer in Sekunden</value>
   </data>
   <data name="Auditlogs" xml:space="preserve">
-    <value>Auditlogs</value>
+    <value>Prüfprotokoll</value>
   </data>
   <data name="YourAuditlogs" xml:space="preserve">
-    <value>Ihre Auditlogs</value>
+    <value>Ihr Prüfprotokoll</value>
   </data>
   <data name="Message" xml:space="preserve">
-    <value>Nachricht</value>
+    <value>Meldung</value>
   </data>
   <data name="Date" xml:space="preserve">
     <value>Datum</value>
   </data>
   <data name="SearchDrives" xml:space="preserve">
-    <value>Laufwerke durchsuchen</value>
+    <value>Laufwerke suchen</value>
   </data>
   <data name="YourSortOrder" xml:space="preserve">
     <value>Ihre Sortierreihenfolge</value>
@@ -204,10 +204,10 @@
     <value>Absteigend</value>
   </data>
   <data name="SearchAuditlogs" xml:space="preserve">
-    <value>Auditlogs durchsuchen</value>
+    <value>Prüfprotokoll durchsuchen</value>
   </data>
   <data name="AddNetworkDriveLetterPlaceholder" xml:space="preserve">
-    <value>Hinzufügen des Laufwerksbuchstabens des Netzwerks</value>
+    <value>Geben Sie den Laufwerksbuchstaben ein</value>
   </data>
   <data name="NasHost" xml:space="preserve">
     <value>NAS-Adresse</value>
@@ -219,19 +219,19 @@
     <value>Name des Laufwerks</value>
   </data>
   <data name="AddDriveNamePlaceholder" xml:space="preserve">
-    <value>Fügen Sie den Namen Ihres Laufwerks hinzu</value>
+    <value>Geben Sie den Namen des Laufwerks ein</value>
   </data>
   <data name="NasUsername" xml:space="preserve">
     <value>NAS-Benutzername</value>
   </data>
   <data name="AddNasUsernamePlaceholder" xml:space="preserve">
-    <value>Fügen Sie den Benutzernamen Ihres NAS hinzu</value>
+    <value>Geben Sie den Benutzernamen des NAS ein</value>
   </data>
   <data name="NasPassword" xml:space="preserve">
     <value>NAS-Passwort</value>
   </data>
   <data name="AddNasPasswordPlaceholder" xml:space="preserve">
-    <value>Fügen Sie das Passwort Ihres NAS hinzu</value>
+    <value>Geben Sie das Passwort des NAS ein</value>
   </data>
   <data name="DeleteDrive" xml:space="preserve">
     <value>Laufwerk löschen</value>
@@ -240,13 +240,13 @@
     <value>Löschen</value>
   </data>
   <data name="UpdateDrive" xml:space="preserve">
-    <value>Laufwerk aktualisieren</value>
+    <value>Laufwerk bearbeiten</value>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>Retten</value>
+    <value>Speichern</value>
   </data>
   <data name="UpdatePassword" xml:space="preserve">
-    <value>Aktualisieren Sie Ihr Passwort</value>
+    <value>Passwort ändern</value>
   </data>
   <data name="YourCurrentPassword" xml:space="preserve">
     <value>Ihr aktuelles Passwort</value>
@@ -267,7 +267,7 @@
     <value>Bitte geben Sie Ihr neues Passwort erneut ein</value>
   </data>
   <data name="UpdateYourUsername" xml:space="preserve">
-    <value>Aktualisieren Sie Ihren Benutzernamen</value>
+    <value>Benutzernamen ändern</value>
   </data>
   <data name="YourUsername" xml:space="preserve">
     <value>Ihr Benutzername</value>
@@ -276,25 +276,25 @@
     <value>Bitte geben Sie Ihren neuen Benutzernamen ein</value>
   </data>
   <data name="Logout" xml:space="preserve">
-    <value>Abmeldung</value>
+    <value>Abmelden</value>
   </data>
   <data name="Login" xml:space="preserve">
-    <value>Einloggen</value>
+    <value>Anmelden</value>
   </data>
   <data name="PressCtrlEnter" xml:space="preserve">
     <value>Drücken Sie STRG + EINGABETASTE</value>
   </data>
   <data name="Disconnected" xml:space="preserve">
-    <value>Entfernt</value>
+    <value>Getrennt</value>
   </data>
   <data name="Connected" xml:space="preserve">
     <value>Verbunden</value>
   </data>
   <data name="SetDesktopShortcut" xml:space="preserve">
-    <value>Festlegen einer Desktop-Verknüpfung</value>
+    <value>Desktop-Verknüpfung erstellen</value>
   </data>
   <data name="Connect" xml:space="preserve">
-    <value>anschließen</value>
+    <value>Verbinden</value>
   </data>
   <data name="Disconnect" xml:space="preserve">
     <value>Trennen</value>
@@ -345,7 +345,7 @@
     <value>Sekunden bis zum Minimieren.</value>
   </data>
   <data name="ShowCredentials" xml:space="preserve">
-    <value>Zugangsdaten anzeigen</value>
+    <value>Anmeldedaten anzeigen</value>
   </data>
   <data name="TestConnection" xml:space="preserve">
     <value>Verbindung testen</value>
@@ -396,7 +396,7 @@
     <value>Gruppen</value>
   </data>
   <data name="YourGroups" xml:space="preserve">
-    <value>Deine Gruppen</value>
+    <value>Ihre Gruppen</value>
   </data>
   <data name="NewGroup" xml:space="preserve">
     <value>Neue Gruppe</value>
@@ -420,7 +420,7 @@
     <value>Laufwerke in dieser Gruppe</value>
   </data>
   <data name="NoDrivesForGroup" xml:space="preserve">
-    <value>Lege zuerst ein Laufwerk an — eine Gruppe fasst vorhandene Laufwerke zusammen.</value>
+    <value>Legen Sie zuerst ein Laufwerk an — eine Gruppe fasst vorhandene Laufwerke zusammen.</value>
   </data>
   <data name="ConnectGroup" xml:space="preserve">
     <value>Gruppe verbinden</value>
@@ -486,7 +486,7 @@
     <value>{0} konnte nicht wieder verbunden werden: {1}</value>
   </data>
   <data name="AuditlogRetention" xml:space="preserve">
-    <value>Aufbewahrung des Protokolls</value>
+    <value>Aufbewahrung des Prüfprotokolls</value>
   </data>
   <data name="AuditlogRetentionDescription" xml:space="preserve">
     <value>Tage, die aufbewahrt werden. 0 behält alle Einträge.</value>
@@ -654,10 +654,10 @@
     <value>Laufwerke trennen</value>
   </data>
   <data name="DisconnectConfirmOne" xml:space="preserve">
-    <value>Dieses Laufwerk wird ausgehängt. Geöffnete Dateien darauf können möglicherweise nicht gespeichert werden.</value>
+    <value>Dieses Laufwerk wird getrennt. Geöffnete Dateien darauf können möglicherweise nicht gespeichert werden.</value>
   </data>
   <data name="DisconnectConfirmMany" xml:space="preserve">
-    <value>{0} Laufwerke werden ausgehängt. Geöffnete Dateien darauf können möglicherweise nicht gespeichert werden.</value>
+    <value>{0} Laufwerke werden getrennt. Geöffnete Dateien darauf können möglicherweise nicht gespeichert werden.</value>
   </data>
   <data name="ClearSearch" xml:space="preserve">
     <value>Suche zurücksetzen</value>
@@ -720,7 +720,7 @@
     <value>Freigabe und Anmeldedaten</value>
   </data>
   <data name="DiagnoseStepLetterAvailable" xml:space="preserve">
-    <value>Laufwerkbuchstabe</value>
+    <value>Laufwerksbuchstabe</value>
   </data>
   <data name="DiagnoseSkipped" xml:space="preserve">
     <value>Nicht geprüft, da der Server nicht geantwortet hat.</value>
@@ -783,7 +783,7 @@
     <value>bereits als {0}: hinzugefügt</value>
   </data>
   <data name="NoSharesFound" xml:space="preserve">
-    <value>Der Server hat für diese Zugangsdaten keine Freigaben aufgeführt.</value>
+    <value>Der Server hat für diese Anmeldedaten keine Freigaben aufgeführt.</value>
   </data>
   <data name="SharesSelected" xml:space="preserve">
     <value>{0} Freigaben ausgewählt – jede erhält einen eigenen Buchstaben, beginnend mit dem obigen.</value>
@@ -810,13 +810,13 @@
     <value>Dieser Computer ist nicht im Heimnetz des Laufwerks, daher wird es nicht automatisch verbunden. Zum Verbinden trotzdem klicken.</value>
   </data>
   <data name="ApplyCredentialsToServerOne" xml:space="preserve">
-    <value>Diese Zugangsdaten auch für das andere Laufwerk auf diesem Server verwenden</value>
+    <value>Diese Anmeldedaten auch für das andere Laufwerk auf diesem Server verwenden</value>
   </data>
   <data name="ApplyCredentialsToServerMany" xml:space="preserve">
-    <value>Diese Zugangsdaten auch für die anderen {0} Laufwerke auf diesem Server verwenden</value>
+    <value>Diese Anmeldedaten auch für die anderen {0} Laufwerke auf diesem Server verwenden</value>
   </data>
   <data name="CredentialsAppliedToServer" xml:space="preserve">
-    <value>Die anderen Laufwerke auf diesem Server verwenden ebenfalls die neuen Zugangsdaten.</value>
+    <value>Die anderen Laufwerke auf diesem Server verwenden ebenfalls die neuen Anmeldedaten.</value>
   </data>
   <data name="DuplicateDrive" xml:space="preserve">
     <value>Duplizieren</value>
@@ -843,7 +843,7 @@
     <value>Vorhandene Netzlaufwerke</value>
   </data>
   <data name="AdoptMappingsMessage" xml:space="preserve">
-    <value>Diese Buchstaben sind auf diesem Computer zugeordnet, werden aber noch nicht von Helix verwaltet. Wählen Sie die hinzuzufügenden aus und geben Sie die verwendeten Zugangsdaten ein.</value>
+    <value>Diese Buchstaben sind auf diesem Computer zugeordnet, werden aber noch nicht von Helix verwaltet. Wählen Sie die hinzuzufügenden aus und geben Sie die verwendeten Anmeldedaten ein.</value>
   </data>
   <data name="NoMappingsFound" xml:space="preserve">
     <value>Alle zugeordneten Netzlaufwerke dieses Computers sind bereits in Helix.</value>
@@ -870,7 +870,7 @@
     <value>Ein Weckpaket wurde für {0} gesendet. Die Verbindung folgt, sobald das NAS antwortet.</value>
   </data>
   <data name="RemoteHost" xml:space="preserve">
-    <value>Adresse unterwegs</value>
+    <value>Adresse für unterwegs</value>
   </data>
   <data name="RemoteHostPlaceholder" xml:space="preserve">
     <value>nas.example.ts.net oder 100.64.0.5</value>
@@ -960,7 +960,7 @@
     <value>Zeitpläne</value>
   </data>
   <data name="YourSchedules" xml:space="preserve">
-    <value>Deine Zeitpläne</value>
+    <value>Ihre Zeitpläne</value>
   </data>
   <data name="NewSchedule" xml:space="preserve">
     <value>Neuer Zeitplan</value>
@@ -1023,10 +1023,10 @@
     <value>Diesen Zeitplan ausführen</value>
   </data>
   <data name="ScheduleHint" xml:space="preserve">
-    <value>Zeitpläne laufen, solange du angemeldet bist, auch hinter der Sperre. Ein Termin, der um mehr als zehn Minuten verpasst wurde — der Computer schlief oder niemand war angemeldet —, wird übersprungen statt verspätet ausgeführt.</value>
+    <value>Zeitpläne laufen, solange Sie angemeldet sind, auch hinter der Sperre. Ein Termin, der um mehr als zehn Minuten verpasst wurde — der Computer schlief oder niemand war angemeldet —, wird übersprungen statt verspätet ausgeführt.</value>
   </data>
   <data name="NoSchedules" xml:space="preserve">
-    <value>Noch keine Zeitpläne. Verbinde morgens eine Gruppe oder trenne nachts alle Laufwerke.</value>
+    <value>Noch keine Zeitpläne. Verbinden Sie morgens eine Gruppe oder trennen Sie nachts alle Laufwerke.</value>
   </data>
   <data name="ScheduleRanConnectAll" xml:space="preserve">
     <value>Alle Laufwerke wurden planmäßig verbunden.</value>
@@ -1080,7 +1080,7 @@
     <value>Sie kam danach kein einziges Mal von selbst zurück.</value>
   </data>
   <data name="ReliabilityHint" xml:space="preserve">
-    <value>Aus dem Protokoll gelesen; Abbrüche werden nur bemerkt, während Helix läuft.</value>
+    <value>Aus dem Prüfprotokoll gelesen; Abbrüche werden nur bemerkt, während Helix läuft.</value>
   </data>
   <data name="DurationSeconds" xml:space="preserve">
     <value>{0} s</value>
@@ -1215,7 +1215,7 @@
     <value>Zuverlässigkeit der Laufwerke, letzte {0} Tage</value>
   </data>
   <data name="ReliabilityEstateNoDrops" xml:space="preserve">
-    <value>In diesem Zeitraum ist kein Laufwerk weggefallen.</value>
+    <value>In diesem Zeitraum hat kein Laufwerk die Verbindung verloren.</value>
   </data>
   <data name="FindServers" xml:space="preserve">
     <value>Im Netzwerk suchen</value>
@@ -1665,10 +1665,10 @@
     <value>Quelle und Ziel tauschen</value>
   </data>
   <data name="DeleteSyncJob" xml:space="preserve">
-    <value>Synchronisierungsauftrag löschen</value>
+    <value>Sync-Auftrag löschen</value>
   </data>
   <data name="DeleteSyncJobConfirm" xml:space="preserve">
-    <value>Synchronisierungsauftrag „{0}“ löschen? Bereits kopierte Dateien bleiben unberührt.</value>
+    <value>Sync-Auftrag „{0}“ löschen? Bereits kopierte Dateien bleiben unberührt.</value>
   </data>
   <data name="DuplicateSetHeading" xml:space="preserve">
     <value>{0} Kopien à {1} · {2} verschwendet</value>
@@ -1713,7 +1713,7 @@
     <value>{0} Duplikatgruppen verschwenden {1}, unter {2} Dateien.</value>
   </data>
   <data name="EditSyncJob" xml:space="preserve">
-    <value>Synchronisierungsauftrag bearbeiten</value>
+    <value>Sync-Auftrag bearbeiten</value>
   </data>
   <data name="FileCountMany" xml:space="preserve">
     <value>{0} Dateien</value>
@@ -1779,10 +1779,10 @@
     <value>Eine Ebene höher</value>
   </data>
   <data name="NewSyncJob" xml:space="preserve">
-    <value>Neuer Synchronisierungsauftrag</value>
+    <value>Neuer Sync-Auftrag</value>
   </data>
   <data name="NoSyncJobs" xml:space="preserve">
-    <value>Noch keine Synchronisierungsaufträge. Legen Sie unten einen an.</value>
+    <value>Noch keine Sync-Aufträge. Legen Sie unten einen an.</value>
   </data>
   <data name="SyncCancelled" xml:space="preserve">
     <value>Abgebrochen – {0}</value>
@@ -1803,7 +1803,7 @@
     <value>„{0}“ gespeichert.</value>
   </data>
   <data name="SyncJobs" xml:space="preserve">
-    <value>Synchronisierung</value>
+    <value>Sync-Aufträge</value>
   </data>
   <data name="SyncJobsHint" xml:space="preserve">
     <value>Einen Ordner in einen anderen kopieren oder spiegeln. Sehen Sie sich einen Lauf vor dem Start in der Vorschau an.</value>
@@ -1860,16 +1860,16 @@
     <value>Quelle</value>
   </data>
   <data name="Error_SyncJob_NotFound" xml:space="preserve">
-    <value>Der Synchronisierungsauftrag mit der ID '{0}' wurde nicht gefunden.</value>
+    <value>Der Sync-Auftrag mit der ID '{0}' wurde nicht gefunden.</value>
   </data>
   <data name="Error_SyncJob_NameRequired" xml:space="preserve">
-    <value>Geben Sie dem Synchronisierungsauftrag einen Namen mit bis zu 100 Zeichen.</value>
+    <value>Geben Sie dem Sync-Auftrag einen Namen mit bis zu 100 Zeichen.</value>
   </data>
   <data name="Error_SyncJob_NameNotUnique" xml:space="preserve">
-    <value>Ein anderer Synchronisierungsauftrag hat bereits diesen Namen.</value>
+    <value>Ein anderer Sync-Auftrag hat bereits diesen Namen.</value>
   </data>
   <data name="Error_SyncJob_UnknownMode" xml:space="preserve">
-    <value>Ein Synchronisierungsauftrag kopiert oder spiegelt.</value>
+    <value>Ein Sync-Auftrag kopiert oder spiegelt.</value>
   </data>
   <data name="Error_SyncJob_UnknownComparison" xml:space="preserve">
     <value>Dateien werden nach Größe und Zeit oder per Prüfsumme verglichen.</value>
@@ -1983,7 +1983,7 @@
     <value>CPU-Last</value>
   </data>
   <data name="NasMemoryHistory" xml:space="preserve">
-    <value>Speichernutzung</value>
+    <value>RAM-Auslastung</value>
   </data>
   <data name="NasLastFiveMinutes" xml:space="preserve">
     <value>Letzte 5 Minuten</value>
@@ -2178,7 +2178,7 @@
     <value>Das NAS hat auf eine Weise geantwortet, die Helix nicht versteht. Prüfen Sie, ob die Adresse auf seine Weboberfläche zeigt.</value>
   </data>
   <data name="Error_NasApi_ActionRefused" xml:space="preserve">
-    <value>Das NAS hat die Anfrage abgelehnt: Das Konto ist wahrscheinlich kein Administrator. Wählen Sie Anderes Konto verwenden, um sich als Administrator anzumelden.</value>
+    <value>Das NAS hat die Anfrage abgelehnt: Das Konto ist wahrscheinlich kein Administrator. Wählen Sie „Anderes Konto verwenden“, um sich als Administrator anzumelden.</value>
   </data>
   <data name="Error_NasApi_NotSupported" xml:space="preserve">
     <value>Dieses NAS bietet Helix diese Aktion nicht an.</value>
@@ -2286,7 +2286,7 @@
     <value>vor {0} T.</value>
   </data>
   <data name="ActivityDisconnected" xml:space="preserve">
-    <value>Abgebrochen</value>
+    <value>Verbindung verloren</value>
   </data>
   <data name="ActivityReconnected" xml:space="preserve">
     <value>Wiederverbunden</value>
@@ -2337,7 +2337,7 @@
     <value>„{0}“ ausführen</value>
   </data>
   <data name="ScheduleSyncDeletionsLeft" xml:space="preserve">
-    <value>{0} Datei(en) im Ziel belassen: Ein geplanter Spiegel kopiert nur. Führen Sie den Auftrag unter „Dateien“ aus, um sie zu löschen.</value>
+    <value>{0} Datei(en) wurden im Ziel belassen: Eine geplante Spiegelung kopiert nur. Führen Sie den Auftrag unter „Dateien“ aus, um sie zu löschen.</value>
   </data>
   <data name="ScheduleNoSyncJobs" xml:space="preserve">
     <value>Es gibt noch keine Sync-Aufträge. Legen Sie zuerst einen auf der Seite „Dateien“ an.</value>
@@ -2392,5 +2392,23 @@
   </data>
   <data name="FolderSizesTreemap" xml:space="preserve">
     <value>Ordnergrößen-Karte</value>
+  </data>
+  <data name="StatusDropped" xml:space="preserve">
+    <value>Unterbrochen</value>
+  </data>
+  <data name="StatusDroppedHint" xml:space="preserve">
+    <value>Die Verbindung ist unerwartet abgebrochen.</value>
+  </data>
+  <data name="NeedsAttention" xml:space="preserve">
+    <value>Handlungsbedarf</value>
+  </data>
+  <data name="SelectDrive" xml:space="preserve">
+    <value>Laufwerk auswählen</value>
+  </data>
+  <data name="ShowPassword" xml:space="preserve">
+    <value>Passwort anzeigen</value>
+  </data>
+  <data name="LetterColumn" xml:space="preserve">
+    <value>Lw.</value>
   </data>
 </root>

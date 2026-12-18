@@ -87,7 +87,7 @@
     <value>ストレージ使用量</value>
   </data>
   <data name="TotalStorageOfNas" xml:space="preserve">
-    <value>NASの総ストレージ</value>
+    <value>NAS の総ストレージ容量</value>
   </data>
   <data name="Connection" xml:space="preserve">
     <value>接続</value>
@@ -108,16 +108,16 @@
     <value>フィルター</value>
   </data>
   <data name="Letter" xml:space="preserve">
-    <value>文字</value>
+    <value>ドライブ文字</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>名前</value>
   </data>
   <data name="Status" xml:space="preserve">
-    <value>地位</value>
+    <value>状態</value>
   </data>
   <data name="Connectivity" xml:space="preserve">
-    <value>接続</value>
+    <value>接続状態</value>
   </data>
   <data name="WelcomeMessage" xml:space="preserve">
     <value>Helixへようこそ!</value>
@@ -132,13 +132,13 @@
     <value>アカウントをお持ちではありませんか?</value>
   </data>
   <data name="RegisterMessage" xml:space="preserve">
-    <value>Helixに登録してください!</value>
+    <value>Helix に登録</value>
   </data>
   <data name="ConfirmPassword" xml:space="preserve">
     <value>パスワードの確認</value>
   </data>
   <data name="Register" xml:space="preserve">
-    <value>登録する</value>
+    <value>登録</value>
   </data>
   <data name="AlreadyHaveAnAccount" xml:space="preserve">
     <value>すでにアカウントをお持ちですか?</value>
@@ -150,13 +150,13 @@
     <value>アカウント情報を変更します。</value>
   </data>
   <data name="ManageYourPreferences" xml:space="preserve">
-    <value>あなたの好みを管理します。</value>
+    <value>設定を管理します。</value>
   </data>
   <data name="UsernameField" xml:space="preserve">
     <value>ユーザー名:</value>
   </data>
   <data name="PasswordField" xml:space="preserve">
-    <value>パスワード：</value>
+    <value>パスワード:</value>
   </data>
   <data name="AutoConnectDrivesOnLaunch" xml:space="preserve">
     <value>起動時にドライブを自動接続</value>
@@ -165,13 +165,13 @@
     <value>アプリの自動最小化</value>
   </data>
   <data name="SetOnStartup" xml:space="preserve">
-    <value>起動時に設定</value>
+    <value>サインイン時に起動</value>
   </data>
   <data name="Languages" xml:space="preserve">
     <value>言語</value>
   </data>
   <data name="TimerCountInSeconds" xml:space="preserve">
-    <value>タイマーカウント(秒単位)</value>
+    <value>タイマーの秒数</value>
   </data>
   <data name="Auditlogs" xml:space="preserve">
     <value>監査ログ</value>
@@ -192,25 +192,25 @@
     <value>並べ替え順序</value>
   </data>
   <data name="Close" xml:space="preserve">
-    <value>閉める</value>
+    <value>閉じる</value>
   </data>
   <data name="Search" xml:space="preserve">
-    <value>捜索</value>
+    <value>検索</value>
   </data>
   <data name="Ascending" xml:space="preserve">
     <value>昇順</value>
   </data>
   <data name="Descending" xml:space="preserve">
-    <value>下行</value>
+    <value>降順</value>
   </data>
   <data name="SearchAuditlogs" xml:space="preserve">
     <value>監査ログの検索</value>
   </data>
   <data name="AddNetworkDriveLetterPlaceholder" xml:space="preserve">
-    <value>ネットワークのドライブ文字を追加する</value>
+    <value>ドライブ文字を入力</value>
   </data>
   <data name="NasHost" xml:space="preserve">
-    <value>NAS アドレス</value>
+    <value>NAS のアドレス</value>
   </data>
   <data name="AddNasHostPlaceholder" xml:space="preserve">
     <value>IP アドレスまたはホスト名</value>
@@ -219,19 +219,19 @@
     <value>ドライブの名前</value>
   </data>
   <data name="AddDriveNamePlaceholder" xml:space="preserve">
-    <value>ドライブの名前を追加します</value>
+    <value>ドライブの名前を入力</value>
   </data>
   <data name="NasUsername" xml:space="preserve">
-    <value>NASユーザー名</value>
+    <value>NAS のユーザー名</value>
   </data>
   <data name="AddNasUsernamePlaceholder" xml:space="preserve">
-    <value>NASのユーザー名を追加</value>
+    <value>NAS のユーザー名を入力</value>
   </data>
   <data name="NasPassword" xml:space="preserve">
-    <value>NASパスワード</value>
+    <value>NAS のパスワード</value>
   </data>
   <data name="AddNasPasswordPlaceholder" xml:space="preserve">
-    <value>NASのパスワードを追加</value>
+    <value>NAS のパスワードを入力</value>
   </data>
   <data name="DeleteDrive" xml:space="preserve">
     <value>ドライブの削除</value>
@@ -240,13 +240,13 @@
     <value>削除</value>
   </data>
   <data name="UpdateDrive" xml:space="preserve">
-    <value>ドライブを更新</value>
+    <value>ドライブを編集</value>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>セーブ</value>
+    <value>保存</value>
   </data>
   <data name="UpdatePassword" xml:space="preserve">
-    <value>パスワードを更新する</value>
+    <value>パスワードを変更</value>
   </data>
   <data name="YourCurrentPassword" xml:space="preserve">
     <value>現在のパスワード</value>
@@ -261,43 +261,43 @@
     <value>新しいパスワードを入力してください</value>
   </data>
   <data name="ConfirmNewPassword" xml:space="preserve">
-    <value>新しいパスワードを確認する</value>
+    <value>新しいパスワードの確認</value>
   </data>
   <data name="AddConfirmNewPasswordPlaceholder" xml:space="preserve">
     <value>新しいパスワードを再入力してください</value>
   </data>
   <data name="UpdateYourUsername" xml:space="preserve">
-    <value>ユーザー名を更新する</value>
+    <value>ユーザー名を変更</value>
   </data>
   <data name="YourUsername" xml:space="preserve">
-    <value>あなたのユーザー名</value>
+    <value>ユーザー名</value>
   </data>
   <data name="AddNewUsernamePlaceholder" xml:space="preserve">
     <value>新しいユーザー名を入力してください</value>
   </data>
   <data name="Logout" xml:space="preserve">
-    <value>ログアウト</value>
+    <value>サインアウト</value>
   </data>
   <data name="Login" xml:space="preserve">
-    <value>ログイン</value>
+    <value>サインイン</value>
   </data>
   <data name="PressCtrlEnter" xml:space="preserve">
     <value>Ctrl + Enter キーを押します</value>
   </data>
   <data name="Disconnected" xml:space="preserve">
-    <value>途切れ途切れ</value>
+    <value>未接続</value>
   </data>
   <data name="Connected" xml:space="preserve">
-    <value>接続</value>
+    <value>接続済み</value>
   </data>
   <data name="SetDesktopShortcut" xml:space="preserve">
-    <value>デスクトップ ショートカットを設定する</value>
+    <value>デスクトップにショートカットを作成</value>
   </data>
   <data name="Connect" xml:space="preserve">
-    <value>接続 (せつぞく</value>
+    <value>接続</value>
   </data>
   <data name="Disconnect" xml:space="preserve">
-    <value>切断 (せつだん</value>
+    <value>切断</value>
   </data>
   <data name="NasManager" xml:space="preserve">
     <value>NAS マネージャー</value>
@@ -336,7 +336,7 @@
     <value>Windows へのサインイン時に Helix を起動します。</value>
   </data>
   <data name="SetDesktopShortcutDescription" xml:space="preserve">
-    <value>デスクトップに Helix のショートカットを残します。</value>
+    <value>デスクトップに Helix のショートカットを置きます。</value>
   </data>
   <data name="LanguageDescription" xml:space="preserve">
     <value>アプリ全体で使用する言語です。</value>
@@ -345,7 +345,7 @@
     <value>最小化するまでの秒数です。</value>
   </data>
   <data name="ShowCredentials" xml:space="preserve">
-    <value>認証情報を表示</value>
+    <value>資格情報を表示</value>
   </data>
   <data name="TestConnection" xml:space="preserve">
     <value>接続をテスト</value>
@@ -375,7 +375,7 @@
     <value>Helix を終了</value>
   </data>
   <data name="TrayDriveDisconnected" xml:space="preserve">
-    <value>ドライブが切断されました</value>
+    <value>ドライブの接続が切れました</value>
   </data>
   <data name="TrayDriveReconnected" xml:space="preserve">
     <value>ドライブが再接続されました</value>
@@ -447,10 +447,10 @@
     <value>インストールして再起動</value>
   </data>
   <data name="IdleLock" xml:space="preserve">
-    <value>操作がないときロック</value>
+    <value>操作がないときにロック</value>
   </data>
   <data name="IdleLockDescription" xml:space="preserve">
-    <value>この分数だけ操作がないとパスワードを再度求めます。0 ならロックしません。ロック中もドライブは接続されたままです。</value>
+    <value>指定した分数の間操作がないと、パスワードの再入力を求めます。0 にするとロックしません。ロック中もドライブは接続されたままです。</value>
   </data>
   <data name="LockTitle" xml:space="preserve">
     <value>ロック中</value>
@@ -477,7 +477,7 @@
     <value>{0} を削除しました。</value>
   </data>
   <data name="AuditDriveDisconnected" xml:space="preserve">
-    <value>{0} の接続が切断されました。</value>
+    <value>{0} の接続が切れました。</value>
   </data>
   <data name="AuditDriveReconnected" xml:space="preserve">
     <value>{0} が自動的に再接続されました。</value>
@@ -507,7 +507,7 @@
     <value>最終接続 {0}</value>
   </data>
   <data name="NeverConnected" xml:space="preserve">
-    <value>未接続</value>
+    <value>接続履歴なし</value>
   </data>
   <data name="Updates" xml:space="preserve">
     <value>更新</value>
@@ -561,10 +561,10 @@
     <value>ドライブ、グループ、スケジュールをインポートしました。</value>
   </data>
   <data name="PasswordUpdated" xml:space="preserve">
-    <value>パスワードを更新しました。</value>
+    <value>パスワードを変更しました。</value>
   </data>
   <data name="UsernameUpdated" xml:space="preserve">
-    <value>ユーザー名を更新しました。</value>
+    <value>ユーザー名を変更しました。</value>
   </data>
   <data name="EncryptExport" xml:space="preserve">
     <value>エクスポートを暗号化</value>
@@ -702,7 +702,7 @@
     <value>確認しています…</value>
   </data>
   <data name="DiagnoseHealthy" xml:space="preserve">
-    <value>このドライブを妨げているものはありません。</value>
+    <value>このドライブの接続を妨げる問題はありません。</value>
   </data>
   <data name="DiagnoseProblem" xml:space="preserve">
     <value>ドライブが接続できない原因は次のとおりです。</value>
@@ -714,7 +714,7 @@
     <value>サーバー名</value>
   </data>
   <data name="DiagnoseStepHostReachable" xml:space="preserve">
-    <value>サーバーへの到達</value>
+    <value>サーバーへの接続</value>
   </data>
   <data name="DiagnoseStepShareAndCredentials" xml:space="preserve">
     <value>共有と資格情報</value>
@@ -747,7 +747,7 @@
     <value>共有は応答しましたが、別のドライブがすでに「{0}」にサインインしています。そのセッションが再利用されるため、保存されたパスワードは実際には確認されていません。</value>
   </data>
   <data name="DiagnoseSessionConflict" xml:space="preserve">
-    <value>このサーバーには別の資格情報ですでにサインインしており、そのセッションを解除できませんでした。使用中のすべてのドライブとエクスプローラーのウィンドウを切断してから、もう一度お試しください。</value>
+    <value>このサーバーには別の資格情報ですでにサインインしており、そのセッションを解除できませんでした。このサーバーを使用しているすべてのドライブを切断し、エクスプローラーのウィンドウを閉じてから、もう一度お試しください。</value>
   </data>
   <data name="DiagnoseLetterFree" xml:space="preserve">
     <value>「{0}」は空いています。</value>
@@ -774,7 +774,7 @@
     <value>ストレージ</value>
   </data>
   <data name="UpdateAvailableShort" xml:space="preserve">
-    <value>アップデートがあります</value>
+    <value>更新があります</value>
   </data>
   <data name="BrowseShares" xml:space="preserve">
     <value>共有を参照</value>
@@ -783,16 +783,16 @@
     <value>{0}: として追加済み</value>
   </data>
   <data name="NoSharesFound" xml:space="preserve">
-    <value>この認証情報では、サーバーに共有が見つかりませんでした。</value>
+    <value>この資格情報では、サーバーに共有が見つかりませんでした。</value>
   </data>
   <data name="SharesSelected" xml:space="preserve">
-    <value>{0} 個の共有を選択しました。上の文字から順に、それぞれに文字が割り当てられます。</value>
+    <value>{0} 個の共有を選択しました。上のドライブ文字から順に、それぞれにドライブ文字が割り当てられます。</value>
   </data>
   <data name="NotEnoughLetters" xml:space="preserve">
     <value>選択したすべての共有に割り当てる空きドライブ文字が足りません。</value>
   </data>
   <data name="DrivesAdded" xml:space="preserve">
-    <value>{0} 個のドライブを追加しました。</value>
+    <value>{0} 台のドライブを追加しました。</value>
   </data>
   <data name="DriveAddedOne" xml:space="preserve">
     <value>ドライブを追加しました。</value>
@@ -810,13 +810,13 @@
     <value>このコンピューターはドライブのホームネットワークに接続されていないため、自動的には再接続されません。クリックすると接続します。</value>
   </data>
   <data name="ApplyCredentialsToServerOne" xml:space="preserve">
-    <value>このサーバー上のもう 1 つのドライブにもこの認証情報を使用</value>
+    <value>このサーバー上のもう 1 台のドライブにもこの資格情報を使用</value>
   </data>
   <data name="ApplyCredentialsToServerMany" xml:space="preserve">
-    <value>このサーバー上のほかの {0} 個のドライブにもこの認証情報を使用</value>
+    <value>このサーバー上のほかの {0} 台のドライブにもこの資格情報を使用</value>
   </data>
   <data name="CredentialsAppliedToServer" xml:space="preserve">
-    <value>このサーバー上のほかのドライブにも新しい認証情報を設定しました。</value>
+    <value>このサーバー上のほかのドライブにも新しい資格情報を設定しました。</value>
   </data>
   <data name="DuplicateDrive" xml:space="preserve">
     <value>複製</value>
@@ -843,7 +843,7 @@
     <value>既存のネットワーク ドライブ</value>
   </data>
   <data name="AdoptMappingsMessage" xml:space="preserve">
-    <value>これらの文字はこのコンピューターで割り当てられていますが、まだ Helix で管理されていません。追加するものにチェックを付け、使用している認証情報を入力してください。</value>
+    <value>これらのドライブ文字はこのコンピューターで割り当てられていますが、まだ Helix で管理されていません。追加するものにチェックを付け、使用している資格情報を入力してください。</value>
   </data>
   <data name="NoMappingsFound" xml:space="preserve">
     <value>このコンピューターの割り当て済みネットワーク ドライブは、すべて Helix に登録済みです。</value>
@@ -891,7 +891,7 @@
     <value>新しい回復キーを作成するには、パスワードを入力してください。現在のキーは使えなくなります。</value>
   </data>
   <data name="YourRecoveryKey" xml:space="preserve">
-    <value>あなたの回復キー</value>
+    <value>回復キー</value>
   </data>
   <data name="RecoveryKeySaveWarning" xml:space="preserve">
     <value>書き留めるか、パスワードマネージャーに保存してください。表示されるのは一度だけで、パスワードを忘れた場合に Helix に戻る唯一の方法です。</value>
@@ -1065,7 +1065,7 @@
     <value>過去{0}日間</value>
   </data>
   <data name="ReliabilityNoDrops" xml:space="preserve">
-    <value>接続の切断は記録されていません。</value>
+    <value>接続切れは記録されていません。</value>
   </data>
   <data name="ReliabilityDropsOne" xml:space="preserve">
     <value>{0} に1回接続が切れました。</value>
@@ -1080,7 +1080,7 @@
     <value>いずれの場合も自動的には復帰しませんでした。</value>
   </data>
   <data name="ReliabilityHint" xml:space="preserve">
-    <value>監査ログから読み取っています。切断は Helix の実行中にのみ検出されます。</value>
+    <value>監査ログから読み取っています。接続切れは Helix の実行中にのみ検出されます。</value>
   </data>
   <data name="DurationSeconds" xml:space="preserve">
     <value>{0}秒</value>
@@ -1119,10 +1119,10 @@
     <value>ドライブはまだありません。</value>
   </data>
   <data name="LinkNoDrive" xml:space="preserve">
-    <value>{0} という名前のドライブはありません。Z などの文字か、ドライブ名を使用してください。</value>
+    <value>{0} という名前のドライブはありません。Z などのドライブ文字か、ドライブ名を使用してください。</value>
   </data>
   <data name="LinkAmbiguousDrive" xml:space="preserve">
-    <value>{0} という名前のドライブが複数あります({1})。代わりに文字を使用してください。</value>
+    <value>{0} という名前のドライブが複数あります({1})。代わりにドライブ文字を使用してください。</value>
   </data>
   <data name="LinkNoGroup" xml:space="preserve">
     <value>{0} という名前のドライブグループはありません。</value>
@@ -1161,7 +1161,7 @@
     <value>名前にはフォルダーのパスを入力します（例: home、remote.php/dav/files/me）。443 の場合はポートを空欄にします。</value>
   </data>
   <data name="ProtocolNfsHint" xml:space="preserve">
-    <value>名前にはエクスポートのパスを入力します（例: /volume1/media）。NFS ではユーザー名とパスワードは使いません。Windows では「NFS 用クライアント」機能が必要です。</value>
+    <value>名前にはエクスポートのパスを入力します（例: /volume1/media）。NFS ではユーザー名とパスワードは使いません。Windows では「NFS クライアント」機能が必要です。</value>
   </data>
   <data name="ExportHistory" xml:space="preserve">
     <value>CSV としてエクスポート</value>
@@ -1212,10 +1212,10 @@
     <value>{0} ～ {1} · {2} 件の計測</value>
   </data>
   <data name="ReliabilityEstateTitle" xml:space="preserve">
-    <value>ドライブの安定性（過去{0}日間）</value>
+    <value>ドライブの信頼性（過去{0}日間）</value>
   </data>
   <data name="ReliabilityEstateNoDrops" xml:space="preserve">
-    <value>この期間に切断されたドライブはありません。</value>
+    <value>この期間に接続が切れたドライブはありません。</value>
   </data>
   <data name="FindServers" xml:space="preserve">
     <value>ネットワークで検索</value>
@@ -1278,7 +1278,7 @@
     <value>'{0}' のハードウェアアドレスを読み取れませんでした。同じネットワーク上で、起動している間だけ応答します。</value>
   </data>
   <data name="Error_Drive_InvalidRemoteHost" xml:space="preserve">
-    <value>外出先用のアドレスは IP アドレスまたはホスト名 (例: nas.example.ts.net) にしてください。</value>
+    <value>外出先でのアドレスは IP アドレスまたはホスト名 (例: nas.example.ts.net) にしてください。</value>
   </data>
   <data name="Error_Drive_UnknownProtocol" xml:space="preserve">
     <value>Helix はこのプロトコルをマウントできません。SMB、WebDAV、NFS のいずれかを選択してください。</value>
@@ -1299,7 +1299,7 @@
     <value>ドライブ文字は 1 文字にしてください。</value>
   </data>
   <data name="Error_Drive_NoDrivesFound" xml:space="preserve">
-    <value>ドライブが見つかりません。先にドライブを作成してください。</value>
+    <value>ドライブが見つかりません。先にドライブを追加してください。</value>
   </data>
   <data name="Error_Mount_Canceled" xml:space="preserve">
     <value>操作はキャンセルされました。</value>
@@ -1344,7 +1344,7 @@
     <value>デバイスは現在接続されていません。</value>
   </data>
   <data name="Error_Mount_CredentialConflict" xml:space="preserve">
-    <value>Windows は別の資格情報でこのサーバーに既にサインインしています。このサーバーを使用しているすべてのドライブとエクスプローラーのウィンドウを切断するか、Windows からサインアウトしてから、もう一度お試しください。</value>
+    <value>Windows は別の資格情報でこのサーバーに既にサインインしています。このサーバーを使用しているすべてのドライブを切断してエクスプローラーのウィンドウを閉じるか、Windows からサインアウトしてから、もう一度お試しください。</value>
   </data>
   <data name="Error_Mount_NfsClientMissing" xml:space="preserve">
     <value>Windows の NFS クライアントがインストールされていません。[Windows の機能] で「NFS 用サービス」を有効にしてから、もう一度お試しください。</value>
@@ -1434,10 +1434,10 @@
     <value>監査ログの保持期間は 0 日以上にしてください。0 にするとすべてのエントリを保持します。</value>
   </data>
   <data name="Error_Settings_StorageAlertThresholdOutOfRange" xml:space="preserve">
-    <value>空き容量不足の警告は 0～{0} パーセントにしてください。0 にするとオフになります。</value>
+    <value>空き容量の警告は 0～{0} パーセントにしてください。0 にするとオフになります。</value>
   </data>
   <data name="Error_Settings_IdleLockMustNotBeNegative" xml:space="preserve">
-    <value>アイドル時のロックは 0 分以上にしてください。0 にするとロックしません。</value>
+    <value>「操作がないときにロック」は 0 分以上にしてください。0 にするとロックしません。</value>
   </data>
   <data name="Error_Settings_ShortcutUpdateFailed" xml:space="preserve">
     <value>スタートアップ/デスクトップのショートカットを更新できませんでした: {0}</value>
@@ -1977,7 +1977,7 @@
     <value>CPU {0}</value>
   </data>
   <data name="NasDiskTemperature" xml:space="preserve">
-    <value>最も熱いディスク {0}</value>
+    <value>最高ディスク温度 {0}</value>
   </data>
   <data name="NasCpuHistory" xml:space="preserve">
     <value>CPU 負荷</value>
@@ -2049,7 +2049,7 @@
     <value>シャットダウン</value>
   </data>
   <data name="NasRestartConfirm" xml:space="preserve">
-    <value>{0} を再起動しますか？戻るまで、そこからマウントしたドライブはすべて切断されます。</value>
+    <value>{0} を再起動しますか？再起動が完了するまで、この NAS からマウントしたドライブはすべて接続が切れます。</value>
   </data>
   <data name="NasShutDownConfirm" xml:space="preserve">
     <value>{0} をシャットダウンしますか？電源を入れるかネットワーク経由で起動するまでオフのままです。</value>
@@ -2076,7 +2076,7 @@
     <value>警告</value>
   </data>
   <data name="NasPoolStateDegraded" xml:space="preserve">
-    <value>低下</value>
+    <value>縮退</value>
   </data>
   <data name="NasPoolStateCorrupted" xml:space="preserve">
     <value>破損</value>
@@ -2100,7 +2100,7 @@
     <value>プール {0} が破損しています。</value>
   </data>
   <data name="NasIssuePoolDegraded" xml:space="preserve">
-    <value>プール {0} が低下しています。ディスクがアレイから外れました。</value>
+    <value>プール {0} が縮退しています。ディスクがアレイから外れました。</value>
   </data>
   <data name="NasIssuePoolWarning" xml:space="preserve">
     <value>プール {0} が警告を報告しています。</value>
@@ -2208,7 +2208,7 @@
     <value>この NAS 上のドライブには、Helix がサインインに使えるユーザー名とパスワードがありません。管理者アカウントを入力してください。</value>
   </data>
   <data name="DropsPastWeek" xml:space="preserve">
-    <value>切断（過去7日間）</value>
+    <value>接続切れ（過去7日間）</value>
   </data>
   <data name="NasStatusCritical" xml:space="preserve">
     <value>重大</value>
@@ -2220,13 +2220,13 @@
     <value>最近のイベント</value>
   </data>
   <data name="NoRecentEvents" xml:space="preserve">
-    <value>まだイベントはありません。ドライブの接続、切断、変更がここに表示されます。</value>
+    <value>まだイベントはありません。ドライブの接続、接続切れ、変更がここに表示されます。</value>
   </data>
   <data name="Reliability" xml:space="preserve">
     <value>信頼性</value>
   </data>
   <data name="Drops" xml:space="preserve">
-    <value>切断</value>
+    <value>接続切れ</value>
   </data>
   <data name="Recovered" xml:space="preserve">
     <value>復旧</value>
@@ -2247,22 +2247,22 @@
     <value>ボリューム別ストレージ</value>
   </data>
   <data name="ConnectedLower" xml:space="preserve">
-    <value>接続中</value>
+    <value>接続済み</value>
   </data>
   <data name="UsedLower" xml:space="preserve">
     <value>使用済み</value>
   </data>
   <data name="DropsLower" xml:space="preserve">
-    <value>切断</value>
+    <value>接続切れ</value>
   </data>
   <data name="NoVolumes" xml:space="preserve">
     <value>ドライブを接続するとボリュームを測定します。</value>
   </data>
   <data name="DropsByDrive" xml:space="preserve">
-    <value>ドライブ別の切断</value>
+    <value>ドライブ別の接続切れ</value>
   </data>
   <data name="NoDrops" xml:space="preserve">
-    <value>この期間に切断はありません。</value>
+    <value>この期間に接続切れはありません。</value>
   </data>
   <data name="ConnectionActivity" xml:space="preserve">
     <value>接続アクティビティ</value>
@@ -2286,7 +2286,7 @@
     <value>{0}日前</value>
   </data>
   <data name="ActivityDisconnected" xml:space="preserve">
-    <value>切断</value>
+    <value>接続切れ</value>
   </data>
   <data name="ActivityReconnected" xml:space="preserve">
     <value>再接続</value>
@@ -2337,7 +2337,7 @@
     <value>「{0}」を実行</value>
   </data>
   <data name="ScheduleSyncDeletionsLeft" xml:space="preserve">
-    <value>{0} 件を保存先に残しました。スケジュールによるミラーはコピーのみ行います。削除するには「ファイル」からジョブを実行してください。</value>
+    <value>{0} 件をコピー先に残しました。スケジュールによるミラーはコピーのみ行います。削除するには「ファイル」からジョブを実行してください。</value>
   </data>
   <data name="ScheduleNoSyncJobs" xml:space="preserve">
     <value>同期ジョブがまだありません。先に「ファイル」ページで作成してください。</value>
@@ -2392,5 +2392,23 @@
   </data>
   <data name="FolderSizesTreemap" xml:space="preserve">
     <value>フォルダーサイズのマップ</value>
+  </data>
+  <data name="StatusDropped" xml:space="preserve">
+    <value>接続切れ</value>
+  </data>
+  <data name="StatusDroppedHint" xml:space="preserve">
+    <value>接続が予期せず切断されました。</value>
+  </data>
+  <data name="NeedsAttention" xml:space="preserve">
+    <value>要確認</value>
+  </data>
+  <data name="SelectDrive" xml:space="preserve">
+    <value>ドライブを選択</value>
+  </data>
+  <data name="ShowPassword" xml:space="preserve">
+    <value>パスワードを表示</value>
+  </data>
+  <data name="LetterColumn" xml:space="preserve">
+    <value>ドライブ</value>
   </data>
 </root>

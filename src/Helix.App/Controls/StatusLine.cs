@@ -86,7 +86,7 @@ internal sealed class StatusLine : Grid
         set => SetValue(TextProperty, value);
     }
 
-    public int Count
+    public new int Count
     {
         get => (int)GetValue(CountProperty);
         set => SetValue(CountProperty, value);

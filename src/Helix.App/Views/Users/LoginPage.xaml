@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Helix.App.ViewModels.Users"
              xmlns:icons="clr-namespace:Helix.App.Icons"
+             xmlns:behaviors="clr-namespace:Helix.App.Behaviors"
              xmlns:l10n="clr-namespace:Helix.App.Localization"
              xmlns:controls="clr-namespace:Helix.App.Controls"
              xmlns:views="clr-namespace:Helix.App.Views.Users"
@@ -72,7 +73,10 @@
                                 <Border Grid.Column="1"
                                         Style="{StaticResource IconChip}"
                                         Stroke="Transparent"
-                                        Margin="0,0,7,0">
+                                        Margin="0,0,7,0"
+                                        behaviors:Tap.Checked="{Binding HidePassword, Converter={StaticResource InvertedBoolConverter}}"
+                                        ToolTipProperties.Text="{l10n:Translate ShowPassword}"
+                                        SemanticProperties.Description="{l10n:Translate ShowPassword}">
                                     <Border.GestureRecognizers>
                                         <TapGestureRecognizer Command="{Binding ToggleHidePasswordCommand}"/>
                                     </Border.GestureRecognizers>

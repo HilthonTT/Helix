@@ -66,6 +66,8 @@ public static class MauiProgram
                 ModifyEntry();
                 ModifyPicker();
                 ModifyCheckBox();
+
+                handlers.AddHandler<Border, WinUI.TapBorderHandler>();
 #endif
             });
 

@@ -63,13 +63,13 @@
     <value>Pengaturan</value>
   </data>
   <data name="File" xml:space="preserve">
-    <value>Arsip</value>
+    <value>File</value>
   </data>
   <data name="Preferences" xml:space="preserve">
     <value>Preferensi</value>
   </data>
   <data name="AddDrive" xml:space="preserve">
-    <value>Menambahkan drive</value>
+    <value>Tambahkan Drive</value>
   </data>
   <data name="ExportDrives" xml:space="preserve">
     <value>Ekspor Drive</value>
@@ -78,7 +78,7 @@
     <value>Impor Drive</value>
   </data>
   <data name="Dashboard" xml:space="preserve">
-    <value>Dashboard</value>
+    <value>Dasbor</value>
   </data>
   <data name="Drives" xml:space="preserve">
     <value>Drive</value>
@@ -90,31 +90,31 @@
     <value>Total Penyimpanan NAS</value>
   </data>
   <data name="Connection" xml:space="preserve">
-    <value>Sambungan</value>
+    <value>Koneksi</value>
   </data>
   <data name="TotalConnectedDrives" xml:space="preserve">
-    <value>Total Drive yang Terhubung</value>
+    <value>Total Drive yang Tersambung</value>
   </data>
   <data name="Timer" xml:space="preserve">
     <value>Timer</value>
   </data>
   <data name="TimeBeforeMinimize" xml:space="preserve">
-    <value>Waktu sebelum meminimalkan</value>
+    <value>Waktu sebelum diminimalkan</value>
   </data>
   <data name="YourDrives" xml:space="preserve">
     <value>Drive Anda</value>
   </data>
   <data name="Filter" xml:space="preserve">
-    <value>Saringan</value>
+    <value>Filter</value>
   </data>
   <data name="Letter" xml:space="preserve">
-    <value>huruf</value>
+    <value>Huruf</value>
   </data>
   <data name="Name" xml:space="preserve">
     <value>Nama</value>
   </data>
   <data name="Status" xml:space="preserve">
-    <value>Keadaan</value>
+    <value>Status</value>
   </data>
   <data name="Connectivity" xml:space="preserve">
     <value>Konektivitas</value>
@@ -147,7 +147,7 @@
     <value>Informasi Akun</value>
   </data>
   <data name="ChangeYourAccountInfo" xml:space="preserve">
-    <value>Mengubah info akun Anda.</value>
+    <value>Ubah info akun Anda.</value>
   </data>
   <data name="ManageYourPreferences" xml:space="preserve">
     <value>Kelola preferensi Anda.</value>
@@ -159,19 +159,19 @@
     <value>Kata sandi: </value>
   </data>
   <data name="AutoConnectDrivesOnLaunch" xml:space="preserve">
-    <value>Sambungkan drive otomatis saat diluncurkan</value>
+    <value>Sambungkan drive otomatis saat Helix dibuka</value>
   </data>
   <data name="AutoMinimizeApp" xml:space="preserve">
     <value>Minimalkan aplikasi otomatis</value>
   </data>
   <data name="SetOnStartup" xml:space="preserve">
-    <value>Atur saat startup</value>
+    <value>Jalankan saat startup</value>
   </data>
   <data name="Languages" xml:space="preserve">
     <value>Bahasa</value>
   </data>
   <data name="TimerCountInSeconds" xml:space="preserve">
-    <value>Jumlah pengatur waktu dalam detik</value>
+    <value>Durasi timer (detik)</value>
   </data>
   <data name="Auditlogs" xml:space="preserve">
     <value>Log audit</value>
@@ -189,13 +189,13 @@
     <value>Cari drive</value>
   </data>
   <data name="YourSortOrder" xml:space="preserve">
-    <value>Urutan pengurutan Anda</value>
+    <value>Urutan Anda</value>
   </data>
   <data name="Close" xml:space="preserve">
     <value>Tutup</value>
   </data>
   <data name="Search" xml:space="preserve">
-    <value>Mencari</value>
+    <value>Cari</value>
   </data>
   <data name="Ascending" xml:space="preserve">
     <value>Naik</value>
@@ -204,10 +204,10 @@
     <value>Turun</value>
   </data>
   <data name="SearchAuditlogs" xml:space="preserve">
-    <value>Menelusuri log audit</value>
+    <value>Cari di log audit</value>
   </data>
   <data name="AddNetworkDriveLetterPlaceholder" xml:space="preserve">
-    <value>Menambahkan huruf drive jaringan</value>
+    <value>Tambahkan huruf drive jaringan</value>
   </data>
   <data name="NasHost" xml:space="preserve">
     <value>Alamat NAS</value>
@@ -219,10 +219,10 @@
     <value>Nama drive</value>
   </data>
   <data name="AddDriveNamePlaceholder" xml:space="preserve">
-    <value>Menambahkan nama drive Anda</value>
+    <value>Tambahkan nama drive Anda</value>
   </data>
   <data name="NasUsername" xml:space="preserve">
-    <value>NAS Username</value>
+    <value>Nama Pengguna NAS</value>
   </data>
   <data name="AddNasUsernamePlaceholder" xml:space="preserve">
     <value>Tambahkan nama pengguna NAS Anda</value>
@@ -237,7 +237,7 @@
     <value>Hapus Drive</value>
   </data>
   <data name="Delete" xml:space="preserve">
-    <value>Menghapus</value>
+    <value>Hapus</value>
   </data>
   <data name="UpdateDrive" xml:space="preserve">
     <value>Perbarui Drive</value>
@@ -276,25 +276,25 @@
     <value>Masukkan nama pengguna baru Anda</value>
   </data>
   <data name="Logout" xml:space="preserve">
-    <value>Logout</value>
+    <value>Keluar</value>
   </data>
   <data name="Login" xml:space="preserve">
-    <value>Login</value>
+    <value>Masuk</value>
   </data>
   <data name="PressCtrlEnter" xml:space="preserve">
-    <value>Press CTRL + ENTER</value>
+    <value>Tekan CTRL + ENTER</value>
   </data>
   <data name="Disconnected" xml:space="preserve">
     <value>Terputus</value>
   </data>
   <data name="Connected" xml:space="preserve">
-    <value>Terhubung</value>
+    <value>Tersambung</value>
   </data>
   <data name="SetDesktopShortcut" xml:space="preserve">
-    <value>Atur pintasan desktop</value>
+    <value>Buat pintasan desktop</value>
   </data>
   <data name="Connect" xml:space="preserve">
-    <value>Hubungkan</value>
+    <value>Sambungkan</value>
   </data>
   <data name="Disconnect" xml:space="preserve">
     <value>Putuskan</value>
@@ -306,7 +306,7 @@
     <value>Menu</value>
   </data>
   <data name="SignedIn" xml:space="preserve">
-    <value>Masuk sebagai</value>
+    <value>Sudah masuk</value>
   </data>
   <data name="Actions" xml:space="preserve">
     <value>Tindakan</value>
@@ -330,7 +330,7 @@
     <value>Sambungkan kembali drive begitu Helix dibuka.</value>
   </data>
   <data name="AutoMinimizeDescription" xml:space="preserve">
-    <value>Sembunyikan Helix ke bilah tugas saat penghitung waktu habis.</value>
+    <value>Sembunyikan Helix ke bilah tugas saat timer habis.</value>
   </data>
   <data name="SetOnStartupDescription" xml:space="preserve">
     <value>Jalankan Helix saat Anda masuk ke Windows.</value>
@@ -342,7 +342,7 @@
     <value>Bahasa yang digunakan di seluruh aplikasi.</value>
   </data>
   <data name="TimerCountDescription" xml:space="preserve">
-    <value>Detik sebelum diperkecil.</value>
+    <value>Jumlah detik sebelum Helix diminimalkan.</value>
   </data>
   <data name="ShowCredentials" xml:space="preserve">
     <value>Tampilkan kredensial</value>
@@ -354,19 +354,19 @@
     <value>Koneksi berhasil.</value>
   </data>
   <data name="AutoConnectDrive" xml:space="preserve">
-    <value>Hubungkan otomatis</value>
+    <value>Sambungkan otomatis</value>
   </data>
   <data name="PersistentMapping" xml:space="preserve">
     <value>Sambungkan kembali saat masuk Windows</value>
   </data>
   <data name="ConnectByHostname" xml:space="preserve">
-    <value>Hubungkan melalui nama server</value>
+    <value>Sambungkan melalui nama server</value>
   </data>
   <data name="TrayOpen" xml:space="preserve">
     <value>Buka Helix</value>
   </data>
   <data name="TrayConnectAll" xml:space="preserve">
-    <value>Hubungkan semua drive</value>
+    <value>Sambungkan semua drive</value>
   </data>
   <data name="TrayDisconnectAll" xml:space="preserve">
     <value>Putuskan semua drive</value>
@@ -423,13 +423,13 @@
     <value>Tambahkan drive dulu — grup adalah kumpulan drive yang sudah ada.</value>
   </data>
   <data name="ConnectGroup" xml:space="preserve">
-    <value>Hubungkan grup</value>
+    <value>Sambungkan grup</value>
   </data>
   <data name="DisconnectGroup" xml:space="preserve">
     <value>Putuskan grup</value>
   </data>
   <data name="TrayConnectGroup" xml:space="preserve">
-    <value>Hubungkan {0}</value>
+    <value>Sambungkan {0}</value>
   </data>
   <data name="UpdateInstall" xml:space="preserve">
     <value>Unduh dan pasang</value>
@@ -447,16 +447,16 @@
     <value>Pasang dan mulai ulang</value>
   </data>
   <data name="IdleLock" xml:space="preserve">
-    <value>Kunci saat menganggur</value>
+    <value>Kunci saat tidak ada aktivitas</value>
   </data>
   <data name="IdleLockDescription" xml:space="preserve">
-    <value>Minta kata sandi lagi setelah sekian menit tanpa aktivitas. 0 tidak pernah mengunci. Drive tetap terhubung.</value>
+    <value>Minta kata sandi lagi setelah sekian menit tanpa aktivitas. 0 tidak pernah mengunci. Drive tetap tersambung saat terkunci.</value>
   </data>
   <data name="LockTitle" xml:space="preserve">
     <value>Terkunci</value>
   </data>
   <data name="LockMessage" xml:space="preserve">
-    <value>Helix mengunci diri setelah beberapa saat tanpa aktivitas. Drive Anda tetap terhubung.</value>
+    <value>Helix mengunci diri setelah beberapa saat tanpa aktivitas. Drive Anda tetap tersambung.</value>
   </data>
   <data name="LockUnlock" xml:space="preserve">
     <value>Buka kunci</value>
@@ -486,7 +486,7 @@
     <value>{0} tidak dapat disambungkan kembali: {1}</value>
   </data>
   <data name="AuditlogRetention" xml:space="preserve">
-    <value>Penyimpanan log audit</value>
+    <value>Masa simpan log audit</value>
   </data>
   <data name="AuditlogRetentionDescription" xml:space="preserve">
     <value>Jumlah hari riwayat yang disimpan. 0 menyimpan semua entri.</value>
@@ -495,7 +495,7 @@
     <value>Log diagnostik</value>
   </data>
   <data name="ExportDiagnosticsDescription" xml:space="preserve">
-    <value>Simpan berkas log Helix ke folder, untuk dilampirkan pada laporan bug.</value>
+    <value>Simpan file log Helix ke folder, untuk dilampirkan pada laporan bug.</value>
   </data>
   <data name="Export" xml:space="preserve">
     <value>Ekspor</value>
@@ -531,7 +531,7 @@
     <value>Tutup ke baki sistem</value>
   </data>
   <data name="CloseToTrayDescription" xml:space="preserve">
-    <value>Biarkan Helix berjalan di baki sistem saat Anda menutup jendela. Jika mati, Helix berhenti dan tidak ada yang menyambungkan ulang drive Anda sampai Anda membukanya lagi.</value>
+    <value>Biarkan Helix berjalan di baki sistem saat Anda menutup jendela. Jika dinonaktifkan, Helix berhenti dan tidak ada yang menyambungkan kembali drive Anda sampai Anda membukanya lagi.</value>
   </data>
   <data name="NotifyOnMinimizeToTray" xml:space="preserve">
     <value>Beri tahu saat disembunyikan ke baki sistem</value>
@@ -540,7 +540,7 @@
     <value>Tampilkan notifikasi saat pertama kali Helix menyembunyikan diri ke baki sistem di setiap sesi.</value>
   </data>
   <data name="Connecting" xml:space="preserve">
-    <value>Menghubungkan…</value>
+    <value>Menyambungkan…</value>
   </data>
   <data name="Disconnecting" xml:space="preserve">
     <value>Memutuskan…</value>
@@ -609,7 +609,7 @@
     <value>Gagal</value>
   </data>
   <data name="OpenInFileManager" xml:space="preserve">
-    <value>Buka di pengelola berkas</value>
+    <value>Buka di pengelola file</value>
   </data>
   <data name="SettingsSaved" xml:space="preserve">
     <value>Pengaturan disimpan.</value>
@@ -636,7 +636,7 @@
     <value>Tidak pernah</value>
   </data>
   <data name="ConnectAll" xml:space="preserve">
-    <value>Hubungkan semua</value>
+    <value>Sambungkan semua</value>
   </data>
   <data name="DisconnectAll" xml:space="preserve">
     <value>Putuskan semua</value>
@@ -645,7 +645,7 @@
     <value>Pilih semua</value>
   </data>
   <data name="ClearSelection" xml:space="preserve">
-    <value>Hapus</value>
+    <value>Batal pilih</value>
   </data>
   <data name="DrivesSelected" xml:space="preserve">
     <value>{0} dipilih</value>
@@ -654,10 +654,10 @@
     <value>Putuskan drive</value>
   </data>
   <data name="DisconnectConfirmOne" xml:space="preserve">
-    <value>Drive ini akan dilepas. Berkas yang sedang terbuka di dalamnya mungkin gagal disimpan.</value>
+    <value>Drive ini akan dilepas. File yang sedang terbuka di dalamnya mungkin gagal disimpan.</value>
   </data>
   <data name="DisconnectConfirmMany" xml:space="preserve">
-    <value>{0} drive akan dilepas. Berkas yang sedang terbuka di dalamnya mungkin gagal disimpan.</value>
+    <value>{0} drive akan dilepas. File yang sedang terbuka di dalamnya mungkin gagal disimpan.</value>
   </data>
   <data name="ClearSearch" xml:space="preserve">
     <value>Hapus pencarian</value>
@@ -690,7 +690,7 @@
     <value>{0} TB terpakai dari {1} TB</value>
   </data>
   <data name="DiagnoseDrive" xml:space="preserve">
-    <value>Diagnosa</value>
+    <value>Diagnosis</value>
   </data>
   <data name="DiagnoseTitle" xml:space="preserve">
     <value>Pemeriksaan koneksi</value>
@@ -705,7 +705,7 @@
     <value>Tidak ada yang menghalangi drive ini.</value>
   </data>
   <data name="DiagnoseProblem" xml:space="preserve">
-    <value>Ini yang membuat drive gagal terhubung.</value>
+    <value>Ini yang membuat drive gagal tersambung.</value>
   </data>
   <data name="DiagnoseRunAgain" xml:space="preserve">
     <value>Periksa lagi</value>
@@ -735,7 +735,7 @@
     <value>Server menjawab pada port SMB {0}.</value>
   </data>
   <data name="DiagnoseHostSilent" xml:space="preserve">
-    <value>'{0}' tidak menjawab di port 445 maupun 139. Server mati, tertidur, atau berada di jaringan lain.</value>
+    <value>'{0}' tidak menjawab di port 445 maupun 139. Server mati, dalam mode tidur, atau berada di jaringan lain.</value>
   </data>
   <data name="DiagnoseAlreadyMounted" xml:space="preserve">
     <value>Share ini sudah terpasang, jadi tidak diuji ulang.</value>
@@ -747,7 +747,7 @@
     <value>Share menjawab, tetapi drive lain sudah masuk ke '{0}'. Sesi itu dipakai ulang, sehingga kata sandi yang tersimpan tidak benar-benar diperiksa.</value>
   </data>
   <data name="DiagnoseSessionConflict" xml:space="preserve">
-    <value>Server ini sudah masuk dengan kredensial berbeda dan sesi tersebut tidak dapat dihapus. Putuskan semua drive dan jendela Explorer yang memakainya, lalu coba lagi.</value>
+    <value>Komputer ini sudah masuk ke server ini dengan kredensial lain dan sesi tersebut tidak dapat dihapus. Putuskan semua drive dan tutup semua jendela Explorer yang memakainya, lalu coba lagi.</value>
   </data>
   <data name="DiagnoseLetterFree" xml:space="preserve">
     <value>'{0}' masih kosong.</value>
@@ -759,7 +759,7 @@
     <value>'{0}' sedang dipakai hal lain di komputer ini. Pilih huruf yang kosong.</value>
   </data>
   <data name="DriveConnectedLate" xml:space="preserve">
-    <value>{0}: terhubung — pemasangan selesai setelah waktu tunggu habis.</value>
+    <value>{0}: tersambung — pemasangan selesai setelah waktu tunggu habis.</value>
   </data>
   <data name="GroupMemberCount" xml:space="preserve">
     <value>{0} drive</value>
@@ -777,19 +777,19 @@
     <value>Pembaruan tersedia</value>
   </data>
   <data name="BrowseShares" xml:space="preserve">
-    <value>Telusuri berbagi</value>
+    <value>Telusuri share</value>
   </data>
   <data name="ShareAlreadyAdded" xml:space="preserve">
     <value>sudah ditambahkan sebagai {0}:</value>
   </data>
   <data name="NoSharesFound" xml:space="preserve">
-    <value>Server tidak menampilkan berbagi apa pun untuk kredensial ini.</value>
+    <value>Server tidak menampilkan share apa pun untuk kredensial ini.</value>
   </data>
   <data name="SharesSelected" xml:space="preserve">
-    <value>{0} berbagi dipilih — masing-masing mendapat hurufnya sendiri, dimulai dari huruf di atas.</value>
+    <value>{0} share dipilih — masing-masing mendapat hurufnya sendiri, dimulai dari huruf di atas.</value>
   </data>
   <data name="NotEnoughLetters" xml:space="preserve">
-    <value>Huruf drive yang tersedia tidak cukup untuk semua berbagi yang dipilih.</value>
+    <value>Huruf drive yang tersedia tidak cukup untuk semua share yang dipilih.</value>
   </data>
   <data name="DrivesAdded" xml:space="preserve">
     <value>{0} drive ditambahkan.</value>
@@ -798,16 +798,16 @@
     <value>Drive ditambahkan.</value>
   </data>
   <data name="OnlyOnNetwork" xml:space="preserve">
-    <value>Sambungkan ulang otomatis hanya di {0}</value>
+    <value>Sambungkan kembali otomatis hanya di {0}</value>
   </data>
   <data name="OnlyOnNetworkUnknown" xml:space="preserve">
-    <value>Sambungkan ulang otomatis hanya di jaringan ini</value>
+    <value>Sambungkan kembali otomatis hanya di jaringan ini</value>
   </data>
   <data name="StatusAway" xml:space="preserve">
-    <value>Di luar jaringan</value>
+    <value>Di jaringan lain</value>
   </data>
   <data name="StatusAwayHint" xml:space="preserve">
-    <value>Komputer ini tidak berada di jaringan asal drive, jadi drive tidak disambungkan ulang otomatis. Klik untuk tetap menyambungkannya.</value>
+    <value>Komputer ini tidak berada di jaringan asal drive, jadi drive tidak disambungkan kembali otomatis. Klik untuk tetap menyambungkannya.</value>
   </data>
   <data name="ApplyCredentialsToServerOne" xml:space="preserve">
     <value>Gunakan kredensial ini untuk drive lain di server ini</value>
@@ -819,7 +819,7 @@
     <value>Drive lain di server ini juga menggunakan kredensial baru.</value>
   </data>
   <data name="DuplicateDrive" xml:space="preserve">
-    <value>Duplikat</value>
+    <value>Duplikatkan</value>
   </data>
   <data name="TrayOpenFolder" xml:space="preserve">
     <value>Buka folder</value>
@@ -858,7 +858,7 @@
     <value>mis. 1a-2b-3c-4d-5e-6f</value>
   </data>
   <data name="WakeMacAddressDescription" xml:space="preserve">
-    <value>Jika NAS tidak merespons, Helix mengirim paket bangun dan menyambung setelah NAS aktif. Biarkan kosong agar tidak pernah dibangunkan.</value>
+    <value>Jika NAS tidak merespons, Helix mengirim paket Wake-on-LAN dan menyambung setelah NAS aktif. Biarkan kosong agar tidak pernah dibangunkan.</value>
   </data>
   <data name="LookUpMacAddress" xml:space="preserve">
     <value>Cari</value>
@@ -867,7 +867,7 @@
     <value>Bangunkan NAS</value>
   </data>
   <data name="WakeSent" xml:space="preserve">
-    <value>Paket bangun dikirim untuk {0}. Akan tersambung setelah NAS merespons.</value>
+    <value>Paket Wake-on-LAN dikirim untuk {0}. Akan tersambung setelah NAS merespons.</value>
   </data>
   <data name="RemoteHost" xml:space="preserve">
     <value>Alamat saat di luar rumah</value>
@@ -876,7 +876,7 @@
     <value>nas.example.ts.net atau 100.64.0.5</value>
   </data>
   <data name="RemoteHostDescription" xml:space="preserve">
-    <value>Alamat yang dipakai Helix saat NAS tidak dapat dijangkau di alamat di atas, atau setiap kali Anda berada di luar jaringan rumahnya jika drive disematkan ke jaringan itu. Gunakan alamat dari VPN atau Tailscale Anda. Biarkan kosong untuk hanya memakai alamat di atas.</value>
+    <value>Alamat yang dipakai Helix saat NAS tidak dapat dijangkau di alamat di atas, atau setiap kali Anda berada di luar jaringan asalnya jika drive disematkan ke jaringan itu. Gunakan alamat dari VPN atau Tailscale Anda. Biarkan kosong untuk hanya memakai alamat di atas.</value>
   </data>
   <data name="RecoveryKey" xml:space="preserve">
     <value>Kunci pemulihan</value>
@@ -1023,7 +1023,7 @@
     <value>Jalankan jadwal ini</value>
   </data>
   <data name="ScheduleHint" xml:space="preserve">
-    <value>Jadwal berjalan selama Anda masuk, termasuk saat layar terkunci. Jadwal yang terlewat lebih dari sepuluh menit — komputer tertidur atau tidak ada yang masuk — dilewati, bukan dijalankan terlambat.</value>
+    <value>Jadwal berjalan selama Anda masuk, termasuk saat layar terkunci. Jadwal yang terlewat lebih dari sepuluh menit — komputer dalam mode tidur atau tidak ada yang masuk — dilewati, bukan dijalankan terlambat.</value>
   </data>
   <data name="NoSchedules" xml:space="preserve">
     <value>Belum ada jadwal. Sambungkan sebuah grup setiap pagi, atau putuskan semua drive di malam hari.</value>
@@ -1041,7 +1041,7 @@
     <value>{0} telah diputuskan sesuai jadwal.</value>
   </data>
   <data name="ScheduleRunFailed" xml:space="preserve">
-    <value>Terjadwal: {0} — tidak semua drive berhasil.</value>
+    <value>Terjadwal: {0} — tidak semua drive dapat dijangkau.</value>
   </data>
   <data name="ScheduleNotification" xml:space="preserve">
     <value>Jadwal</value>
@@ -1065,7 +1065,7 @@
     <value>{0} hari terakhir</value>
   </data>
   <data name="ReliabilityNoDrops" xml:space="preserve">
-    <value>Tidak ada koneksi terputus yang tercatat.</value>
+    <value>Tidak ada koneksi hilang yang tercatat.</value>
   </data>
   <data name="ReliabilityDropsOne" xml:space="preserve">
     <value>Kehilangan koneksi sekali, pada {0}.</value>
@@ -1074,13 +1074,13 @@
     <value>Kehilangan koneksi {0} kali, {1} di antaranya dalam seminggu terakhir. Terakhir pada {2}.</value>
   </data>
   <data name="ReliabilityRecovered" xml:space="preserve">
-    <value>Tersambung kembali sendiri setelah {0} dari {1}, biasanya dalam {2}.</value>
+    <value>Tersambung kembali sendiri pada {0} dari {1} kejadian, biasanya dalam {2}.</value>
   </data>
   <data name="ReliabilityNeverRecovered" xml:space="preserve">
     <value>Tidak pernah tersambung kembali dengan sendirinya.</value>
   </data>
   <data name="ReliabilityHint" xml:space="preserve">
-    <value>Dibaca dari log audit; koneksi terputus hanya terdeteksi saat Helix berjalan.</value>
+    <value>Dibaca dari log audit; koneksi yang hilang hanya terdeteksi saat Helix berjalan.</value>
   </data>
   <data name="DurationSeconds" xml:space="preserve">
     <value>{0} dtk</value>
@@ -1104,7 +1104,7 @@
     <value>Putuskan grup {0}? File yang Anda buka di drive-nya mungkin gagal disimpan.</value>
   </data>
   <data name="LinkConfirmQuit" xml:space="preserve">
-    <value>Tutup Helix? Drive tidak akan disambungkan ulang selama Helix ditutup.</value>
+    <value>Tutup Helix? Drive tidak akan disambungkan kembali selama Helix ditutup.</value>
   </data>
   <data name="LinkConnected" xml:space="preserve">
     <value>{0} tersambung.</value>
@@ -1194,7 +1194,7 @@
     <value>1 tahun</value>
   </data>
   <data name="StorageHistoryEmpty" xml:space="preserve">
-    <value>Belum ada yang tercatat. Helix mengukur setiap volume yang terhubung hingga empat kali sehari selama berjalan, dan grafik akan terisi dari situ.</value>
+    <value>Belum ada yang tercatat. Helix mengukur setiap volume yang tersambung hingga empat kali sehari selama berjalan, dan grafik akan terisi dari situ.</value>
   </data>
   <data name="StorageUsedPercent" xml:space="preserve">
     <value>{0}% terpakai</value>
@@ -1215,16 +1215,16 @@
     <value>Keandalan drive, {0} hari terakhir</value>
   </data>
   <data name="ReliabilityEstateNoDrops" xml:space="preserve">
-    <value>Tidak ada drive yang terputus dalam periode ini.</value>
+    <value>Tidak ada drive yang kehilangan koneksi dalam periode ini.</value>
   </data>
   <data name="FindServers" xml:space="preserve">
     <value>Cari di jaringan</value>
   </data>
   <data name="SearchingNetwork" xml:space="preserve">
-    <value>Mencari server berkas di jaringan…</value>
+    <value>Mencari server file di jaringan…</value>
   </data>
   <data name="NoServersFound" xml:space="preserve">
-    <value>Tidak ada server berkas yang menjawab di jaringan ini. Ketik alamatnya secara manual.</value>
+    <value>Tidak ada server file yang menjawab di jaringan ini. Ketik alamatnya secara manual.</value>
   </data>
   <data name="ServerAlreadyAdded" xml:space="preserve">
     <value>sudah ditambahkan sebagai {0}</value>
@@ -1251,10 +1251,10 @@
     <value>'{0}' tidak dapat dijangkau dari jaringan ini.</value>
   </data>
   <data name="Error_Drive_AwayFromHomeNetwork" xml:space="preserve">
-    <value>Drive ini hanya tersambung ulang di '{0}', dan ini bukan jaringan tersebut.</value>
+    <value>Drive ini hanya tersambung kembali di '{0}', dan ini bukan jaringan tersebut.</value>
   </data>
   <data name="Error_Drive_AwayFromHomeNetwork_0" xml:space="preserve">
-    <value>Drive ini hanya tersambung ulang di jaringan asalnya, dan ini bukan jaringan tersebut.</value>
+    <value>Drive ini hanya tersambung kembali di jaringan asalnya, dan ini bukan jaringan tersebut.</value>
   </data>
   <data name="Error_Drive_ShareListingUnsupported" xml:space="preserve">
     <value>Menampilkan daftar share server tidak didukung di platform ini.</value>
@@ -1293,7 +1293,7 @@
     <value>Drive ini tidak memiliki alamat perangkat keras, jadi tidak ada yang bisa dibangunkan.</value>
   </data>
   <data name="Error_Drive_WakeNotSent" xml:space="preserve">
-    <value>Paket bangun tidak dapat dikirim dari komputer ini.</value>
+    <value>Paket Wake-on-LAN tidak dapat dikirim dari komputer ini.</value>
   </data>
   <data name="Error_Drive_NotALetter" xml:space="preserve">
     <value>Huruf drive harus berupa satu karakter.</value>
@@ -1344,10 +1344,10 @@
     <value>Perangkat saat ini tidak tersambung.</value>
   </data>
   <data name="Error_Mount_CredentialConflict" xml:space="preserve">
-    <value>Windows sudah masuk ke server ini dengan kredensial lain. Putuskan setiap drive dan jendela Explorer yang memakainya, atau keluar dari Windows, lalu coba lagi.</value>
+    <value>Windows sudah masuk ke server ini dengan kredensial lain. Putuskan semua drive dan tutup semua jendela Explorer yang memakainya, atau keluar dari Windows, lalu coba lagi.</value>
   </data>
   <data name="Error_Mount_NfsClientMissing" xml:space="preserve">
-    <value>Client for NFS milik Windows belum terpasang. Aktifkan "Services for NFS" di Windows Features, lalu coba lagi.</value>
+    <value>Client for NFS milik Windows belum terpasang. Aktifkan "Services for NFS" di Fitur Windows, lalu coba lagi.</value>
   </data>
   <data name="Error_Mount_WebDavClientStopped" xml:space="preserve">
     <value>Klien WebDAV Windows tidak berjalan. Mulai layanan "WebClient", lalu coba lagi.</value>
@@ -1410,7 +1410,7 @@
     <value>Pilih setidaknya satu drive untuk grup ini.</value>
   </data>
   <data name="Error_DriveGroup_NoMembers" xml:space="preserve">
-    <value>Grup '{0}' tidak lagi berisi drive. Edit atau hapus grup itu.</value>
+    <value>Grup '{0}' tidak lagi berisi drive. Ubah atau hapus grup itu.</value>
   </data>
   <data name="Error_DriveGroup_NoGroupsFound" xml:space="preserve">
     <value>Belum ada grup yang dibuat.</value>
@@ -1434,10 +1434,10 @@
     <value>Masa simpan log audit harus nol hari atau lebih. Nol menyimpan semua entri.</value>
   </data>
   <data name="Error_Settings_StorageAlertThresholdOutOfRange" xml:space="preserve">
-    <value>Peringatan ruang hampir penuh harus antara 0 dan {0} persen. Nol mematikannya.</value>
+    <value>Peringatan ruang menipis harus antara 0 dan {0} persen. Nol mematikannya.</value>
   </data>
   <data name="Error_Settings_IdleLockMustNotBeNegative" xml:space="preserve">
-    <value>Kunci saat menganggur harus nol menit atau lebih. Nol tidak pernah mengunci.</value>
+    <value>Penguncian saat tidak ada aktivitas harus nol menit atau lebih. Nol tidak pernah mengunci.</value>
   </data>
   <data name="Error_Settings_ShortcutUpdateFailed" xml:space="preserve">
     <value>Gagal memperbarui pintasan startup/desktop: {0}</value>
@@ -1446,7 +1446,7 @@
     <value>Belum ada riwayat untuk diekspor.</value>
   </data>
   <data name="Error_Diagnostics_NoLogs" xml:space="preserve">
-    <value>Belum ada berkas log untuk diekspor.</value>
+    <value>Belum ada file log untuk diekspor.</value>
   </data>
   <data name="Error_Diagnostics_InvalidTargetDirectory" xml:space="preserve">
     <value>Jalur folder itu tidak valid. Pilih folder lain.</value>
@@ -1494,10 +1494,10 @@
     <value>Tanda tangan pada pembaruan yang diunduh tidak cocok, jadi tidak dipasang. Pembaruan itu tidak dibuat oleh penerbit Helix.</value>
   </data>
   <data name="Error_Update_NotWritable" xml:space="preserve">
-    <value>Helix tidak dapat mengganti berkasnya sendiri di lokasi pemasangannya. Perbarui secara manual, atau pindahkan ke lokasi milik Anda.</value>
+    <value>Helix tidak dapat mengganti filenya sendiri di lokasi pemasangannya. Perbarui secara manual, atau pindahkan ke lokasi milik Anda.</value>
   </data>
   <data name="Error_Update_UnsafeInstallLocation" xml:space="preserve">
-    <value>Helix berjalan dari folder yang juga berisi berkas lain, jadi tidak dapat mengganti folder itu dengan aman. Pindahkan ke foldernya sendiri, lalu coba lagi.</value>
+    <value>Helix berjalan dari folder yang juga berisi file lain, jadi tidak dapat mengganti folder itu dengan aman. Pindahkan ke foldernya sendiri, lalu coba lagi.</value>
   </data>
   <data name="Error_Update_HelperNotStarted" xml:space="preserve">
     <value>Pembaruan tidak dapat dimulai: proses pembantu tidak berjalan.</value>
@@ -1515,19 +1515,19 @@
     <value>Jalur folder ini tidak valid. Pilih folder lain.</value>
   </data>
   <data name="Error_FolderPicker_FileAlreadyExists" xml:space="preserve">
-    <value>Berkas sudah ada. Hapus terlebih dahulu.</value>
+    <value>File sudah ada. Hapus terlebih dahulu.</value>
   </data>
   <data name="Error_FolderPicker_UnauthorizedFileAccess" xml:space="preserve">
-    <value>Anda tidak memiliki izin untuk mengakses berkas atau folder ini. Periksa izin Anda, lalu coba lagi.</value>
+    <value>Anda tidak memiliki izin untuk mengakses file atau folder ini. Periksa izin Anda, lalu coba lagi.</value>
   </data>
   <data name="Error_FolderPicker_WriteFailed" xml:space="preserve">
-    <value>Berkas tidak dapat ditulis: {0}</value>
+    <value>File tidak dapat ditulis: {0}</value>
   </data>
   <data name="Error_FolderPicker_ReadFailed" xml:space="preserve">
-    <value>Berkas tidak dapat dibaca: {0}</value>
+    <value>File tidak dapat dibaca: {0}</value>
   </data>
   <data name="Error_Json_Invalid" xml:space="preserve">
-    <value>Berkas bukan JSON yang valid.</value>
+    <value>File bukan JSON yang valid.</value>
   </data>
   <data name="Error_Vault_PassphraseMissing" xml:space="preserve">
     <value>Frasa sandi diperlukan untuk mengenkripsi atau mendekripsi ekspor ini.</value>
@@ -1536,22 +1536,22 @@
     <value>Frasa sandi minimal harus 8 karakter.</value>
   </data>
   <data name="Error_Vault_TooLarge" xml:space="preserve">
-    <value>Berkas ini terlalu besar untuk menjadi vault Helix.</value>
+    <value>File ini terlalu besar untuk menjadi vault Helix.</value>
   </data>
   <data name="Error_Vault_PassphraseMismatch" xml:space="preserve">
     <value>Kedua frasa sandi yang dimasukkan tidak cocok.</value>
   </data>
   <data name="Error_Vault_DecryptFailed" xml:space="preserve">
-    <value>Frasa sandi salah atau berkas vault rusak.</value>
+    <value>Frasa sandi salah atau file vault rusak.</value>
   </data>
   <data name="Error_Vault_UnsupportedVersion" xml:space="preserve">
-    <value>Berkas vault ini dibuat oleh versi Helix yang tidak didukung.</value>
+    <value>File vault ini dibuat oleh versi Helix yang tidak didukung.</value>
   </data>
   <data name="Error_Vault_InvalidDriveData" xml:space="preserve">
     <value>Vault berisi entri drive yang tidak valid dan tidak dapat diimpor.</value>
   </data>
   <data name="Error_Vault_NothingToImport" xml:space="preserve">
-    <value>Tidak ada yang diimpor: semua isi berkas ini sudah ada, atau huruf drive-nya sudah dipetakan ke hal lain.</value>
+    <value>Tidak ada yang diimpor: semua isi file ini sudah ada, atau huruf drive-nya sudah dipetakan ke hal lain.</value>
   </data>
   <data name="Error_Validation_MissingFields" xml:space="preserve">
     <value>Satu atau beberapa kolom wajib belum diisi. Pastikan semua informasi wajib sudah diisi.</value>
@@ -1569,7 +1569,7 @@
     <value>Akun Anda dan perilaku Helix.</value>
   </data>
   <data name="AuditlogsSubtitle" xml:space="preserve">
-    <value>Catatan setiap perubahan dan penyambungan ulang.</value>
+    <value>Catatan setiap perubahan dan penyambungan kembali.</value>
   </data>
   <data name="InsightsSubtitle" xml:space="preserve">
     <value>Tren penyimpanan dan keandalan koneksi.</value>
@@ -1623,7 +1623,7 @@
     <value>{0} (+{1} lainnya)</value>
   </data>
   <data name="CompareBy" xml:space="preserve">
-    <value>Bandingkan dengan</value>
+    <value>Bandingkan berdasarkan</value>
   </data>
   <data name="CompareByChecksum" xml:space="preserve">
     <value>Checksum (lebih lambat, akurat)</value>
@@ -1644,7 +1644,7 @@
     <value>Bandingkan</value>
   </data>
   <data name="CompareFoldersHint" xml:space="preserve">
-    <value>Periksa dua folder satu sama lain: apa yang hilang di salah satu sisi dan apa yang berbeda.</value>
+    <value>Bandingkan dua folder: apa yang tidak ada di salah satu sisi dan apa yang berbeda.</value>
   </data>
   <data name="CompareInSync" xml:space="preserve">
     <value>Folder cocok — {0} file identik.</value>
@@ -1683,10 +1683,10 @@
     <value>Temukan file dengan isi identik, dibandingkan dengan checksum, lalu hapus salinan berlebih.</value>
   </data>
   <data name="DuplicatesKeepHint" xml:space="preserve">
-    <value>Ketuk file untuk menyimpan salinan itu; salinan lain dalam setnya dihapus.</value>
+    <value>Ketuk file untuk mempertahankan salinan itu; salinan lain dalam setnya dihapus.</value>
   </data>
   <data name="DuplicatesKept" xml:space="preserve">
-    <value>Simpan</value>
+    <value>Dipertahankan</value>
   </data>
   <data name="DuplicatesNone" xml:space="preserve">
     <value>Tidak ada duplikat di antara {0} file.</value>
@@ -1695,7 +1695,7 @@
     <value>Hapus semua salinan berlebih</value>
   </data>
   <data name="DuplicatesRemoveConfirm" xml:space="preserve">
-    <value>Hapus permanen {0} file duplikat? Masing-masing diperiksa terlebih dahulu terhadap salinan yang disimpan. Tindakan ini tidak dapat dibatalkan.</value>
+    <value>Hapus permanen {0} file duplikat? Masing-masing diperiksa terlebih dahulu terhadap salinan yang dipertahankan. Tindakan ini tidak dapat dibatalkan.</value>
   </data>
   <data name="DuplicatesRemoveSet" xml:space="preserve">
     <value>Hapus salinan berlebih</value>
@@ -1710,10 +1710,10 @@
     <value>{0} {1} file dilewati karena berubah atau tidak dapat dihapus.</value>
   </data>
   <data name="DuplicatesSummary" xml:space="preserve">
-    <value>{0} set duplikat membuang {1}, di antara {2} file.</value>
+    <value>{0} set duplikat memboroskan {1}, di antara {2} file.</value>
   </data>
   <data name="EditSyncJob" xml:space="preserve">
-    <value>Edit tugas sinkronisasi</value>
+    <value>Ubah tugas sinkronisasi</value>
   </data>
   <data name="FileCountMany" xml:space="preserve">
     <value>{0} file</value>
@@ -1728,7 +1728,7 @@
     <value>Telusuri…</value>
   </data>
   <data name="FilesChooseDrive" xml:space="preserve">
-    <value>Pilih drive yang terhubung</value>
+    <value>Pilih drive yang tersambung</value>
   </data>
   <data name="FilesCopying" xml:space="preserve">
     <value>Menyalin {0} dari {1}…</value>
@@ -1743,7 +1743,7 @@
     <value>…dan {0} lainnya tidak ditampilkan.</value>
   </data>
   <data name="FilesNoConnectedDrives" xml:space="preserve">
-    <value>Saat ini tidak ada drive yang terhubung.</value>
+    <value>Saat ini tidak ada drive yang tersambung.</value>
   </data>
   <data name="FilesScanning" xml:space="preserve">
     <value>Memindai folder…</value>
@@ -1770,7 +1770,7 @@
     <value>Lihat folder mana yang memakan ruang. Ketuk folder untuk membukanya.</value>
   </data>
   <data name="FolderSizesReveal" xml:space="preserve">
-    <value>Buka di penjelajah file</value>
+    <value>Buka di pengelola file</value>
   </data>
   <data name="FolderSizesScan" xml:space="preserve">
     <value>Pindai</value>
@@ -1803,10 +1803,10 @@
     <value>“{0}” disimpan.</value>
   </data>
   <data name="SyncJobs" xml:space="preserve">
-    <value>Sinkronisasi</value>
+    <value>Tugas sinkronisasi</value>
   </data>
   <data name="SyncJobsHint" xml:space="preserve">
-    <value>Salin atau cerminkan folder ke folder lain. Pratinjau proses sebelum memulainya.</value>
+    <value>Salin atau cerminkan folder ke folder lain. Lihat pratinjaunya sebelum menjalankan.</value>
   </data>
   <data name="SyncLastRun" xml:space="preserve">
     <value>{0} · {1} disalin, {2} dihapus</value>
@@ -1818,7 +1818,7 @@
     <value>“{0}” mencerminkan sumbernya: file di tujuan yang tidak ada di sumber akan dihapus. Jalankan sekarang?</value>
   </data>
   <data name="SyncMirrorConfirmTitle" xml:space="preserve">
-    <value>Jalankan cermin</value>
+    <value>Jalankan pencerminan</value>
   </data>
   <data name="SyncMode" xml:space="preserve">
     <value>Mode</value>
@@ -1830,10 +1830,10 @@
     <value>Salin menambahkan file baru dan yang berubah ke tujuan dan tidak pernah menghapus apa pun.</value>
   </data>
   <data name="SyncModeMirror" xml:space="preserve">
-    <value>Cermin</value>
+    <value>Cerminkan</value>
   </data>
   <data name="SyncModeMirrorHint" xml:space="preserve">
-    <value>Cermin membuat tujuan identik dengan sumber, menghapus file yang tidak ada di sumber.</value>
+    <value>Cerminkan membuat tujuan identik dengan sumber, menghapus file yang tidak ada di sumber.</value>
   </data>
   <data name="SyncNeverRun" xml:space="preserve">
     <value>Belum pernah dijalankan</value>
@@ -1881,10 +1881,10 @@
     <value>Ini bukan jalur folder yang valid.</value>
   </data>
   <data name="Error_Files_FolderUnavailable" xml:space="preserve">
-    <value>Folder tidak ditemukan. Jika berada di drive, hubungkan drive terlebih dahulu.</value>
+    <value>Folder tidak ditemukan. Jika berada di drive, sambungkan drive terlebih dahulu.</value>
   </data>
   <data name="Error_Files_SourceUnavailable" xml:space="preserve">
-    <value>Folder sumber tidak ditemukan. Jika berada di drive, hubungkan drive terlebih dahulu.</value>
+    <value>Folder sumber tidak ditemukan. Jika berada di drive, sambungkan drive terlebih dahulu.</value>
   </data>
   <data name="Error_Files_SameOrNested" xml:space="preserve">
     <value>Sumber dan tujuan adalah folder yang sama, atau salah satunya berada di dalam yang lain.</value>
@@ -1917,7 +1917,7 @@
     <value>Gunakan HTTPS</value>
   </data>
   <data name="NasHttpsHint" xml:space="preserve">
-    <value>Helix menerima sertifikat swatanda milik NAS.</value>
+    <value>Helix menerima sertifikat yang ditandatangani sendiri milik NAS.</value>
   </data>
   <data name="NasPasswordKeep" xml:space="preserve">
     <value>Kosongkan untuk mempertahankan kata sandi saat ini</value>
@@ -1950,10 +1950,10 @@
     <value>menyala {0}</value>
   </data>
   <data name="NasUptimeDays" xml:space="preserve">
-    <value>{0} hr {1} j</value>
+    <value>{0} hari {1} jam</value>
   </data>
   <data name="NasUptimeHours" xml:space="preserve">
-    <value>{0} j {1} mnt</value>
+    <value>{0} jam {1} mnt</value>
   </data>
   <data name="NasCpu" xml:space="preserve">
     <value>CPU</value>
@@ -2049,7 +2049,7 @@
     <value>Matikan</value>
   </data>
   <data name="NasRestartConfirm" xml:space="preserve">
-    <value>Mulai ulang {0}? Setiap drive yang terpasang darinya akan terputus sampai kembali.</value>
+    <value>Mulai ulang {0}? Setiap drive yang terpasang darinya akan terputus sampai NAS menyala kembali.</value>
   </data>
   <data name="NasShutDownConfirm" xml:space="preserve">
     <value>Matikan {0}? NAS tetap mati sampai dinyalakan atau dibangunkan lewat jaringan.</value>
@@ -2118,13 +2118,13 @@
     <value>{0} melaporkan peringatan.</value>
   </data>
   <data name="NasIssueDiskHot" xml:space="preserve">
-    <value>{0} panas pada {1} °C.</value>
+    <value>{0} terlalu panas ({1} °C).</value>
   </data>
   <data name="NasIssueCpuHot" xml:space="preserve">
-    <value>CPU panas pada {0} °C.</value>
+    <value>CPU terlalu panas ({0} °C).</value>
   </data>
   <data name="NasIssueSystemHot" xml:space="preserve">
-    <value>NAS panas pada {0} °C.</value>
+    <value>NAS terlalu panas ({0} °C).</value>
   </data>
   <data name="NasIssueFanAlert" xml:space="preserve">
     <value>{0} melaporkan gangguan.</value>
@@ -2133,7 +2133,7 @@
     <value>Kesehatan NAS</value>
   </data>
   <data name="NasHealthNone" xml:space="preserve">
-    <value>Helix menampilkan NAS Anda di sini setelah salah satu drive Anda terhubung ke NAS QNAP, Synology, atau UGREEN.</value>
+    <value>Helix menampilkan NAS Anda di sini setelah salah satu drive Anda tersambung ke NAS QNAP, Synology, atau UGREEN.</value>
   </data>
   <data name="NasHealthOk" xml:space="preserve">
     <value>Sehat</value>
@@ -2208,7 +2208,7 @@
     <value>Tidak ada drive di NAS ini yang memiliki nama pengguna dan kata sandi yang bisa dipakai Helix untuk masuk. Masukkan akun administrator untuknya.</value>
   </data>
   <data name="DropsPastWeek" xml:space="preserve">
-    <value>Terputus, 7 hari terakhir</value>
+    <value>Koneksi hilang (7 hari)</value>
   </data>
   <data name="NasStatusCritical" xml:space="preserve">
     <value>Kritis</value>
@@ -2220,19 +2220,19 @@
     <value>Peristiwa terbaru</value>
   </data>
   <data name="NoRecentEvents" xml:space="preserve">
-    <value>Belum ada peristiwa. Koneksi, pemutusan, dan perubahan pada drive Anda muncul di sini.</value>
+    <value>Belum ada peristiwa. Penyambungan, koneksi yang hilang, dan perubahan pada drive Anda muncul di sini.</value>
   </data>
   <data name="Reliability" xml:space="preserve">
     <value>Keandalan</value>
   </data>
   <data name="Drops" xml:space="preserve">
-    <value>Terputus</value>
+    <value>Koneksi hilang</value>
   </data>
   <data name="Recovered" xml:space="preserve">
     <value>Pulih</value>
   </data>
   <data name="FailedReconnects" xml:space="preserve">
-    <value>Gagal menyambung ulang</value>
+    <value>Gagal tersambung kembali</value>
   </data>
   <data name="StorageUsed" xml:space="preserve">
     <value>Terpakai</value>
@@ -2247,22 +2247,22 @@
     <value>Penyimpanan per volume</value>
   </data>
   <data name="ConnectedLower" xml:space="preserve">
-    <value>terhubung</value>
+    <value>tersambung</value>
   </data>
   <data name="UsedLower" xml:space="preserve">
     <value>terpakai</value>
   </data>
   <data name="DropsLower" xml:space="preserve">
-    <value>terputus</value>
+    <value>koneksi hilang</value>
   </data>
   <data name="NoVolumes" xml:space="preserve">
-    <value>Hubungkan drive untuk mengukur volumenya.</value>
+    <value>Sambungkan drive untuk mengukur volumenya.</value>
   </data>
   <data name="DropsByDrive" xml:space="preserve">
-    <value>Terputus per drive</value>
+    <value>Koneksi hilang per drive</value>
   </data>
   <data name="NoDrops" xml:space="preserve">
-    <value>Tidak ada pemutusan pada periode ini.</value>
+    <value>Tidak ada koneksi yang hilang pada periode ini.</value>
   </data>
   <data name="ConnectionActivity" xml:space="preserve">
     <value>Aktivitas koneksi</value>
@@ -2286,13 +2286,13 @@
     <value>{0} hari lalu</value>
   </data>
   <data name="ActivityDisconnected" xml:space="preserve">
-    <value>Terputus</value>
+    <value>Koneksi hilang</value>
   </data>
   <data name="ActivityReconnected" xml:space="preserve">
-    <value>Tersambung ulang</value>
+    <value>Tersambung kembali</value>
   </data>
   <data name="ActivityReconnectFailed" xml:space="preserve">
-    <value>Gagal menyambung ulang</value>
+    <value>Gagal tersambung kembali</value>
   </data>
   <data name="ActivityChanges" xml:space="preserve">
     <value>Perubahan drive</value>
@@ -2301,7 +2301,7 @@
     <value>Ditambahkan</value>
   </data>
   <data name="ActivityUpdated" xml:space="preserve">
-    <value>Diedit</value>
+    <value>Diubah</value>
   </data>
   <data name="ActivityDeleted" xml:space="preserve">
     <value>Dihapus</value>
@@ -2337,13 +2337,13 @@
     <value>Jalankan “{0}”</value>
   </data>
   <data name="ScheduleSyncDeletionsLeft" xml:space="preserve">
-    <value>{0} file dibiarkan di tujuan: cermin terjadwal hanya menyalin. Jalankan tugas dari Berkas untuk menghapusnya.</value>
+    <value>{0} file dibiarkan di tujuan: pencerminan terjadwal hanya menyalin. Jalankan tugas dari File untuk menghapusnya.</value>
   </data>
   <data name="ScheduleNoSyncJobs" xml:space="preserve">
-    <value>Belum ada tugas sinkronisasi. Buat dulu di halaman Berkas.</value>
+    <value>Belum ada tugas sinkronisasi. Buat dulu di halaman File.</value>
   </data>
   <data name="ScheduleSyncJobHint" xml:space="preserve">
-    <value>Tugas berjalan di latar belakang. Tugas cermin dari jadwal menyalin tetapi tidak pernah menghapus; jalankan dari Berkas untuk menerapkan penghapusan.</value>
+    <value>Tugas berjalan di latar belakang. Tugas pencerminan dari jadwal menyalin tetapi tidak pernah menghapus; jalankan dari File untuk menerapkan penghapusan.</value>
   </data>
   <data name="Error_Schedule_SyncJobRequired" xml:space="preserve">
     <value>Pilih tugas sinkronisasi yang dijalankan jadwal.</value>
@@ -2392,5 +2392,23 @@
   </data>
   <data name="FolderSizesTreemap" xml:space="preserve">
     <value>Peta ukuran folder</value>
+  </data>
+  <data name="StatusDropped" xml:space="preserve">
+    <value>Koneksi hilang</value>
+  </data>
+  <data name="StatusDroppedHint" xml:space="preserve">
+    <value>Koneksi hilang secara tak terduga.</value>
+  </data>
+  <data name="NeedsAttention" xml:space="preserve">
+    <value>Perlu perhatian</value>
+  </data>
+  <data name="SelectDrive" xml:space="preserve">
+    <value>Pilih drive</value>
+  </data>
+  <data name="ShowPassword" xml:space="preserve">
+    <value>Tampilkan kata sandi</value>
+  </data>
+  <data name="LetterColumn" xml:space="preserve">
+    <value>Huruf</value>
   </data>
 </root>

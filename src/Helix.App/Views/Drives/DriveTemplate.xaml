@@ -46,27 +46,26 @@
                 <ColumnDefinition Width="152"/>
             </Grid.ColumnDefinitions>
 
-            <Grid Grid.Column="0" VerticalOptions="Center" HorizontalOptions="Center">
-                <Grid.GestureRecognizers>
+            <Border Grid.Column="0" VerticalOptions="Center" HorizontalOptions="Center" Style="{StaticResource TapArea}" behaviors:Tap.Checked="{Binding IsSelected}" SemanticProperties.Description="{l10n:Translate SelectDrive}">
+                <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="ToggleSelected"/>
-                </Grid.GestureRecognizers>
+                </Border.GestureRecognizers>
+                <Grid InputTransparent="True">
+                    <Border Style="{StaticResource Tick}"
+                            IsVisible="{Binding IsSelected, Converter={StaticResource InvertedBoolConverter}}"/>
 
-                <Border Style="{StaticResource Tick}"
-                        IsVisible="{Binding IsSelected, Converter={StaticResource InvertedBoolConverter}}"
-                        behaviors:Hover.Cursor="True"/>
-
-                <Border Style="{StaticResource TickChecked}"
-                        IsVisible="{Binding IsSelected}"
-                        behaviors:Hover.Cursor="True">
-                    <Label Text="{x:Static icons:IconFont.Check}"
-                           FontFamily="{StaticResource FontIcon}"
-                           FontSize="10"
-                           InputTransparent="True"
-                           HorizontalOptions="Center"
-                           VerticalOptions="Center"
-                           TextColor="{StaticResource OnAccent}"/>
-                </Border>
-            </Grid>
+                    <Border Style="{StaticResource TickChecked}"
+                            IsVisible="{Binding IsSelected}">
+                        <Label Text="{x:Static icons:IconFont.Check}"
+                               FontFamily="{StaticResource FontIcon}"
+                               FontSize="10"
+                               InputTransparent="True"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               TextColor="{StaticResource OnAccent}"/>
+                    </Border>
+                </Grid>
+            </Border>
 
             <Border Grid.Column="1"
                     Style="{StaticResource CardInset}"
@@ -122,7 +121,7 @@
                     </HorizontalStackLayout>
                 </Border>
 
-                <Border Style="{StaticResource PillDanger}"
+                <Border Style="{StaticResource PillNeutral}"
                         IsVisible="{Binding ShowDisconnected}"
                         ToolTipProperties.Text="{l10n:Translate Connect}"
                         behaviors:Hover.Cursor="True"
@@ -135,8 +134,29 @@
                                Style="{StaticResource IconSm}"
                                FontSize="8"
                                VerticalOptions="Center"
-                               TextColor="{DynamicResource Danger}"/>
+                               TextColor="{DynamicResource TextMuted}"/>
                         <Label Text="{l10n:Translate Disconnected}"
+                               Style="{StaticResource Caption}"
+                               FontSize="12"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource PillDanger}"
+                        IsVisible="{Binding ShowDropped}"
+                        ToolTipProperties.Text="{Binding OfflineDetail}"
+                        behaviors:Hover.Cursor="True"
+                        behaviors:Hover.Scale="1.04">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="ToggleConnect"/>
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="8" InputTransparent="True">
+                        <Label Text="{x:Static icons:IconFont.Unlink}"
+                               Style="{StaticResource IconSm}"
+                               FontSize="9"
+                               VerticalOptions="Center"
+                               TextColor="{DynamicResource Danger}"/>
+                        <Label Text="{l10n:Translate StatusDropped}"
                                Style="{StaticResource DangerText}"
                                FontSize="12"
                                VerticalOptions="Center"/>

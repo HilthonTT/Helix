@@ -18,9 +18,23 @@ Releases before 2.5.0 are described on the
 - Tabs use a quiet outline instead of solid red, so the main button on a page stands out.
 - The selected page in the sidebar is highlighted across its full width.
 - The drive search box is wider, and drop-down lists no longer show a box inside a box.
+- **Red now means a fault.** A drive you disconnected yourself, or never connected, is grey. A
+  connection that was lost shows a red **Dropped**, and the overview counts the drives that
+  need attention separately.
+- The dashboard overview moves to two columns or one in a narrow window.
+- The audit log search box is wider.
+- **Better translations.** German, French, Dutch, Indonesian and Japanese were reviewed from
+  end to end, and about 450 texts that were wrong, inconsistent or machine-translated were
+  corrected.
 
 ### Fixed
 
+- **Screen readers can use Helix on Windows.** Tabs, icon buttons, status pills and tick boxes were
+  announced as nameless panes that could not be pressed. They now say what they are and
+  whether they are on, and notifications are read out.
+- In the drive list, Up and Down move from drive to drive again and stop at the ends, and Tab no
+  longer stops at every button in a row. Sorting a list and choosing which duplicate to keep now
+  work from the keyboard too.
 - The sidebar showed "0 TB" of storage while no drive was connected; it now shows "–".
 - "Signed in" wrapped in the middle of the word in the sidebar in some languages.
 

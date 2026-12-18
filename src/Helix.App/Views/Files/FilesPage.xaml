@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Helix.App.ViewModels.Files"
              xmlns:views="clr-namespace:Helix.App.Views.Files"
+             xmlns:behaviors="clr-namespace:Helix.App.Behaviors"
              xmlns:l10n="clr-namespace:Helix.App.Localization"
              xmlns:controls="clr-namespace:Helix.App.Controls"
              x:Class="Helix.App.Views.Files.FilesPage"
@@ -21,7 +22,7 @@
                 </VerticalStackLayout>
 
                 <HorizontalStackLayout Spacing="6">
-                    <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate SyncJobs}">
+                    <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate SyncJobs}" behaviors:Tap.Selected="{Binding IsSync}">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding ShowSectionCommand}" CommandParameter="0"/>
                         </Border.GestureRecognizers>
@@ -39,7 +40,7 @@
                             </Label.Triggers>
                         </Label>
                     </Border>
-                    <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate FolderSizes}">
+                    <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate FolderSizes}" behaviors:Tap.Selected="{Binding IsSizes}">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding ShowSectionCommand}" CommandParameter="1"/>
                         </Border.GestureRecognizers>
@@ -57,7 +58,7 @@
                             </Label.Triggers>
                         </Label>
                     </Border>
-                    <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate CompareFolders}">
+                    <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate CompareFolders}" behaviors:Tap.Selected="{Binding IsCompare}">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding ShowSectionCommand}" CommandParameter="2"/>
                         </Border.GestureRecognizers>
@@ -75,7 +76,7 @@
                             </Label.Triggers>
                         </Label>
                     </Border>
-                    <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Duplicates}">
+                    <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Duplicates}" behaviors:Tap.Selected="{Binding IsDuplicates}">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding ShowSectionCommand}" CommandParameter="3"/>
                         </Border.GestureRecognizers>

@@ -257,6 +257,8 @@ internal sealed class DriveWatchdog
 
     private void OnConnectivityChanged(object? sender, IReadOnlyList<DriveConnectivityChange> changes)
     {
+        PublishDropsToUi([.. changes.Where(change => !change.IsConnected).Select(change => change.DriveId)]);
+
         PublishToUi(changes.Select(change => change.DriveId));
 
         _ = HandleChangesAsync(changes);
@@ -686,6 +688,17 @@ internal sealed class DriveWatchdog
             }
 
             WeakReferenceMessenger.Default.Send(new CheckDrivesStatusMessage());
+        });
+    }
+
+    private static void PublishDropsToUi(IReadOnlyList<Guid> driveIds)
+    {
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            foreach (Guid driveId in driveIds)
+            {
+                WeakReferenceMessenger.Default.Send(new DriveDroppedMessage(driveId));
+            }
         });
     }
 

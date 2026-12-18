@@ -4,6 +4,7 @@
              xmlns:models="clr-namespace:Helix.App.Models"
              xmlns:icons="clr-namespace:Helix.App.Icons"
              xmlns:vm="clr-namespace:Helix.App.ViewModels.Insights"
+             xmlns:behaviors="clr-namespace:Helix.App.Behaviors"
              xmlns:l10n="clr-namespace:Helix.App.Localization"
              xmlns:controls="clr-namespace:Helix.App.Controls"
              x:Class="Helix.App.Views.Insights.InsightsPage"
@@ -31,7 +32,7 @@
                             </VerticalStackLayout>
 
                             <HorizontalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
-                                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Range30Days}">
+                                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Range30Days}" behaviors:Tap.Selected="{Binding Is30Days}">
                                     <Border.GestureRecognizers>
                                         <TapGestureRecognizer Command="{Binding SetRangeCommand}" CommandParameter="30"/>
                                     </Border.GestureRecognizers>
@@ -49,7 +50,7 @@
                                         </Label.Triggers>
                                     </Label>
                                 </Border>
-                                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Range90Days}">
+                                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Range90Days}" behaviors:Tap.Selected="{Binding Is90Days}">
                                     <Border.GestureRecognizers>
                                         <TapGestureRecognizer Command="{Binding SetRangeCommand}" CommandParameter="90"/>
                                     </Border.GestureRecognizers>
@@ -67,7 +68,7 @@
                                         </Label.Triggers>
                                     </Label>
                                 </Border>
-                                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Range365Days}">
+                                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Range365Days}" behaviors:Tap.Selected="{Binding Is365Days}">
                                     <Border.GestureRecognizers>
                                         <TapGestureRecognizer Command="{Binding SetRangeCommand}" CommandParameter="365"/>
                                     </Border.GestureRecognizers>

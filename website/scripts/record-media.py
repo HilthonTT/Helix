@@ -307,7 +307,9 @@ def register():
 
 def create_group(name, indexes):
     type_into(find("Home, Office, Backup run…", "Edit"), name, 0.03)
-    boxes = [c for c in win().descendants() if c.element_info.control_type == "CheckBox" and c.element_info.rectangle.width()]
+    boxes = [c for c in win().descendants() if c.element_info.control_type == "CheckBox"
+             and c.element_info.rectangle.width()
+             and c.element_info.name not in ("Select drive", "Select all")]
     for i in indexes:
         boxes[i].click_input()
         time.sleep(0.3)
@@ -318,7 +320,7 @@ def create_group(name, indexes):
 def show_tab(name, proof):
     for _ in range(5):
         win().set_focus()
-        find(name, "Pane").click_input()
+        find(name, "RadioButton").click_input()
         try:
             return find(proof, "Edit" if proof == "Search drives" else None, timeout=3)
         except LookupError:
@@ -394,7 +396,7 @@ def record():
     find("Clear", "Text").click_input()
     time.sleep(1)
 
-    find("Groups", "Pane").click_input()
+    find("Groups", "Button").click_input()
     time.sleep(1.5)
     create_group("Office", [3, 4, 5])
     create_group("Media", [0, 1, 2])
@@ -411,12 +413,12 @@ def record():
     find("Preferences", "RadioButton").click_input()
     time.sleep(2)
     snap("settings.png")
-    scroll_to("Glacier", "Pane")
+    scroll_to("Glacier", "RadioButton")
     time.sleep(1.5)
     with Recorder() as rec:
         time.sleep(1.2)
         for theme in ("Light", "Midnight", "Amethyst", "Sand", "Glacier", "Dark", "Crimson"):
-            find(theme, "Pane").click_input()
+            find(theme, "RadioButton").click_input()
             time.sleep(1.6)
         time.sleep(0.5)
     save_gif(rec.frames, "themes.gif", hold_last=1.0)

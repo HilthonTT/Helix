@@ -243,6 +243,7 @@
                                                             StrokeShape="{RoundRectangle CornerRadius=2}"
                                                             SemanticProperties.Description="{Binding Name}"
                                                             ToolTipProperties.Text="{Binding Name}"
+                                                            behaviors:Tap.Selected="{Binding IsSelected}"
                                                             behaviors:Hover.Cursor="True"
                                                             behaviors:Hover.Background="{DynamicResource SurfaceHover}">
                                                         <Border.Triggers>

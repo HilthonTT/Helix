@@ -717,7 +717,7 @@ internal sealed partial class HomeViewModel : BaseViewModel
         DisconnectedCount = rows.Length - count;
         TotalConnected = $"{count} / {rows.Length}";
 
-        ShowConnectivity(count, rows.Length - count);
+        ShowConnectivity();
 
         DriveDisplay[] connected = [.. rows.Where((_, i) => up[i])];
 
@@ -848,6 +848,16 @@ internal sealed partial class HomeViewModel : BaseViewModel
         {
             _allDrives.FirstOrDefault(d => d.Id == m.DriveId)
                 ?.MarkOffline(m.Error);
+
+            ShowConnectivity();
+        });
+
+        WeakReferenceMessenger.Default.Register<DriveDroppedMessage>(this, (r, m) =>
+        {
+            _allDrives.FirstOrDefault(d => d.Id == m.DriveId)
+                ?.MarkDropped();
+
+            ShowConnectivity();
         });
 
         WeakReferenceMessenger.Default.Register<DriveAttemptSucceededMessage>(this, (r, m) =>

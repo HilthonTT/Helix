@@ -104,10 +104,14 @@ handler was still answering was recorded as `DriveReconnectFailed` with no `Driv
 after it, and the reliability figures counted a failure and never a recovery.
 
 The row says which of the two it is. `DriveDisplay.OfflineReason` carries
-`HostUnreachable` or `Refused`, and the status pill has one for each — amber "Unreachable"
-against red "Failed" — beside the plain "Disconnected" that a drive the user put down
-keeps. Without it, a laptop away from its NAS showed thirteen identical red pills, which
-is also what thirteen wrong passwords look like. The reason is only ever set from an
+`HostUnreachable`, `Refused` or `Dropped`, and the status pill has one for each — amber
+"Unreachable", red "Failed", red "Dropped" — beside the grey "Disconnected" that a drive the user
+put down keeps. Grey, because red there made a deliberate disconnect look like a fault.
+`Dropped` comes from `DriveWatchdog` through `DriveDroppedMessage`, sent for every change the
+monitor reports as down; a deliberate disconnect is suppressed and never gets there. It stands
+until a reconnect succeeds or gives a better reason. The row is marked down before the reason is
+set, so the reconnect that follows clears it. Without it, a laptop away from its NAS showed thirteen identical red pills, which
+is also what thirteen wrong passwords look like. The other two reasons are only ever set from an
 attempt that actually happened, by `DriveWatchdog` through `DriveAttemptFailedMessage` or
 by the row's own connect; a drive nobody has tried stays on the plain pill rather than
 being guessed at, and a drive that comes up clears it, so a new outage cannot be blamed on
@@ -377,4 +381,3 @@ probing the home address there would report on whatever answers at it on this ne
 The address travels in the export and is dropped rather than refused on import when it does not
 parse, like the hardware address. Duplicating a drive copies it. It is not a credential and is
 not tied to the home-network pin: a drive can have one without the other.
-

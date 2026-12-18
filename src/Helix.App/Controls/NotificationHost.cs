@@ -3,6 +3,7 @@ using Helix.App.Icons;
 using Helix.App.Messaging.Notifications;
 using Helix.App.Resources.Languages;
 using Helix.App.Services;
+using Microsoft.Extensions.Logging;
 using Microsoft.Maui.Controls.Shapes;
 
 using AppBase = Microsoft.Maui.Controls.Application;
@@ -175,12 +176,26 @@ internal sealed class NotificationHost : ContentView
 
         _stack.Children.Add(banner);
 
+        Announce(message.Text);
+
         banner.Opacity = 0;
         banner.TranslationY = -10;
 
         _ = Task.WhenAll(
             banner.FadeToAsync(1, EnterMs, Easing.CubicOut),
             banner.TranslateToAsync(0, 0, EnterMs, Easing.CubicOut));
+    }
+
+    private static void Announce(string text)
+    {
+        try
+        {
+            SemanticScreenReader.Announce(text);
+        }
+        catch (Exception ex)
+        {
+            AppLog.For<NotificationHost>().LogDebug(ex, "The screen reader could not be told about a banner.");
+        }
     }
 
     private async Task DismissAsync(Banner banner)
@@ -240,16 +255,30 @@ internal sealed class NotificationHost : ContentView
 
             _text.SetDynamicResource(Label.TextColorProperty, "Text");
 
-            var close = new Label
+            var closeIcon = new Label
             {
                 Text = IconFont.Times,
                 FontFamily = IconFontFamily,
                 FontSize = 12,
-                VerticalOptions = LayoutOptions.Start,
-                Margin = new Thickness(0, 2, 0, 0)
+                InputTransparent = true,
+                HorizontalOptions = LayoutOptions.Center,
+                VerticalOptions = LayoutOptions.Center
             };
 
-            close.SetDynamicResource(Label.TextColorProperty, "TextFaint");
+            closeIcon.SetDynamicResource(Label.TextColorProperty, "TextFaint");
+
+            var close = new Border
+            {
+                Content = closeIcon,
+                Background = Brush.Transparent,
+                Stroke = Brush.Transparent,
+                StrokeThickness = 0,
+                StrokeShape = new RoundRectangle { CornerRadius = 2 },
+                WidthRequest = 22,
+                HeightRequest = 22,
+                VerticalOptions = LayoutOptions.Start,
+                Margin = new Thickness(0, -2, -4, 0)
+            };
 
             var closeTap = new TapGestureRecognizer();
             closeTap.Tapped += (_, _) => Dismissed?.Invoke(this, EventArgs.Empty);
@@ -257,6 +286,7 @@ internal sealed class NotificationHost : ContentView
             close.GestureRecognizers.Add(closeTap);
 
             ToolTipProperties.SetText(close, AppResources.Dismiss);
+            SemanticProperties.SetDescription(close, AppResources.Dismiss);
 
             var layout = new Grid
             {

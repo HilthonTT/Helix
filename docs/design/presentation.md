@@ -168,8 +168,8 @@ in `HomeViewModel.Overview.cs` and its view in `Views/Drives/DashboardOverview`.
 
 The overview is one three-column grid of Helix's own cards and tokens, two rows deep:
 
-- **Drives**: a connectivity donut, the connected / disconnected / dropped-this-week lines
-  beside it, and the reliability figures (drops, recoveries, failed reconnects over
+- **Drives**: a connectivity donut, the connected / needs attention / disconnected /
+  dropped-this-week lines beside it, and the reliability figures (drops, recoveries, failed reconnects over
   `GetEstateReliability.WindowDays`) under a rule;
 - **Storage by volume**: the same shape, with a legend per volume and used / free / capacity
   under the rule, where the forecast also sits;
@@ -189,6 +189,16 @@ up.
 number `TextFaint` at zero and the status color only above it, and the drop and failure figures
 fall back to `Text`. "Failed reconnects 0" in red read as a fault on a healthy estate. The icon
 column is a fixed 16px because the glyphs differ in width and the labels did not line up.
+
+**Red means a fault.** The donut and the lines split the drives that are down in two.
+`DriveDisplay.NeedsAttention` (dropped, refused, unreachable) is red; a drive that was put down on
+purpose, was never tried or is away from its home network is grey. Both used to be red, so an
+estate nobody had connected yet looked like an outage.
+
+**The cards follow the width.** `DashboardOverview` places its five cards from code: three columns
+from 900, two from 600, one below that. It measures the card grid and not the window, and it only
+moves anything when the column count changes. Below 600 the header's buttons go under the title
+(`HomePage.ArrangeHeader`); beside it they squeezed the title to one letter per line.
 
 With no NAS, the NAS health card shows the hint instead of four zeros, and `NasHealthCard` hides
 itself: it repeated the same title and hint further down the page.
@@ -218,7 +228,8 @@ deliberately has no `Hover.Background` either, because that behavior restores th
 on pointer-enter, which would undo a selection made while hovering. The selected segment is an
 accent outline over `AccentWashBrush` with accent text, like the sidebar's selected page, and not
 solid accent: a filled tab looked the same as **Add Drive**, and the page's one primary action
-had to compete with it. `SegmentTemplate` on the settings page matches it.
+had to compete with it. `SegmentTemplate` on the settings page matches it. Each segment also sets
+`Tap.Selected`, so a screen reader hears which one is chosen (see **Tappable borders**).
 
 The Drives tab is the drive-group strip and the drive card at full width. It no longer carries
 the connection and storage stat cards or the right-hand donut column: they are on the
@@ -434,6 +445,8 @@ The XAML, viewmodels, converters and behaviours are shared verbatim; only these 
   mouses over it.
 - `Common/DrivePlatform` — the one flag the shared drive modals bind to, so the
   "reconnect at sign-in" switch is hidden rather than shown-and-ignored on macOS.
+- `Platforms/Windows/TapBorderHandler`, registered in `MauiProgram`, and the change notice in
+  `Behaviors/Tap` — Windows only; see **Tappable borders**.
 - `Behaviors/Hover` (hand cursor) and `Services/ModalHost` (Escape-to-dismiss) — Windows
   only, no-ops elsewhere.
 - `AppShell` — on Windows it clears the visual-state transitions of the `SplitView` inside
@@ -457,6 +470,26 @@ The Catalyst head ships with the **App Sandbox disabled** (`Platforms/MacCatalys
 A sandboxed process cannot mount a network filesystem, write a LaunchAgent or touch the
 real Desktop, so sandboxing it would break every platform service at once. That makes the
 macOS build Developer ID / direct distribution, not Mac App Store.
+
+## Tappable borders
+
+Most of what can be clicked is a `Border` with a `TapGestureRecognizer`, because `Button` takes text
+and not arbitrary content. MAUI 11 gives such a border a tab stop, a focus ring and Enter/Space on
+Windows, but UI Automation still saw a plain pane: Narrator could not say what it was, whether it was
+on, or press it. `Platforms/Windows/TapBorderHandler` replaces the border's platform view with
+`TapPanel`, whose automation peer fills that in for every tappable border at once:
+
+- it is a **button** that can be invoked; a **radio button** when `Tap.Selected` is set (tabs, themes,
+  the copy to keep); a **check box** when `Tap.Checked` is set (row ticks, the password eye);
+- its name is `SemanticProperties.Description`, or else the visible labels without icon glyphs, or else
+  the tooltip. A tooltip that is not the name becomes the help text, so a status pill reads
+  "Unreachable" followed by why.
+
+A tap on anything other than a `Border` gets none of this, not even a tab stop. Wrap it in a `Border`
+with the `TapArea` style and make the content `InputTransparent`. macOS needs no handler: MAUI marks a
+view with a tap gesture as a button there, and `Tap` is a no-op, so the selected state is not spoken.
+
+Banners are read out through `SemanticScreenReader` when they appear, since focus never moves to them.
 
 ## A `Picker` bound to a value needs its items first
 
@@ -530,4 +563,3 @@ XML namespace prefixes are consistent across every page and modal:
 - `l10n:` — `Helix.App.Localization`, for `{l10n:Translate Key}` and `LocalizationResourceManager`
 - `controls:`, `behaviors:`, `converters:`, `icons:`, `models:` — the matching folders
 - `local:` — the root `Helix.App` namespace (only `AppShell.xaml` needs it)
-

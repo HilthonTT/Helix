@@ -177,7 +177,7 @@
     <value>Audit log</value>
   </data>
   <data name="YourAuditlogs" xml:space="preserve">
-    <value>Your auditlogs</value>
+    <value>Your audit log</value>
   </data>
   <data name="Message" xml:space="preserve">
     <value>Message</value>
@@ -2392,5 +2392,23 @@
   </data>
   <data name="FolderSizesTreemap" xml:space="preserve">
     <value>Folder size map</value>
+  </data>
+  <data name="StatusDropped" xml:space="preserve">
+    <value>Dropped</value>
+  </data>
+  <data name="StatusDroppedHint" xml:space="preserve">
+    <value>The connection was lost unexpectedly.</value>
+  </data>
+  <data name="NeedsAttention" xml:space="preserve">
+    <value>Needs attention</value>
+  </data>
+  <data name="SelectDrive" xml:space="preserve">
+    <value>Select drive</value>
+  </data>
+  <data name="ShowPassword" xml:space="preserve">
+    <value>Show password</value>
+  </data>
+  <data name="LetterColumn" xml:space="preserve">
+    <value>Letter</value>
   </data>
 </root>

@@ -126,11 +126,10 @@ unregisters before it re-registers, so a view handed a different drive does not 
 old one's subscriptions.
 
 **The drive rows are reachable from the keyboard**, through `Behaviors/RowFocus` — one tab
-stop per row, not one per control. The row's status pills and icon chips are styled
-`Border`s with tap gestures, which take no focus, and MAUI's `Button` takes text rather than
-arbitrary content, so making each of them focusable would have meant rebuilding every
-interactive part of the row *and* putting a hundred tab stops in front of a user with
-thirteen drives. Focus lands on the row and the keys act on it, the way a file manager's
+stop per row, not one per control. MAUI 11 makes every `Border` with a tap gesture a tab stop of
+its own, which put a hundred of them in front of a user with thirteen drives, so `TapPanel` takes
+itself out of the tab order inside a row (`TabFocusNavigation="Once"` on the row does not). The pills and icons inside can still be reached and pressed by a
+screen reader (`presentation.md`, **Tappable borders**). Focus lands on the row and the keys act on it, the way a file manager's
 list does: **Enter** connects or disconnects, **Space** ticks, **Delete** deletes, **F2**
 edits, **Ctrl+D** diagnoses, **Ctrl+Shift+D** duplicates, **Ctrl+O** opens the folder,
 **Ctrl+W** wakes the NAS. Every one of them is the same work
@@ -140,7 +139,9 @@ is down, because the chip is not there either. The same actions are on the row's
 menu (`FlyoutBase.ContextFlyout`), which is also where Duplicate lives: a fifth chip would
 have widened the actions column and taken the room from the drive's name.
 
-Up and Down are answered by the behavior itself, with WinUI's `FocusManager.TryMoveFocus` —
+Up and Down are answered by the behavior itself, which looks for the nearest realized row above or
+below in the same scroller. WinUI's `FocusManager` found the list's own item wrapper or a button
+in the next row instead, and on the last row it jumped to the sidebar —
 moving between rows is the list's business, not the drive's, and this way nothing has to
 find the `CollectionView`. The behavior is Windows-only like `Hover`; Mac Catalyst has no
 equivalent seam in MAUI and the rows stay mouse-only there. The focus ring is a `Focused`

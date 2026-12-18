@@ -907,7 +907,7 @@ namespace Helix.App.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Your auditlogs.
+        ///   Looks up a localized string similar to Your audit log.
         /// </summary>
         internal static string YourAuditlogs {
             get {
@@ -7057,6 +7057,60 @@ namespace Helix.App.Resources.Languages {
         internal static string FolderSizesTreemap {
             get {
                 return ResourceManager.GetString("FolderSizesTreemap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dropped.
+        /// </summary>
+        internal static string StatusDropped {
+            get {
+                return ResourceManager.GetString("StatusDropped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connection was lost unexpectedly..
+        /// </summary>
+        internal static string StatusDroppedHint {
+            get {
+                return ResourceManager.GetString("StatusDroppedHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Needs attention.
+        /// </summary>
+        internal static string NeedsAttention {
+            get {
+                return ResourceManager.GetString("NeedsAttention", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select drive.
+        /// </summary>
+        internal static string SelectDrive {
+            get {
+                return ResourceManager.GetString("SelectDrive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show password.
+        /// </summary>
+        internal static string ShowPassword {
+            get {
+                return ResourceManager.GetString("ShowPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Letter.
+        /// </summary>
+        internal static string LetterColumn {
+            get {
+                return ResourceManager.GetString("LetterColumn", resourceCulture);
             }
         }
     }

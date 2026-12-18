@@ -8,5 +8,7 @@ internal enum DriveOfflineReason
 
     AwayFromHome,
 
-    Refused
+    Refused,
+
+    Dropped
 }

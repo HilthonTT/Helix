@@ -69,7 +69,7 @@
     <value>Voorkeuren</value>
   </data>
   <data name="AddDrive" xml:space="preserve">
-    <value>Drive toevoegen</value>
+    <value>Schijf toevoegen</value>
   </data>
   <data name="ExportDrives" xml:space="preserve">
     <value>Schijven exporteren</value>
@@ -81,7 +81,7 @@
     <value>Dashboard</value>
   </data>
   <data name="Drives" xml:space="preserve">
-    <value>Stations</value>
+    <value>Schijven</value>
   </data>
   <data name="StorageUsage" xml:space="preserve">
     <value>Gebruik van opslagruimte</value>
@@ -93,16 +93,16 @@
     <value>Verbinding</value>
   </data>
   <data name="TotalConnectedDrives" xml:space="preserve">
-    <value>Totaal aantal aangesloten schijven</value>
+    <value>Totaal aantal verbonden schijven</value>
   </data>
   <data name="Timer" xml:space="preserve">
     <value>Timer</value>
   </data>
   <data name="TimeBeforeMinimize" xml:space="preserve">
-    <value>Tijd voordat de tijd wordt geminimaliseerd</value>
+    <value>Tijd tot minimaliseren</value>
   </data>
   <data name="YourDrives" xml:space="preserve">
-    <value>Uw schijven</value>
+    <value>Je schijven</value>
   </data>
   <data name="Filter" xml:space="preserve">
     <value>Filter</value>
@@ -150,7 +150,7 @@
     <value>Wijzig je accountgegevens.</value>
   </data>
   <data name="ManageYourPreferences" xml:space="preserve">
-    <value>Beheer uw voorkeuren.</value>
+    <value>Beheer je voorkeuren.</value>
   </data>
   <data name="UsernameField" xml:space="preserve">
     <value>Gebruikersnaam: </value>
@@ -165,19 +165,19 @@
     <value>App automatisch minimaliseren</value>
   </data>
   <data name="SetOnStartup" xml:space="preserve">
-    <value>Instellen bij opstarten</value>
+    <value>Starten bij aanmelden</value>
   </data>
   <data name="Languages" xml:space="preserve">
     <value>Talen</value>
   </data>
   <data name="TimerCountInSeconds" xml:space="preserve">
-    <value>Timer tellen in seconden</value>
+    <value>Timer in seconden</value>
   </data>
   <data name="Auditlogs" xml:space="preserve">
-    <value>Auditlogs</value>
+    <value>Auditlogboek</value>
   </data>
   <data name="YourAuditlogs" xml:space="preserve">
-    <value>Uw auditlogs</value>
+    <value>Je auditlogboek</value>
   </data>
   <data name="Message" xml:space="preserve">
     <value>Bericht</value>
@@ -189,7 +189,7 @@
     <value>Schijven zoeken</value>
   </data>
   <data name="YourSortOrder" xml:space="preserve">
-    <value>Uw sorteervolgorde</value>
+    <value>Je sorteervolgorde</value>
   </data>
   <data name="Close" xml:space="preserve">
     <value>Sluiten</value>
@@ -201,13 +201,13 @@
     <value>Oplopend</value>
   </data>
   <data name="Descending" xml:space="preserve">
-    <value>Aflopende</value>
+    <value>Aflopend</value>
   </data>
   <data name="SearchAuditlogs" xml:space="preserve">
-    <value>Auditlogs doorzoeken</value>
+    <value>Auditlogboek doorzoeken</value>
   </data>
   <data name="AddNetworkDriveLetterPlaceholder" xml:space="preserve">
-    <value>De stationsletter van het netwerk toevoegen</value>
+    <value>Voer de stationsletter in</value>
   </data>
   <data name="NasHost" xml:space="preserve">
     <value>NAS-adres</value>
@@ -216,25 +216,25 @@
     <value>IP-adres of hostnaam</value>
   </data>
   <data name="DriveName" xml:space="preserve">
-    <value>De naam van Drive</value>
+    <value>Naam van de schijf</value>
   </data>
   <data name="AddDriveNamePlaceholder" xml:space="preserve">
-    <value>Voeg de naam van uw schijf toe</value>
+    <value>Voer de naam van je schijf in</value>
   </data>
   <data name="NasUsername" xml:space="preserve">
     <value>NAS-gebruikersnaam</value>
   </data>
   <data name="AddNasUsernamePlaceholder" xml:space="preserve">
-    <value>Voeg de gebruikersnaam van uw NAS toe</value>
+    <value>Voer de gebruikersnaam van je NAS in</value>
   </data>
   <data name="NasPassword" xml:space="preserve">
     <value>NAS-wachtwoord</value>
   </data>
   <data name="AddNasPasswordPlaceholder" xml:space="preserve">
-    <value>Voeg het wachtwoord van uw NAS toe</value>
+    <value>Voer het wachtwoord van je NAS in</value>
   </data>
   <data name="DeleteDrive" xml:space="preserve">
-    <value>Drive verwijderen</value>
+    <value>Schijf verwijderen</value>
   </data>
   <data name="Delete" xml:space="preserve">
     <value>Verwijderen</value>
@@ -243,58 +243,58 @@
     <value>Schijf bijwerken</value>
   </data>
   <data name="Save" xml:space="preserve">
-    <value>Redden</value>
+    <value>Opslaan</value>
   </data>
   <data name="UpdatePassword" xml:space="preserve">
     <value>Je wachtwoord bijwerken</value>
   </data>
   <data name="YourCurrentPassword" xml:space="preserve">
-    <value>Uw huidige wachtwoord</value>
+    <value>Je huidige wachtwoord</value>
   </data>
   <data name="AddCurrentPasswordPlaceholder" xml:space="preserve">
-    <value>Voer uw huidige wachtwoord in</value>
+    <value>Voer je huidige wachtwoord in</value>
   </data>
   <data name="YourNewPassword" xml:space="preserve">
-    <value>Uw nieuwe wachtwoord</value>
+    <value>Je nieuwe wachtwoord</value>
   </data>
   <data name="AddNewPasswordPlaceholder" xml:space="preserve">
-    <value>Voer uw nieuwe wachtwoord in</value>
+    <value>Voer je nieuwe wachtwoord in</value>
   </data>
   <data name="ConfirmNewPassword" xml:space="preserve">
     <value>Bevestig je nieuwe wachtwoord</value>
   </data>
   <data name="AddConfirmNewPasswordPlaceholder" xml:space="preserve">
-    <value>Voer uw nieuwe wachtwoord opnieuw in</value>
+    <value>Voer je nieuwe wachtwoord opnieuw in</value>
   </data>
   <data name="UpdateYourUsername" xml:space="preserve">
     <value>Je gebruikersnaam bijwerken</value>
   </data>
   <data name="YourUsername" xml:space="preserve">
-    <value>Uw gebruikersnaam</value>
+    <value>Je gebruikersnaam</value>
   </data>
   <data name="AddNewUsernamePlaceholder" xml:space="preserve">
-    <value>Voer uw nieuwe gebruikersnaam in</value>
+    <value>Voer je nieuwe gebruikersnaam in</value>
   </data>
   <data name="Logout" xml:space="preserve">
-    <value>Logout</value>
+    <value>Afmelden</value>
   </data>
   <data name="Login" xml:space="preserve">
-    <value>Inloggen</value>
+    <value>Aanmelden</value>
   </data>
   <data name="PressCtrlEnter" xml:space="preserve">
     <value>Druk op CTRL + ENTER</value>
   </data>
   <data name="Disconnected" xml:space="preserve">
-    <value>Verbroken</value>
+    <value>Losgekoppeld</value>
   </data>
   <data name="Connected" xml:space="preserve">
     <value>Verbonden</value>
   </data>
   <data name="SetDesktopShortcut" xml:space="preserve">
-    <value>Snelkoppeling op het bureaublad instellen</value>
+    <value>Snelkoppeling op het bureaublad plaatsen</value>
   </data>
   <data name="Connect" xml:space="preserve">
-    <value>Aansluiten</value>
+    <value>Verbinden</value>
   </data>
   <data name="Disconnect" xml:space="preserve">
     <value>Loskoppelen</value>
@@ -342,7 +342,7 @@
     <value>Taal die in de hele app wordt gebruikt.</value>
   </data>
   <data name="TimerCountDescription" xml:space="preserve">
-    <value>Seconden voor het minimaliseren.</value>
+    <value>Aantal seconden wachten voor het minimaliseren.</value>
   </data>
   <data name="ShowCredentials" xml:space="preserve">
     <value>Inloggegevens tonen</value>
@@ -375,7 +375,7 @@
     <value>Helix afsluiten</value>
   </data>
   <data name="TrayDriveDisconnected" xml:space="preserve">
-    <value>Schijf losgekoppeld</value>
+    <value>Verbinding met schijf verloren</value>
   </data>
   <data name="TrayDriveReconnected" xml:space="preserve">
     <value>Schijf opnieuw verbonden</value>
@@ -450,7 +450,7 @@
     <value>Vergrendelen bij inactiviteit</value>
   </data>
   <data name="IdleLockDescription" xml:space="preserve">
-    <value>Vraag na dit aantal minuten zonder invoer opnieuw om het wachtwoord. 0 vergrendelt nooit. Schijven blijven verbonden.</value>
+    <value>Vraag na dit aantal minuten zonder invoer opnieuw om het wachtwoord. 0 vergrendelt nooit. Schijven blijven verbonden tijdens de vergrendeling.</value>
   </data>
   <data name="LockTitle" xml:space="preserve">
     <value>Vergrendeld</value>
@@ -486,7 +486,7 @@
     <value>{0} kon niet opnieuw worden verbonden: {1}</value>
   </data>
   <data name="AuditlogRetention" xml:space="preserve">
-    <value>Bewaartermijn logboek</value>
+    <value>Bewaartermijn auditlogboek</value>
   </data>
   <data name="AuditlogRetentionDescription" xml:space="preserve">
     <value>Aantal dagen geschiedenis om te bewaren. 0 bewaart alles.</value>
@@ -519,10 +519,10 @@
     <value>Controleren op updates</value>
   </data>
   <data name="UpdateAvailable" xml:space="preserve">
-    <value>Helix {0} is beschikbaar. U gebruikt {1}.</value>
+    <value>Helix {0} is beschikbaar. Je gebruikt {1}.</value>
   </data>
   <data name="UpToDate" xml:space="preserve">
-    <value>U gebruikt de nieuwste versie ({0}).</value>
+    <value>Je gebruikt de nieuwste versie ({0}).</value>
   </data>
   <data name="OpenReleasePage" xml:space="preserve">
     <value>Releasepagina openen</value>
@@ -531,7 +531,7 @@
     <value>Sluiten naar het systeemvak</value>
   </data>
   <data name="CloseToTrayDescription" xml:space="preserve">
-    <value>Helix blijft in het systeemvak draaien wanneer u het venster sluit. Uit sluit Helix af en niets verbindt uw schijven opnieuw totdat u het weer opent.</value>
+    <value>Helix blijft in het systeemvak draaien wanneer je het venster sluit. Als dit uit staat, wordt Helix afgesloten en worden je schijven niet opnieuw verbonden totdat je het weer opent.</value>
   </data>
   <data name="NotifyOnMinimizeToTray" xml:space="preserve">
     <value>Melden bij verbergen naar het systeemvak</value>
@@ -555,10 +555,10 @@
     <value>Er is iets misgegaan.</value>
   </data>
   <data name="DrivesExported" xml:space="preserve">
-    <value>Je schijven, groepen en schema's zijn geëxporteerd.</value>
+    <value>Je schijven, groepen en planningen zijn geëxporteerd.</value>
   </data>
   <data name="DrivesImported" xml:space="preserve">
-    <value>Je schijven, groepen en schema's zijn geïmporteerd.</value>
+    <value>Je schijven, groepen en planningen zijn geïmporteerd.</value>
   </data>
   <data name="PasswordUpdated" xml:space="preserve">
     <value>Je wachtwoord is bijgewerkt.</value>
@@ -639,25 +639,25 @@
     <value>Alles verbinden</value>
   </data>
   <data name="DisconnectAll" xml:space="preserve">
-    <value>Alles verbreken</value>
+    <value>Alles loskoppelen</value>
   </data>
   <data name="SelectAll" xml:space="preserve">
     <value>Alles selecteren</value>
   </data>
   <data name="ClearSelection" xml:space="preserve">
-    <value>Wissen</value>
+    <value>Deselecteren</value>
   </data>
   <data name="DrivesSelected" xml:space="preserve">
     <value>{0} geselecteerd</value>
   </data>
   <data name="DisconnectConfirmTitle" xml:space="preserve">
-    <value>Schijven verbreken</value>
+    <value>Schijven loskoppelen</value>
   </data>
   <data name="DisconnectConfirmOne" xml:space="preserve">
-    <value>Deze schijf wordt ontkoppeld. Bestanden die je erop open hebt staan, kunnen mogelijk niet worden opgeslagen.</value>
+    <value>Deze schijf wordt losgekoppeld. Bestanden die je erop open hebt staan, kunnen mogelijk niet worden opgeslagen.</value>
   </data>
   <data name="DisconnectConfirmMany" xml:space="preserve">
-    <value>{0} schijven worden ontkoppeld. Bestanden die je erop open hebt staan, kunnen mogelijk niet worden opgeslagen.</value>
+    <value>{0} schijven worden losgekoppeld. Bestanden die je erop open hebt staan, kunnen mogelijk niet worden opgeslagen.</value>
   </data>
   <data name="ClearSearch" xml:space="preserve">
     <value>Zoekopdracht wissen</value>
@@ -717,7 +717,7 @@
     <value>De server bereiken</value>
   </data>
   <data name="DiagnoseStepShareAndCredentials" xml:space="preserve">
-    <value>Share en aanmeldgegevens</value>
+    <value>Share en inloggegevens</value>
   </data>
   <data name="DiagnoseStepLetterAvailable" xml:space="preserve">
     <value>Stationsletter</value>
@@ -729,7 +729,7 @@
     <value>De server reageert ook op '{0}'.</value>
   </data>
   <data name="DiagnoseHostSpellingUnknown" xml:space="preserve">
-    <value>Er kon geen andere naam voor deze server worden gevonden. Helix gebruikt het adres zoals u het hebt ingevoerd.</value>
+    <value>Er kon geen andere naam voor deze server worden gevonden. Helix gebruikt het adres zoals je het hebt ingevoerd.</value>
   </data>
   <data name="DiagnosePortOpen" xml:space="preserve">
     <value>De server antwoordde op SMB-poort {0}.</value>
@@ -741,13 +741,13 @@
     <value>Deze share is al gekoppeld en is daarom niet opnieuw getest.</value>
   </data>
   <data name="DiagnoseCredentialsAccepted" xml:space="preserve">
-    <value>De share bestaat en de opgeslagen aanmeldgegevens zijn geaccepteerd.</value>
+    <value>De share bestaat en de opgeslagen inloggegevens zijn geaccepteerd.</value>
   </data>
   <data name="DiagnoseCredentialsUntested" xml:space="preserve">
     <value>De share antwoordde, maar een andere schijf is al aangemeld bij '{0}'. Die sessie wordt hergebruikt, dus het opgeslagen wachtwoord is niet echt gecontroleerd.</value>
   </data>
   <data name="DiagnoseSessionConflict" xml:space="preserve">
-    <value>Bij deze server is al aangemeld met andere gegevens en die sessie kon niet worden opgeheven. Verbreek alle schijven en Verkenner-vensters die hem gebruiken en probeer het opnieuw.</value>
+    <value>Bij deze server is al aangemeld met andere gegevens en die sessie kon niet worden opgeheven. Koppel alle schijven los en sluit alle Verkenner-vensters die de server gebruiken en probeer het opnieuw.</value>
   </data>
   <data name="DiagnoseLetterFree" xml:space="preserve">
     <value>'{0}' is vrij.</value>
@@ -762,7 +762,7 @@
     <value>{0}: verbonden — de koppeling is na de time-out voltooid.</value>
   </data>
   <data name="GroupMemberCount" xml:space="preserve">
-    <value>{0} stations</value>
+    <value>{0} schijven</value>
   </data>
   <data name="LockNow" xml:space="preserve">
     <value>Vergrendelen</value>
@@ -828,13 +828,13 @@
     <value>Globale sneltoetsen</value>
   </data>
   <data name="GlobalHotkeysDescription" xml:space="preserve">
-    <value>Ctrl+Alt+Shift+C verbindt alle schijven en Ctrl+Alt+Shift+D verbreekt ze, vanuit elke toepassing.</value>
+    <value>Ctrl+Alt+Shift+C verbindt alle schijven en Ctrl+Alt+Shift+D koppelt ze los, vanuit elke toepassing.</value>
   </data>
   <data name="HotkeyConnectedAll" xml:space="preserve">
     <value>Alle schijven zijn verbonden.</value>
   </data>
   <data name="HotkeyDisconnectedAll" xml:space="preserve">
-    <value>Alle schijven zijn verbroken.</value>
+    <value>Alle schijven zijn losgekoppeld.</value>
   </data>
   <data name="AdoptMappings" xml:space="preserve">
     <value>Bestaande koppelingen toevoegen</value>
@@ -867,10 +867,10 @@
     <value>NAS wekken</value>
   </data>
   <data name="WakeSent" xml:space="preserve">
-    <value>Er is een wekpakket verstuurd voor {0}. Het verbindt zodra de NAS antwoordt.</value>
+    <value>Er is een wekpakket verstuurd voor {0}. De schijf verbindt zodra de NAS antwoordt.</value>
   </data>
   <data name="RemoteHost" xml:space="preserve">
-    <value>Adres buiten de deur</value>
+    <value>Adres voor onderweg</value>
   </data>
   <data name="RemoteHostPlaceholder" xml:space="preserve">
     <value>nas.example.ts.net of 100.64.0.5</value>
@@ -981,13 +981,13 @@
     <value>Verbinden</value>
   </data>
   <data name="ScheduleActionDisconnect" xml:space="preserve">
-    <value>Verbreken</value>
+    <value>Loskoppelen</value>
   </data>
   <data name="ScheduleTarget" xml:space="preserve">
-    <value>Stations</value>
+    <value>Schijven</value>
   </data>
   <data name="ScheduleEveryDrive" xml:space="preserve">
-    <value>Alle stations</value>
+    <value>Alle schijven</value>
   </data>
   <data name="ScheduleTime" xml:space="preserve">
     <value>Tijd</value>
@@ -1008,16 +1008,16 @@
     <value>{0} om {1}</value>
   </data>
   <data name="ScheduleConnectAll" xml:space="preserve">
-    <value>Alle stations verbinden</value>
+    <value>Alle schijven verbinden</value>
   </data>
   <data name="ScheduleDisconnectAll" xml:space="preserve">
-    <value>Alle stations verbreken</value>
+    <value>Alle schijven loskoppelen</value>
   </data>
   <data name="ScheduleConnectGroup" xml:space="preserve">
     <value>{0} verbinden</value>
   </data>
   <data name="ScheduleDisconnectGroup" xml:space="preserve">
-    <value>{0} verbreken</value>
+    <value>{0} loskoppelen</value>
   </data>
   <data name="ScheduleEnabled" xml:space="preserve">
     <value>Deze planning uitvoeren</value>
@@ -1026,22 +1026,22 @@
     <value>Planningen lopen zolang je bent aangemeld, ook achter het vergrendelscherm. Een tijdstip dat meer dan tien minuten is gemist — de computer sliep, of niemand was aangemeld — wordt overgeslagen in plaats van te laat uitgevoerd.</value>
   </data>
   <data name="NoSchedules" xml:space="preserve">
-    <value>Nog geen planningen. Verbind elke ochtend een groep, of verbreek 's nachts alle stations.</value>
+    <value>Nog geen planningen. Verbind elke ochtend een groep, of koppel 's nachts alle schijven los.</value>
   </data>
   <data name="ScheduleRanConnectAll" xml:space="preserve">
-    <value>Alle stations zijn volgens planning verbonden.</value>
+    <value>Alle schijven zijn volgens planning verbonden.</value>
   </data>
   <data name="ScheduleRanDisconnectAll" xml:space="preserve">
-    <value>Alle stations zijn volgens planning verbroken.</value>
+    <value>Alle schijven zijn volgens planning losgekoppeld.</value>
   </data>
   <data name="ScheduleRanConnectGroup" xml:space="preserve">
     <value>{0} is volgens planning verbonden.</value>
   </data>
   <data name="ScheduleRanDisconnectGroup" xml:space="preserve">
-    <value>{0} is volgens planning verbroken.</value>
+    <value>{0} is volgens planning losgekoppeld.</value>
   </data>
   <data name="ScheduleRunFailed" xml:space="preserve">
-    <value>Gepland: {0} — niet elk station lukte.</value>
+    <value>Gepland: {0} — niet elke schijf was bereikbaar.</value>
   </data>
   <data name="ScheduleNotification" xml:space="preserve">
     <value>Planning</value>
@@ -1065,7 +1065,7 @@
     <value>Afgelopen {0} dagen</value>
   </data>
   <data name="ReliabilityNoDrops" xml:space="preserve">
-    <value>Geen verbroken verbindingen vastgelegd.</value>
+    <value>Geen onderbrekingen vastgelegd.</value>
   </data>
   <data name="ReliabilityDropsOne" xml:space="preserve">
     <value>Verloor één keer de verbinding, op {0}.</value>
@@ -1080,7 +1080,7 @@
     <value>Hij kwam daarna geen enkele keer vanzelf terug.</value>
   </data>
   <data name="ReliabilityHint" xml:space="preserve">
-    <value>Gelezen uit het auditlogboek; verbroken verbindingen worden alleen opgemerkt terwijl Helix draait.</value>
+    <value>Gelezen uit het auditlogboek; onderbrekingen worden alleen opgemerkt terwijl Helix draait.</value>
   </data>
   <data name="DurationSeconds" xml:space="preserve">
     <value>{0} s</value>
@@ -1104,7 +1104,7 @@
     <value>De groep {0} loskoppelen? Wat je op de schijven ervan open hebt, kan mogelijk niet worden opgeslagen.</value>
   </data>
   <data name="LinkConfirmQuit" xml:space="preserve">
-    <value>Helix sluiten? Zolang het gesloten is, worden schijven niet meer opnieuw verbonden.</value>
+    <value>Helix afsluiten? Zolang het is afgesloten, worden schijven niet meer opnieuw verbonden.</value>
   </data>
   <data name="LinkConnected" xml:space="preserve">
     <value>{0} is verbonden.</value>
@@ -1182,7 +1182,7 @@
     <value>Inzichten</value>
   </data>
   <data name="StorageHistoryTitle" xml:space="preserve">
-    <value>Opslag door de tijd</value>
+    <value>Opslagverloop</value>
   </data>
   <data name="Range30Days" xml:space="preserve">
     <value>30 dagen</value>
@@ -1215,7 +1215,7 @@
     <value>Betrouwbaarheid van de schijven, afgelopen {0} dagen</value>
   </data>
   <data name="ReliabilityEstateNoDrops" xml:space="preserve">
-    <value>Geen enkele schijf is in deze periode weggevallen.</value>
+    <value>Geen enkele schijf had in deze periode een onderbreking.</value>
   </data>
   <data name="FindServers" xml:space="preserve">
     <value>Zoeken op netwerk</value>
@@ -1314,7 +1314,7 @@
     <value>Time-out bij het verbinden.</value>
   </data>
   <data name="Error_Mount_DisconnectTimedOut" xml:space="preserve">
-    <value>Time-out bij het verbreken.</value>
+    <value>Time-out bij het loskoppelen.</value>
   </data>
   <data name="Error_Mount_AccessDenied" xml:space="preserve">
     <value>Toegang geweigerd. Controleer de gebruikersnaam en het wachtwoord.</value>
@@ -1344,7 +1344,7 @@
     <value>Het apparaat is momenteel niet verbonden.</value>
   </data>
   <data name="Error_Mount_CredentialConflict" xml:space="preserve">
-    <value>Windows is al met andere inloggegevens bij deze server aangemeld. Verbreek elke schijf en elk Verkenner-venster dat hem gebruikt, of meld je af bij Windows, en probeer het opnieuw.</value>
+    <value>Windows is al met andere inloggegevens bij deze server aangemeld. Koppel alle schijven los en sluit alle Verkenner-vensters die de server gebruiken, of meld je af bij Windows, en probeer het opnieuw.</value>
   </data>
   <data name="Error_Mount_NfsClientMissing" xml:space="preserve">
     <value>De Client voor NFS van Windows is niet geïnstalleerd. Schakel "Services voor NFS" in onder Windows-onderdelen en probeer het opnieuw.</value>
@@ -1416,13 +1416,13 @@
     <value>Er zijn nog geen groepen aangemaakt.</value>
   </data>
   <data name="Error_Schedule_NotFound" xml:space="preserve">
-    <value>Het schema met id '{0}' is niet gevonden.</value>
+    <value>De planning met id '{0}' is niet gevonden.</value>
   </data>
   <data name="Error_Schedule_NoDaysSelected" xml:space="preserve">
-    <value>Kies minstens één dag voor het schema.</value>
+    <value>Kies minstens één dag voor de planning.</value>
   </data>
   <data name="Error_Schedule_UnknownAction" xml:space="preserve">
-    <value>Een schema verbindt, verbreekt of voert een synctaak uit.</value>
+    <value>Een planning verbindt schijven, koppelt ze los of voert een synchronisatietaak uit.</value>
   </data>
   <data name="Error_Settings_NotFound" xml:space="preserve">
     <value>Er zijn geen instellingen voor je gevonden.</value>
@@ -1608,7 +1608,7 @@
     <value>“{0}” uitgevoerd.</value>
   </data>
   <data name="ScheduleRunNowFailed" xml:space="preserve">
-    <value>“{0}” uitgevoerd — niet elk station was bereikbaar.</value>
+    <value>“{0}” uitgevoerd — niet elke schijf was bereikbaar.</value>
   </data>
   <data name="ScheduleClash" xml:space="preserve">
     <value>Botst met {0} in dezelfde minuut. Beide worden uitgevoerd, de oudste eerst, dus de nieuwste planning bepaalt het resultaat.</value>
@@ -1620,7 +1620,7 @@
     <value>{0}: {1}.</value>
   </data>
   <data name="StorageForecastMore" xml:space="preserve">
-    <value>{0} (+{1} meer)</value>
+    <value>{0} (en nog {1})</value>
   </data>
   <data name="CompareBy" xml:space="preserve">
     <value>Vergelijken op</value>
@@ -1644,7 +1644,7 @@
     <value>Vergelijken</value>
   </data>
   <data name="CompareFoldersHint" xml:space="preserve">
-    <value>Controleer twee mappen tegen elkaar: wat aan een van beide kanten ontbreekt en wat verschilt.</value>
+    <value>Vergelijk twee mappen met elkaar: wat aan een van beide kanten ontbreekt en wat verschilt.</value>
   </data>
   <data name="CompareInSync" xml:space="preserve">
     <value>De mappen komen overeen — {0} identieke bestanden.</value>
@@ -1683,13 +1683,13 @@
     <value>Vind bestanden met identieke inhoud, vergeleken op checksum, en verwijder de extra kopieën.</value>
   </data>
   <data name="DuplicatesKeepHint" xml:space="preserve">
-    <value>Tik op een bestand om die kopie te houden; de andere in de groep worden verwijderd.</value>
+    <value>Tik op een bestand om die kopie te behouden; de andere in de groep worden verwijderd.</value>
   </data>
   <data name="DuplicatesKept" xml:space="preserve">
-    <value>Houden</value>
+    <value>Behouden</value>
   </data>
   <data name="DuplicatesNone" xml:space="preserve">
-    <value>Geen duplicaten onder {0} bestanden.</value>
+    <value>Geen duplicaten gevonden in {0} bestanden.</value>
   </data>
   <data name="DuplicatesRemoveAll" xml:space="preserve">
     <value>Alle extra kopieën verwijderen</value>
@@ -1710,7 +1710,7 @@
     <value>{0} {1} bestand(en) overgeslagen omdat ze gewijzigd zijn of niet verwijderd konden worden.</value>
   </data>
   <data name="DuplicatesSummary" xml:space="preserve">
-    <value>{0} groepen duplicaten verspillen {1}, onder {2} bestanden.</value>
+    <value>{0} groepen duplicaten verspillen {1}, gevonden in {2} bestanden.</value>
   </data>
   <data name="EditSyncJob" xml:space="preserve">
     <value>Synchronisatietaak bewerken</value>
@@ -1731,16 +1731,16 @@
     <value>Kies een verbonden schijf</value>
   </data>
   <data name="FilesCopying" xml:space="preserve">
-    <value>Kopiëren {0} van {1}…</value>
+    <value>{0} van {1} kopiëren…</value>
   </data>
   <data name="FilesDeleting" xml:space="preserve">
-    <value>Verwijderen {0} van {1}…</value>
+    <value>{0} van {1} verwijderen…</value>
   </data>
   <data name="FilesHashing" xml:space="preserve">
-    <value>Controleren {0} van {1}…</value>
+    <value>{0} van {1} controleren…</value>
   </data>
   <data name="FilesMoreNotShown" xml:space="preserve">
-    <value>…en {0} meer niet weergegeven.</value>
+    <value>…en nog {0} niet weergegeven.</value>
   </data>
   <data name="FilesNoConnectedDrives" xml:space="preserve">
     <value>Er is momenteel geen schijf verbonden.</value>
@@ -1770,7 +1770,7 @@
     <value>Zie welke mappen de ruimte innemen. Tik op een map om die te openen.</value>
   </data>
   <data name="FolderSizesReveal" xml:space="preserve">
-    <value>Openen in bestandsverkenner</value>
+    <value>Openen in bestandsbeheer</value>
   </data>
   <data name="FolderSizesScan" xml:space="preserve">
     <value>Scannen</value>
@@ -1803,10 +1803,10 @@
     <value>“{0}” opgeslagen.</value>
   </data>
   <data name="SyncJobs" xml:space="preserve">
-    <value>Synchronisatie</value>
+    <value>Synchronisatietaken</value>
   </data>
   <data name="SyncJobsHint" xml:space="preserve">
-    <value>Kopieer of spiegel een map naar een andere. Bekijk een run vooraf in een voorbeeld.</value>
+    <value>Kopieer of spiegel een map naar een andere. Bekijk een voorbeeld voordat je een taak uitvoert.</value>
   </data>
   <data name="SyncLastRun" xml:space="preserve">
     <value>{0} · {1} gekopieerd, {2} verwijderd</value>
@@ -1842,7 +1842,7 @@
     <value>Voorbeeld</value>
   </data>
   <data name="SyncPreviewNothing" xml:space="preserve">
-    <value>“{0}” is bijgewerkt — niets te kopiëren of te verwijderen.</value>
+    <value>“{0}” is up-to-date — niets te kopiëren of te verwijderen.</value>
   </data>
   <data name="SyncPreviewSummary" xml:space="preserve">
     <value>“{0}” zou {1} bestand(en) kopiëren en {2} verwijderen; {3} zijn ongewijzigd.</value>
@@ -1860,7 +1860,7 @@
     <value>Bron</value>
   </data>
   <data name="Error_SyncJob_NotFound" xml:space="preserve">
-    <value>De synchronisatietaak met Id '{0}' is niet gevonden.</value>
+    <value>De synchronisatietaak met id '{0}' is niet gevonden.</value>
   </data>
   <data name="Error_SyncJob_NameRequired" xml:space="preserve">
     <value>Geef de synchronisatietaak een naam van maximaal 100 tekens.</value>
@@ -1908,7 +1908,7 @@
     <value>NAS-monitor</value>
   </data>
   <data name="NasMonitorSubtitle" xml:space="preserve">
-    <value>De NAS achter uw schijven, live gelezen uit zijn eigen webinterface.</value>
+    <value>De NAS achter je schijven, live gelezen uit zijn eigen webinterface.</value>
   </data>
   <data name="NasPortDefault" xml:space="preserve">
     <value>Standaard: {0}</value>
@@ -1920,7 +1920,7 @@
     <value>Helix accepteert het zelfondertekende certificaat van de NAS.</value>
   </data>
   <data name="NasPasswordKeep" xml:space="preserve">
-    <value>Leeg laten om het huidige wachtwoord te houden</value>
+    <value>Leeg laten om het huidige wachtwoord te behouden</value>
   </data>
   <data name="NasCredentialsHint" xml:space="preserve">
     <value>Voor het lezen van de status is een beheerdersaccount zonder verificatie in twee stappen nodig. Het wachtwoord wordt bewaard in de versleutelde database van Helix.</value>
@@ -1929,10 +1929,10 @@
     <value>{0} opgeslagen.</value>
   </data>
   <data name="NasEmptyTitle" xml:space="preserve">
-    <value>Geen NAS gevonden achter uw schijven</value>
+    <value>Geen NAS gevonden achter je schijven</value>
   </data>
   <data name="NasEmptyHint" xml:space="preserve">
-    <value>Helix zoekt op elke server waarmee uw schijven verbinden naar een QNAP-, Synology- of UGREEN-webinterface. Voeg een schijf op uw NAS toe, of zoek opnieuw zodra de NAS aan staat.</value>
+    <value>Helix zoekt op elke server waarmee je schijven verbinden naar een QNAP-, Synology- of UGREEN-webinterface. Voeg een schijf op je NAS toe, of zoek opnieuw zodra de NAS aan staat.</value>
   </data>
   <data name="NasConnecting" xml:space="preserve">
     <value>NAS wordt gelezen…</value>
@@ -1947,7 +1947,7 @@
     <value>Bijgewerkt om {0}</value>
   </data>
   <data name="NasUptime" xml:space="preserve">
-    <value>actief sinds {0}</value>
+    <value>al {0} actief</value>
   </data>
   <data name="NasUptimeDays" xml:space="preserve">
     <value>{0} d {1} u</value>
@@ -2133,7 +2133,7 @@
     <value>NAS-gezondheid</value>
   </data>
   <data name="NasHealthNone" xml:space="preserve">
-    <value>Helix toont uw NAS hier zodra een van uw schijven met een QNAP-, Synology- of UGREEN-NAS verbindt.</value>
+    <value>Helix toont je NAS hier zodra een van je schijven met een QNAP-, Synology- of UGREEN-NAS verbindt.</value>
   </data>
   <data name="NasHealthOk" xml:space="preserve">
     <value>Gezond</value>
@@ -2178,7 +2178,7 @@
     <value>De NAS antwoordde op een manier die Helix niet begrijpt. Controleer of het adres naar de webinterface wijst.</value>
   </data>
   <data name="Error_NasApi_ActionRefused" xml:space="preserve">
-    <value>De NAS weigerde het verzoek: het account is waarschijnlijk geen beheerder. Kies Ander account gebruiken om als beheerder aan te melden.</value>
+    <value>De NAS weigerde het verzoek: het account is waarschijnlijk geen beheerder. Kies Ander account gebruiken om je als beheerder aan te melden.</value>
   </data>
   <data name="Error_NasApi_NotSupported" xml:space="preserve">
     <value>Deze NAS biedt die actie niet aan Helix.</value>
@@ -2187,7 +2187,7 @@
     <value>De NAS heeft deze computer geblokkeerd na te veel mislukte aanmeldingen. Hef de blokkering op de NAS op (op een Synology: Configuratiescherm → Beveiliging → Bescherming → Lijst toestaan/blokkeren) en zoek daarna opnieuw.</value>
   </data>
   <data name="NasDetecting" xml:space="preserve">
-    <value>Zoeken naar een NAS achter uw schijven…</value>
+    <value>Zoeken naar een NAS achter je schijven…</value>
   </data>
   <data name="NasSearchAgain" xml:space="preserve">
     <value>Opnieuw zoeken</value>
@@ -2205,7 +2205,7 @@
     <value>Helix probeert de gebruikersnamen en wachtwoorden van de schijven op deze NAS, de laatst gebruikte eerst.</value>
   </data>
   <data name="Error_NasSystem_NoCredentials" xml:space="preserve">
-    <value>Geen van de schijven op deze NAS heeft een gebruikersnaam en wachtwoord waarmee Helix kan aanmelden. Voer er een beheerdersaccount voor in.</value>
+    <value>Geen van de schijven op deze NAS heeft een gebruikersnaam en wachtwoord waarmee Helix zich kan aanmelden. Voer er een beheerdersaccount voor in.</value>
   </data>
   <data name="DropsPastWeek" xml:space="preserve">
     <value>Onderbrekingen, afgelopen 7 dagen</value>
@@ -2289,10 +2289,10 @@
     <value>Onderbroken</value>
   </data>
   <data name="ActivityReconnected" xml:space="preserve">
-    <value>Herverbonden</value>
+    <value>Opnieuw verbonden</value>
   </data>
   <data name="ActivityReconnectFailed" xml:space="preserve">
-    <value>Herverbinden mislukt</value>
+    <value>Opnieuw verbinden mislukt</value>
   </data>
   <data name="ActivityChanges" xml:space="preserve">
     <value>Schijfwijzigingen</value>
@@ -2331,25 +2331,25 @@
     <value>Verloop van gebeurtenissen</value>
   </data>
   <data name="ScheduleActionRunSyncJob" xml:space="preserve">
-    <value>Synctaak uitvoeren</value>
+    <value>Synchronisatietaak uitvoeren</value>
   </data>
   <data name="ScheduleRunSyncJob" xml:space="preserve">
     <value>“{0}” uitvoeren</value>
   </data>
   <data name="ScheduleSyncDeletionsLeft" xml:space="preserve">
-    <value>{0} bestand(en) in de bestemming gelaten: een geplande spiegeling kopieert alleen. Voer de taak uit via Bestanden om ze te verwijderen.</value>
+    <value>{0} bestand(en) zijn in het doel gelaten: een geplande spiegeling kopieert alleen. Voer de taak uit via Bestanden om ze te verwijderen.</value>
   </data>
   <data name="ScheduleNoSyncJobs" xml:space="preserve">
-    <value>Er zijn nog geen synctaken. Maak er eerst een aan op de pagina Bestanden.</value>
+    <value>Er zijn nog geen synchronisatietaken. Maak er eerst een aan op de pagina Bestanden.</value>
   </data>
   <data name="ScheduleSyncJobHint" xml:space="preserve">
-    <value>De taak draait op de achtergrond. Een spiegeltaak vanuit een schema kopieert maar verwijdert nooit; voer hem uit via Bestanden om verwijderingen toe te passen.</value>
+    <value>De taak draait op de achtergrond. Een spiegeltaak vanuit een planning kopieert maar verwijdert nooit; voer hem uit via Bestanden om verwijderingen toe te passen.</value>
   </data>
   <data name="Error_Schedule_SyncJobRequired" xml:space="preserve">
-    <value>Kies de synctaak die het schema uitvoert.</value>
+    <value>Kies de synchronisatietaak die de planning uitvoert.</value>
   </data>
   <data name="Error_SyncJob_AlreadyRunning" xml:space="preserve">
-    <value>Deze synctaak wordt al uitgevoerd.</value>
+    <value>Deze synchronisatietaak wordt al uitgevoerd.</value>
   </data>
   <data name="Error_Drive_NoCredentials" xml:space="preserve">
     <value>Deze schijf meldt zich aan zonder gebruikersnaam of wachtwoord.</value>
@@ -2364,7 +2364,7 @@
     <value>Op {0}</value>
   </data>
   <data name="ServerCredentialsHint" xml:space="preserve">
-    <value>Gebruik dit nadat u uw wachtwoord op de NAS hebt gewijzigd. Elke schijf op deze server die met hetzelfde account aanmeldt, wordt bijgewerkt; schijven met een ander account blijven ongemoeid.</value>
+    <value>Gebruik dit nadat je je wachtwoord op de NAS hebt gewijzigd. Elke schijf op deze server die zich met hetzelfde account aanmeldt, wordt bijgewerkt; schijven met een ander account blijven ongemoeid.</value>
   </data>
   <data name="ServerCredentialsNewPassword" xml:space="preserve">
     <value>Nieuw wachtwoord</value>
@@ -2382,7 +2382,7 @@
     <value>Opslaan zonder controle</value>
   </data>
   <data name="ServerCredentialsSaveUncheckedHint" xml:space="preserve">
-    <value>Is de server alleen nu onbereikbaar, dan kunt u het nieuwe wachtwoord toch opslaan; het wordt gebruikt bij de volgende verbinding.</value>
+    <value>Is de server alleen op dit moment onbereikbaar, dan kun je het nieuwe wachtwoord toch opslaan; het wordt gebruikt bij de volgende verbinding.</value>
   </data>
   <data name="ServerCredentialsChanged" xml:space="preserve">
     <value>Nieuw wachtwoord opgeslagen voor {0}.</value>
@@ -2392,5 +2392,23 @@
   </data>
   <data name="FolderSizesTreemap" xml:space="preserve">
     <value>Kaart van mapgroottes</value>
+  </data>
+  <data name="StatusDropped" xml:space="preserve">
+    <value>Onderbroken</value>
+  </data>
+  <data name="StatusDroppedHint" xml:space="preserve">
+    <value>De verbinding is onverwacht verbroken.</value>
+  </data>
+  <data name="NeedsAttention" xml:space="preserve">
+    <value>Vraagt aandacht</value>
+  </data>
+  <data name="SelectDrive" xml:space="preserve">
+    <value>Schijf selecteren</value>
+  </data>
+  <data name="ShowPassword" xml:space="preserve">
+    <value>Wachtwoord weergeven</value>
+  </data>
+  <data name="LetterColumn" xml:space="preserve">
+    <value>Letter</value>
   </data>
 </root>

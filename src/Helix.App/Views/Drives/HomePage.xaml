@@ -68,14 +68,17 @@
               RowSpacing="20"
               Padding="28,24">
 
-            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+            <Grid x:Name="HeaderBar"
+                  ColumnDefinitions="*,Auto"
+                  RowDefinitions="Auto,Auto"
+                  VerticalOptions="Center">
                 <VerticalStackLayout Spacing="2">
                     <Label Text="{l10n:Translate Dashboard}" Style="{StaticResource Display}"/>
                     <Label Style="{StaticResource Muted}"
                            Text="{Binding Source={x:Static l10n:LocalizationResourceManager.Instance}, Path=CurrentDate, x:DataType=l10n:LocalizationResourceManager}"/>
                 </VerticalStackLayout>
 
-                <HorizontalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                <HorizontalStackLayout x:Name="HeaderActions" Grid.Column="1" Spacing="10" VerticalOptions="Center">
                     <Border Style="{StaticResource Chip}"
                             Padding="12,7"
                             IsVisible="{Binding ShowCountdown}"
@@ -186,7 +189,7 @@
             </Grid>
 
             <HorizontalStackLayout Grid.Row="1" Spacing="6">
-                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Overview}">
+                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Overview}" behaviors:Tap.Selected="{Binding ShowOverview}">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding ShowTabCommand}" CommandParameter="overview"/>
                     </Border.GestureRecognizers>
@@ -204,7 +207,7 @@
                         </Label.Triggers>
                     </Label>
                 </Border>
-                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Drives}">
+                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Drives}" behaviors:Tap.Selected="{Binding ShowDrivesTab}">
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding ShowTabCommand}" CommandParameter="drives"/>
                     </Border.GestureRecognizers>
@@ -444,76 +447,61 @@
                                     <ColumnDefinition Width="152"/>
                                 </Grid.ColumnDefinitions>
 
-                                <Grid VerticalOptions="Center"
-                                      HorizontalOptions="Center"
-                                      ToolTipProperties.Text="{l10n:Translate SelectAll}">
-                                    <Grid.GestureRecognizers>
+                                <Border VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{l10n:Translate SelectAll}" Style="{StaticResource TapArea}" behaviors:Tap.Checked="{Binding AllSelected}" SemanticProperties.Description="{l10n:Translate SelectAll}">
+                                    <Border.GestureRecognizers>
                                         <TapGestureRecognizer Command="{Binding ToggleSelectAllCommand}"/>
-                                    </Grid.GestureRecognizers>
+                                    </Border.GestureRecognizers>
+                                    <Grid InputTransparent="True">
+                                        <Border Style="{StaticResource Tick}"
+                                                IsVisible="{Binding AllSelected, Converter={StaticResource InvertedBoolConverter}}"/>
 
-                                    <Border Style="{StaticResource Tick}"
-                                            IsVisible="{Binding AllSelected, Converter={StaticResource InvertedBoolConverter}}"
-                                            behaviors:Hover.Cursor="True"/>
+                                        <Border Style="{StaticResource TickChecked}"
+                                                IsVisible="{Binding AllSelected}">
+                                            <Label Text="{x:Static icons:IconFont.Check}"
+                                                   FontFamily="{StaticResource FontIcon}"
+                                                   FontSize="10"
+                                                   InputTransparent="True"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"
+                                                   TextColor="{StaticResource OnAccent}"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
 
-                                    <Border Style="{StaticResource TickChecked}"
-                                            IsVisible="{Binding AllSelected}"
-                                            behaviors:Hover.Cursor="True">
-                                        <Label Text="{x:Static icons:IconFont.Check}"
-                                               FontFamily="{StaticResource FontIcon}"
-                                               FontSize="10"
-                                               InputTransparent="True"
-                                               HorizontalOptions="Center"
-                                               VerticalOptions="Center"
-                                               TextColor="{StaticResource OnAccent}"/>
-                                    </Border>
-                                </Grid>
+                                <Border Grid.Column="1" Style="{StaticResource TapArea}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SortByCommand}" CommandParameter="{x:Static models:DriveSortField.Letter}"/>
+                                    </Border.GestureRecognizers>
+                                    <HorizontalStackLayout Spacing="5" InputTransparent="True">
+                                        <Label Text="{l10n:Translate LetterColumn}" Style="{StaticResource Overline}"/>
+                                        <Label Text="{Binding SortGlyph}" Style="{StaticResource Overline}" FontFamily="{StaticResource FontIcon}" IsVisible="{Binding SortedByLetter}"/>
+                                    </HorizontalStackLayout>
+                                </Border>
 
-                                <HorizontalStackLayout Grid.Column="1"
-                                                       Spacing="5"
-                                                       behaviors:Hover.Cursor="True">
-                                    <HorizontalStackLayout.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding SortByCommand}"
-                                                              CommandParameter="{x:Static models:DriveSortField.Letter}"/>
-                                    </HorizontalStackLayout.GestureRecognizers>
-                                    <Label Text="{l10n:Translate Letter}" Style="{StaticResource Overline}"/>
-                                    <Label Text="{Binding SortGlyph}"
-                                           Style="{StaticResource Overline}"
-                                           FontFamily="{StaticResource FontIcon}"
-                                           IsVisible="{Binding SortedByLetter}"/>
-                                </HorizontalStackLayout>
-
-                                <HorizontalStackLayout Grid.Column="2"
-                                                       Spacing="5"
-                                                       behaviors:Hover.Cursor="True">
-                                    <HorizontalStackLayout.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding SortByCommand}"
-                                                              CommandParameter="{x:Static models:DriveSortField.Name}"/>
-                                    </HorizontalStackLayout.GestureRecognizers>
-                                    <Label Text="{l10n:Translate Name}" Style="{StaticResource Overline}"/>
-                                    <Label Text="{Binding SortGlyph}"
-                                           Style="{StaticResource Overline}"
-                                           FontFamily="{StaticResource FontIcon}"
-                                           IsVisible="{Binding SortedByName}"/>
-                                </HorizontalStackLayout>
+                                <Border Grid.Column="2" Style="{StaticResource TapArea}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SortByCommand}" CommandParameter="{x:Static models:DriveSortField.Name}"/>
+                                    </Border.GestureRecognizers>
+                                    <HorizontalStackLayout Spacing="5" InputTransparent="True">
+                                        <Label Text="{l10n:Translate Name}" Style="{StaticResource Overline}"/>
+                                        <Label Text="{Binding SortGlyph}" Style="{StaticResource Overline}" FontFamily="{StaticResource FontIcon}" IsVisible="{Binding SortedByName}"/>
+                                    </HorizontalStackLayout>
+                                </Border>
 
                                 <Label Grid.Column="3"
                                        Text="{l10n:Translate StorageUsage}"
                                        Style="{StaticResource Overline}"
                                        IsVisible="{Binding Source={x:Static common:DriveListLayout.Instance}, Path=ShowStorage, x:DataType=common:DriveListLayout}"/>
 
-                                <HorizontalStackLayout Grid.Column="4"
-                                                       Spacing="5"
-                                                       behaviors:Hover.Cursor="True">
-                                    <HorizontalStackLayout.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding SortByCommand}"
-                                                              CommandParameter="{x:Static models:DriveSortField.Status}"/>
-                                    </HorizontalStackLayout.GestureRecognizers>
-                                    <Label Text="{l10n:Translate Status}" Style="{StaticResource Overline}"/>
-                                    <Label Text="{Binding SortGlyph}"
-                                           Style="{StaticResource Overline}"
-                                           FontFamily="{StaticResource FontIcon}"
-                                           IsVisible="{Binding SortedByStatus}"/>
-                                </HorizontalStackLayout>
+                                <Border Grid.Column="4" Style="{StaticResource TapArea}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding SortByCommand}" CommandParameter="{x:Static models:DriveSortField.Status}"/>
+                                    </Border.GestureRecognizers>
+                                    <HorizontalStackLayout Spacing="5" InputTransparent="True">
+                                        <Label Text="{l10n:Translate Status}" Style="{StaticResource Overline}"/>
+                                        <Label Text="{Binding SortGlyph}" Style="{StaticResource Overline}" FontFamily="{StaticResource FontIcon}" IsVisible="{Binding SortedByStatus}"/>
+                                    </HorizontalStackLayout>
+                                </Border>
 
                                 <Label Grid.Column="5"
                                        Text="{l10n:Translate Actions}"

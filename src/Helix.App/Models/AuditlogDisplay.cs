@@ -110,4 +110,6 @@ internal sealed partial class AuditlogDisplay : ObservableObject
             ? EntityName
             : $"{EntityName} ({EntityLetter}:)";
     }
+
+    public override string ToString() => Description;
 }

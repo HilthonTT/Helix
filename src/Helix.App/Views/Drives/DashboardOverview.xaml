@@ -57,9 +57,9 @@
 
     <VerticalStackLayout Spacing="16">
 
-        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="16">
+        <Grid x:Name="Cards" ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="16">
 
-            <Border Style="{StaticResource Card}" Padding="20,16">
+            <Border x:Name="DrivesCard" Style="{StaticResource Card}" Padding="20,16">
                 <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" RowSpacing="12">
                     <Grid Style="{StaticResource CardHeader}">
                         <Label Text="{l10n:Translate Drives}" Style="{StaticResource Title2}" VerticalOptions="Center"/>
@@ -82,10 +82,14 @@
                                                  ColorKey="Success"
                                                  Text="{l10n:Translate Connected}"
                                                  Count="{Binding ConnectedCount}"/>
-                            <controls:StatusLine Glyph="{x:Static icons:IconFont.TimesCircle}"
+                            <controls:StatusLine Glyph="{x:Static icons:IconFont.ExclamationCircle}"
                                                  ColorKey="Danger"
+                                                 Text="{l10n:Translate NeedsAttention}"
+                                                 Count="{Binding AttentionCount}"/>
+                            <controls:StatusLine Glyph="{x:Static icons:IconFont.Unlink}"
+                                                 ColorKey="TextMuted"
                                                  Text="{l10n:Translate Disconnected}"
-                                                 Count="{Binding DisconnectedCount}"/>
+                                                 Count="{Binding IdleCount}"/>
                             <controls:StatusLine Glyph="{x:Static icons:IconFont.ExclamationTriangle}"
                                                  ColorKey="Warning"
                                                  Text="{l10n:Translate DropsPastWeek}"
@@ -126,7 +130,7 @@
                 </Grid>
             </Border>
 
-            <Border Grid.Column="1" Style="{StaticResource Card}" Padding="20,16">
+            <Border x:Name="StorageCard" Grid.Column="1" Style="{StaticResource Card}" Padding="20,16">
                 <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" RowSpacing="12">
                     <Grid Style="{StaticResource CardHeader}">
                         <Label Text="{l10n:Translate StorageByVolume}" Style="{StaticResource Title2}" VerticalOptions="Center"/>
@@ -181,7 +185,7 @@
                 </Grid>
             </Border>
 
-            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="20,16">
+            <Border x:Name="EventsCard" Grid.Column="2" Style="{StaticResource Card}" Padding="20,16">
                 <VerticalStackLayout Spacing="12">
                     <Grid Style="{StaticResource CardHeader}">
                         <Label Text="{l10n:Translate RecentEvents}" Style="{StaticResource Title2}" VerticalOptions="Center"/>
@@ -226,7 +230,7 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Border Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource Card}" Padding="20,16">
+            <Border x:Name="ActivityCard" Grid.Row="1" Grid.ColumnSpan="2" Style="{StaticResource Card}" Padding="20,16">
                 <Grid RowDefinitions="Auto,*,Auto" RowSpacing="14">
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                         <VerticalStackLayout Spacing="2">
@@ -262,7 +266,7 @@
                 </Grid>
             </Border>
 
-            <Grid Grid.Row="1" Grid.Column="2" RowDefinitions="Auto,*" RowSpacing="16">
+            <Grid x:Name="HealthCards" Grid.Row="1" Grid.Column="2" RowDefinitions="Auto,*" RowSpacing="16">
                 <Border Style="{StaticResource Card}" Padding="20,16">
                     <VerticalStackLayout Spacing="12">
                         <Grid Style="{StaticResource CardHeader}">

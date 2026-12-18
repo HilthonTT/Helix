@@ -48,7 +48,10 @@ internal sealed partial class HomeViewModel
     public partial IReadOnlyList<ChartSegment> ConnectivitySegments { get; set; }
 
     [ObservableProperty]
-    public partial IReadOnlyList<LegendRowDisplay> ConnectivityLegend { get; set; }
+    public partial int AttentionCount { get; set; }
+
+    [ObservableProperty]
+    public partial int IdleCount { get; set; }
 
     [ObservableProperty]
     public partial string ConnectedShare { get; set; }
@@ -151,7 +154,6 @@ internal sealed partial class HomeViewModel
     {
         ShowOverview = ReadTabPreference();
         ConnectivitySegments = [];
-        ConnectivityLegend = [];
         ConnectedShare = "–";
         StorageSegments = [];
         StorageLegend = [];
@@ -283,23 +285,22 @@ internal sealed partial class HomeViewModel
         }
     }
 
-    private void ShowConnectivity(int connected, int disconnected)
+    private void ShowConnectivity()
     {
-        int total = connected + disconnected;
+        int total = _allDrives.Count;
+        int connected = _allDrives.Count(drive => drive.Connected);
+
+        AttentionCount = _allDrives.Count(drive => drive.NeedsAttention);
+        IdleCount = total - connected - AttentionCount;
 
         ConnectivitySegments =
         [
             new ChartSegment(connected, "Success", AppResources.Connected),
-            new ChartSegment(disconnected, "Danger", AppResources.Disconnected),
+            new ChartSegment(AttentionCount, "Danger", AppResources.NeedsAttention),
+            new ChartSegment(IdleCount, "TextFaint", AppResources.Disconnected),
         ];
 
         ConnectedShare = total == 0 ? "–" : Share(connected, total);
-
-        ConnectivityLegend =
-        [
-            new LegendRowDisplay("Success", AppResources.Connected, Count(connected), total == 0 ? string.Empty : Share(connected, total)),
-            new LegendRowDisplay("Danger", AppResources.Disconnected, Count(disconnected), total == 0 ? string.Empty : Share(disconnected, total)),
-        ];
     }
 
     private void ShowVolumes(IReadOnlyList<VolumeUsage> volumes, IReadOnlyList<DriveDisplay> rows)

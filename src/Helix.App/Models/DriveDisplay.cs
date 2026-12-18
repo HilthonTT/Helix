@@ -65,6 +65,7 @@ internal sealed partial class DriveDisplay : ObservableObject
     [NotifyPropertyChangedFor(nameof(ShowUnreachable))]
     [NotifyPropertyChangedFor(nameof(ShowFailed))]
     [NotifyPropertyChangedFor(nameof(ShowAway))]
+    [NotifyPropertyChangedFor(nameof(ShowDropped))]
     [NotifyPropertyChangedFor(nameof(ToggleConnectText))]
     public partial bool Connected { get; set; }
 
@@ -77,6 +78,7 @@ internal sealed partial class DriveDisplay : ObservableObject
     [NotifyPropertyChangedFor(nameof(ShowUnreachable))]
     [NotifyPropertyChangedFor(nameof(ShowFailed))]
     [NotifyPropertyChangedFor(nameof(ShowAway))]
+    [NotifyPropertyChangedFor(nameof(ShowDropped))]
     [NotifyPropertyChangedFor(nameof(BusyText))]
     public partial bool IsBusy { get; set; }
 
@@ -85,6 +87,7 @@ internal sealed partial class DriveDisplay : ObservableObject
     [NotifyPropertyChangedFor(nameof(ShowUnreachable))]
     [NotifyPropertyChangedFor(nameof(ShowFailed))]
     [NotifyPropertyChangedFor(nameof(ShowAway))]
+    [NotifyPropertyChangedFor(nameof(ShowDropped))]
     public partial DriveOfflineReason OfflineReason { get; set; }
 
     [ObservableProperty]
@@ -102,6 +105,15 @@ internal sealed partial class DriveDisplay : ObservableObject
 
     public bool ShowAway => IsOffline && OfflineReason == DriveOfflineReason.AwayFromHome;
 
+    public bool ShowDropped => IsOffline && OfflineReason == DriveOfflineReason.Dropped;
+
+    public bool NeedsAttention => !Connected && OfflineReason
+        is DriveOfflineReason.Dropped
+        or DriveOfflineReason.Refused
+        or DriveOfflineReason.HostUnreachable;
+
+    public override string ToString() => $"{Letter}: {Name}";
+
     private bool IsOffline => !Connected && !IsBusy;
 
     public void RefreshLocalizedText()
@@ -118,6 +130,17 @@ internal sealed partial class DriveDisplay : ObservableObject
         {
             OfflineDetail = AppResources.StatusAwayHint;
         }
+        else if (OfflineReason == DriveOfflineReason.Dropped)
+        {
+            OfflineDetail = AppResources.StatusDroppedHint;
+        }
+    }
+
+    public void MarkDropped()
+    {
+        Connected = false;
+
+        MarkOffline(DriveOfflineReason.Dropped, AppResources.StatusDroppedHint);
     }
 
     public void MarkOffline(DriveOfflineReason reason, string detail)
