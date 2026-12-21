@@ -120,6 +120,15 @@ internal sealed partial class NasSystemsViewModel : BaseViewModel
     [NotifyPropertyChangedFor(nameof(ShowConnecting))]
     public partial string? StatusError { get; set; }
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanTrustCertificate))]
+    [NotifyPropertyChangedFor(nameof(CanUseOtherAccount))]
+    public partial string? ChangedCertificate { get; set; }
+
+    public bool CanTrustCertificate => ChangedCertificate is not null;
+
+    public bool CanUseOtherAccount => ChangedCertificate is null;
+
     public bool ShowStatus => !IsEditing && Report is not null && HasSelection;
 
     public bool ShowError => !IsEditing && StatusError is not null && HasSelection;
@@ -477,6 +486,50 @@ internal sealed partial class NasSystemsViewModel : BaseViewModel
         return RefreshAsync();
     }
 
+    [RelayCommand]
+    private async Task TrustCertificateAsync()
+    {
+        if (Selected is not NasSystemOption option || ChangedCertificate is not string fingerprint || IsBusy)
+        {
+            return;
+        }
+
+        bool confirmed = await Confirmation.AskAsync(
+            AppResources.NasTrustCertificate,
+            string.Format(
+                CultureInfo.CurrentCulture,
+                AppResources.NasTrustCertificateConfirm,
+                option.Name,
+                string.Join(':', fingerprint.Chunk(2).Select(pair => new string(pair)))),
+            AppResources.NasTrustCertificate,
+            AppResources.Cancel);
+
+        if (!confirmed)
+        {
+            return;
+        }
+
+        try
+        {
+            IsBusy = true;
+
+            Result result = await Task.Run(() => ScopedHandler.HandleAsync((TrustNasCertificate h) =>
+                h.Handle(new TrustNasCertificate.Request(option.Id, fingerprint))));
+
+            if (result.IsFailure)
+            {
+                await DisplayErrorAsync(result.Error);
+                return;
+            }
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+
+        await RetryAsync();
+    }
+
     private async Task PowerAsync(NasPowerAction action)
     {
         if (Selected is not NasSystemOption option || IsBusy)
@@ -537,6 +590,7 @@ internal sealed partial class NasSystemsViewModel : BaseViewModel
         _memoryHistory.Clear();
 
         Report = null;
+        ChangedCertificate = null;
         StatusError = null;
         CpuChart = null;
         MemoryChart = null;
@@ -594,10 +648,14 @@ internal sealed partial class NasSystemsViewModel : BaseViewModel
 
             if (result.IsFailure)
             {
+                ChangedCertificate = result.Error.Code == NasApiErrors.CertificateChanged(string.Empty).Code
+                    ? result.Error.Arguments[0] as string
+                    : null;
                 StatusError = ErrorText.For(result.Error);
                 return;
             }
 
+            ChangedCertificate = null;
             StatusError = null;
             Apply(result.Value);
         }

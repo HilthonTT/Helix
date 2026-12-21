@@ -8,5 +8,7 @@ public interface INasSystemClient
 
     Task<Result> PowerAsync(NasEndpoint endpoint, NasPowerAction action, CancellationToken cancellationToken = default);
 
+    string? CertificateOf(NasEndpoint endpoint);
+
     void Forget(Guid nasSystemId);
 }

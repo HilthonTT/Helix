@@ -6,6 +6,8 @@ public sealed class NasSystem : Entity, IAuditable
 
     public const int MaximumHostLength = 253;
 
+    private const char CertificateSeparator = ';';
+
     private NasSystem(
         Guid id,
         Guid userId,
@@ -28,6 +30,7 @@ public sealed class NasSystem : Entity, IAuditable
         UseHttps = useHttps;
         Username = string.Empty;
         Password = string.Empty;
+        TrustedCertificates = string.Empty;
 
         DateTime utcNow = DateTime.UtcNow;
 
@@ -41,6 +44,7 @@ public sealed class NasSystem : Entity, IAuditable
         Host = null!;
         Username = null!;
         Password = null!;
+        TrustedCertificates = null!;
     }
 
     public Guid UserId { get; private set; }
@@ -58,6 +62,8 @@ public sealed class NasSystem : Entity, IAuditable
     public string Username { get; private set; }
 
     public string Password { get; private set; }
+
+    public string TrustedCertificates { get; private set; }
 
     public DateTime CreatedOnUtc { get; set; }
 
@@ -77,6 +83,33 @@ public sealed class NasSystem : Entity, IAuditable
         Port = port;
         UseHttps = useHttps;
     }
+
+    public string? TrustedCertificateFor(string host, int port)
+    {
+        string prefix = CertificateKey(host, port);
+
+        return CertificateEntries()
+            .FirstOrDefault(entry => entry.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))?[prefix.Length..];
+    }
+
+    public void TrustCertificate(string host, int port, string fingerprint)
+    {
+        Ensure.NotNullOrEmpty(host, nameof(host));
+        Ensure.NotNullOrEmpty(fingerprint, nameof(fingerprint));
+
+        string prefix = CertificateKey(host, port);
+
+        TrustedCertificates = string.Join(
+            CertificateSeparator,
+            CertificateEntries()
+                .Where(entry => !entry.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                .Append(prefix + fingerprint));
+    }
+
+    private string[] CertificateEntries() =>
+        TrustedCertificates.Split(CertificateSeparator, StringSplitOptions.RemoveEmptyEntries);
+
+    private static string CertificateKey(string host, int port) => $"{host.Trim()}:{port}=";
 
     public void UseCredentials(string username, string password)
     {

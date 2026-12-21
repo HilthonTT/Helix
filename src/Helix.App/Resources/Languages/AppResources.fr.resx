@@ -1917,7 +1917,7 @@
     <value>Utiliser HTTPS</value>
   </data>
   <data name="NasHttpsHint" xml:space="preserve">
-    <value>Helix accepte le certificat auto-signé du NAS.</value>
+    <value>Helix accepte le certificat auto-signé du NAS et vous avertit s'il change.</value>
   </data>
   <data name="NasPasswordKeep" xml:space="preserve">
     <value>Laisser vide pour garder le mot de passe actuel</value>
@@ -2419,5 +2419,14 @@
   </data>
   <data name="SyncDeletionsUnconfirmed" xml:space="preserve">
     <value>{0} fichier(s) laissé(s) dans la destination, car absents de la liste que vous avez confirmée. Relancez la tâche pour les vérifier.</value>
+  </data>
+  <data name="Error_NasApi_CertificateChanged" xml:space="preserve">
+    <value>Le NAS présente un certificat de sécurité différent d'avant, Helix ne lui a donc rien envoyé. N'approuvez le nouveau que si vous avez renouvelé le certificat ou réinitialisé le NAS.</value>
+  </data>
+  <data name="NasTrustCertificate" xml:space="preserve">
+    <value>Approuver le nouveau certificat</value>
+  </data>
+  <data name="NasTrustCertificateConfirm" xml:space="preserve">
+    <value>« {0} » utilise maintenant un certificat avec cette empreinte SHA-256 : {1}. Vous pouvez la comparer à celle que votre navigateur affiche pour le NAS. L'approuver ?</value>
   </data>
 </root>

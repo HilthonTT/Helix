@@ -1917,7 +1917,7 @@
     <value>Gunakan HTTPS</value>
   </data>
   <data name="NasHttpsHint" xml:space="preserve">
-    <value>Helix menerima sertifikat yang ditandatangani sendiri milik NAS.</value>
+    <value>Helix menerima sertifikat yang ditandatangani sendiri oleh NAS dan memperingatkan Anda jika berubah.</value>
   </data>
   <data name="NasPasswordKeep" xml:space="preserve">
     <value>Kosongkan untuk mempertahankan kata sandi saat ini</value>
@@ -2419,5 +2419,14 @@
   </data>
   <data name="SyncDeletionsUnconfirmed" xml:space="preserve">
     <value>{0} file dibiarkan di tujuan karena tidak ada dalam daftar yang Anda konfirmasi. Jalankan tugas lagi untuk meninjaunya.</value>
+  </data>
+  <data name="Error_NasApi_CertificateChanged" xml:space="preserve">
+    <value>NAS menampilkan sertifikat keamanan yang berbeda dari sebelumnya, jadi Helix tidak mengirim apa pun. Percayai yang baru hanya jika Anda memperbarui sertifikat atau mereset NAS.</value>
+  </data>
+  <data name="NasTrustCertificate" xml:space="preserve">
+    <value>Percayai sertifikat baru</value>
+  </data>
+  <data name="NasTrustCertificateConfirm" xml:space="preserve">
+    <value>“{0}” kini menggunakan sertifikat dengan sidik jari SHA-256 ini: {1}. Anda dapat membandingkannya dengan yang ditampilkan browser untuk NAS. Percayai?</value>
   </data>
 </root>

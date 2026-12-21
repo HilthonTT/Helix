@@ -153,6 +153,7 @@ public static class DependencyInjection
     {
         services.AddScoped<DetectNasSystems>();
         services.AddScoped<UpdateNasSystem>();
+        services.AddScoped<TrustNasCertificate>();
         services.AddScoped<PowerNasSystem>();
         services.AddScoped<GetNasSystems>();
         services.AddScoped<GetNasSystemStatus>();

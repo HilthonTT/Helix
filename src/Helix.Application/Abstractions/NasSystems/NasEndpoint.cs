@@ -8,7 +8,8 @@ public sealed record NasEndpoint(
     string Host,
     int Port,
     bool UseHttps,
-    IReadOnlyList<NasCredential> Credentials)
+    IReadOnlyList<NasCredential> Credentials,
+    string? TrustedCertificate = null)
 {
     public string Address => $"{Vendor}|{Host.ToUpperInvariant()}|{Port}|{UseHttps}";
 

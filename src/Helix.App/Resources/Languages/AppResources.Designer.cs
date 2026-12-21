@@ -5657,7 +5657,7 @@ namespace Helix.App.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Helix accepts the NAS's own self-signed certificate..
+        ///   Looks up a localized string similar to Helix accepts the NAS's own self-signed certificate, and warns you if it changes..
         /// </summary>
         internal static string NasHttpsHint {
             get {
@@ -6467,6 +6467,15 @@ namespace Helix.App.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The NAS is showing a different security certificate than before, so Helix sent it nothing. Trust the new one only if you renewed the certificate or reset the NAS..
+        /// </summary>
+        internal static string Error_NasApi_CertificateChanged {
+            get {
+                return ResourceManager.GetString("Error_NasApi_CertificateChanged", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Looking for a NAS behind your drives….
         /// </summary>
         internal static string NasDetecting {
@@ -6850,6 +6859,24 @@ namespace Helix.App.Resources.Languages {
         internal static string NasTransmit {
             get {
                 return ResourceManager.GetString("NasTransmit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trust new certificate.
+        /// </summary>
+        internal static string NasTrustCertificate {
+            get {
+                return ResourceManager.GetString("NasTrustCertificate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to “{0}” now uses a certificate with this SHA-256 fingerprint: {1}. You can compare it with the one your browser shows for the NAS. Trust it?.
+        /// </summary>
+        internal static string NasTrustCertificateConfirm {
+            get {
+                return ResourceManager.GetString("NasTrustCertificateConfirm", resourceCulture);
             }
         }
         

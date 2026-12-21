@@ -1917,7 +1917,7 @@
     <value>Use HTTPS</value>
   </data>
   <data name="NasHttpsHint" xml:space="preserve">
-    <value>Helix accepts the NAS's own self-signed certificate.</value>
+    <value>Helix accepts the NAS's own self-signed certificate, and warns you if it changes.</value>
   </data>
   <data name="NasPasswordKeep" xml:space="preserve">
     <value>Leave empty to keep the current password</value>
@@ -2419,5 +2419,14 @@
   </data>
   <data name="SyncDeletionsUnconfirmed" xml:space="preserve">
     <value>{0} file(s) were left in the destination because they were not in the list you confirmed. Run the job again to review them.</value>
+  </data>
+  <data name="Error_NasApi_CertificateChanged" xml:space="preserve">
+    <value>The NAS is showing a different security certificate than before, so Helix sent it nothing. Trust the new one only if you renewed the certificate or reset the NAS.</value>
+  </data>
+  <data name="NasTrustCertificate" xml:space="preserve">
+    <value>Trust new certificate</value>
+  </data>
+  <data name="NasTrustCertificateConfirm" xml:space="preserve">
+    <value>“{0}” now uses a certificate with this SHA-256 fingerprint: {1}. You can compare it with the one your browser shows for the NAS. Trust it?</value>
   </data>
 </root>

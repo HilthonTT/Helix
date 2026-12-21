@@ -12,7 +12,8 @@ public static class NasCredentials
         address ?? system.Host,
         system.Port,
         system.UseHttps,
-        For(system, drives));
+        For(system, drives),
+        system.TrustedCertificateFor(address ?? system.Host, system.Port));
 
     public static IReadOnlyList<NasCredential> For(NasSystem system, IEnumerable<Drive> drives)
     {

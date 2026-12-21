@@ -137,9 +137,15 @@ public static class DependencyInjection
 
         services.AddSingleton<IHostDiagnostics, HostDiagnostics>();
 
-        services.AddSingleton<INasSystemClient>(sp => new NasSystemClient(
-            NasHttp.CreateClient(),
-            sp.GetRequiredService<ILoggerFactory>()));
+        services.AddSingleton<INasSystemClient>(sp =>
+        {
+            var certificates = new NasCertificates();
+
+            return new NasSystemClient(
+                NasHttp.CreateClient(certificates),
+                certificates,
+                sp.GetRequiredService<ILoggerFactory>());
+        });
 
         services.AddSingleton<IUpdateChecker>(sp => new GitHubUpdateChecker(
             UpdateConfiguration.CreateHttpClient(),

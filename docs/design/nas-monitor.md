@@ -220,10 +220,23 @@ the vendor in the `NasEmptyHint`/`NasHealthNone` strings and the website page, a
 
 ### Shared behaviour
 
-- **Certificates are not validated.** All three ship self-signed certificates on their
-  admin ports, and a monitor that refuses them is a monitor nobody switches HTTPS on for.
-  The handler accepts any certificate. That is no worse than plain HTTP, which is the other
-  option on a LAN, and the switch is labelled so the user knows. Cookies and redirects are
+- **Certificates are trusted on first use, then held to it.** All three ship self-signed
+  certificates on their admin ports, and a monitor that refuses them is a monitor nobody switches
+  HTTPS on for. But the sign-in carries a drive password, and accepting *any* certificate every time
+  let whatever answered on that address collect it. So the first certificate seen is remembered
+  (`NasSystem.TrustedCertificates`, SHA-256 per `host:port`, because the away address may show
+  another one), and a different one is refused during the TLS handshake, before a byte of HTTP is
+  sent. The error card then offers **Trust new certificate** with the fingerprint
+  (`TrustNasCertificate`).
+  - It is recorded only after a status read succeeded (`NasCertificateTrust`). `NasCertificates`
+    holds the same answer in memory in between.
+  - A certificate that validates against an authority is accepted even when it differs, or a Let's
+    Encrypt renewal would raise the alarm every two months. A self-signed one after it is refused.
+  - The check lives in `ConnectCallback`, not `SslOptions`, whose callback is not told the port.
+    That is why the proxy is off: through one, the callback would connect to the proxy instead.
+  - Probing trusts nothing and records nothing, so a probe closes its connection. Left in the pool,
+    a sign-in could reuse a connection nobody had checked.
+  - The first contact itself is not protected. That is the limit of trust on first use. Cookies and redirects are
   off: the session token travels explicitly, and a redirect to a captive portal must not
   carry it.
 - Every request has its own 12-second timeout, linked to the caller's token. A timeout is

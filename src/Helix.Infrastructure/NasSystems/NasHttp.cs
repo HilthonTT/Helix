@@ -1,5 +1,8 @@
 using System.Net;
 using System.Net.Http.Headers;
+using System.Net.Security;
+using System.Net.Sockets;
+using System.Security.Cryptography;
 using Helix.Application.Abstractions.NasSystems;
 using Helix.Domain.NasSystems;
 
@@ -11,18 +14,18 @@ internal static class NasHttp
 
     public static readonly TimeSpan ProbeTimeout = TimeSpan.FromSeconds(3);
 
-    public static HttpClient CreateClient()
+    public static HttpClient CreateClient(NasCertificates certificates)
     {
         var handler = new SocketsHttpHandler
         {
             UseCookies = false,
             AllowAutoRedirect = false,
             AutomaticDecompression = DecompressionMethods.All,
+            UseProxy = false,
             ConnectTimeout = TimeSpan.FromSeconds(5),
             PooledConnectionLifetime = TimeSpan.FromMinutes(5),
+            ConnectCallback = (context, cancellationToken) => ConnectAsync(context, certificates, cancellationToken),
         };
-
-        handler.SslOptions.RemoteCertificateValidationCallback = (_, _, _, _) => true;
 
         var client = new HttpClient(handler)
         {
@@ -41,6 +44,63 @@ internal static class NasHttp
         Port = port,
         Path = "/",
     }.Uri;
+
+    private static async ValueTask<Stream> ConnectAsync(
+        SocketsHttpConnectionContext context,
+        NasCertificates certificates,
+        CancellationToken cancellationToken)
+    {
+        string host = context.DnsEndPoint.Host;
+        int port = context.DnsEndPoint.Port;
+
+        var socket = new Socket(SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
+
+        try
+        {
+            await socket.ConnectAsync(context.DnsEndPoint, cancellationToken);
+        }
+        catch
+        {
+            socket.Dispose();
+            certificates.ForgetRefusal(host, port);
+
+            throw;
+        }
+
+        var stream = new NetworkStream(socket, ownsSocket: true);
+
+        if (context.InitialRequestMessage.RequestUri?.Scheme != Uri.UriSchemeHttps)
+        {
+            return stream;
+        }
+
+        var secure = new SslStream(stream);
+
+        try
+        {
+            await secure.AuthenticateAsClientAsync(
+                new SslClientAuthenticationOptions
+                {
+                    TargetHost = host,
+                    RemoteCertificateValidationCallback = (_, certificate, _, errors) =>
+                        certificate is not null &&
+                        certificates.Accepts(
+                            host,
+                            port,
+                            certificate.GetCertHashString(HashAlgorithmName.SHA256),
+                            issuedByAnAuthority: errors == SslPolicyErrors.None),
+                },
+                cancellationToken);
+
+            return secure;
+        }
+        catch
+        {
+            await secure.DisposeAsync();
+
+            throw;
+        }
+    }
 
     public static async Task<NasProbe> ProbeAsync(
         HttpClient http,
@@ -77,6 +137,8 @@ internal static class NasHttp
         try
         {
             using HttpRequestMessage owned = request;
+            owned.Headers.ConnectionClose = true;
+
             using HttpResponseMessage response = await http.SendAsync(request, timeout.Token);
             if (!response.IsSuccessStatusCode)
             {

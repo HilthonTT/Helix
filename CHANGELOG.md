@@ -9,6 +9,12 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+### Added
+
+- **Helix notices when a NAS's certificate changes.** It remembers the certificate a NAS shows over
+  HTTPS and refuses a different one before sending any password. If you renewed the certificate
+  yourself, choose **Trust new certificate** on the NAS page.
+
 ### Changed
 
 - **A mirror tells you what it will delete before you agree.** The question now gives the number of

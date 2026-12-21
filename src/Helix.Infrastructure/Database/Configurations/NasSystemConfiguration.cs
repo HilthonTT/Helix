@@ -28,6 +28,8 @@ internal sealed class NasSystemConfiguration : IEntityTypeConfiguration<NasSyste
 
         builder.Property(s => s.Password).IsRequired();
 
+        builder.Property(s => s.TrustedCertificates).IsRequired().HasDefaultValue(string.Empty);
+
         builder.Property(s => s.Vendor).HasConversion<int>();
 
         builder.HasIndex(s => s.UserId);

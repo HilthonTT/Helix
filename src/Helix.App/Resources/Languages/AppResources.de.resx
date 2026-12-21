@@ -1917,7 +1917,7 @@
     <value>HTTPS verwenden</value>
   </data>
   <data name="NasHttpsHint" xml:space="preserve">
-    <value>Helix akzeptiert das selbstsignierte Zertifikat des NAS.</value>
+    <value>Helix akzeptiert das selbstsignierte Zertifikat des NAS und warnt, wenn es sich ändert.</value>
   </data>
   <data name="NasPasswordKeep" xml:space="preserve">
     <value>Leer lassen, um das aktuelle Passwort zu behalten</value>
@@ -2419,5 +2419,14 @@
   </data>
   <data name="SyncDeletionsUnconfirmed" xml:space="preserve">
     <value>{0} Datei(en) wurden im Ziel belassen, weil sie nicht in der bestätigten Liste standen. Führen Sie den Auftrag erneut aus, um sie zu prüfen.</value>
+  </data>
+  <data name="Error_NasApi_CertificateChanged" xml:space="preserve">
+    <value>Das NAS zeigt ein anderes Sicherheitszertifikat als bisher, daher hat Helix nichts gesendet. Vertrauen Sie dem neuen nur, wenn Sie das Zertifikat erneuert oder das NAS zurückgesetzt haben.</value>
+  </data>
+  <data name="NasTrustCertificate" xml:space="preserve">
+    <value>Neuem Zertifikat vertrauen</value>
+  </data>
+  <data name="NasTrustCertificateConfirm" xml:space="preserve">
+    <value>„{0}“ verwendet jetzt ein Zertifikat mit diesem SHA-256-Fingerabdruck: {1}. Sie können ihn mit dem vergleichen, den Ihr Browser für das NAS anzeigt. Vertrauen?</value>
   </data>
 </root>

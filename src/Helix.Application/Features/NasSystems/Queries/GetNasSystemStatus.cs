@@ -1,5 +1,6 @@
 using Helix.Application.Abstractions.Authentication;
 using Helix.Application.Abstractions.Connector;
+using Helix.Application.Abstractions.Data;
 using Helix.Application.Abstractions.Handlers;
 using Helix.Application.Abstractions.NasSystems;
 using Helix.Application.Core.Errors;
@@ -15,6 +16,7 @@ public sealed class GetNasSystemStatus(
     INasSystemRepository nasSystemRepository,
     IDriveRepository driveRepository,
     IDriveRouter driveRouter,
+    IUnitOfWork unitOfWork,
     ILoggedInUser loggedInUser,
     INasSystemClient nasSystemClient,
     IDateTimeProvider dateTimeProvider) : IHandler
@@ -48,10 +50,17 @@ public sealed class GetNasSystemStatus(
 
         string address = await NasRouting.AddressAsync(system.Host, drives, driveRouter, cancellationToken);
 
-        Result<NasSystemStatus> status = await nasSystemClient.GetStatusAsync(NasCredentials.EndpointFor(system, drives, address), cancellationToken);
+        NasEndpoint endpoint = NasCredentials.EndpointFor(system, drives, address);
+
+        Result<NasSystemStatus> status = await nasSystemClient.GetStatusAsync(endpoint, cancellationToken);
         if (status.IsFailure)
         {
             return Result.Failure<NasSystemReport>(status.Error);
+        }
+
+        if (NasCertificateTrust.Record(system, endpoint, nasSystemClient))
+        {
+            await unitOfWork.SaveChangesAsync(cancellationToken);
         }
 
         return new NasSystemReport(

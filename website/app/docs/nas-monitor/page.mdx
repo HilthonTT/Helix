@@ -20,7 +20,7 @@ Reading the status needs an **administrator** account, and a share user often is
 | **User name / Password** | an administrator account that does **not** use two-step verification |
 | **Port / Use HTTPS** | only if Helix found the wrong ones. Defaults: 8080 (443 with HTTPS) on QNAP, 5000 (5001 with HTTPS) on Synology, 9999 (9443) on UGREEN |
 
-Its password is kept in Helix's encrypted database with the drive passwords. Helix accepts the NAS's self-signed certificate, and prefers HTTPS when the NAS offers it.
+Its password is kept in Helix's encrypted database with the drive passwords. Helix prefers HTTPS when the NAS offers it. It accepts the NAS's self-signed certificate the first time and remembers it. If the NAS later shows a different one, Helix sends it nothing and asks you first: choose **Trust new certificate** only if you renewed the certificate or reset the NAS.
 
 ## What the page shows
 

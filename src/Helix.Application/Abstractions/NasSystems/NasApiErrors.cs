@@ -6,6 +6,11 @@ public static class NasApiErrors
         "NasApi.Unreachable",
         "Helix could not reach the web interface of the NAS. Check the address, the port and whether HTTPS is on.");
 
+    public static Error CertificateChanged(string fingerprint) => Error.Problem(
+        "NasApi.CertificateChanged",
+        "The NAS is showing a different security certificate than before, so nothing was sent to it.",
+        fingerprint);
+
     public static readonly Error SignInRejected = Error.Unauthorized(
         "NasApi.SignInRejected",
         "The NAS refused the user name or password.");

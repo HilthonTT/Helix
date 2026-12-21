@@ -1917,7 +1917,7 @@
     <value>HTTPS を使用</value>
   </data>
   <data name="NasHttpsHint" xml:space="preserve">
-    <value>Helix は NAS 自身の自己署名証明書を受け入れます。</value>
+    <value>Helix は NAS の自己署名証明書を受け入れ、変更された場合は警告します。</value>
   </data>
   <data name="NasPasswordKeep" xml:space="preserve">
     <value>現在のパスワードを使う場合は空欄のまま</value>
@@ -2419,5 +2419,14 @@
   </data>
   <data name="SyncDeletionsUnconfirmed" xml:space="preserve">
     <value>確認した一覧に無かったため、{0} 件のファイルをコピー先に残しました。確認するにはジョブをもう一度実行してください。</value>
+  </data>
+  <data name="Error_NasApi_CertificateChanged" xml:space="preserve">
+    <value>NAS が以前と異なるセキュリティ証明書を提示したため、Helix は何も送信していません。証明書を更新したか NAS を初期化した場合にのみ、新しい証明書を信頼してください。</value>
+  </data>
+  <data name="NasTrustCertificate" xml:space="preserve">
+    <value>新しい証明書を信頼</value>
+  </data>
+  <data name="NasTrustCertificateConfirm" xml:space="preserve">
+    <value>「{0}」は現在、次の SHA-256 フィンガープリントの証明書を使用しています: {1}。ブラウザーが NAS に対して表示するものと比較できます。信頼しますか？</value>
   </data>
 </root>

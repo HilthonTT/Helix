@@ -330,7 +330,7 @@ public class NasSystemTests
                 Arg.Any<CancellationToken>())
             .Returns(Result.Success(status));
 
-        Result<NasSystemReport> result = await new GetNasSystemStatus(_repository, _drives, _router, _loggedInUser, _client, _clock)
+        Result<NasSystemReport> result = await new GetNasSystemStatus(_repository, _drives, _router, _unitOfWork, _loggedInUser, _client, _clock)
             .Handle(new GetNasSystemStatus.Request(system.Id));
 
         result.Value.Issues.Should().ContainSingle().Which.Kind.Should().Be(NasIssueKind.DiskFailing);
@@ -348,12 +348,83 @@ public class NasSystemTests
             .Returns(Result.Success(new DriveRoute("100.68.211.81", IsRemote: true)));
         _client.GetStatusAsync(Arg.Any<NasEndpoint>(), Arg.Any<CancellationToken>()).Returns(Result.Success(new NasSystemStatus()));
 
-        await new GetNasSystemStatus(_repository, _drives, _router, _loggedInUser, _client, _clock)
+        await new GetNasSystemStatus(_repository, _drives, _router, _unitOfWork, _loggedInUser, _client, _clock)
             .Handle(new GetNasSystemStatus.Request(system.Id));
 
         await _client.Received(1).GetStatusAsync(
             Arg.Is<NasEndpoint>(endpoint => endpoint.Host == "100.68.211.81" && endpoint.Id == system.Id),
             Arg.Any<CancellationToken>());
+    }
+
+    private NasSystem GivenHttpsSystem()
+    {
+        var system = NasSystem.Detected(UserId, NasVendor.Synology, "nas.local", 5001, true);
+
+        _repository.GetByIdAsync(system.Id, Arg.Any<CancellationToken>()).Returns(system);
+        _repository.GetAsNoTrackingAsync(UserId, Arg.Any<CancellationToken>()).Returns([system]);
+
+        return system;
+    }
+
+    [Fact]
+    public async Task GetHealth_Should_RecordTheCertificate_TheFirstTimeTheNasAnswers()
+    {
+        NasSystem system = GivenHttpsSystem();
+        _client.GetStatusAsync(Arg.Any<NasEndpoint>(), Arg.Any<CancellationToken>()).Returns(Result.Success(new NasSystemStatus()));
+        _client.CertificateOf(Arg.Any<NasEndpoint>()).Returns("AA");
+
+        var handler = new GetNasHealth(_repository, _drives, _router, _unitOfWork, _loggedInUser, _client);
+        await handler.Handle();
+        await handler.Handle();
+
+        system.TrustedCertificateFor("NAS.local", 5001).Should().Be("AA");
+        await _unitOfWork.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
+        await _client.Received(1).GetStatusAsync(
+            Arg.Is<NasEndpoint>(endpoint => endpoint.TrustedCertificate == "AA"), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task GetHealth_Should_NotRecordACertificate_WhenTheNasDidNotAnswer()
+    {
+        NasSystem system = GivenHttpsSystem();
+        _client.GetStatusAsync(Arg.Any<NasEndpoint>(), Arg.Any<CancellationToken>())
+            .Returns(Result.Failure<NasSystemStatus>(NasApiErrors.SignInRejected));
+        _client.CertificateOf(Arg.Any<NasEndpoint>()).Returns("AA");
+
+        await new GetNasHealth(_repository, _drives, _router, _unitOfWork, _loggedInUser, _client).Handle();
+
+        system.TrustedCertificates.Should().BeEmpty();
+        await _unitOfWork.DidNotReceiveWithAnyArgs().SaveChangesAsync(default);
+    }
+
+    [Fact]
+    public async Task TrustCertificate_Should_ReplaceOnlyTheOneForThatAddress()
+    {
+        NasSystem system = GivenHttpsSystem();
+        system.TrustCertificate("nas.local", 5001, "AA");
+        system.TrustCertificate("100.68.211.81", 5001, "BB");
+
+        Result result = await new TrustNasCertificate(
+                _repository, _drives, _router, _unitOfWork, _loggedInUser, NullLogger<TrustNasCertificate>.Instance)
+            .Handle(new TrustNasCertificate.Request(system.Id, "CC"));
+
+        result.IsSuccess.Should().BeTrue();
+        system.TrustedCertificateFor("nas.local", 5001).Should().Be("CC");
+        system.TrustedCertificateFor("100.68.211.81", 5001).Should().Be("BB");
+        await _unitOfWork.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task TrustCertificate_Should_RefuseSomeoneElsesNas()
+    {
+        NasSystem system = GivenSystem(owner: Guid.NewGuid());
+
+        Result result = await new TrustNasCertificate(
+                _repository, _drives, _router, _unitOfWork, _loggedInUser, NullLogger<TrustNasCertificate>.Instance)
+            .Handle(new TrustNasCertificate.Request(system.Id, "CC"));
+
+        result.Error.Should().Be(AuthenticationErrors.InvalidPermissions);
+        system.TrustedCertificates.Should().BeEmpty();
     }
 
     [Fact]
@@ -368,7 +439,7 @@ public class NasSystemTests
         _client.GetStatusAsync(Arg.Is<NasEndpoint>(e => e.Id == offline.Id), Arg.Any<CancellationToken>())
             .Returns(Result.Failure<NasSystemStatus>(NasApiErrors.Unreachable));
 
-        Result<List<NasSystemHealth>> result = await new GetNasHealth(_repository, _drives, _router, _loggedInUser, _client).Handle();
+        Result<List<NasSystemHealth>> result = await new GetNasHealth(_repository, _drives, _router, _unitOfWork, _loggedInUser, _client).Handle();
 
         result.Value.Select(health => health.Name).Should().Equal("10.0.0.1", "10.0.0.2");
         result.Value[0].IsReachable.Should().BeTrue();

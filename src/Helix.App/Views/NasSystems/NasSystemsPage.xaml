@@ -192,8 +192,15 @@
                         <Button Grid.Column="2"
                                 Style="{StaticResource ButtonSecondary}"
                                 VerticalOptions="Center"
+                                IsVisible="{Binding CanUseOtherAccount}"
                                 Text="{l10n:Translate NasUseOtherAccount}"
                                 Command="{Binding EditCommand}"/>
+                        <Button Grid.Column="2"
+                                Style="{StaticResource ButtonSecondary}"
+                                VerticalOptions="Center"
+                                IsVisible="{Binding CanTrustCertificate}"
+                                Text="{l10n:Translate NasTrustCertificate}"
+                                Command="{Binding TrustCertificateCommand}"/>
                         <Button Grid.Column="3"
                                 VerticalOptions="Center"
                                 Text="{l10n:Translate NasRetry}"

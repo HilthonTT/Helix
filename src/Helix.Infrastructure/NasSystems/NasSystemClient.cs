@@ -11,21 +11,24 @@ internal sealed class NasSystemClient : INasSystemClient
 
     private readonly Dictionary<NasVendor, INasVendorClient> _clients;
 
+    private readonly NasCertificates _certificates;
+
     private readonly ConcurrentDictionary<string, DateTime> _notANas = new(StringComparer.OrdinalIgnoreCase);
 
-    public NasSystemClient(HttpClient http, ILoggerFactory loggerFactory)
+    public NasSystemClient(HttpClient http, NasCertificates certificates, ILoggerFactory loggerFactory)
         : this(new Dictionary<NasVendor, INasVendorClient>
         {
             [NasVendor.Qnap] = new QnapClient(http, loggerFactory.CreateLogger<QnapClient>()),
             [NasVendor.Ugreen] = new UgreenClient(http, loggerFactory.CreateLogger<UgreenClient>()),
             [NasVendor.Synology] = new SynologyClient(http, loggerFactory.CreateLogger<SynologyClient>()),
-        })
+        }, certificates)
     {
     }
 
-    internal NasSystemClient(Dictionary<NasVendor, INasVendorClient> clients)
+    internal NasSystemClient(Dictionary<NasVendor, INasVendorClient> clients, NasCertificates? certificates = null)
     {
         _clients = clients;
+        _certificates = certificates ?? new NasCertificates();
     }
 
     public async Task<NasDetection?> DetectAsync(string host, bool force, CancellationToken cancellationToken = default)
@@ -54,15 +57,36 @@ internal sealed class NasSystemClient : INasSystemClient
         return detection;
     }
 
-    public Task<Result<NasSystemStatus>> GetStatusAsync(NasEndpoint endpoint, CancellationToken cancellationToken = default) =>
-        _clients.TryGetValue(endpoint.Vendor, out INasVendorClient? client)
-            ? client.GetStatusAsync(endpoint, cancellationToken)
-            : Task.FromResult(Result.Failure<NasSystemStatus>(NasSystemErrors.UnknownVendor));
+    public async Task<Result<NasSystemStatus>> GetStatusAsync(NasEndpoint endpoint, CancellationToken cancellationToken = default)
+    {
+        if (!_clients.TryGetValue(endpoint.Vendor, out INasVendorClient? client))
+        {
+            return Result.Failure<NasSystemStatus>(NasSystemErrors.UnknownVendor);
+        }
 
-    public Task<Result> PowerAsync(NasEndpoint endpoint, NasPowerAction action, CancellationToken cancellationToken = default) =>
-        _clients.TryGetValue(endpoint.Vendor, out INasVendorClient? client)
-            ? client.PowerAsync(endpoint, action, cancellationToken)
-            : Task.FromResult(Result.Failure(NasSystemErrors.UnknownVendor));
+        ExpectCertificate(endpoint);
+
+        Result<NasSystemStatus> status = await client.GetStatusAsync(endpoint, cancellationToken);
+
+        return status.IsFailure ? Result.Failure<NasSystemStatus>(Explain(endpoint, status.Error)) : status;
+    }
+
+    public async Task<Result> PowerAsync(NasEndpoint endpoint, NasPowerAction action, CancellationToken cancellationToken = default)
+    {
+        if (!_clients.TryGetValue(endpoint.Vendor, out INasVendorClient? client))
+        {
+            return Result.Failure(NasSystemErrors.UnknownVendor);
+        }
+
+        ExpectCertificate(endpoint);
+
+        Result result = await client.PowerAsync(endpoint, action, cancellationToken);
+
+        return result.IsFailure ? Result.Failure(Explain(endpoint, result.Error)) : result;
+    }
+
+    public string? CertificateOf(NasEndpoint endpoint) =>
+        endpoint.UseHttps ? _certificates.TrustedBy(HostOf(endpoint), endpoint.Port) : null;
 
     public void Forget(Guid nasSystemId)
     {
@@ -71,4 +95,22 @@ internal sealed class NasSystemClient : INasSystemClient
             client.Forget(nasSystemId);
         }
     }
+
+    private void ExpectCertificate(NasEndpoint endpoint)
+    {
+        if (endpoint.UseHttps)
+        {
+            _certificates.Expect(HostOf(endpoint), endpoint.Port, endpoint.TrustedCertificate);
+        }
+    }
+
+    private Error Explain(NasEndpoint endpoint, Error error) =>
+        endpoint.UseHttps &&
+        error == NasApiErrors.Unreachable &&
+        _certificates.RefusedFrom(HostOf(endpoint), endpoint.Port) is string refused
+            ? NasApiErrors.CertificateChanged(refused)
+            : error;
+
+    private static string HostOf(NasEndpoint endpoint) =>
+        NasHttp.BaseUri(endpoint.Host, endpoint.Port, endpoint.UseHttps).IdnHost;
 }
