@@ -148,6 +148,45 @@ public class SyncJobTests
     }
 
     [Fact]
+    public async Task Mirror_Should_DeleteOnlyWhatWasApproved()
+    {
+        _store
+            .File(In(Source, "a.txt"), "a")
+            .File(In(Destination, "a.txt"), "a")
+            .File(In(Destination, "shown.txt"), "old")
+            .File(In(Destination, "appeared.txt"), "later");
+
+        SyncJob job = GivenJob(SyncMode.Mirror);
+
+        Result<SyncJobRun> result = await Handler().Handle(
+            new RunSyncJob.Request(job.Id, ApprovedDeletions: ["SHOWN.txt"]));
+
+        result.Value.Deleted.Should().Be(1);
+        result.Value.DeletionsUnconfirmed.Should().Be(1);
+        _store.Has(In(Destination, "shown.txt")).Should().BeFalse();
+        _store.Has(In(Destination, "appeared.txt")).Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task PlanningDeletions_Should_NotReadAnyFile_ForAChecksumJob()
+    {
+        _store
+            .File(In(Source, "a.txt"), "a")
+            .File(In(Destination, "a.txt"), "a")
+            .File(In(Destination, "old.txt"), "old");
+        _store.Locked.Add(In(Source, "a.txt"));
+
+        SyncJob job = GivenJob(SyncMode.Mirror, comparison: FileComparison.Checksum);
+
+        Result<SyncJobRun> result = await Handler().Handle(
+            new RunSyncJob.Request(job.Id, DryRun: true, DeletionsOnly: true));
+
+        result.Value.Deletions.Should().Equal("old.txt");
+        result.Value.Unreadable.Should().Be(0);
+        _store.Deleted.Should().BeEmpty();
+    }
+
+    [Fact]
     public async Task Checksum_Should_SkipALockedFile_AndHoldDeletions_InsteadOfFailingTheRun()
     {
         _store

@@ -20,7 +20,12 @@ public sealed class RunSyncJob(
     IDateTimeProvider dateTimeProvider,
     ILogger<RunSyncJob> logger) : IHandler
 {
-    public sealed record Request(Guid SyncJobId, bool DryRun = false, bool Unattended = false);
+    public sealed record Request(
+        Guid SyncJobId,
+        bool DryRun = false,
+        bool Unattended = false,
+        bool DeletionsOnly = false,
+        IReadOnlyCollection<string>? ApprovedDeletions = null);
 
     public async Task<Result<SyncJobRun>> Handle(
         Request request,
@@ -116,7 +121,7 @@ public sealed class RunSyncJob(
                 sourceFiles,
                 destination,
                 destinationFiles,
-                job.Comparison,
+                request is { DryRun: true, DeletionsOnly: true } ? FileComparison.SizeAndTime : job.Comparison,
                 progress,
                 cancellationToken);
         }
@@ -136,6 +141,14 @@ public sealed class RunSyncJob(
         if (deletionsHeld)
         {
             deletions = [];
+        }
+
+        int deletionsUnconfirmed = 0;
+        if (request.ApprovedDeletions is not null)
+        {
+            HashSet<string> approved = new(request.ApprovedDeletions, StringComparer.FromComparison(fileStore.PathComparison));
+
+            deletionsUnconfirmed = deletions.RemoveAll(deletion => !approved.Contains(deletion.RelativePath));
         }
 
         int deletionsLeft = 0;
@@ -222,7 +235,8 @@ public sealed class RunSyncJob(
             [.. copies.Select(copy => copy.RelativePath)],
             [.. deletions.Select(deletion => deletion.RelativePath)],
             deletionsLeft,
-            deletionsHeldByFailures);
+            deletionsHeldByFailures,
+            deletionsUnconfirmed);
     }
 
     private async Task CopyAsync(

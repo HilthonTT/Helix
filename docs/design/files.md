@@ -74,8 +74,13 @@ Mirror is the only operation that deletes something the user did not point at, s
 - **Empty source, no run.** A source that lists no files while the destination has some is refused
   outright (`FileErrors.MirrorOfEmptySource`). That is the signature of a share that mounted empty
   or a USB disk that was not plugged in, not of a user who wants their backup wiped.
-- **Asked every time.** Running a mirror job asks first, in a dialog. Copy jobs do not, because
-  they never delete.
+- **Asked every time, about these files.** Running a mirror job first plans its deletions
+  (`Request.DeletionsOnly`, a dry run that compares by size and time even for a Checksum job, since
+  hashing cannot change what is missing and would read everything twice), then asks in a dialog that
+  gives the count and the first few names. The run gets that list back as `ApprovedDeletions` and
+  deletes nothing outside it: a file that turned up in the destination, or vanished from the source,
+  between the question and the run is left and reported (`SyncDeletionsUnconfirmed`).
+  Copy jobs do not ask, because they never delete.
 
 The destination folder, or at least its parent, must exist before anything is created. Checking only
 the root was not enough: on macOS the root of every mount point is `/`, so a job pointing at a

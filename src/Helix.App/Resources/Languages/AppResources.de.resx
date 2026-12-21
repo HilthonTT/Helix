@@ -1815,7 +1815,7 @@
     <value>{0} · {1} kopiert, {2} gelöscht, {3} fehlgeschlagen</value>
   </data>
   <data name="SyncMirrorConfirm" xml:space="preserve">
-    <value>„{0}“ spiegelt die Quelle: Dateien im Ziel, die nicht in der Quelle sind, werden gelöscht. Jetzt ausführen?</value>
+    <value>„{0}“ löscht {1} Datei(en) im Ziel, weil sie nicht in der Quelle sind. Jetzt ausführen?</value>
   </data>
   <data name="SyncMirrorConfirmTitle" xml:space="preserve">
     <value>Spiegelung ausführen</value>
@@ -2413,5 +2413,11 @@
   </data>
   <data name="SyncDeletionsHeldByFailures" xml:space="preserve">
     <value>Einige Dateien konnten nicht kopiert werden, daher wurde im Ziel nichts gelöscht.</value>
+  </data>
+  <data name="SyncMirrorConfirmNothing" xml:space="preserve">
+    <value>„{0}“ spiegelt die Quelle. Im Ziel gibt es nichts zu löschen. Jetzt ausführen?</value>
+  </data>
+  <data name="SyncDeletionsUnconfirmed" xml:space="preserve">
+    <value>{0} Datei(en) wurden im Ziel belassen, weil sie nicht in der bestätigten Liste standen. Führen Sie den Auftrag erneut aus, um sie zu prüfen.</value>
   </data>
 </root>

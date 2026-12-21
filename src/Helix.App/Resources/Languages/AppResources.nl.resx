@@ -1815,7 +1815,7 @@
     <value>{0} · {1} gekopieerd, {2} verwijderd, {3} mislukt</value>
   </data>
   <data name="SyncMirrorConfirm" xml:space="preserve">
-    <value>“{0}” spiegelt de bron: bestanden in het doel die niet in de bron staan, worden verwijderd. Nu uitvoeren?</value>
+    <value>“{0}” verwijdert {1} bestand(en) uit het doel omdat ze niet in de bron staan. Nu uitvoeren?</value>
   </data>
   <data name="SyncMirrorConfirmTitle" xml:space="preserve">
     <value>Spiegeling uitvoeren</value>
@@ -2413,5 +2413,11 @@
   </data>
   <data name="SyncDeletionsHeldByFailures" xml:space="preserve">
     <value>Sommige bestanden konden niet gekopieerd worden, dus er is niets uit het doel verwijderd.</value>
+  </data>
+  <data name="SyncMirrorConfirmNothing" xml:space="preserve">
+    <value>“{0}” spiegelt de bron. Er is niets om uit het doel te verwijderen. Nu uitvoeren?</value>
+  </data>
+  <data name="SyncDeletionsUnconfirmed" xml:space="preserve">
+    <value>{0} bestand(en) zijn in het doel gelaten omdat ze niet in de lijst stonden die u bevestigde. Voer de taak opnieuw uit om ze te bekijken.</value>
   </data>
 </root>

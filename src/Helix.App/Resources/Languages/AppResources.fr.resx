@@ -1815,7 +1815,7 @@
     <value>{0} · {1} copiés, {2} supprimés, {3} en échec</value>
   </data>
   <data name="SyncMirrorConfirm" xml:space="preserve">
-    <value>« {0} » est un miroir de sa source : les fichiers de la destination absents de la source seront supprimés. L'exécuter maintenant ?</value>
+    <value>« {0} » supprimera {1} fichier(s) de la destination, car ils sont absents de la source. L'exécuter maintenant ?</value>
   </data>
   <data name="SyncMirrorConfirmTitle" xml:space="preserve">
     <value>Exécuter le miroir</value>
@@ -2413,5 +2413,11 @@
   </data>
   <data name="SyncDeletionsHeldByFailures" xml:space="preserve">
     <value>Certains fichiers n'ont pas pu être copiés, rien n'a donc été supprimé de la destination.</value>
+  </data>
+  <data name="SyncMirrorConfirmNothing" xml:space="preserve">
+    <value>« {0} » est un miroir de sa source. Il n'y a rien à supprimer de la destination. L'exécuter maintenant ?</value>
+  </data>
+  <data name="SyncDeletionsUnconfirmed" xml:space="preserve">
+    <value>{0} fichier(s) laissé(s) dans la destination, car absents de la liste que vous avez confirmée. Relancez la tâche pour les vérifier.</value>
   </data>
 </root>

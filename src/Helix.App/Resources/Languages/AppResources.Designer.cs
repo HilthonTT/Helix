@@ -5261,6 +5261,15 @@ namespace Helix.App.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} file(s) were left in the destination because they were not in the list you confirmed. Run the job again to review them..
+        /// </summary>
+        internal static string SyncDeletionsUnconfirmed {
+            get {
+                return ResourceManager.GetString("SyncDeletionsUnconfirmed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Destination.
         /// </summary>
         internal static string SyncDestination {
@@ -5333,11 +5342,20 @@ namespace Helix.App.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to “{0}” mirrors its source: files in the destination that are not in the source will be deleted. Run it now?.
+        ///   Looks up a localized string similar to “{0}” will delete {1} file(s) from the destination because they are not in the source. Run it now?.
         /// </summary>
         internal static string SyncMirrorConfirm {
             get {
                 return ResourceManager.GetString("SyncMirrorConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to “{0}” mirrors its source. There is nothing to delete from the destination. Run it now?.
+        /// </summary>
+        internal static string SyncMirrorConfirmNothing {
+            get {
+                return ResourceManager.GetString("SyncMirrorConfirmNothing", resourceCulture);
             }
         }
         

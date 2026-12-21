@@ -1815,7 +1815,7 @@
     <value>{0} · コピー {1} 件、削除 {2} 件、失敗 {3} 件</value>
   </data>
   <data name="SyncMirrorConfirm" xml:space="preserve">
-    <value>「{0}」はコピー元をミラーします。コピー元に無いコピー先のファイルは削除されます。今すぐ実行しますか？</value>
+    <value>「{0}」は、コピー元に無い {1} 件のファイルをコピー先から削除します。今すぐ実行しますか？</value>
   </data>
   <data name="SyncMirrorConfirmTitle" xml:space="preserve">
     <value>ミラーを実行</value>
@@ -2413,5 +2413,11 @@
   </data>
   <data name="SyncDeletionsHeldByFailures" xml:space="preserve">
     <value>一部のファイルをコピーできなかったため、コピー先からは何も削除していません。</value>
+  </data>
+  <data name="SyncMirrorConfirmNothing" xml:space="preserve">
+    <value>「{0}」はコピー元をミラーします。コピー先から削除するファイルはありません。今すぐ実行しますか？</value>
+  </data>
+  <data name="SyncDeletionsUnconfirmed" xml:space="preserve">
+    <value>確認した一覧に無かったため、{0} 件のファイルをコピー先に残しました。確認するにはジョブをもう一度実行してください。</value>
   </data>
 </root>

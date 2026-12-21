@@ -1815,7 +1815,7 @@
     <value>{0} · {1} copied, {2} deleted, {3} failed</value>
   </data>
   <data name="SyncMirrorConfirm" xml:space="preserve">
-    <value>“{0}” mirrors its source: files in the destination that are not in the source will be deleted. Run it now?</value>
+    <value>“{0}” will delete {1} file(s) from the destination because they are not in the source. Run it now?</value>
   </data>
   <data name="SyncMirrorConfirmTitle" xml:space="preserve">
     <value>Run mirror</value>
@@ -2413,5 +2413,11 @@
   </data>
   <data name="SyncDeletionsHeldByFailures" xml:space="preserve">
     <value>Some files could not be copied, so nothing was deleted from the destination.</value>
+  </data>
+  <data name="SyncMirrorConfirmNothing" xml:space="preserve">
+    <value>“{0}” mirrors its source. There is nothing to delete from the destination. Run it now?</value>
+  </data>
+  <data name="SyncDeletionsUnconfirmed" xml:space="preserve">
+    <value>{0} file(s) were left in the destination because they were not in the list you confirmed. Run the job again to review them.</value>
   </data>
 </root>

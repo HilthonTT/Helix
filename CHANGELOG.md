@@ -9,6 +9,11 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+### Changed
+
+- **A mirror tells you what it will delete before you agree.** The question now gives the number of
+  files and the first few names, and the run deletes only those files.
+
 ### Fixed
 
 - **A mirror could delete the only backup of a file you had moved.** When copying the file to its

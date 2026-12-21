@@ -1815,7 +1815,7 @@
     <value>{0} · {1} disalin, {2} dihapus, {3} gagal</value>
   </data>
   <data name="SyncMirrorConfirm" xml:space="preserve">
-    <value>“{0}” mencerminkan sumbernya: file di tujuan yang tidak ada di sumber akan dihapus. Jalankan sekarang?</value>
+    <value>“{0}” akan menghapus {1} file dari tujuan karena tidak ada di sumber. Jalankan sekarang?</value>
   </data>
   <data name="SyncMirrorConfirmTitle" xml:space="preserve">
     <value>Jalankan pencerminan</value>
@@ -2413,5 +2413,11 @@
   </data>
   <data name="SyncDeletionsHeldByFailures" xml:space="preserve">
     <value>Beberapa file tidak dapat disalin, jadi tidak ada yang dihapus dari tujuan.</value>
+  </data>
+  <data name="SyncMirrorConfirmNothing" xml:space="preserve">
+    <value>“{0}” mencerminkan sumbernya. Tidak ada yang perlu dihapus dari tujuan. Jalankan sekarang?</value>
+  </data>
+  <data name="SyncDeletionsUnconfirmed" xml:space="preserve">
+    <value>{0} file dibiarkan di tujuan karena tidak ada dalam daftar yang Anda konfirmasi. Jalankan tugas lagi untuk meninjaunya.</value>
   </data>
 </root>

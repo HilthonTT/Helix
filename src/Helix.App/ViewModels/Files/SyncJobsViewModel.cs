@@ -18,6 +18,8 @@ public sealed partial class SyncJobsViewModel : FileToolViewModel
 {
     public const int PreviewLimit = 200;
 
+    private const int ConfirmLimit = 8;
+
     public SyncJobsViewModel()
     {
         Jobs = [];
@@ -252,26 +254,93 @@ public sealed partial class SyncJobsViewModel : FileToolViewModel
     [RelayCommand]
     private async Task RunAsync(SyncJobDisplay? job)
     {
-        if (job is null)
+        if (job is null || IsRunning || IsBusy)
         {
             return;
         }
 
-        if (job.Job.Mirrors)
+        if (!job.Job.Mirrors)
         {
-            bool confirmed = await Confirmation.AskAsync(
-                AppResources.SyncMirrorConfirmTitle,
-                string.Format(CultureInfo.CurrentCulture, AppResources.SyncMirrorConfirm, job.Name),
-                AppResources.SyncRun,
-                AppResources.Cancel);
-
-            if (!confirmed)
-            {
-                return;
-            }
+            await ExecuteAsync(job, dryRun: false);
+            return;
         }
 
-        await ExecuteAsync(job, dryRun: false);
+        IReadOnlyList<string>? deletions = await PlanDeletionsAsync(job);
+        if (deletions is null)
+        {
+            return;
+        }
+
+        bool confirmed = await Confirmation.AskAsync(
+            AppResources.SyncMirrorConfirmTitle,
+            MirrorQuestion(job.Name, deletions),
+            AppResources.SyncRun,
+            AppResources.Cancel);
+
+        if (confirmed)
+        {
+            await ExecuteAsync(job, dryRun: false, deletions);
+        }
+    }
+
+    private async Task<IReadOnlyList<string>?> PlanDeletionsAsync(SyncJobDisplay job)
+    {
+        job.IsRunning = true;
+
+        try
+        {
+            var request = new RunSyncJob.Request(job.Id, DryRun: true, DeletionsOnly: true);
+
+            Result<SyncJobRun>? plan = await RunToolAsync((progress, token) =>
+                ScopedHandler.HandleAsync((RunSyncJob h) => h.Handle(request, progress, token)));
+
+            if (plan is null)
+            {
+                return null;
+            }
+
+            if (plan.IsFailure)
+            {
+                await DisplayErrorAsync(plan.Error);
+                return null;
+            }
+
+            return plan.Value.Deletions;
+        }
+        catch (Exception ex)
+        {
+            AppLog.For<SyncJobsViewModel>().LogError(ex, "Planning a mirror failed.");
+
+            Services.Notifier.Error(AppResources.UnexpectedError);
+
+            return null;
+        }
+        finally
+        {
+            job.IsRunning = false;
+        }
+    }
+
+    private static string MirrorQuestion(string name, IReadOnlyList<string> deletions)
+    {
+        if (deletions.Count == 0)
+        {
+            return string.Format(CultureInfo.CurrentCulture, AppResources.SyncMirrorConfirmNothing, name);
+        }
+
+        List<string> lines =
+        [
+            string.Format(CultureInfo.CurrentCulture, AppResources.SyncMirrorConfirm, name, deletions.Count),
+            string.Empty,
+            .. deletions.Take(ConfirmLimit),
+        ];
+
+        if (deletions.Count > ConfirmLimit)
+        {
+            lines.Add(string.Format(CultureInfo.CurrentCulture, AppResources.FilesMoreNotShown, deletions.Count - ConfirmLimit));
+        }
+
+        return string.Join(Environment.NewLine, lines);
     }
 
     [RelayCommand]
@@ -281,7 +350,7 @@ public sealed partial class SyncJobsViewModel : FileToolViewModel
         PreviewSummary = string.Empty;
     }
 
-    private async Task ExecuteAsync(SyncJobDisplay? job, bool dryRun)
+    private async Task ExecuteAsync(SyncJobDisplay? job, bool dryRun, IReadOnlyList<string>? approvedDeletions = null)
     {
         if (job is null || IsRunning || IsBusy)
         {
@@ -294,7 +363,7 @@ public sealed partial class SyncJobsViewModel : FileToolViewModel
 
         try
         {
-            var request = new RunSyncJob.Request(job.Id, dryRun);
+            var request = new RunSyncJob.Request(job.Id, dryRun, ApprovedDeletions: approvedDeletions);
 
             Result<SyncJobRun>? result = await RunToolAsync((progress, token) =>
                 ScopedHandler.HandleAsync((RunSyncJob h) => h.Handle(request, progress, token)));
@@ -339,6 +408,14 @@ public sealed partial class SyncJobsViewModel : FileToolViewModel
         if (run.DeletionsHeldByFailures)
         {
             Services.Notifier.Warning(AppResources.SyncDeletionsHeldByFailures);
+        }
+
+        if (run.DeletionsUnconfirmed > 0 && !run.DeletionsHeldByFailures)
+        {
+            Services.Notifier.Warning(string.Format(
+                CultureInfo.CurrentCulture,
+                AppResources.SyncDeletionsUnconfirmed,
+                run.DeletionsUnconfirmed));
         }
 
         if (run.DryRun)

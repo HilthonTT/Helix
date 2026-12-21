@@ -20,7 +20,7 @@ Files are compared by **size and modified time** by default, with a two-second t
 **Preview** shows what a run would copy and delete, without changing anything. Use it before the first run of a mirror.
 
 <Callout type="warn">
-Mirror deletes files. Helix asks before every mirror run, and it refuses to run in two situations: when part of the source could not be read or a file could not be copied, it copies what it can but deletes nothing; when the source is empty but the destination is not, it does nothing at all. An empty source usually means a share that did not mount, not a folder you meant to wipe.
+Mirror deletes files. Before every mirror run, Helix shows how many files it would delete and asks. It deletes only those files. It also holds back in two situations: when part of the source could not be read or a file could not be copied, it copies what it can but deletes nothing; when the source is empty but the destination is not, it does nothing at all. An empty source usually means a share that did not mount, not a folder you meant to wipe.
 </Callout>
 
 Copies are written under a temporary name and renamed when complete, so an interrupted run never leaves a half-written file behind. Each job shows when it last ran and how many files it copied, deleted or failed on.
