@@ -128,6 +128,26 @@ public class SyncJobTests
     }
 
     [Fact]
+    public async Task Mirror_Should_KeepTheOldCopyOfAMovedFile_WhenCopyingItFails()
+    {
+        _store
+            .File(In(Source, "a.txt"), "new")
+            .File(In(Source, "moved", "photo.jpg"), "photo")
+            .File(In(Destination, "photo.jpg"), "photo");
+        _store.Uncopyable.Add(In(Source, "moved", "photo.jpg"));
+
+        SyncJob job = GivenJob(SyncMode.Mirror);
+
+        Result<SyncJobRun> result = await Handler().Handle(new RunSyncJob.Request(job.Id));
+
+        result.Value.Copied.Should().Be(1);
+        result.Value.Failed.Should().Be(1);
+        result.Value.Deleted.Should().Be(0);
+        result.Value.DeletionsHeldByFailures.Should().BeTrue();
+        _store.Has(In(Destination, "photo.jpg")).Should().BeTrue();
+    }
+
+    [Fact]
     public async Task Checksum_Should_SkipALockedFile_AndHoldDeletions_InsteadOfFailingTheRun()
     {
         _store

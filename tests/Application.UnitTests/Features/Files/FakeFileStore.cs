@@ -17,6 +17,8 @@ internal sealed class FakeFileStore : IFileStore
 
     public HashSet<string> Locked { get; } = new(StringComparer.OrdinalIgnoreCase);
 
+    public HashSet<string> Uncopyable { get; } = new(StringComparer.OrdinalIgnoreCase);
+
     public List<string> Deleted { get; } = [];
 
     public List<string> Copied { get; } = [];
@@ -89,6 +91,11 @@ internal sealed class FakeFileStore : IFileStore
 
     public Task CopyAsync(string sourcePath, string destinationPath, CancellationToken cancellationToken = default)
     {
+        if (Uncopyable.Contains(sourcePath))
+        {
+            throw new IOException("The file is in use.");
+        }
+
         Copied.Add(destinationPath);
 
         File(destinationPath, _files[sourcePath].Content, _files[sourcePath].LastWriteUtc);

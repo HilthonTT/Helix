@@ -177,10 +177,17 @@ public sealed class RunSyncJob(
         }
 
         var outcome = new Outcome();
+        bool deletionsHeldByFailures = false;
 
         try
         {
             await CopyAsync(source, destination, copies, outcome, progress, cancellationToken);
+
+            if (outcome.Failed > 0 && deletions.Count > 0)
+            {
+                deletionsHeldByFailures = true;
+                deletions = [];
+            }
 
             Delete(source, destination, deletions, outcome, progress, cancellationToken);
         }
@@ -199,7 +206,7 @@ public sealed class RunSyncJob(
             outcome.Deleted,
             outcome.Failed,
             outcome.Cancelled,
-            deletionsHeld,
+            deletionsHeld || deletionsHeldByFailures,
             deletionsLeft);
 
         return new SyncJobRun(
@@ -214,7 +221,8 @@ public sealed class RunSyncJob(
             deletionsHeld,
             [.. copies.Select(copy => copy.RelativePath)],
             [.. deletions.Select(deletion => deletion.RelativePath)],
-            deletionsLeft);
+            deletionsLeft,
+            deletionsHeldByFailures);
     }
 
     private async Task CopyAsync(

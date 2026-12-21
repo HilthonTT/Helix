@@ -12,7 +12,8 @@ public sealed record SyncJobRun(
     bool DeletionsHeld,
     IReadOnlyList<string> Copies,
     IReadOnlyList<string> Deletions,
-    int DeletionsLeft = 0)
+    int DeletionsLeft = 0,
+    bool DeletionsHeldByFailures = false)
 {
     public bool HasChanges => Copies.Count > 0 || Deletions.Count > 0;
 }

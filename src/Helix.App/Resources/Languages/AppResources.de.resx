@@ -2411,4 +2411,7 @@
   <data name="LetterColumn" xml:space="preserve">
     <value>Lw.</value>
   </data>
+  <data name="SyncDeletionsHeldByFailures" xml:space="preserve">
+    <value>Einige Dateien konnten nicht kopiert werden, daher wurde im Ziel nichts gelöscht.</value>
+  </data>
 </root>

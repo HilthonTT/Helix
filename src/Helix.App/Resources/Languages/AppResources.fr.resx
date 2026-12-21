@@ -2411,4 +2411,7 @@
   <data name="LetterColumn" xml:space="preserve">
     <value>Lettre</value>
   </data>
+  <data name="SyncDeletionsHeldByFailures" xml:space="preserve">
+    <value>Certains fichiers n'ont pas pu être copiés, rien n'a donc été supprimé de la destination.</value>
+  </data>
 </root>

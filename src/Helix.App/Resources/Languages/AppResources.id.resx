@@ -2411,4 +2411,7 @@
   <data name="LetterColumn" xml:space="preserve">
     <value>Huruf</value>
   </data>
+  <data name="SyncDeletionsHeldByFailures" xml:space="preserve">
+    <value>Beberapa file tidak dapat disalin, jadi tidak ada yang dihapus dari tujuan.</value>
+  </data>
 </root>

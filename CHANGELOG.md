@@ -9,6 +9,12 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+### Fixed
+
+- **A mirror could delete the only backup of a file you had moved.** When copying the file to its
+  new place failed, because it was open in another program or the disk was full, the mirror still
+  deleted the old copy. If any file can't be copied, nothing is deleted now, and Helix says so.
+
 ## [2.5.6] - 2026-12-18
 
 A clearer dashboard, keyboard and screen reader support on Windows, and better translations.

@@ -62,11 +62,15 @@ file that could not be hashed counts towards holding deletions, exactly like an 
 
 ## Mirror safety
 
-Mirror is the only operation that deletes something the user did not point at, so it has three guards:
+Mirror is the only operation that deletes something the user did not point at, so it has four guards:
 
 - **Unreadable source, no deletions.** If any part of the source could not be listed, a file missing
   from the listing may only be unreadable, not gone. Copies still happen; deletions are held and
   the run says so (`SyncDeletionsHeld`). rclone does the same after an I/O error.
+- **Failed copy, no deletions.** Copies run first, and if any of them fails every deletion is held and
+  the run says so (`SyncDeletionsHeldByFailures`). A file moved in the source is one copy and one
+  deletion; when the copy failed (locked, disk full) and the deletion went ahead anyway, the backup
+  lost its only copy of that file.
 - **Empty source, no run.** A source that lists no files while the destination has some is refused
   outright (`FileErrors.MirrorOfEmptySource`). That is the signature of a share that mounted empty
   or a USB disk that was not plugged in, not of a user who wants their backup wiped.

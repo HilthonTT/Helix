@@ -336,6 +336,11 @@ public sealed partial class SyncJobsViewModel : FileToolViewModel
             Services.Notifier.Warning(AppResources.SyncDeletionsHeld);
         }
 
+        if (run.DeletionsHeldByFailures)
+        {
+            Services.Notifier.Warning(AppResources.SyncDeletionsHeldByFailures);
+        }
+
         if (run.DryRun)
         {
             PreviewSummary = run.HasChanges

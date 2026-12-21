@@ -5252,6 +5252,15 @@ namespace Helix.App.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Some files could not be copied, so nothing was deleted from the destination..
+        /// </summary>
+        internal static string SyncDeletionsHeldByFailures {
+            get {
+                return ResourceManager.GetString("SyncDeletionsHeldByFailures", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Destination.
         /// </summary>
         internal static string SyncDestination {
