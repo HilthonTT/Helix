@@ -2429,4 +2429,7 @@
   <data name="NasTrustCertificateConfirm" xml:space="preserve">
     <value>“{0}” gebruikt nu een certificaat met deze SHA-256-vingerafdruk: {1}. U kunt die vergelijken met wat uw browser voor de NAS toont. Vertrouwen?</value>
   </data>
+  <data name="VaultExportNudge" xml:space="preserve">
+    <value>U hebt geen recente export van uw schijven. Kies Schijven exporteren op het dashboard om een kluis op te slaan die u op elke computer kunt herstellen.</value>
+  </data>
 </root>

@@ -2429,4 +2429,7 @@
   <data name="NasTrustCertificateConfirm" xml:space="preserve">
     <value>「{0}」は現在、次の SHA-256 フィンガープリントの証明書を使用しています: {1}。ブラウザーが NAS に対して表示するものと比較できます。信頼しますか？</value>
   </data>
+  <data name="VaultExportNudge" xml:space="preserve">
+    <value>ドライブの最近のエクスポートがありません。ダッシュボードの「ドライブのエクスポート」で、どのコンピューターでも復元できるボールトを保存してください。</value>
+  </data>
 </root>

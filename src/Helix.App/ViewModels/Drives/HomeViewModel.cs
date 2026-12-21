@@ -344,6 +344,8 @@ internal sealed partial class HomeViewModel : BaseViewModel
             return;
         }
 
+        Services.VaultNudge.RecordExport();
+
         await DisplaySuccessAsync(AppResources.DrivesExported);
     }
 

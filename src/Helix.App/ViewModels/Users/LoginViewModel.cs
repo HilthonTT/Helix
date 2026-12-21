@@ -121,6 +121,10 @@ internal sealed partial class LoginViewModel : BaseViewModel
             {
                 Notifier.Info(AppResources.NoRecoveryKeyNudge);
             }
+            else
+            {
+                await VaultNudge.ShowIfDueAsync();
+            }
         }
         finally
         {

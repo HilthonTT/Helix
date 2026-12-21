@@ -2429,4 +2429,7 @@
   <data name="NasTrustCertificateConfirm" xml:space="preserve">
     <value>“{0}” kini menggunakan sertifikat dengan sidik jari SHA-256 ini: {1}. Anda dapat membandingkannya dengan yang ditampilkan browser untuk NAS. Percayai?</value>
   </data>
+  <data name="VaultExportNudge" xml:space="preserve">
+    <value>Anda tidak memiliki ekspor drive terbaru. Pilih Ekspor Drive di dasbor untuk menyimpan brankas yang dapat dipulihkan di komputer mana pun.</value>
+  </data>
 </root>

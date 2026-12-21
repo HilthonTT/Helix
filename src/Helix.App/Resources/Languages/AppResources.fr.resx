@@ -2429,4 +2429,7 @@
   <data name="NasTrustCertificateConfirm" xml:space="preserve">
     <value>« {0} » utilise maintenant un certificat avec cette empreinte SHA-256 : {1}. Vous pouvez la comparer à celle que votre navigateur affiche pour le NAS. L'approuver ?</value>
   </data>
+  <data name="VaultExportNudge" xml:space="preserve">
+    <value>Vous n'avez pas d'export récent de vos lecteurs. Choisissez « Exporter les lecteurs » sur le tableau de bord pour enregistrer un coffre restaurable sur n'importe quel ordinateur.</value>
+  </data>
 </root>

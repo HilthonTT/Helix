@@ -2429,4 +2429,7 @@
   <data name="NasTrustCertificateConfirm" xml:space="preserve">
     <value>“{0}” now uses a certificate with this SHA-256 fingerprint: {1}. You can compare it with the one your browser shows for the NAS. Trust it?</value>
   </data>
+  <data name="VaultExportNudge" xml:space="preserve">
+    <value>You have no recent export of your drives. Choose Export Drives on the dashboard to save a vault you can restore on any computer.</value>
+  </data>
 </root>

@@ -19,10 +19,42 @@ public static class DatabaseInitializer
 
         if (existed)
         {
+            BackUpDaily(context, path, logger);
             BackUpBeforeMigrating(context, path, logger);
         }
 
         context.Database.Migrate();
+    }
+
+    internal static void BackUpDaily(AppDbContext context, string path, ILogger logger)
+    {
+        try
+        {
+            DateTime utcNow = DateTime.UtcNow;
+
+            if (!DatabaseBackups.IsDue(path, utcNow))
+            {
+                return;
+            }
+
+            string verdict = context.Database.SqlQueryRaw<string>("PRAGMA quick_check(1);").AsEnumerable().First();
+            if (verdict != "ok")
+            {
+                logger.LogError("The database failed its integrity check, so the earlier backups were kept and none was made.");
+
+                return;
+            }
+
+            context.Database.ExecuteSqlRaw("PRAGMA wal_checkpoint(TRUNCATE);");
+
+            DatabaseBackups.Create(path, utcNow);
+
+            logger.LogInformation("The database was backed up; the last {Count} daily copies are kept.", DatabaseBackups.Kept);
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Could not make the daily copy of the database.");
+        }
     }
 
     private static void BackUpBeforeMigrating(AppDbContext context, string path, ILogger logger)

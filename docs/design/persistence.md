@@ -106,6 +106,22 @@ generate a key rather than read one, since a fresh key on a machine that already
 database is what makes that database unreadable. Before a migration runs against an
 existing database, a copy is left beside it as `helix.db.bak`, overwritten by the next one.
 
+`DatabaseBackups` also keeps a copy per day in `Backups\helix-yyyyMMdd.db`, the last seven, made at
+the first start of the day before anything else has the file open. The single `.bak` only guards a
+migration: a database damaged between two releases had nothing to go back to. The copy is made only
+after `PRAGMA quick_check` says `ok`, so a damaged database cannot push the good copies out one day
+at a time. A session left running for days makes no copies until it is started again.
+
+The copies are encrypted with the same key, which stays in secure storage on that machine. They
+undo damage to the file. They do not survive losing the computer, and writing the key beside them
+would undo the encryption. A vault export is what survives, so `VaultNudge` shows a banner at
+sign-in when there are drives and no export for 90 days, at most once in 30 (`VaultReminder`). It
+stays quiet when the recovery-key banner is up: one nag at a time. The dates live in MAUI
+`Preferences` per account, because they describe this machine and are not worth a migration.
+
+To go back to a copy: exit Helix, delete `helix.db-wal` and `helix.db-shm` if they are there, and
+put the copy in place of `helix.db`.
+
 `PasswordGenerator` **never generates a key while `helix.db` exists.** A read that threw
 used to be indistinguishable from "no key", so one DPAPI failure at logon generated a
 fresh key, wrote it over the real one, and the database was unreadable for good even

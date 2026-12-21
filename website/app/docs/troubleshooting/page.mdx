@@ -84,7 +84,7 @@ If Helix suddenly shows the register page and no drives after an update, it is a
 
 ## Helix will not start
 
-If the database cannot be opened or its key cannot be read, Helix shows one message naming the reason and the log folder, then exits, rather than creating a fresh database over your data. Before a database update, a copy is left beside it as `helix.db.bak`.
+If the database cannot be opened or its key cannot be read, Helix shows one message naming the reason and the log folder, then exits, rather than creating a fresh database over your data. Before a database update, a copy is left beside it as `helix.db.bak`. Helix also keeps a copy for each of the last seven days it was started, in the `Backups` folder next to `helix.db`. To go back to one, exit Helix, delete `helix.db-wal` and `helix.db-shm` if they are there, and put the copy in place of `helix.db`. The copies open only on the computer that made them.
 
 ## Still stuck?
 

@@ -2429,4 +2429,7 @@
   <data name="NasTrustCertificateConfirm" xml:space="preserve">
     <value>„{0}“ verwendet jetzt ein Zertifikat mit diesem SHA-256-Fingerabdruck: {1}. Sie können ihn mit dem vergleichen, den Ihr Browser für das NAS anzeigt. Vertrauen?</value>
   </data>
+  <data name="VaultExportNudge" xml:space="preserve">
+    <value>Es gibt keinen aktuellen Export Ihrer Laufwerke. Wählen Sie im Dashboard „Laufwerke exportieren“, um einen Tresor zu speichern, den Sie auf jedem Computer wiederherstellen können.</value>
+  </data>
 </root>

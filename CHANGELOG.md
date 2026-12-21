@@ -11,6 +11,11 @@ Releases before 2.5.0 are described on the
 
 ### Added
 
+- **Daily database backups.** Helix keeps a copy of its database for each of the last seven days it
+  was started, in the `Backups` folder beside it, and only copies a database that passes a check.
+- **A reminder to export your drives.** If you haven't exported a vault for 90 days, Helix says so
+  when you sign in, at most once a month. The daily copies can't be opened on another computer; a
+  vault can.
 - **Helix notices when a NAS's certificate changes.** It remembers the certificate a NAS shows over
   HTTPS and refuses a different one before sending any password. If you renewed the certificate
   yourself, choose **Trust new certificate** on the NAS page.

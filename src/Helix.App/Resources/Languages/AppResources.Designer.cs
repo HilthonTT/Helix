@@ -1489,6 +1489,15 @@ namespace Helix.App.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You have no recent export of your drives. Choose Export Drives on the dashboard to save a vault you can restore on any computer..
+        /// </summary>
+        internal static string VaultExportNudge {
+            get {
+                return ResourceManager.GetString("VaultExportNudge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Encrypt export.
         /// </summary>
         internal static string EncryptExport {
