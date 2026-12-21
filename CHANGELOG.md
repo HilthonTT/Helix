@@ -9,6 +9,10 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-21
+
+Safer mirror backups, a check on who your NAS really is, and daily copies of the Helix database.
+
 ### Added
 
 - **Daily database backups.** Helix keeps a copy of its database for each of the last seven days it
@@ -339,7 +343,8 @@ Helix now watches the NAS itself, not only the drives mounted from it.
   and 9999 for UGREEN) is not found.
 - macOS builds are not attached to this release.
 
-[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.5.6...HEAD
+[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.6.0...HEAD
+[2.6.0]: https://github.com/HilthonTT/Helix/compare/v2.5.6...v2.6.0
 [2.5.6]: https://github.com/HilthonTT/Helix/compare/v2.5.5...v2.5.6
 [2.5.5]: https://github.com/HilthonTT/Helix/compare/v2.5.4...v2.5.5
 [2.5.4]: https://github.com/HilthonTT/Helix/compare/v2.5.3...v2.5.4
