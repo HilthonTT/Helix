@@ -171,7 +171,8 @@ Each block is the short form; the linked doc has the why.
 **User feedback** (`notifications.md`)
 - Results go through `Notifier` banners. **Never reintroduce a `DisplayAlert` for a result.**
   Modals are only for questions (delete group, install update, passphrase, unmount confirmation)
-  and documents (the diagnosis sheet).
+  and documents (the diagnosis sheet). Ask yes/no questions with `Confirmation.AskAsync`, never
+  `DisplayAlertAsync`: it refuses an answer given while the idle lock is up.
 - A failure line about a drive is `"{Letter}: {description}"` — that is the unit `Notifier.Retract` removes.
   Build it with `ErrorText.Line`, never from `Error.Description`.
 - Show an `Error` to the user through `ErrorText.For` (or `Notifier.Error(Error)`); `Description` is

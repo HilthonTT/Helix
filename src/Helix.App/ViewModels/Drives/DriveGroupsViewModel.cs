@@ -151,7 +151,7 @@ internal sealed partial class DriveGroupsViewModel : BaseViewModel
             return;
         }
 
-        bool confirmed = await Shell.Current.DisplayAlertAsync(
+        bool confirmed = await Confirmation.AskAsync(
             AppResources.DeleteGroup,
             string.Format(AppResources.DeleteGroupConfirm, group.Name),
             AppResources.Delete,

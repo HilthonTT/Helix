@@ -230,7 +230,7 @@ internal sealed partial class SettingsViewModel : BaseViewModel
 
             if (!canInstall)
             {
-                bool open = await Shell.Current.DisplayAlertAsync(
+                bool open = await Confirmation.AskAsync(
                     AppResources.Updates,
                     message,
                     AppResources.OpenReleasePage,
@@ -294,13 +294,13 @@ internal sealed partial class SettingsViewModel : BaseViewModel
         _updateFraction = 1;
         UpdateStatus = AppResources.UpdateReady;
 
-        bool install = await Shell.Current.DisplayAlertAsync(
+        bool install = await Confirmation.AskAsync(
             AppResources.UpdateReady,
             string.Format(AppResources.UpdateReadyMessage, check.LatestVersion),
             AppResources.UpdateInstallNow,
             AppResources.Cancel);
 
-        if (!install || IdleLockService.ScreenLocked)
+        if (!install)
         {
             return;
         }

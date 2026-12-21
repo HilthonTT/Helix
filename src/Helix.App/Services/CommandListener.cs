@@ -332,13 +332,11 @@ internal sealed class CommandListener
                 _ => AppResources.LinkConfirmQuit,
             };
 
-            bool confirmed = await Shell.Current.DisplayAlertAsync(
+            return await Confirmation.AskAsync(
                 AppResources.LinkConfirmTitle,
                 question,
                 request.Verb == CommandVerb.Quit ? AppResources.TrayExit : AppResources.Disconnect,
                 AppResources.Cancel);
-
-            return confirmed && !IdleLockService.ScreenLocked;
         });
 
     private async Task<(bool, string)> StatusAsync(bool link)

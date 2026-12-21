@@ -209,7 +209,7 @@ public sealed partial class SyncJobsViewModel : FileToolViewModel
             return;
         }
 
-        bool confirmed = await Shell.Current.DisplayAlertAsync(
+        bool confirmed = await Confirmation.AskAsync(
             AppResources.DeleteSyncJob,
             string.Format(CultureInfo.CurrentCulture, AppResources.DeleteSyncJobConfirm, job.Name),
             AppResources.Delete,
@@ -259,7 +259,7 @@ public sealed partial class SyncJobsViewModel : FileToolViewModel
 
         if (job.Job.Mirrors)
         {
-            bool confirmed = await Shell.Current.DisplayAlertAsync(
+            bool confirmed = await Confirmation.AskAsync(
                 AppResources.SyncMirrorConfirmTitle,
                 string.Format(CultureInfo.CurrentCulture, AppResources.SyncMirrorConfirm, job.Name),
                 AppResources.SyncRun,

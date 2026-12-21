@@ -147,7 +147,7 @@ public sealed partial class DuplicatesViewModel : FileToolViewModel
 
         int files = sets.Sum(set => set.RemovedPaths.Count);
 
-        bool confirmed = await Shell.Current.DisplayAlertAsync(
+        bool confirmed = await Confirmation.AskAsync(
             AppResources.DuplicatesRemoveTitle,
             string.Format(CultureInfo.CurrentCulture, AppResources.DuplicatesRemoveConfirm, files),
             AppResources.Delete,

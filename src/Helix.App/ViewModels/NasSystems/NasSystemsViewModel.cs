@@ -486,7 +486,7 @@ internal sealed partial class NasSystemsViewModel : BaseViewModel
 
         bool restart = action == NasPowerAction.Restart;
 
-        bool confirmed = await Shell.Current.DisplayAlertAsync(
+        bool confirmed = await Confirmation.AskAsync(
             restart ? AppResources.NasRestart : AppResources.NasShutDown,
             string.Format(CultureInfo.CurrentCulture, restart ? AppResources.NasRestartConfirm : AppResources.NasShutDownConfirm, option.Name),
             restart ? AppResources.NasRestart : AppResources.NasShutDown,

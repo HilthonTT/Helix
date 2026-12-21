@@ -236,7 +236,7 @@ internal sealed partial class SchedulesViewModel : BaseViewModel
             return;
         }
 
-        bool confirmed = await Shell.Current.DisplayAlertAsync(
+        bool confirmed = await Confirmation.AskAsync(
             AppResources.DeleteSchedule,
             string.Format(AppResources.DeleteScheduleConfirm, schedule.Title),
             AppResources.Delete,

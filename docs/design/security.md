@@ -60,7 +60,10 @@ one anyone could click straight past, into the drive list it was put up to cover
 Locking navigates to the lock page but cannot close a **native dialog already on screen**, so
 an answer to one — a passphrase, a disconnect, an install — is acted on only when
 `IdleLockService.IsLocked` is false once it comes back; otherwise anyone at the unattended
-keyboard could answer it from behind the lock. The tray menu is a keyboard too: while locked,
+keyboard could answer it from behind the lock. Yes/no questions go through `Common/Confirmation`,
+which makes that check itself. It used to be written at each call site, and six were missing it,
+among them the one that shuts a NAS down. `ConfirmationTests` fails on a `DisplayAlertAsync`
+anywhere else. The tray menu is a keyboard too: while locked,
 every item but Open only brings the window (and the lock) forward, as the hotkeys and the
 command line already refuse. A `helix://` link that quits is refused outright under the lock
 rather than putting its confirmation up over it for whoever is at the keyboard to answer.
