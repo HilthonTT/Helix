@@ -759,7 +759,10 @@ internal sealed partial class HomeViewModel : BaseViewModel
             ShowVolumes(volumes, rows);
         }
 
-        _ = FetchOverviewAsync(force: false);
+        if (ShowOverview)
+        {
+            _ = FetchOverviewAsync(force: false);
+        }
     }
 
     private void RegisterMessages()

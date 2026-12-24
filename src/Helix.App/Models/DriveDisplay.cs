@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Helix.App.Icons;
 using Helix.App.Resources.Languages;
 using Helix.Application.Abstractions.Connector;
 using Helix.Application.Abstractions.Storage;
@@ -70,12 +71,10 @@ internal sealed partial class DriveDisplay : ObservableObject
     public partial bool CanWake { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowConnected))]
-    [NotifyPropertyChangedFor(nameof(ShowDisconnected))]
-    [NotifyPropertyChangedFor(nameof(ShowUnreachable))]
-    [NotifyPropertyChangedFor(nameof(ShowFailed))]
-    [NotifyPropertyChangedFor(nameof(ShowAway))]
-    [NotifyPropertyChangedFor(nameof(ShowDropped))]
+    [NotifyPropertyChangedFor(nameof(StatusText))]
+    [NotifyPropertyChangedFor(nameof(StatusGlyph))]
+    [NotifyPropertyChangedFor(nameof(StatusTone))]
+    [NotifyPropertyChangedFor(nameof(StatusHint))]
     [NotifyPropertyChangedFor(nameof(ToggleConnectText))]
     public partial bool Connected { get; set; }
 
@@ -83,39 +82,60 @@ internal sealed partial class DriveDisplay : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsNotBusy))]
-    [NotifyPropertyChangedFor(nameof(ShowConnected))]
-    [NotifyPropertyChangedFor(nameof(ShowDisconnected))]
-    [NotifyPropertyChangedFor(nameof(ShowUnreachable))]
-    [NotifyPropertyChangedFor(nameof(ShowFailed))]
-    [NotifyPropertyChangedFor(nameof(ShowAway))]
-    [NotifyPropertyChangedFor(nameof(ShowDropped))]
-    [NotifyPropertyChangedFor(nameof(BusyText))]
+    [NotifyPropertyChangedFor(nameof(StatusText))]
+    [NotifyPropertyChangedFor(nameof(StatusGlyph))]
+    [NotifyPropertyChangedFor(nameof(StatusTone))]
+    [NotifyPropertyChangedFor(nameof(StatusHint))]
     public partial bool IsBusy { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowDisconnected))]
-    [NotifyPropertyChangedFor(nameof(ShowUnreachable))]
-    [NotifyPropertyChangedFor(nameof(ShowFailed))]
-    [NotifyPropertyChangedFor(nameof(ShowAway))]
-    [NotifyPropertyChangedFor(nameof(ShowDropped))]
+    [NotifyPropertyChangedFor(nameof(StatusText))]
+    [NotifyPropertyChangedFor(nameof(StatusGlyph))]
+    [NotifyPropertyChangedFor(nameof(StatusTone))]
+    [NotifyPropertyChangedFor(nameof(StatusHint))]
     public partial DriveOfflineReason OfflineReason { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(StatusHint))]
     public partial string OfflineDetail { get; set; }
 
     public bool IsNotBusy => !IsBusy;
 
-    public bool ShowConnected => Connected && !IsBusy;
+    public string StatusText => (IsBusy, Connected, OfflineReason) switch
+    {
+        (true, _, _) => _busyText,
+        (_, true, _) => AppResources.Connected,
+        (_, _, DriveOfflineReason.HostUnreachable) => AppResources.StatusUnreachable,
+        (_, _, DriveOfflineReason.Refused) => AppResources.StatusFailed,
+        (_, _, DriveOfflineReason.AwayFromHome) => AppResources.StatusAway,
+        (_, _, DriveOfflineReason.Dropped) => AppResources.StatusDropped,
+        _ => AppResources.Disconnected,
+    };
 
-    public bool ShowDisconnected => IsOffline && OfflineReason == DriveOfflineReason.Unknown;
+    public string StatusGlyph => (Connected, OfflineReason) switch
+    {
+        (false, DriveOfflineReason.Refused) => IconFont.ExclamationCircle,
+        (false, DriveOfflineReason.AwayFromHome) => IconFont.MapMarkerAlt,
+        (false, DriveOfflineReason.Dropped) => IconFont.Unlink,
+        _ => IconFont.Circle,
+    };
 
-    public bool ShowUnreachable => IsOffline && OfflineReason == DriveOfflineReason.HostUnreachable;
+    public string StatusTone => (IsBusy, Connected, OfflineReason) switch
+    {
+        (true, _, _) => Tones.Neutral,
+        (_, true, _) => Tones.Success,
+        (_, _, DriveOfflineReason.HostUnreachable) => Tones.Warning,
+        (_, _, DriveOfflineReason.Refused or DriveOfflineReason.Dropped) => Tones.Danger,
+        _ => Tones.Neutral,
+    };
 
-    public bool ShowFailed => IsOffline && OfflineReason == DriveOfflineReason.Refused;
-
-    public bool ShowAway => IsOffline && OfflineReason == DriveOfflineReason.AwayFromHome;
-
-    public bool ShowDropped => IsOffline && OfflineReason == DriveOfflineReason.Dropped;
+    public string? StatusHint => (IsBusy, Connected, OfflineReason) switch
+    {
+        (true, _, _) => null,
+        (_, true, _) => AppResources.Disconnect,
+        (_, _, DriveOfflineReason.Unknown) => AppResources.Connect,
+        _ => OfflineDetail,
+    };
 
     public bool NeedsAttention => !Connected && OfflineReason
         is DriveOfflineReason.Dropped
@@ -123,8 +143,6 @@ internal sealed partial class DriveDisplay : ObservableObject
         or DriveOfflineReason.HostUnreachable;
 
     public override string ToString() => $"{Letter}: {Name}";
-
-    private bool IsOffline => !Connected && !IsBusy;
 
     public void ShowUsage(VolumeUsage volume)
     {
@@ -148,6 +166,8 @@ internal sealed partial class DriveDisplay : ObservableObject
         OnPropertyChanged(nameof(LastConnected));
         OnPropertyChanged(nameof(Subtitle));
         OnPropertyChanged(nameof(ToggleConnectText));
+        OnPropertyChanged(nameof(StatusText));
+        OnPropertyChanged(nameof(StatusHint));
 
         if (OfflineReason == DriveOfflineReason.HostUnreachable)
         {
@@ -207,8 +227,6 @@ internal sealed partial class DriveDisplay : ObservableObject
             MarkOffline(DriveOfflineReason.Unknown, string.Empty);
         }
     }
-
-    public string BusyText => _busyText;
 
     private string _busyText = string.Empty;
 

@@ -4,7 +4,7 @@ using System.Globalization;
 
 namespace Helix.App.Models;
 
-public sealed class RecentEventDisplay
+public sealed record RecentEventDisplay
 {
     internal RecentEventDisplay(Auditlog auditlog, DateTime utcNow)
     {

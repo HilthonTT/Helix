@@ -111,6 +111,15 @@ more entries than slots folds the rest into **Others** in `TextFaint` rather tha
 colors. Every chart sits beside a legend table with the numbers, so no value is color alone,
 and hovering a segment or column shows it as a tooltip.
 
+**A chart replays its opening only when its numbers change.** The dashboard recomputes everything on
+every status message, and a new list, even an equal one, restarted the animation and rebuilt the
+legend's rows. `Common/SameList.Keep` hands back the old list when the new one is equal, so the
+property does not change and nothing is redrawn. That needs the items to compare by value:
+`ChartColumn` compares its values itself, since a record compares a list inside it by reference.
+
+`Controls/Meter` animates its fill with `ScaleX` from the left edge, not with its width. A width is a
+layout pass per frame for the row it sits in, and a drive list has one bar per row.
+
 Microcharts still draws the NAS page's CPU/memory history and the Insights storage lines.
 
 ## The tray and taskbar icon

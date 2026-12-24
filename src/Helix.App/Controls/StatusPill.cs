@@ -49,21 +49,6 @@ internal sealed class StatusPill : ContentView
         set => SetValue(ToneProperty, value);
     }
 
-    private void Render()
-    {
-        (string style, string color) = Tone switch
-        {
-            Tones.Success => ("PillSuccess", "Success"),
-            Tones.Warning => ("PillWarning", "Warning"),
-            Tones.Danger => ("PillDanger", "Danger"),
-            _ => ("PillNeutral", "TextMuted"),
-        };
-
-        if (Microsoft.Maui.Controls.Application.Current?.Resources.TryGetValue(style, out object? value) == true && value is Style resolved)
-        {
-            _border.Style = resolved;
-        }
-
-        _label.SetDynamicResource(Label.TextColorProperty, color);
-    }
+    private void Render() =>
+        _label.SetDynamicResource(Label.TextColorProperty, PillLook.Apply(_border, Tone));
 }

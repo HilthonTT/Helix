@@ -59,6 +59,12 @@ Rows filtered out are **deselected** on the way. Acting on a ticked row that is 
 screen is the one outcome worth ruling out — "disconnect" has to mean the rows the user can
 see.
 
+**A row has one status pill** (`Controls/DriveStatusPill`), which takes its text, glyph, tone and tooltip
+from `DriveDisplay`. There used to be seven borders in every row, one per state with six hidden, and
+WinUI still creates and binds the hidden ones. The spinner is made the first time a drive is busy. The
+pill is the `Border` itself rather than a view around one, so it keeps the button role and name that
+`TapPanel` gives a tappable border.
+
 **A connected row draws its storage as a bar** under the figure (`Controls/Meter`), set from the same
 volume by `DriveDisplay.ShowUsage` and cleared with it by `ClearUsage`, so a bar never outlives its
 text. There is no bar at all on a drive that is not ready: an empty track reads as an empty disk. When

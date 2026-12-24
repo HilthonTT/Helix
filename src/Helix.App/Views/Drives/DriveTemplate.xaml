@@ -106,147 +106,18 @@
                                 IsVisible="{Binding HasUsage}"/>
             </VerticalStackLayout>
 
-            <Grid Grid.Column="4" VerticalOptions="Center">
-                <Border Style="{StaticResource PillSuccess}"
-                        IsVisible="{Binding ShowConnected}"
-                        ToolTipProperties.Text="{l10n:Translate Disconnect}"
-                        behaviors:Hover.Cursor="True"
-                        behaviors:Hover.Scale="1.04">
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="ToggleConnect"/>
-                    </Border.GestureRecognizers>
-                    <HorizontalStackLayout Spacing="8" InputTransparent="True">
-                        <Label Text="{x:Static icons:IconFont.Circle}"
-                               Style="{StaticResource IconSm}"
-                               FontSize="8"
-                               VerticalOptions="Center"
-                               TextColor="{DynamicResource Success}"/>
-                        <Label Text="{l10n:Translate Connected}"
-                               Style="{StaticResource SuccessText}"
-                               FontSize="12"
-                               VerticalOptions="Center"/>
-                    </HorizontalStackLayout>
-                </Border>
-
-                <Border Style="{StaticResource PillNeutral}"
-                        IsVisible="{Binding ShowDisconnected}"
-                        ToolTipProperties.Text="{l10n:Translate Connect}"
-                        behaviors:Hover.Cursor="True"
-                        behaviors:Hover.Scale="1.04">
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="ToggleConnect"/>
-                    </Border.GestureRecognizers>
-                    <HorizontalStackLayout Spacing="8" InputTransparent="True">
-                        <Label Text="{x:Static icons:IconFont.Circle}"
-                               Style="{StaticResource IconSm}"
-                               FontSize="8"
-                               VerticalOptions="Center"
-                               TextColor="{DynamicResource TextMuted}"/>
-                        <Label Text="{l10n:Translate Disconnected}"
-                               Style="{StaticResource Caption}"
-                               FontSize="12"
-                               VerticalOptions="Center"/>
-                    </HorizontalStackLayout>
-                </Border>
-
-                <Border Style="{StaticResource PillDanger}"
-                        IsVisible="{Binding ShowDropped}"
-                        ToolTipProperties.Text="{Binding OfflineDetail}"
-                        behaviors:Hover.Cursor="True"
-                        behaviors:Hover.Scale="1.04">
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="ToggleConnect"/>
-                    </Border.GestureRecognizers>
-                    <HorizontalStackLayout Spacing="8" InputTransparent="True">
-                        <Label Text="{x:Static icons:IconFont.Unlink}"
-                               Style="{StaticResource IconSm}"
-                               FontSize="9"
-                               VerticalOptions="Center"
-                               TextColor="{DynamicResource Danger}"/>
-                        <Label Text="{l10n:Translate StatusDropped}"
-                               Style="{StaticResource DangerText}"
-                               FontSize="12"
-                               VerticalOptions="Center"/>
-                    </HorizontalStackLayout>
-                </Border>
-
-                <Border Style="{StaticResource PillWarning}"
-                        IsVisible="{Binding ShowUnreachable}"
-                        ToolTipProperties.Text="{Binding OfflineDetail}"
-                        behaviors:Hover.Cursor="True"
-                        behaviors:Hover.Scale="1.04">
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="ToggleConnect"/>
-                    </Border.GestureRecognizers>
-                    <HorizontalStackLayout Spacing="8" InputTransparent="True">
-                        <Label Text="{x:Static icons:IconFont.Circle}"
-                               Style="{StaticResource IconSm}"
-                               FontSize="8"
-                               VerticalOptions="Center"
-                               TextColor="{DynamicResource Warning}"/>
-                        <Label Text="{l10n:Translate StatusUnreachable}"
-                               Style="{StaticResource WarningText}"
-                               FontSize="12"
-                               VerticalOptions="Center"/>
-                    </HorizontalStackLayout>
-                </Border>
-
-                <Border Style="{StaticResource PillDanger}"
-                        IsVisible="{Binding ShowFailed}"
-                        ToolTipProperties.Text="{Binding OfflineDetail}"
-                        behaviors:Hover.Cursor="True"
-                        behaviors:Hover.Scale="1.04">
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="ToggleConnect"/>
-                    </Border.GestureRecognizers>
-                    <HorizontalStackLayout Spacing="8" InputTransparent="True">
-                        <Label Text="{x:Static icons:IconFont.ExclamationCircle}"
-                               Style="{StaticResource IconSm}"
-                               FontSize="9"
-                               VerticalOptions="Center"
-                               TextColor="{DynamicResource Danger}"/>
-                        <Label Text="{l10n:Translate StatusFailed}"
-                               Style="{StaticResource DangerText}"
-                               FontSize="12"
-                               VerticalOptions="Center"/>
-                    </HorizontalStackLayout>
-                </Border>
-
-                <Border Style="{StaticResource PillNeutral}"
-                        IsVisible="{Binding ShowAway}"
-                        ToolTipProperties.Text="{Binding OfflineDetail}"
-                        behaviors:Hover.Cursor="True"
-                        behaviors:Hover.Scale="1.04">
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="ToggleConnect"/>
-                    </Border.GestureRecognizers>
-                    <HorizontalStackLayout Spacing="8" InputTransparent="True">
-                        <Label Text="{x:Static icons:IconFont.MapMarkerAlt}"
-                               Style="{StaticResource IconSm}"
-                               FontSize="9"
-                               VerticalOptions="Center"
-                               TextColor="{DynamicResource TextMuted}"/>
-                        <Label Text="{l10n:Translate StatusAway}"
-                               Style="{StaticResource Caption}"
-                               FontSize="12"
-                               VerticalOptions="Center"/>
-                    </HorizontalStackLayout>
-                </Border>
-
-                <Border Style="{StaticResource PillNeutral}"
-                        IsVisible="{Binding IsBusy}">
-                    <HorizontalStackLayout Spacing="8" InputTransparent="True">
-                        <ActivityIndicator IsRunning="{Binding IsBusy}"
-                                           WidthRequest="12"
-                                           HeightRequest="12"
-                                           VerticalOptions="Center"/>
-                        <Label Text="{Binding BusyText}"
-                               Style="{StaticResource Caption}"
-                               FontSize="12"
-                               VerticalOptions="Center"/>
-                    </HorizontalStackLayout>
-                </Border>
-            </Grid>
+            <controls:DriveStatusPill Grid.Column="4"
+                                      Text="{Binding StatusText}"
+                                      Glyph="{Binding StatusGlyph}"
+                                      Tone="{Binding StatusTone}"
+                                      IsBusy="{Binding IsBusy}"
+                                      ToolTipProperties.Text="{Binding StatusHint}"
+                                      behaviors:Hover.Cursor="True"
+                                      behaviors:Hover.Scale="1.04">
+                <controls:DriveStatusPill.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="ToggleConnect"/>
+                </controls:DriveStatusPill.GestureRecognizers>
+            </controls:DriveStatusPill>
 
             <HorizontalStackLayout Grid.Column="5"
                                    Spacing="4"

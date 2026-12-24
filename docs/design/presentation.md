@@ -213,7 +213,8 @@ The estate numbers (counts, volumes) come from `RefreshEstateAsync`, the same si
 the drive list uses (`lists.md`), so the overview and the list never disagree. The audit-backed
 figures (reliability, trend, recent events) are read by `FetchOverviewAsync`, three handlers in
 one `Task.Run`, throttled to once per 15 s after an estate refresh and forced when the page
-appears or a drive is added or deleted. A volume that measured nothing reads `–`, never `0 B`.
+appears or a drive is added or deleted. An estate refresh skips them while the Drives tab is showing;
+switching to the overview asks again. A volume that measured nothing reads `–`, never `0 B`.
 
 While the overview is showing and there are drives, the header carries a **Connect all** chip
 beside Add Drive (the same `ConnectDrivesCommand` as the chip on the drive card), so the most

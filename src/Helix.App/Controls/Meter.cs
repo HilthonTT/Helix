@@ -39,6 +39,7 @@ internal sealed class Meter : ContentView
             StrokeThickness = 0,
             StrokeShape = new RoundRectangle { CornerRadius = 2 },
             HorizontalOptions = LayoutOptions.Start,
+            AnchorX = 0,
             WidthRequest = 0
         };
 
@@ -75,17 +76,23 @@ internal sealed class Meter : ContentView
         double progress = double.IsNaN(Progress) ? 0 : Math.Clamp(Progress, 0, 1);
         double target = progress <= 0 ? 0 : Math.Max(Height, Width * progress);
 
+        double shown = Math.Max(0, _fill.WidthRequest) * _fill.ScaleX;
+
         this.AbortAnimation(FillAnimation);
 
-        if (!animate)
+        _fill.WidthRequest = target;
+
+        if (!animate || target <= 0 || shown == target)
         {
-            _fill.WidthRequest = target;
+            _fill.ScaleX = 1;
             return;
         }
 
-        double start = _fill.WidthRequest < 0 ? 0 : _fill.WidthRequest;
+        double start = shown / target;
 
-        new Animation(value => _fill.WidthRequest = value, start, target, Easing.CubicOut)
+        _fill.ScaleX = start;
+
+        new Animation(value => _fill.ScaleX = value, start, 1, Easing.CubicOut)
             .Commit(this, FillAnimation, length: 420);
     }
 }

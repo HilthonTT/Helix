@@ -269,7 +269,9 @@ internal sealed partial class HomeViewModel
                 {
                     DateTime utcNow = DateTime.UtcNow;
 
-                    RecentEvents = [.. recent.Value.Items.Select(row => new RecentEventDisplay(row, utcNow))];
+                    RecentEvents = SameList.Keep(
+                        RecentEvents,
+                        [.. recent.Value.Items.Select(row => new RecentEventDisplay(row, utcNow))]);
                     HasRecentEvents = RecentEvents.Count > 0;
                 }
             }
@@ -293,12 +295,12 @@ internal sealed partial class HomeViewModel
         AttentionCount = _allDrives.Count(drive => drive.NeedsAttention);
         IdleCount = total - connected - AttentionCount;
 
-        ConnectivitySegments =
+        ConnectivitySegments = SameList.Keep(ConnectivitySegments,
         [
             new ChartSegment(connected, "Success", AppResources.Connected),
             new ChartSegment(AttentionCount, "Danger", AppResources.NeedsAttention),
             new ChartSegment(IdleCount, "TextFaint", AppResources.Disconnected),
-        ];
+        ]);
 
         ConnectedShare = total == 0 ? "–" : Share(connected, total);
     }
@@ -350,8 +352,8 @@ internal sealed partial class HomeViewModel
                 StorageUsageHelper.Fraction(restUsed, restTotal)));
         }
 
-        StorageSegments = segments;
-        StorageLegend = legend;
+        StorageSegments = SameList.Keep(StorageSegments, segments);
+        StorageLegend = SameList.Keep(StorageLegend, legend);
     }
 
     private static string VolumeLabel(VolumeUsage volume, IReadOnlyList<DriveDisplay> rows)
@@ -398,7 +400,7 @@ internal sealed partial class HomeViewModel
             legend.Add(new LegendRowDisplay("TextFaint", AppResources.Others, Count(rest)));
         }
 
-        DropLegend = legend;
+        DropLegend = SameList.Keep(DropLegend, legend);
         HasDrops = dropped.Length > 0;
     }
 
@@ -412,7 +414,7 @@ internal sealed partial class HomeViewModel
             AppResources.ActivityChanges,
         ];
 
-        ActivityColumns = [.. trend.Days.Select(day =>
+        ActivityColumns = SameList.Keep(ActivityColumns, [.. trend.Days.Select(day =>
         {
             double[] values =
             [
@@ -431,7 +433,7 @@ internal sealed partial class HomeViewModel
                 day.Date.Day.ToString(CultureInfo.CurrentCulture),
                 values,
                 $"{date}{Environment.NewLine}{detail}");
-        })];
+        })]);
 
         int[] totals =
         [
@@ -441,8 +443,8 @@ internal sealed partial class HomeViewModel
             ChangeActions.Sum(trend.Count),
         ];
 
-        ActivityLegend = [.. totals.Select((total, i) =>
-            new LegendRowDisplay(ActivitySeriesKeys[i], names[i], Count(total)))];
+        ActivityLegend = SameList.Keep(ActivityLegend, [.. totals.Select((total, i) =>
+            new LegendRowDisplay(ActivitySeriesKeys[i], names[i], Count(total)))]);
 
         ActivityTotal = trend.Total;
         ActivitySummary = string.Format(
