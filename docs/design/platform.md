@@ -256,3 +256,9 @@ heads; macOS implementations are wrapped in `#if MACCATALYST` because they refer
 Apple BCL types that only exist on that target framework. `Platform/MacBundle` resolves
 the running `.app` bundle for the two shortcut services.
 
+**Shortcuts are written through `IShellLinkW`** (`Platform/WindowsShortcut`). `WScript.Shell` converts paths to the ANSI code
+page, so a profile folder such as `Łukasz` could not be saved to, or was saved as a different path.
+
+**Tray menus.** Never call `ITrayIcon` while holding `TrayIconService`'s lock: on macOS it waits for the main thread, which may
+be waiting for that lock. A macOS menu item carries its own id (`representedObject`), because a menu that is still open outlives
+the refresh that replaced it. Windows menu text doubles `&`, which Win32 otherwise takes as a shortcut key.

@@ -122,6 +122,8 @@ layout pass per frame for the row it sits in, and a drive list has one bar per r
 
 Microcharts still draws the NAS page's CPU/memory history.
 
+New data clears the hovered index and its tooltip: the index would otherwise point at whatever now has that position.
+
 ## The tray and taskbar icon
 
 The Windows app icon (`MauiIcon`) has **no background color**: `Color="#050505"` filled

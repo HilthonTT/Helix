@@ -269,6 +269,9 @@ drives silently is worse than one more click. "Same server" is `Drive.IsOnSameSe
 the host string, case-insensitive — two spellings of one NAS are two servers here, which
 errs towards changing too little.
 
+**Saved, but not remounted.** Changing Persistent on an idle mount saves the edit and then remounts. When only
+the remount fails, `UpdateDrive` succeeds and carries the reason in `DriveUpdate.RemountError`; the sheet closes, the
+row updates and the reason is shown as a banner. Returned as a failure, the sheet stayed open as if nothing had been saved.
 
 ### Changing the password for a whole server
 

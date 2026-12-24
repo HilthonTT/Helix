@@ -51,6 +51,11 @@ public sealed class ReconnectDrive(
             return Result.Success();
         }
 
+        if (request.RecordDrop)
+        {
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+
         if (drive.HomeNetworkId is not null && drive.RemoteHost is null)
         {
             NetworkLocation? here = await networkLocation.GetCurrentAsync(cancellationToken);

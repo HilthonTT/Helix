@@ -138,6 +138,10 @@ Debug rather than Warning — on a laptop this is the ordinary state of affairs 
 the day, and a warning per drive per sweep buries the real failures in the file the user is
 asked to send on. The sweep is skipped outright when `Connectivity` reports no network.
 
+**The drop is saved before the mount starts.** `UpdateAuditableEntitiesInterceptor` stamps every added row
+with the time of the save, so saving the drop and the recovery together gave both the same time and every quick
+recovery measured zero seconds. It also lost the drop when the app closed during the mount.
+
 ## Waking a NAS that is asleep
 
 A drive can carry the **hardware address** of its NAS (`Drive.MacAddress`), and when it does,
@@ -381,3 +385,7 @@ probing the home address there would report on whatever answers at it on this ne
 The address travels in the export and is dropped rather than refused on import when it does not
 parse, like the hardware address. Duplicating a drive copies it. It is not a credential and is
 not tied to the home-network pin: a drive can have one without the other.
+
+**A connection test carries the home network too.** `TestDriveConnection` and `ChangeServerCredentials` pin
+their candidate drive before testing it. Without the pin the router thinks it is at home and may try the password
+on whichever machine has the NAS's home address on the network the laptop is visiting.

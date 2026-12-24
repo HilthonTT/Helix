@@ -4,6 +4,7 @@ using Helix.Application.Abstractions.Connector;
 using Helix.Application.Abstractions.Data;
 using Helix.Application.Core.Errors;
 using Helix.Application.Features.Drives.Commands;
+using Helix.Application.Features.Drives.Contracts;
 using Helix.Application.Features.Drives.Queries;
 using Helix.Domain.Drives;
 using NSubstitute;
@@ -455,6 +456,31 @@ public sealed class UpdateDriveTests
             _nasConnectorMock.DisconnectAsync(drive);
             _nasConnectorMock.ConnectAsync(drive);
         });
+    }
+
+    [Fact]
+    public async Task Handle_Should_ReportTheEditAsSaved_WhenOnlyTheRemountFails()
+    {
+        Drive drive = MountedPersistent(openHandles: 0);
+        _nasConnectorMock.ConnectAsync(Arg.Any<Drive>()).Returns(Result.Failure(DriveErrors.HostUnreachable("192.168.0.1")));
+
+        Result<DriveUpdate> result = await _updateDrive.Handle(Request with { Persistent = false });
+
+        result.IsSuccess.Should().BeTrue();
+        result.Value.RemountError.Should().NotBeNull();
+        drive.Persistent.Should().BeFalse();
+        await _unitOfWorkMock.Received(1).SaveChangesAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    public async Task Handle_Should_NotReportATimeout_WhenTheRemountSettledLate()
+    {
+        MountedPersistent(openHandles: 0);
+        _nasConnectorMock.ConnectAsync(Arg.Any<Drive>()).Returns(Result.Failure(DriveErrors.ConnectionTimedOut));
+
+        Result<DriveUpdate> result = await _updateDrive.Handle(Request with { Persistent = false });
+
+        result.Value.RemountError.Should().BeNull();
     }
 
     [Theory]

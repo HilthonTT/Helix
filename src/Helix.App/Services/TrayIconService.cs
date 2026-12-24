@@ -227,15 +227,34 @@ internal sealed class TrayIconService
 
             _drives = drives;
             _groups = groups;
+        }
 
-            _trayIcon.SetMenu(BuildMenu(drives, groups, connected, _nasConnector));
+        _trayIcon.SetMenu(BuildMenu(drives, groups, connected, _nasConnector));
 
-            _running = _trayIcon.Show($"{AppInfo.Current.Name} — {CountConnected(drives, connected, _nasConnector)}/{drives.Count}");
+        bool shown = _trayIcon.Show($"{AppInfo.Current.Name} — {CountConnected(drives, connected, _nasConnector)}/{drives.Count}");
+        bool stopped;
 
-            if (_running)
+        lock (_gate)
+        {
+            stopped = !_running;
+
+            if (!stopped)
             {
-                return;
+                _running = shown;
             }
+        }
+
+        if (stopped)
+        {
+            _trayIcon.SetMenu([]);
+            _trayIcon.Hide();
+
+            return;
+        }
+
+        if (shown)
+        {
+            return;
         }
 
         _logger.LogWarning("The tray icon was lost; retrying.");

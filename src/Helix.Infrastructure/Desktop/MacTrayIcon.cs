@@ -28,7 +28,6 @@ internal sealed class MacTrayIcon : ITrayIcon
     private readonly ForegroundPresenter _presenter = new();
 
     private IReadOnlyList<TrayMenuItem> _menu = [];
-    private List<string> _ids = [];
     private IntPtr _statusItem;
     private string _tooltip = string.Empty;
     private bool _authorizationRequested;
@@ -257,20 +256,13 @@ internal sealed class MacTrayIcon : ITrayIcon
             items = _menu;
         }
 
-        var ids = new List<string>();
-
         IntPtr menu = NewMenu();
         if (menu == IntPtr.Zero)
         {
             return;
         }
 
-        AppendItems(menu, items, ids);
-
-        lock (_gate)
-        {
-            _ids = ids;
-        }
+        AppendItems(menu, items);
 
         SendVoid(_statusItem, Selector.GetHandle("setMenu:"), menu);
         SendVoid(menu, Selector.GetHandle("release"));
@@ -291,7 +283,7 @@ internal sealed class MacTrayIcon : ITrayIcon
         return menu;
     }
 
-    private void AppendItems(IntPtr menu, IReadOnlyList<TrayMenuItem> items, List<string> ids)
+    private void AppendItems(IntPtr menu, IReadOnlyList<TrayMenuItem> items)
     {
         IntPtr itemClass = Class.GetHandle("NSMenuItem");
         IntPtr addItem = Selector.GetHandle("addItem:");
@@ -327,17 +319,17 @@ internal sealed class MacTrayIcon : ITrayIcon
 
                 if (submenu != IntPtr.Zero)
                 {
-                    AppendItems(submenu, item.Children, ids);
+                    AppendItems(submenu, item.Children);
                     SendVoid(menuItem, Selector.GetHandle("setSubmenu:"), submenu);
                     SendVoid(submenu, Selector.GetHandle("release"));
                 }
             }
             else
             {
-                ids.Add(item.Id);
+                using var id = new NSString(item.Id);
 
                 SendVoid(menuItem, Selector.GetHandle("setTarget:"), _target.Handle);
-                SendVoid(menuItem, Selector.GetHandle("setTag:"), (IntPtr)ids.Count);
+                SendVoid(menuItem, Selector.GetHandle("setRepresentedObject:"), id.Handle);
             }
 
             SendVoid(menuItem, Selector.GetHandle("setEnabled:"), item.IsEnabled ? (byte)1 : (byte)0);
@@ -348,16 +340,9 @@ internal sealed class MacTrayIcon : ITrayIcon
 
     private void OnClicked(IntPtr sender)
     {
-        nint tag = SendNint(sender, Selector.GetHandle("tag"));
+        string? id = NSString.FromHandle(SendIntPtr(sender, Selector.GetHandle("representedObject")));
 
-        string? id;
-
-        lock (_gate)
-        {
-            id = tag > 0 && tag <= _ids.Count ? _ids[(int)tag - 1] : null;
-        }
-
-        if (id is null)
+        if (string.IsNullOrEmpty(id))
         {
             return;
         }
@@ -447,9 +432,6 @@ internal sealed class MacTrayIcon : ITrayIcon
 
     [DllImport(LibObjC, EntryPoint = "objc_msgSend")]
     private static extern byte SendByte(IntPtr receiver, IntPtr selector, IntPtr arg);
-
-    [DllImport(LibObjC, EntryPoint = "objc_msgSend")]
-    private static extern nint SendNint(IntPtr receiver, IntPtr selector);
 
     [DllImport(LibObjC, EntryPoint = "objc_msgSend")]
     private static extern void SendVoid(IntPtr receiver, IntPtr selector);

@@ -27,6 +27,7 @@ internal sealed partial class ServerCredentialsViewModel : BaseViewModel
     ];
 
     private Guid _driveId;
+    private int _load;
 
     public ServerCredentialsViewModel()
     {
@@ -89,6 +90,8 @@ internal sealed partial class ServerCredentialsViewModel : BaseViewModel
             return;
         }
 
+        int load = _load;
+
         try
         {
             IsBusy = true;
@@ -100,7 +103,7 @@ internal sealed partial class ServerCredentialsViewModel : BaseViewModel
 
             if (result.IsFailure)
             {
-                if (RefusalsBeforeTheServer.Contains(result.Error.Code))
+                if (load != _load || RefusalsBeforeTheServer.Contains(result.Error.Code))
                 {
                     await DisplayErrorAsync(result.Error);
 
@@ -119,9 +122,12 @@ internal sealed partial class ServerCredentialsViewModel : BaseViewModel
             ServerCredentialChange change = result.Value;
             string letters = Letters(change.Letters);
 
-            Password = string.Empty;
+            if (load == _load)
+            {
+                Password = string.Empty;
 
-            Close();
+                Close();
+            }
 
             if (change.Checked)
             {
@@ -140,12 +146,18 @@ internal sealed partial class ServerCredentialsViewModel : BaseViewModel
         }
         finally
         {
-            IsBusy = false;
+            if (load == _load)
+            {
+                IsBusy = false;
+            }
         }
     }
 
     private async Task OpenAsync(DriveDisplay drive)
     {
+        int load = ++_load;
+
+        IsBusy = false;
         _driveId = drive.Id;
         Subtitle = string.Format(CultureInfo.CurrentCulture, AppResources.ServerCredentialsSubtitle, drive.Host);
         Username = string.Empty;
@@ -154,6 +166,11 @@ internal sealed partial class ServerCredentialsViewModel : BaseViewModel
         ClearProblem();
 
         Result<List<Drive>> drives = await Task.Run(() => ScopedHandler.HandleAsync((GetDrives h) => h.Handle()));
+        if (load != _load)
+        {
+            return;
+        }
+
         if (drives.IsFailure)
         {
             await DisplayErrorAsync(drives.Error);

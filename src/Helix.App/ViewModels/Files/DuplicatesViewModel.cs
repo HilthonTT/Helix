@@ -67,7 +67,8 @@ public sealed partial class DuplicatesViewModel : FileToolViewModel
     [RelayCommand]
     private async Task FindAsync()
     {
-        var request = new FindDuplicates.Request(Path);
+        string path = Path;
+        var request = new FindDuplicates.Request(path);
 
         try
         {
@@ -85,7 +86,7 @@ public sealed partial class DuplicatesViewModel : FileToolViewModel
                 return;
             }
 
-            _scannedRoot = Path;
+            _scannedRoot = path;
 
             DuplicateReport report = result.Value;
 

@@ -1,4 +1,5 @@
 using Helix.Application.Abstractions.Authentication;
+using Helix.Application.Abstractions.Connector;
 using Helix.Application.Abstractions.Data;
 using Helix.Application.Abstractions.Files;
 using Helix.Application.Abstractions.Handlers;
@@ -6,6 +7,7 @@ using Helix.Application.Core.Errors;
 using Helix.Application.Core.Files;
 using Helix.Application.Features.Files.Contracts;
 using Helix.Application.Features.SyncJobs.Contracts;
+using Helix.Domain.Drives;
 using Helix.Domain.SyncJobs;
 using Helix.Domain.Users;
 using Microsoft.Extensions.Logging;
@@ -14,6 +16,8 @@ namespace Helix.Application.Features.SyncJobs.Commands;
 
 public sealed class RunSyncJob(
     ISyncJobRepository syncJobRepository,
+    IDriveRepository driveRepository,
+    INasConnector nasConnector,
     IUnitOfWork unitOfWork,
     ILoggedInUser loggedInUser,
     IFileStore fileStore,
@@ -86,13 +90,17 @@ public sealed class RunSyncJob(
 
         (string source, string destination) = paths.Value;
 
-        if (!fileStore.DirectoryExists(source))
+        List<Drive> drives = await driveRepository.GetAsNoTrackingAsync(loggedInUser.UserId, cancellationToken);
+
+        if (!fileStore.DirectoryExists(source) ||
+            DriveFolders.IsOnADisconnectedDrive(source, drives, nasConnector, fileStore.PathComparison))
         {
             return Result.Failure<SyncJobRun>(FileErrors.SourceUnavailable);
         }
 
         string destinationParent = Path.GetDirectoryName(destination) ?? destination;
-        if (!fileStore.DirectoryExists(destination) && !fileStore.DirectoryExists(destinationParent))
+        if ((!fileStore.DirectoryExists(destination) && !fileStore.DirectoryExists(destinationParent)) ||
+            DriveFolders.IsOnADisconnectedDrive(destination, drives, nasConnector, fileStore.PathComparison))
         {
             return Result.Failure<SyncJobRun>(FileErrors.FolderUnavailable);
         }

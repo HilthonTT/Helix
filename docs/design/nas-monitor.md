@@ -218,6 +218,9 @@ the vendor in the `NasEmptyHint`/`NasHealthNone` strings and the website page, a
   DSM wants to use `SYNO.API.Encryption`; and a captured DSM 7 `load_info` reply to replace the
   hand-written test fixture.
 
+Discovery (`query.cgi`) needs no sign-in, so a 401 or 403 there is an unexpected reply, never `ActionRefused`. As a
+refusal it benched no credential, and the retry in `GetStatusAsync` never ended.
+
 ### Shared behaviour
 
 - **Certificates are trusted on first use, then held to it.** All three ship self-signed
@@ -251,6 +254,9 @@ the vendor in the `NasEmptyHint`/`NasHealthNone` strings and the website page, a
   `Forget`. Sign-ins are serialized per NAS, so parallel readings don't each open a session.
 - `NasEndpoint.ToString` and `NasCredential.ToString` leave out the host and the
   credentials. Log lines name the vendor and the error code only, the same rule as for drives.
+
+A reply with a charset .NET does not know makes `ReadAsStringAsync` throw `InvalidOperationException`. The probe reads
+it as "answered, not a NAS" and the clients as an unexpected reply; uncaught, one odd web page ended the check for every NAS.
 
 ## Health rules
 
@@ -300,6 +306,9 @@ sees it, including space no share exposes.
   away.
 - The service stops with the others on sign-out and on sign-out from the lock screen. It
   keeps running behind the lock screen, like the watchdog.
+
+A check asked for while one is running (a drive was added, a NAS changed) runs once more afterwards, because the running
+one may already have read the drives.
 
 ## Power actions
 

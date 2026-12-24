@@ -737,6 +737,9 @@
   <data name="DiagnoseHostSilent" xml:space="preserve">
     <value>'{0}' did not answer on port 445 or 139. It is switched off, asleep, or on another network.</value>
   </data>
+  <data name="DiagnoseReachabilityUnknown" xml:space="preserve">
+    <value>Helix could not check whether '{0}' answers. A firewall blocked the check, or the name server did not respond.</value>
+  </data>
   <data name="DiagnoseAlreadyMounted" xml:space="preserve">
     <value>This share is already mounted, so it was not tested again.</value>
   </data>

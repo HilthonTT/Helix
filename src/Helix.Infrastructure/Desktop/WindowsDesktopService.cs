@@ -1,5 +1,5 @@
 ﻿using Helix.Application.Abstractions.Desktop;
-using System.Runtime.InteropServices;
+using Helix.Infrastructure.Platform;
 using System.Runtime.Versioning;
 
 namespace Helix.Infrastructure.Desktop;
@@ -35,34 +35,7 @@ internal sealed class WindowsDesktopService : IDesktopService
 
         try
         {
-            Type? shellType = Type.GetTypeFromProgID("WScript.Shell")
-                ?? throw new InvalidOperationException("WScript.Shell is not available.");
-
-            object? shellObj = Activator.CreateInstance(shellType)
-                ?? throw new InvalidOperationException("Failed to create WScript.Shell instance.");
-
-            try
-            {
-                dynamic shell = shellObj;
-                dynamic shortcut = shell.CreateShortcut(ShortcutPath);
-
-                shortcut.TargetPath = processPath;
-                shortcut.WorkingDirectory = Path.GetDirectoryName(processPath);
-                shortcut.Description = "Helix desktop shortcut.";
-
-                shortcut.Save();
-            }
-            finally
-            {
-                if (shellObj is IDisposable disposable)
-                {
-                    disposable.Dispose();
-                }
-                else
-                {
-                    Marshal.ReleaseComObject(shellObj);
-                }
-            }
+            WindowsShortcut.Create(ShortcutPath, processPath, "Helix desktop shortcut.");
         }
         catch (Exception ex)
         {

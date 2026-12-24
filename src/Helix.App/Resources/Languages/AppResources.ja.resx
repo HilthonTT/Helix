@@ -737,6 +737,9 @@
   <data name="DiagnoseHostSilent" xml:space="preserve">
     <value>「{0}」はポート 445 でも 139 でも応答しませんでした。電源が入っていないか、スリープ中か、別のネットワーク上にあります。</value>
   </data>
+  <data name="DiagnoseReachabilityUnknown" xml:space="preserve">
+    <value>「{0}」が応答するかどうかを確認できませんでした。ファイアウォールが確認をブロックしたか、ネームサーバーが応答しませんでした。</value>
+  </data>
   <data name="DiagnoseAlreadyMounted" xml:space="preserve">
     <value>この共有はすでにマウントされているため、再テストしていません。</value>
   </data>

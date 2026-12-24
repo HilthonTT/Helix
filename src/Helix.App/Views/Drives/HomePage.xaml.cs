@@ -129,6 +129,10 @@ public sealed partial class HomePage : ContentPage
 
         _isInitializing = true;
         _reappearedWhileInitializing = false;
+
+        ILoggedInUser user = App.ServiceProvider.GetRequiredService<ILoggedInUser>();
+        Guid userId = user.UserId;
+
         try
         {
             _mountReconciler.Start();
@@ -141,7 +145,7 @@ public sealed partial class HomePage : ContentPage
 
             await HandleConnectDrivesOnStartupAsync();
 
-            if (!App.ServiceProvider.GetRequiredService<ILoggedInUser>().IsLoggedIn)
+            if (!user.IsLoggedIn || user.UserId != userId)
             {
                 return;
             }
@@ -187,6 +191,11 @@ public sealed partial class HomePage : ContentPage
         finally
         {
             _isInitializing = false;
+
+            if (_reappearedWhileInitializing && _isVisible && user.IsLoggedIn && user.UserId != userId)
+            {
+                OnAppearing();
+            }
         }
     }
 
@@ -321,7 +330,7 @@ public sealed partial class HomePage : ContentPage
 
     private void AddDrive_Clicked(object? sender, EventArgs e)
     {
-        if (_viewModel.OpenCreateDriveModalCommand.CanExecute(null))
+        if (!ModalHost.IsAnyOpen && _viewModel.OpenCreateDriveModalCommand.CanExecute(null))
         {
             _viewModel.OpenCreateDriveModalCommand.Execute(null);
         }
@@ -339,7 +348,7 @@ public sealed partial class HomePage : ContentPage
 
     private void DriveGroups_Clicked(object? sender, EventArgs e)
     {
-        if (_viewModel.OpenDriveGroupsModalCommand.CanExecute(null))
+        if (!ModalHost.IsAnyOpen && _viewModel.OpenDriveGroupsModalCommand.CanExecute(null))
         {
             _viewModel.OpenDriveGroupsModalCommand.Execute(null);
         }
@@ -347,7 +356,7 @@ public sealed partial class HomePage : ContentPage
 
     private void Schedules_Clicked(object? sender, EventArgs e)
     {
-        if (_viewModel.OpenSchedulesModalCommand.CanExecute(null))
+        if (!ModalHost.IsAnyOpen && _viewModel.OpenSchedulesModalCommand.CanExecute(null))
         {
             _viewModel.OpenSchedulesModalCommand.Execute(null);
         }
@@ -363,7 +372,7 @@ public sealed partial class HomePage : ContentPage
 
     private void AdoptMappings_Clicked(object? sender, EventArgs e)
     {
-        if (_viewModel.OpenAdoptMappingsModalCommand.CanExecute(null))
+        if (!ModalHost.IsAnyOpen && _viewModel.OpenAdoptMappingsModalCommand.CanExecute(null))
         {
             _viewModel.OpenAdoptMappingsModalCommand.Execute(null);
         }

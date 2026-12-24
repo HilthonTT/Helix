@@ -2,8 +2,10 @@
 using Helix.Application.Abstractions.Connector;
 using Helix.Application.Abstractions.Data;
 using Helix.Application.Abstractions.Handlers;
+using Helix.Application.Core.Drives;
 using Helix.Application.Core.Errors;
 using Helix.Application.Core.Validation;
+using Helix.Application.Features.Drives.Contracts;
 using Helix.Domain.Drives;
 using Helix.Domain.Users;
 
@@ -34,28 +36,28 @@ public sealed class UpdateDrive(
         DriveProtocol Protocol = DriveProtocol.Smb,
         int? Port = null);
 
-    public async Task<Result> Handle(Request request, CancellationToken cancellationToken = default)
+    public async Task<Result<DriveUpdate>> Handle(Request request, CancellationToken cancellationToken = default)
     {
         Result validationResult = Validate(request);
         if (validationResult.IsFailure)
         {
-            return Result.Failure<Drive>(validationResult.Error);
+            return Result.Failure<DriveUpdate>(validationResult.Error);
         }
 
         if (!loggedInUser.IsLoggedIn)
         {
-            return Result.Failure(AuthenticationErrors.InvalidPermissions);
+            return Result.Failure<DriveUpdate>(AuthenticationErrors.InvalidPermissions);
         }
 
         Drive? drive = await driveRepository.GetByIdAsync(request.DriveId, cancellationToken);
         if (drive is null)
         {
-            return Result.Failure(DriveErrors.NotFound(request.DriveId));
+            return Result.Failure<DriveUpdate>(DriveErrors.NotFound(request.DriveId));
         }
 
         if (drive.UserId != loggedInUser.UserId)
         {
-            return Result.Failure(AuthenticationErrors.InvalidPermissions);
+            return Result.Failure<DriveUpdate>(AuthenticationErrors.InvalidPermissions);
         }
 
         bool isSameLetter = string.Equals(drive.Letter, request.Letter, StringComparison.OrdinalIgnoreCase);
@@ -63,7 +65,7 @@ public sealed class UpdateDrive(
         {
             if (!await driveRepository.IsLetterUniqueAsync(request.Letter, loggedInUser.UserId, cancellationToken))
             {
-                return Result.Failure(DriveErrors.LetterNotUnique(request.Letter));
+                return Result.Failure<DriveUpdate>(DriveErrors.LetterNotUnique(request.Letter));
             }
 
             if (nasConnector.GetConnectedLetters().Contains(request.Letter.ToUpperInvariant()))
@@ -82,7 +84,7 @@ public sealed class UpdateDrive(
 
                 if (!nasConnector.IsMountedFrom(candidate))
                 {
-                    return Result.Failure(DriveErrors.LetterInUse(request.Letter));
+                    return Result.Failure<DriveUpdate>(DriveErrors.LetterInUse(request.Letter));
                 }
             }
 
@@ -105,7 +107,7 @@ public sealed class UpdateDrive(
             Result unmount = await nasConnector.DisconnectAsync(drive, cancellationToken);
             if (unmount.IsFailure)
             {
-                return unmount;
+                return Result.Failure<DriveUpdate>(unmount.Error);
             }
         }
 
@@ -143,9 +145,14 @@ public sealed class UpdateDrive(
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return persistenceChanged && !unmounted
-            ? await ReapplyPersistenceAsync(drive, cancellationToken)
-            : Result.Success();
+        if (!persistenceChanged || unmounted)
+        {
+            return new DriveUpdate();
+        }
+
+        Result remount = await ReapplyPersistenceAsync(drive, cancellationToken);
+
+        return new DriveUpdate(remount.IsFailure ? remount.Error : null);
     }
 
     private async Task<Result> ReapplyPersistenceAsync(Drive drive, CancellationToken cancellationToken)
@@ -170,7 +177,11 @@ public sealed class UpdateDrive(
             return unmount;
         }
 
-        return await nasConnector.ConnectAsync(drive, cancellationToken);
+        Result remount = await nasConnector.ConnectAsync(drive, cancellationToken);
+
+        return remount.IsFailure && DriveMountBatch.SettledLate(drive, remount, nasConnector)
+            ? Result.Success()
+            : remount;
     }
 
     private bool IsMountedThroughAnOldAddressForAway(Drive drive, Request request)

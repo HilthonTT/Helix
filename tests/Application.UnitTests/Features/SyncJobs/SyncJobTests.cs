@@ -1,10 +1,12 @@
 using Application.UnitTests.Features.Files;
 using FluentAssertions;
 using Helix.Application.Abstractions.Authentication;
+using Helix.Application.Abstractions.Connector;
 using Helix.Application.Abstractions.Data;
 using Helix.Application.Core.Errors;
 using Helix.Application.Features.SyncJobs.Commands;
 using Helix.Application.Features.SyncJobs.Contracts;
+using Helix.Domain.Drives;
 using Helix.Domain.SyncJobs;
 using Helix.Domain.Users;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -20,6 +22,8 @@ public class SyncJobTests
 
     private readonly FakeFileStore _store = new();
     private readonly ISyncJobRepository _repository = Substitute.For<ISyncJobRepository>();
+    private readonly IDriveRepository _driveRepository = Substitute.For<IDriveRepository>();
+    private readonly INasConnector _connector = Substitute.For<INasConnector>();
     private readonly IUnitOfWork _unitOfWork = Substitute.For<IUnitOfWork>();
     private readonly ILoggedInUser _loggedInUser = Substitute.For<ILoggedInUser>();
     private readonly IDateTimeProvider _clock = Substitute.For<IDateTimeProvider>();
@@ -29,6 +33,7 @@ public class SyncJobTests
         _loggedInUser.IsLoggedIn.Returns(true);
         _loggedInUser.UserId.Returns(UserId);
         _clock.UtcNow.Returns(FakeFileStore.Noon);
+        _driveRepository.GetAsNoTrackingAsync(UserId, Arg.Any<CancellationToken>()).Returns([]);
         _repository.IsNameUniqueAsync(Arg.Any<Guid>(), Arg.Any<string>(), Arg.Any<Guid?>(), Arg.Any<CancellationToken>())
             .Returns(true);
 
@@ -47,7 +52,55 @@ public class SyncJobTests
     }
 
     private RunSyncJob Handler() =>
-        new(_repository, _unitOfWork, _loggedInUser, _store, _clock, NullLogger<RunSyncJob>.Instance);
+        new(_repository, _driveRepository, _connector, _unitOfWork, _loggedInUser, _store, _clock, NullLogger<RunSyncJob>.Instance);
+
+    private void GivenDriveMountedAt(string folder, bool connected)
+    {
+        _driveRepository.GetAsNoTrackingAsync(UserId, Arg.Any<CancellationToken>())
+            .Returns([Drive.Create(UserId, "Z", "nas.local", "Media", "hans", "secret")]);
+        _connector.GetMountPath("Z").Returns(folder);
+        _connector.IsConnected("Z").Returns(connected);
+    }
+
+    [Fact]
+    public async Task Run_Should_RefuseTheFolderLeftBehindByADisconnectedDestinationDrive()
+    {
+        _store.File(In(Source, "a.txt"), "a").Folder(Destination);
+        GivenDriveMountedAt(Destination, connected: false);
+
+        SyncJob job = GivenJob(SyncMode.Copy);
+
+        Result<SyncJobRun> result = await Handler().Handle(new RunSyncJob.Request(job.Id));
+
+        result.Error.Should().Be(FileErrors.FolderUnavailable);
+        _store.Copied.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task Run_Should_RefuseTheFolderLeftBehindByADisconnectedSourceDrive()
+    {
+        _store.Folder(Source).Folder(Destination);
+        GivenDriveMountedAt(Source, connected: false);
+
+        SyncJob job = GivenJob(SyncMode.Copy);
+
+        Result<SyncJobRun> result = await Handler().Handle(new RunSyncJob.Request(job.Id));
+
+        result.Error.Should().Be(FileErrors.SourceUnavailable);
+    }
+
+    [Fact]
+    public async Task Run_Should_CopyToAConnectedDrive()
+    {
+        _store.File(In(Source, "a.txt"), "a").Folder(Destination);
+        GivenDriveMountedAt(Destination, connected: true);
+
+        SyncJob job = GivenJob(SyncMode.Copy);
+
+        Result<SyncJobRun> result = await Handler().Handle(new RunSyncJob.Request(job.Id));
+
+        result.Value.Copied.Should().Be(1);
+    }
 
     [Fact]
     public async Task Copy_Should_AddNewAndChangedFiles_AndNeverDelete()
@@ -320,7 +373,7 @@ public class SyncJobTests
 
         var gate = new TaskCompletionSource();
         var slowStore = new BlockingFileStore(_store, gate.Task);
-        var first = new RunSyncJob(_repository, _unitOfWork, _loggedInUser, slowStore, _clock, NullLogger<RunSyncJob>.Instance);
+        var first = new RunSyncJob(_repository, _driveRepository, _connector, _unitOfWork, _loggedInUser, slowStore, _clock, NullLogger<RunSyncJob>.Instance);
 
         Task<Result<SyncJobRun>> running = Task.Run(() => first.Handle(new RunSyncJob.Request(job.Id)));
 
@@ -361,7 +414,7 @@ public class SyncJobTests
 
         var gate = new TaskCompletionSource();
         var slowStore = new BlockingFileStore(_store, gate.Task);
-        var runner = new RunSyncJob(_repository, _unitOfWork, _loggedInUser, slowStore, _clock, NullLogger<RunSyncJob>.Instance);
+        var runner = new RunSyncJob(_repository, _driveRepository, _connector, _unitOfWork, _loggedInUser, slowStore, _clock, NullLogger<RunSyncJob>.Instance);
 
         Task<Result<SyncJobRun>> running = Task.Run(() => runner.Handle(new RunSyncJob.Request(job.Id)));
 

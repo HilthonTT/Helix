@@ -60,6 +60,8 @@ internal sealed partial class AdoptMappingsViewModel : BaseViewModel
 
         MappedShare[] chosen = [.. Mappings.Where(m => m.IsSelected).Select(m => m.Mapping)];
 
+        int load = _load;
+
         try
         {
             IsBusy = true;
@@ -78,7 +80,10 @@ internal sealed partial class AdoptMappingsViewModel : BaseViewModel
                 return;
             }
 
-            Close();
+            if (load == _load)
+            {
+                Close();
+            }
 
             WeakReferenceMessenger.Default.Send(new DrivesCreatedMessage(result.Value));
 
@@ -90,7 +95,10 @@ internal sealed partial class AdoptMappingsViewModel : BaseViewModel
         }
         finally
         {
-            IsBusy = false;
+            if (load == _load)
+            {
+                IsBusy = false;
+            }
         }
     }
 

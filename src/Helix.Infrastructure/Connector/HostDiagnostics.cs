@@ -22,18 +22,25 @@ internal sealed class HostDiagnostics(ILogger<HostDiagnostics> logger) : IHostDi
         string trimmed = host.Trim();
         string? alternate = await Task.Run(() => HostSpelling.AlternateOf(trimmed), cancellationToken);
 
+        bool couldNotTell = false;
+
         foreach (int port in ports ?? DriveProtocols.SmbPorts)
         {
-            if (await CanConnectAsync(trimmed, port, cancellationToken))
+            switch (await CanConnectAsync(trimmed, port, cancellationToken))
             {
-                return new HostProbe(true, port, alternate);
+                case true:
+                    return new HostProbe(true, port, alternate);
+
+                case null:
+                    couldNotTell = true;
+                    break;
             }
         }
 
-        return new HostProbe(false, null, alternate);
+        return new HostProbe(couldNotTell, null, alternate);
     }
 
-    private async Task<bool> CanConnectAsync(string host, int port, CancellationToken cancellationToken)
+    private async Task<bool?> CanConnectAsync(string host, int port, CancellationToken cancellationToken)
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(ProbeTimeout);
@@ -46,6 +53,12 @@ internal sealed class HostDiagnostics(ILogger<HostDiagnostics> logger) : IHostDi
 
             return true;
         }
+        catch (SocketException ex) when (ex.SocketErrorCode is SocketError.AccessDenied or SocketError.TryAgain or SocketError.NoRecovery)
+        {
+            logger.LogDebug("The probe on port {Port} could not be made: {Reason}.", port, ex.SocketErrorCode);
+
+            return null;
+        }
         catch (Exception ex) when (ex is SocketException or OperationCanceledException)
         {
             return false;
@@ -54,7 +67,7 @@ internal sealed class HostDiagnostics(ILogger<HostDiagnostics> logger) : IHostDi
         {
             logger.LogDebug(ex, "Could not probe a host on port {Port} while diagnosing a drive.", port);
 
-            return false;
+            return null;
         }
     }
 }

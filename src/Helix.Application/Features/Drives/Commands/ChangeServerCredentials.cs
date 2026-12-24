@@ -117,6 +117,8 @@ public sealed class ChangeServerCredentials(
 
         candidate.ReachAwayAt(drive.RemoteHost);
 
+        candidate.PinToNetwork(drive.HomeNetworkId, drive.HomeNetworkName);
+
         return nasConnector.TestAsync(candidate, cancellationToken);
     }
 }

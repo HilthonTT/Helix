@@ -29,6 +29,7 @@ internal sealed class NasHealthService
 
     private CancellationTokenSource? _cancellation;
     private int _generation;
+    private volatile bool _checkAgain;
     private DateTime _lastCheckedOnUtc = DateTime.MinValue;
 
     public NasHealthService(TrayIconService tray, ILogger<NasHealthService> logger)
@@ -123,6 +124,8 @@ internal sealed class NasHealthService
     {
         if (_cancellation is not null)
         {
+            _checkAgain = true;
+
             _ = Task.Run(CheckGuardedAsync);
         }
     }
@@ -149,23 +152,29 @@ internal sealed class NasHealthService
 
     private async Task CheckGuardedAsync()
     {
-        if (!await _checking.WaitAsync(0))
+        do
         {
-            return;
-        }
+            if (!await _checking.WaitAsync(0))
+            {
+                return;
+            }
 
-        try
-        {
-            await CheckAsync();
+            try
+            {
+                _checkAgain = false;
+
+                await CheckAsync();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "The NAS health check failed.");
+            }
+            finally
+            {
+                _checking.Release();
+            }
         }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "The NAS health check failed.");
-        }
-        finally
-        {
-            _checking.Release();
-        }
+        while (_checkAgain && _cancellation is not null);
     }
 
     private async Task CheckAsync()

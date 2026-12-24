@@ -737,6 +737,9 @@
   <data name="DiagnoseHostSilent" xml:space="preserve">
     <value>'{0}' hat auf Port 445 und 139 nicht geantwortet. Der Server ist ausgeschaltet, im Ruhezustand oder in einem anderen Netzwerk.</value>
   </data>
+  <data name="DiagnoseReachabilityUnknown" xml:space="preserve">
+    <value>Helix konnte nicht prüfen, ob '{0}' antwortet. Eine Firewall hat die Prüfung blockiert, oder der Namensserver hat nicht reagiert.</value>
+  </data>
   <data name="DiagnoseAlreadyMounted" xml:space="preserve">
     <value>Diese Freigabe ist bereits eingebunden und wurde daher nicht erneut geprüft.</value>
   </data>

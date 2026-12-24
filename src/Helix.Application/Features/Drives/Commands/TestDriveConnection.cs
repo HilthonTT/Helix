@@ -21,7 +21,8 @@ public sealed class TestDriveConnection(
         bool ConnectByHostname = false,
         string? RemoteHost = null,
         DriveProtocol Protocol = DriveProtocol.Smb,
-        int? Port = null);
+        int? Port = null,
+        string? HomeNetworkId = null);
 
     public async Task<Result> Handle(Request request, CancellationToken cancellationToken = default)
     {
@@ -48,6 +49,8 @@ public sealed class TestDriveConnection(
             port: request.Port);
 
         candidate.ReachAwayAt(request.RemoteHost);
+
+        candidate.PinToNetwork(request.HomeNetworkId, null);
 
         return await nasConnector.TestAsync(candidate, cancellationToken);
     }

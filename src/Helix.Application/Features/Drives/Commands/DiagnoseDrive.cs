@@ -87,17 +87,24 @@ public sealed class DiagnoseDrive(
             DiagnosticFinding.HostSpellingResolved,
             probe.AlternateSpelling);
 
-    private static DiagnosticResult Reachability(string host, HostProbe probe) => probe.Reachable
-        ? new DiagnosticResult(
+    private static DiagnosticResult Reachability(string host, HostProbe probe) => probe switch
+    {
+        { Reachable: true, OpenPort: int port } => new DiagnosticResult(
             DiagnosticStep.HostReachable,
             DiagnosticOutcome.Passed,
             DiagnosticFinding.PortOpen,
-            probe.OpenPort?.ToString())
-        : new DiagnosticResult(
+            port.ToString()),
+        { Reachable: true } => new DiagnosticResult(
+            DiagnosticStep.HostReachable,
+            DiagnosticOutcome.Warned,
+            DiagnosticFinding.ReachabilityUnknown,
+            host),
+        _ => new DiagnosticResult(
             DiagnosticStep.HostReachable,
             DiagnosticOutcome.Failed,
             DiagnosticFinding.HostSilent,
-            host);
+            host),
+    };
 
     private async Task<DiagnosticResult> ShareAndCredentialsAsync(
         Drive drive,

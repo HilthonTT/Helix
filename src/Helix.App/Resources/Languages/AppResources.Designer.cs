@@ -2021,6 +2021,15 @@ namespace Helix.App.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Helix could not check whether '{0}' answers. A firewall blocked the check, or the name server did not respond..
+        /// </summary>
+        internal static string DiagnoseReachabilityUnknown {
+            get {
+                return ResourceManager.GetString("DiagnoseReachabilityUnknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to This share is already mounted, so it was not tested again..
         /// </summary>
         internal static string DiagnoseAlreadyMounted {

@@ -8,6 +8,7 @@ using Helix.App.Services;
 using Helix.App.ViewModels;
 using Helix.Application.Abstractions.Connector;
 using Helix.Application.Features.Drives.Commands;
+using Helix.Application.Features.Drives.Contracts;
 using Helix.Application.Features.Drives.Queries;
 using Helix.Domain.Drives;
 using Microsoft.Extensions.Logging;
@@ -105,6 +106,8 @@ internal sealed partial class UpdateDriveViewModel : BaseViewModel
             return;
         }
 
+        int load = _load;
+
         try
         {
             IsBusy = true;
@@ -129,7 +132,7 @@ internal sealed partial class UpdateDriveViewModel : BaseViewModel
                 edited.Protocol,
                 edited.PortNumber);
 
-            Result result = await Task.Run(() => ScopedHandler.HandleAsync((UpdateDrive h) => h.Handle(request)));
+            Result<DriveUpdate> result = await Task.Run(() => ScopedHandler.HandleAsync((UpdateDrive h) => h.Handle(request)));
             if (result.IsFailure)
             {
                 await DisplayErrorAsync(result.Error);
@@ -138,7 +141,10 @@ internal sealed partial class UpdateDriveViewModel : BaseViewModel
 
             var driveDisplay = new DriveDisplay(edited);
 
-            Close();
+            if (load == _load)
+            {
+                Close();
+            }
 
             if (request.ApplyCredentialsToServer)
             {
@@ -146,10 +152,20 @@ internal sealed partial class UpdateDriveViewModel : BaseViewModel
             }
 
             WeakReferenceMessenger.Default.Send(new DriveUpdatedMessage(driveDisplay));
+
+            if (result.Value.RemountError is Error remountError)
+            {
+                Notifier.Error(ErrorText.Line(request.Letter, remountError));
+
+                WeakReferenceMessenger.Default.Send(new CheckDrivesStatusMessage());
+            }
         }
         finally
         {
-            IsBusy = false;
+            if (load == _load)
+            {
+                IsBusy = false;
+            }
         }
     }
 
@@ -160,6 +176,8 @@ internal sealed partial class UpdateDriveViewModel : BaseViewModel
         {
             return;
         }
+
+        int load = _load;
 
         try
         {
@@ -174,7 +192,8 @@ internal sealed partial class UpdateDriveViewModel : BaseViewModel
                 Drive.ConnectByHostname,
                 Drive.RemoteHost,
                 Drive.Protocol,
-                Drive.PortNumber);
+                Drive.PortNumber,
+                NetworkPin.NetworkId);
 
             Result result = await ScopedHandler.HandleAsync((TestDriveConnection h) => h.Handle(request));
             if (result.IsFailure)
@@ -187,7 +206,10 @@ internal sealed partial class UpdateDriveViewModel : BaseViewModel
         }
         finally
         {
-            IsBusy = false;
+            if (load == _load)
+            {
+                IsBusy = false;
+            }
         }
     }
 
@@ -199,11 +221,14 @@ internal sealed partial class UpdateDriveViewModel : BaseViewModel
             return;
         }
 
+        int load = _load;
+
         try
         {
             IsBusy = true;
 
-            var request = new LookUpMacAddress.Request(Drive.Host);
+            UpdateDriveModel form = Drive;
+            var request = new LookUpMacAddress.Request(form.Host);
 
             Result<string> result = await ScopedHandler.HandleAsync((LookUpMacAddress h) => h.Handle(request));
             if (result.IsFailure)
@@ -212,11 +237,14 @@ internal sealed partial class UpdateDriveViewModel : BaseViewModel
                 return;
             }
 
-            Drive.MacAddress = result.Value;
+            form.MacAddress = result.Value;
         }
         finally
         {
-            IsBusy = false;
+            if (load == _load)
+            {
+                IsBusy = false;
+            }
         }
     }
 

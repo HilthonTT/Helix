@@ -1,5 +1,5 @@
 ﻿using Helix.Application.Abstractions.Startup;
-using System.Runtime.InteropServices;
+using Helix.Infrastructure.Platform;
 using System.Runtime.Versioning;
 
 namespace Helix.Infrastructure.Startup;
@@ -37,38 +37,13 @@ internal sealed class WindowsStartupService : IStartupService
         if (string.IsNullOrEmpty(processPath) || !File.Exists(processPath))
             throw new InvalidOperationException("The process path is null or invalid.");
 
-        Type? shellType = Type.GetTypeFromProgID("WScript.Shell");
-        if (shellType == null)
-            throw new InvalidOperationException("WScript.Shell is not available on this system.");
-
-        object? shellObj = null;
-
         try
         {
-            shellObj = Activator.CreateInstance(shellType);
-            if (shellObj == null)
-                throw new InvalidOperationException("Failed to create WScript.Shell instance.");
-
-            dynamic shell = shellObj;
-            dynamic shortcut = shell.CreateShortcut(ShortcutPath);
-
-            shortcut.TargetPath = processPath;
-            shortcut.WorkingDirectory = Path.GetDirectoryName(processPath)
-                ?? throw new InvalidOperationException("Unable to determine the working directory.");
-            shortcut.Description = "Helix startup shortcut.";
-
-            shortcut.Save();
+            WindowsShortcut.Create(ShortcutPath, processPath, "Helix startup shortcut.");
         }
         catch (Exception ex)
         {
             throw new IOException("Failed to create startup shortcut.", ex);
-        }
-        finally
-        {
-            if (shellObj != null)
-            {
-                try { Marshal.ReleaseComObject(shellObj); } catch { }
-            }
         }
     }
 

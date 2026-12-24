@@ -64,6 +64,18 @@ public sealed class ChangeServerCredentialsTests
     }
 
     [Fact]
+    public async Task Handle_Should_TestWithTheDrivesHomeNetwork()
+    {
+        _media.PinToNetwork("gateway:aa", "Home");
+
+        await Handler().Handle(new ChangeServerCredentials.Request(_media.Id, "hans", "new"));
+
+        await _nasConnectorMock.Received(1).TestAsync(
+            Arg.Is<Drive>(drive => drive.HomeNetworkId == "gateway:aa"),
+            Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
     public async Task Handle_Should_TestTheNewPassword_BeforeSavingAnything()
     {
         _nasConnectorMock.TestAsync(Arg.Any<Drive>(), Arg.Any<CancellationToken>())

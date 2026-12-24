@@ -107,6 +107,49 @@ public class SynologyClientTests
     }
 
     [Fact]
+    public async Task GetStatus_Should_GiveUp_WhenDiscoveryIsForbidden()
+    {
+        SynologyClient client = Client(_ => new HttpResponseMessage(HttpStatusCode.Forbidden));
+
+        Result<NasSystemStatus> result = await Task
+            .Run(() => client.GetStatusAsync(EndpointWith(Admin), CancellationToken.None))
+            .WaitAsync(TimeSpan.FromSeconds(10));
+
+        result.Error.Should().Be(NasApiErrors.UnexpectedResponse);
+        _urls.Should().ContainSingle();
+        _logins.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task Probe_Should_SurviveAnUnknownCharset()
+    {
+        SynologyClient client = Client(_ => UnknownCharset());
+
+        NasProbe probe = await client.ProbeAsync("192.0.2.20", CancellationToken.None);
+
+        probe.Detection.Should().BeNull();
+        probe.Answered.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task GetStatus_Should_SurviveAnUnknownCharset()
+    {
+        SynologyClient client = Client(_ => UnknownCharset());
+
+        Result<NasSystemStatus> result = await client.GetStatusAsync(EndpointWith(Admin), CancellationToken.None);
+
+        result.Error.Should().Be(NasApiErrors.UnexpectedResponse);
+    }
+
+    private static HttpResponseMessage UnknownCharset()
+    {
+        var content = new ByteArrayContent(Encoding.UTF8.GetBytes("<html></html>"));
+        content.Headers.TryAddWithoutValidation("Content-Type", "text/html; charset=utf8");
+
+        return new HttpResponseMessage(HttpStatusCode.OK) { Content = content };
+    }
+
+    [Fact]
     public async Task GetStatus_Should_SignInByGet_WhenThePostIsNotUnderstood()
     {
         SynologyClient client = Client(call => call switch

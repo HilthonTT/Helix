@@ -453,7 +453,7 @@ internal sealed class WindowsTrayIcon : ITrayIcon, IDisposable
 
                 uint popupFlags = item.IsEnabled ? MF_POPUP : MF_POPUP | MF_GRAYED;
 
-                AppendMenuW(menu, popupFlags, (UIntPtr)(nuint)submenu, item.Text);
+                AppendMenuW(menu, popupFlags, (UIntPtr)(nuint)submenu, MenuText(item));
                 continue;
             }
 
@@ -461,9 +461,11 @@ internal sealed class WindowsTrayIcon : ITrayIcon, IDisposable
 
             uint flags = item.IsEnabled ? MF_STRING : MF_STRING | MF_GRAYED;
 
-            AppendMenuW(menu, flags, (UIntPtr)commands.Count, item.Text);
+            AppendMenuW(menu, flags, (UIntPtr)commands.Count, MenuText(item));
         }
     }
+
+    private static string MenuText(TrayMenuItem item) => item.Text.Replace("&", "&&", StringComparison.Ordinal);
 
     private void AddIcon()
     {

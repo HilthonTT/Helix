@@ -103,6 +103,20 @@ public class DiagnoseDriveTests
     }
 
     [Fact]
+    public async Task Handle_Should_StillTestTheShare_WhenTheProbeCouldNotTell()
+    {
+        _hostDiagnosticsMock
+            .ProbeAsync(Arg.Any<string>(), Arg.Any<CancellationToken>(), Arg.Any<IReadOnlyList<int>?>())
+            .Returns(new HostProbe(true, null, null));
+
+        Result<DriveDiagnosis> result = await _diagnoseDrive.Handle(new DiagnoseDrive.Request(_drive.Id));
+
+        StepOf(result.Value, DiagnosticStep.HostReachable).Finding.Should().Be(DiagnosticFinding.ReachabilityUnknown);
+        StepOf(result.Value, DiagnosticStep.ShareAndCredentials).Finding
+            .Should().Be(DiagnosticFinding.CredentialsAccepted);
+    }
+
+    [Fact]
     public async Task Handle_Should_ReportHealthy_WhenEveryCheckPasses()
     {
         Result<DriveDiagnosis> result = await _diagnoseDrive.Handle(new DiagnoseDrive.Request(_drive.Id));

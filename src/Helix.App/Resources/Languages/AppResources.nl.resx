@@ -737,6 +737,9 @@
   <data name="DiagnoseHostSilent" xml:space="preserve">
     <value>'{0}' antwoordde niet op poort 445 of 139. De server staat uit, slaapt, of zit op een ander netwerk.</value>
   </data>
+  <data name="DiagnoseReachabilityUnknown" xml:space="preserve">
+    <value>Helix kon niet controleren of '{0}' antwoordt. Een firewall blokkeerde de controle, of de naamserver reageerde niet.</value>
+  </data>
   <data name="DiagnoseAlreadyMounted" xml:space="preserve">
     <value>Deze share is al gekoppeld en is daarom niet opnieuw getest.</value>
   </data>

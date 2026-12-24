@@ -74,3 +74,6 @@ the next unattended reconnect, and the figure would be fiction. Three drops in a
 drive with a warning. It is loaded beside the check, not after it, and a failure to read it
 leaves the section out rather than failing the report.
 
+**A probe that could not be made is not a silent server.** A local firewall that refuses the probe, or a name server that does
+not answer, says nothing about the NAS. `HostDiagnostics` reports the host as reachable without a port, the step
+warns (`ReachabilityUnknown`), and the share is still tested. Routing treats the same errors as reachable.

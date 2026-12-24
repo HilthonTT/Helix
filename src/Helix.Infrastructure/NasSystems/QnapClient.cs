@@ -289,6 +289,10 @@ internal sealed class QnapClient(HttpClient http, ILogger<QnapClient> logger) : 
                 return await response.Content.ReadAsStringAsync(timeout.Token);
             }
         }
+        catch (InvalidOperationException)
+        {
+            return Result.Failure<string>(NasApiErrors.UnexpectedResponse);
+        }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
             return Result.Failure<string>(NasApiErrors.Unreachable);

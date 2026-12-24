@@ -53,6 +53,8 @@ public sealed class GetFillingVolumes(
 
         return Result.Success(new StorageFillReport(
             [.. forecasts.Where(forecast => forecast.DaysUntilFull <= FillingSoonDays)],
-            new HashSet<string>(forecasts.Select(forecast => forecast.VolumeId), StringComparer.Ordinal)));
+            new HashSet<string>(
+                forecasts.Where(forecast => forecast.BytesPerDay is not null).Select(forecast => forecast.VolumeId),
+                StringComparer.Ordinal)));
     }
 }

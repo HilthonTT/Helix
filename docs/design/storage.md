@@ -54,6 +54,8 @@ does not re-fire when they come back. It is a straight line on purpose: free spa
 steps (a backup, a deleted folder), and anything cleverer than a trend over a month would be
 claiming a precision the data does not have.
 
+A volume counts as having a forecast only when it has a trend. One sample after a long gap says nothing about when
+the volume fills, and counting it forgot the warning and gave it again a week later.
 
 ## Insights
 

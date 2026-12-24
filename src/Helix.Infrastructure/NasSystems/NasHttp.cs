@@ -149,6 +149,10 @@ internal static class NasHttp
 
             return accept(response, body);
         }
+        catch (InvalidOperationException)
+        {
+            return false;
+        }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
             return null;

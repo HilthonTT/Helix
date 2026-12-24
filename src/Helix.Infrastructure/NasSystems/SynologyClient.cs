@@ -264,7 +264,9 @@ internal sealed class SynologyClient(HttpClient http, ILogger<SynologyClient> lo
 
         if (reply.IsFailure)
         {
-            return Result.Failure<Dictionary<string, SynologyParser.Api>>(reply.Error);
+            return Result.Failure<Dictionary<string, SynologyParser.Api>>(reply.Error == NasApiErrors.ActionRefused
+                ? NasApiErrors.UnexpectedResponse
+                : reply.Error);
         }
 
         if (!SynologyParser.Succeeded(reply.Value) ||
@@ -365,7 +367,7 @@ internal sealed class SynologyClient(HttpClient http, ILogger<SynologyClient> lo
                     : Result.Failure<JsonElement>(NasApiErrors.UnexpectedResponse);
             }
         }
-        catch (JsonException)
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException)
         {
             return Result.Failure<JsonElement>(NasApiErrors.UnexpectedResponse);
         }

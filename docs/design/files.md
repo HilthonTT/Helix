@@ -105,6 +105,12 @@ gate is in-process and keyed by job id; a preview is not gated, since it writes 
 **Preview** (`RunSyncJob.Request.DryRun`) runs the comparison and returns the plan without touching
 anything or stamping the job's last run.
 
+**A disconnected drive's folder is not the drive.** macOS keeps the empty mount folder after an unmount, so
+the folder check alone let a scheduled job copy a whole source onto the Mac's own disk and report success.
+`DriveFolders.IsOnADisconnectedDrive` refuses either side when it lies in the mount path of one of the user's
+drives and that letter is not connected. It asks `IsConnected`, not whether the drive is live: Windows brings an
+idle remembered mapping back by itself when it is opened.
+
 ## Folder size map
 
 Folder sizes draws the current folder's children as a squarified treemap (`Controls/TreemapLayout`,

@@ -40,6 +40,19 @@ public class TestDriveConnectionTests
     }
 
     [Fact]
+    public async Task Handle_Should_TestWithTheHomeNetwork_SoTheRouterCanTellItIsAway()
+    {
+        SignIn();
+        _nasConnectorMock.TestAsync(Arg.Any<Drive>(), Arg.Any<CancellationToken>()).Returns(Result.Success());
+
+        await _testDriveConnection.Handle(Request with { RemoteHost = "nas.example", HomeNetworkId = "gateway:aa" });
+
+        await _nasConnectorMock.Received(1).TestAsync(
+            Arg.Is<Drive>(drive => drive.HomeNetworkId == "gateway:aa" && drive.RemoteHost == "nas.example"),
+            Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
     public async Task Handle_Should_ReturnError_WhenNotSignedIn()
     {
         _loggedInUserMock.IsLoggedIn.Returns(false);

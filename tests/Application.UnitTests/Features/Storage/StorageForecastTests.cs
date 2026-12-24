@@ -238,6 +238,18 @@ public sealed class StorageForecastTests
     }
 
     [Fact]
+    public async Task Filling_Should_NotCountAVolumeAsForecast_WithoutATrend()
+    {
+        _sampleRepositoryMock
+            .GetSinceAsync(UserId, Arg.Any<DateOnly>(), Arg.Any<CancellationToken>())
+            .Returns([Sample(0, 100 * Gb, "capacity:2", "Z")]);
+
+        Result<StorageFillReport> result = await Filling().Handle();
+
+        result.Value.ForecastVolumeIds.Should().BeEmpty();
+    }
+
+    [Fact]
     public async Task Filling_Should_SayNothing_WhenStorageWarningsAreOff()
     {
         GivenTwoVolumes();

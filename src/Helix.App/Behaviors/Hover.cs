@@ -139,8 +139,6 @@ public static class Hover
 
         if (view.GetValue(RestingBackgroundProperty) is Color resting)
         {
-            view.ClearValue(RestingBackgroundProperty);
-
             AnimateBackground(view, CurrentBackground(view), resting, restore: true);
         }
 
@@ -189,6 +187,7 @@ public static class Hover
                         return;
                     }
 
+                    view.ClearValue(RestingBackgroundProperty);
                     view.ClearValue(VisualElement.BackgroundProperty);
 
                     if (view.Background is null && view.BackgroundColor is null && to.Alpha > 0)

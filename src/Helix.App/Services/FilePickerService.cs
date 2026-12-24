@@ -12,6 +12,7 @@ internal sealed class FilePickerService : Helix.Application.Abstractions.Desktop
                 { DevicePlatform.WinUI, new[] { extension } },
                 { DevicePlatform.Tizen, new[] { extension } },
                 { DevicePlatform.macOS, new[] { extension } },
+                { DevicePlatform.MacCatalyst, new[] { "public.data" } },
             });
 
         var options = new PickOptions

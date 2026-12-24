@@ -10,7 +10,7 @@ internal sealed partial class LocalizationResourceManager : INotifyPropertyChang
 
     private LocalizationResourceManager()
     {
-        AppResources.Culture = CultureInfo.CurrentCulture;
+        AppResources.Culture = CultureInfo.CurrentUICulture;
         _currentDate = FormatCurrentDate();
     }
 

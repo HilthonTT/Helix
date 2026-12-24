@@ -737,6 +737,9 @@
   <data name="DiagnoseHostSilent" xml:space="preserve">
     <value>'{0}' tidak menjawab di port 445 maupun 139. Server mati, dalam mode tidur, atau berada di jaringan lain.</value>
   </data>
+  <data name="DiagnoseReachabilityUnknown" xml:space="preserve">
+    <value>Helix tidak dapat memeriksa apakah '{0}' menjawab. Firewall memblokir pemeriksaan, atau server nama tidak merespons.</value>
+  </data>
   <data name="DiagnoseAlreadyMounted" xml:space="preserve">
     <value>Share ini sudah terpasang, jadi tidak diuji ulang.</value>
   </data>

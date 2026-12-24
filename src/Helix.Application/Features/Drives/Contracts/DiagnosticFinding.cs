@@ -15,4 +15,5 @@ public enum DiagnosticFinding
     LetterFree = 10,
     LetterHeldByThisShare = 11,
     LetterHeldByAnother = 12,
+    ReachabilityUnknown = 13,
 }

@@ -69,7 +69,7 @@ internal sealed partial class AuditlogsViewModel : BaseViewModel
     [ObservableProperty]
     public partial SortOrder SortOrder { get; set; }
 
-    public bool HasSearchTerm => !string.IsNullOrEmpty(SearchTerm);
+    public bool HasSearchTerm => !string.IsNullOrWhiteSpace(SearchTerm);
 
     public bool HasMore => !_exhausted && _allAuditlogs.Count < _totalCount;
 

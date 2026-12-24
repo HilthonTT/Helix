@@ -171,11 +171,15 @@ internal sealed partial class CreateDriveViewModel : BaseViewModel
             return;
         }
 
+        int load = _load;
+
         try
         {
             IsBusy = true;
             IsDiscovering = true;
             ClearServers();
+
+            CreateDriveModel form = Form;
 
             Result<List<DiscoveredServer>> result = await Task.Run(
                 () => ScopedHandler.HandleAsync((DiscoverServers h) => h.Handle()));
@@ -185,13 +189,22 @@ internal sealed partial class CreateDriveViewModel : BaseViewModel
                 return;
             }
 
+            if (!ReferenceEquals(form, Form))
+            {
+                return;
+            }
+
             Servers = [.. result.Value.Select(server => new ServerOption(server))];
             ServersListed = true;
         }
         finally
         {
             IsDiscovering = false;
-            IsBusy = false;
+
+            if (load == _load)
+            {
+                IsBusy = false;
+            }
         }
     }
 
@@ -210,16 +223,24 @@ internal sealed partial class CreateDriveViewModel : BaseViewModel
             return;
         }
 
+        int load = _load;
+
         try
         {
             IsBusy = true;
 
-            var request = new ListShares.Request(Form.Host, Form.Username, Form.Password);
+            CreateDriveModel form = Form;
+            var request = new ListShares.Request(form.Host, form.Username, form.Password);
 
             Result<List<AvailableShare>> result = await ScopedHandler.HandleAsync((ListShares h) => h.Handle(request));
             if (result.IsFailure)
             {
                 await DisplayErrorAsync(result.Error);
+                return;
+            }
+
+            if (!ReferenceEquals(form, Form))
+            {
                 return;
             }
 
@@ -238,7 +259,10 @@ internal sealed partial class CreateDriveViewModel : BaseViewModel
         }
         finally
         {
-            IsBusy = false;
+            if (load == _load)
+            {
+                IsBusy = false;
+            }
         }
     }
 
@@ -250,13 +274,15 @@ internal sealed partial class CreateDriveViewModel : BaseViewModel
             return;
         }
 
+        int load = _load;
+
         try
         {
             IsBusy = true;
 
             if (IsMultiShare)
             {
-                await SaveSelectedSharesAsync();
+                await SaveSelectedSharesAsync(load);
                 return;
             }
 
@@ -283,18 +309,24 @@ internal sealed partial class CreateDriveViewModel : BaseViewModel
                 return;
             }
 
-            Close();
+            if (load == _load)
+            {
+                Close();
+            }
 
             WeakReferenceMessenger.Default.Send(new DrivesCreatedMessage([result.Value]));
             WeakReferenceMessenger.Default.Send(new CheckDrivesStatusMessage());
         }
         finally
         {
-            IsBusy = false;
+            if (load == _load)
+            {
+                IsBusy = false;
+            }
         }
     }
 
-    private async Task SaveSelectedSharesAsync()
+    private async Task SaveSelectedSharesAsync(int load)
     {
         string[] names = [.. Shares.Where(share => share.IsSelected).Select(share => share.Name)];
 
@@ -324,7 +356,10 @@ internal sealed partial class CreateDriveViewModel : BaseViewModel
             return;
         }
 
-        Close();
+        if (load == _load)
+        {
+            Close();
+        }
 
         WeakReferenceMessenger.Default.Send(new DrivesCreatedMessage(result.Value));
 
@@ -359,6 +394,8 @@ internal sealed partial class CreateDriveViewModel : BaseViewModel
             return;
         }
 
+        int load = _load;
+
         try
         {
             IsBusy = true;
@@ -372,7 +409,8 @@ internal sealed partial class CreateDriveViewModel : BaseViewModel
                 Form.ConnectByHostname,
                 Form.RemoteHost,
                 Form.Protocol,
-                Form.PortNumber);
+                Form.PortNumber,
+                NetworkPin.NetworkId);
 
             Result result = await ScopedHandler.HandleAsync((TestDriveConnection h) => h.Handle(request));
             if (result.IsFailure)
@@ -385,7 +423,10 @@ internal sealed partial class CreateDriveViewModel : BaseViewModel
         }
         finally
         {
-            IsBusy = false;
+            if (load == _load)
+            {
+                IsBusy = false;
+            }
         }
     }
 
@@ -397,11 +438,14 @@ internal sealed partial class CreateDriveViewModel : BaseViewModel
             return;
         }
 
+        int load = _load;
+
         try
         {
             IsBusy = true;
 
-            var request = new LookUpMacAddress.Request(Form.Host);
+            CreateDriveModel form = Form;
+            var request = new LookUpMacAddress.Request(form.Host);
 
             Result<string> result = await ScopedHandler.HandleAsync((LookUpMacAddress h) => h.Handle(request));
             if (result.IsFailure)
@@ -410,11 +454,14 @@ internal sealed partial class CreateDriveViewModel : BaseViewModel
                 return;
             }
 
-            Form.MacAddress = result.Value;
+            form.MacAddress = result.Value;
         }
         finally
         {
-            IsBusy = false;
+            if (load == _load)
+            {
+                IsBusy = false;
+            }
         }
     }
 

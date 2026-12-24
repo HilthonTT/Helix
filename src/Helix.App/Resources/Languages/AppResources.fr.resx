@@ -737,6 +737,9 @@
   <data name="DiagnoseHostSilent" xml:space="preserve">
     <value>« {0} » n'a répondu ni sur le port 445 ni sur le port 139. Il est éteint, en veille, ou sur un autre réseau.</value>
   </data>
+  <data name="DiagnoseReachabilityUnknown" xml:space="preserve">
+    <value>Helix n'a pas pu vérifier si « {0} » répond. Un pare-feu a bloqué la vérification, ou le serveur de noms n'a pas répondu.</value>
+  </data>
   <data name="DiagnoseAlreadyMounted" xml:space="preserve">
     <value>Ce partage est déjà monté ; il n'a donc pas été testé à nouveau.</value>
   </data>

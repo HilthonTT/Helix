@@ -203,18 +203,13 @@ internal sealed class UgreenClient(HttpClient http, ILogger<UgreenClient> logger
 
     private async Task<Result<string>> LoginAsync(NasEndpoint endpoint, NasCredential credential, CancellationToken cancellationToken)
     {
-        Result<string?> key = await PublicKeyAsync(endpoint, credential, cancellationToken);
+        Result<string> key = await PublicKeyAsync(endpoint, credential, cancellationToken);
         if (key.IsFailure)
         {
             return Result.Failure<string>(key.Error);
         }
 
-        if (key.Value is not string publicKey)
-        {
-            return Result.Failure<string>(NasApiErrors.UnexpectedResponse);
-        }
-
-        string? encrypted = Encrypt(publicKey, credential.Password);
+        string? encrypted = Encrypt(key.Value, credential.Password);
         if (encrypted is null)
         {
             return Result.Failure<string>(NasApiErrors.UnexpectedResponse);
@@ -249,7 +244,7 @@ internal sealed class UgreenClient(HttpClient http, ILogger<UgreenClient> logger
         return Result.Failure<string>(twoStep ? NasApiErrors.TwoStepVerification : NasApiErrors.SignInRejected);
     }
 
-    private async Task<Result<string?>> PublicKeyAsync(NasEndpoint endpoint, NasCredential credential, CancellationToken cancellationToken)
+    private async Task<Result<string>> PublicKeyAsync(NasEndpoint endpoint, NasCredential credential, CancellationToken cancellationToken)
     {
         var request = new HttpRequestMessage(HttpMethod.Post, new Uri(Base(endpoint), "ugreen/v1/verify/check?token="))
         {
@@ -266,23 +261,24 @@ internal sealed class UgreenClient(HttpClient http, ILogger<UgreenClient> logger
             {
                 if (!response.IsSuccessStatusCode)
                 {
-                    return Result.Failure<string?>(NasApiErrors.UnexpectedResponse);
+                    return Result.Failure<string>(NasApiErrors.UnexpectedResponse);
                 }
 
-                return response.Headers.TryGetValues("x-rsa-token", out IEnumerable<string>? values)
-                    ? values.FirstOrDefault()
-                    : null;
+                return response.Headers.TryGetValues("x-rsa-token", out IEnumerable<string>? values) &&
+                       values.FirstOrDefault() is string key
+                    ? key
+                    : Result.Failure<string>(NasApiErrors.UnexpectedResponse);
             }
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            return Result.Failure<string?>(NasApiErrors.Unreachable);
+            return Result.Failure<string>(NasApiErrors.Unreachable);
         }
         catch (HttpRequestException ex)
         {
             logger.LogDebug("A UGREEN key request failed: {Reason}", ex.HttpRequestError);
 
-            return Result.Failure<string?>(NasApiErrors.Unreachable);
+            return Result.Failure<string>(NasApiErrors.Unreachable);
         }
     }
 
@@ -399,7 +395,7 @@ internal sealed class UgreenClient(HttpClient http, ILogger<UgreenClient> logger
                 return document.RootElement.Clone();
             }
         }
-        catch (JsonException)
+        catch (Exception ex) when (ex is JsonException or InvalidOperationException)
         {
             return Result.Failure<JsonElement>(NasApiErrors.UnexpectedResponse);
         }

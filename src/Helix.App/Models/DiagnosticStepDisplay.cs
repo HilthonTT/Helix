@@ -48,6 +48,7 @@ internal sealed class DiagnosticStepDisplay
         DiagnosticFinding.HostSpellingUnknown => AppResources.DiagnoseHostSpellingUnknown,
         DiagnosticFinding.PortOpen => string.Format(AppResources.DiagnosePortOpen, result.Detail),
         DiagnosticFinding.HostSilent => string.Format(AppResources.DiagnoseHostSilent, result.Detail),
+        DiagnosticFinding.ReachabilityUnknown => string.Format(AppResources.DiagnoseReachabilityUnknown, result.Detail),
         DiagnosticFinding.AlreadyMounted => AppResources.DiagnoseAlreadyMounted,
         DiagnosticFinding.CredentialsAccepted => AppResources.DiagnoseCredentialsAccepted,
         DiagnosticFinding.CredentialsUntested =>

@@ -50,6 +50,8 @@ internal abstract class ChartCanvas : SKCanvasView
 
     protected void Replay()
     {
+        Hover(-1);
+
         this.AbortAnimation(RevealAnimation);
 
         new Animation(value =>

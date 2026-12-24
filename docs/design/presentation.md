@@ -575,6 +575,11 @@ when the sidebar moved to another page kept `ModalHost`'s static open count up, 
 shortcut on Home stayed refused. The adopt sheet numbers its loads like the add and edit sheets. Too short and mismatched passphrases are
 refused inline on the sheet, before the handler sees them.
 
+**A sheet's result belongs to the opening that asked for it.** Escape and a tap outside close a sheet without telling its
+viewmodel, so a slow save can finish after another drive's sheet is open. Commands note `_load` (or the form object) before
+awaiting and close, clear or fill the sheet only if it is unchanged; the messages about what was saved are always sent. The
+menu shortcuts that open a sheet do nothing while one is open, since reopening the add sheet empties its form.
+
 ## XAML conventions
 
 XML namespace prefixes are consistent across every page and modal:

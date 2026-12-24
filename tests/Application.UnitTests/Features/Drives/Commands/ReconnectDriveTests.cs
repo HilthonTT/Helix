@@ -195,6 +195,23 @@ public class ReconnectDriveTests
     }
 
     [Fact]
+    public async Task Handle_Should_SaveTheDrop_BeforeMounting_SoTheRecoveryHasALength()
+    {
+        _nasConnectorMock.ConnectAsync(_drive, Arg.Any<CancellationToken>()).Returns(Result.Success());
+
+        await _reconnectDrive.Handle(new ReconnectDrive.Request(_drive.Id, AttemptReconnect: true));
+
+        Received.InOrder(() =>
+        {
+            _auditlogRepositoryMock.Insert(Arg.Is<Auditlog>(entry => entry.Action == AuditAction.DriveDisconnected));
+            _unitOfWorkMock.SaveChangesAsync(Arg.Any<CancellationToken>());
+            _nasConnectorMock.ConnectAsync(_drive, Arg.Any<CancellationToken>());
+            _auditlogRepositoryMock.Insert(Arg.Is<Auditlog>(entry => entry.Action == AuditAction.DriveReconnected));
+            _unitOfWorkMock.SaveChangesAsync(Arg.Any<CancellationToken>());
+        });
+    }
+
+    [Fact]
     public async Task Handle_Should_RecordTheDropAndTheRecovery_WhenReconnectSucceeds()
     {
         _nasConnectorMock.ConnectAsync(_drive, Arg.Any<CancellationToken>()).Returns(Result.Success());
