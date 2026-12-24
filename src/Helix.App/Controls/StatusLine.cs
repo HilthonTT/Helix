@@ -42,14 +42,8 @@ internal sealed class StatusLine : Grid
         ColumnSpacing = 10;
         MinimumHeightRequest = 22;
 
-        _icon = new Label
-        {
-            FontFamily = "FontAwesome",
-            FontSize = 12,
-            LineHeight = 1,
-            HorizontalTextAlignment = TextAlignment.Center,
-            VerticalOptions = LayoutOptions.Center,
-        };
+        _icon = new Label { VerticalOptions = LayoutOptions.Center };
+        _icon.SetDynamicResource(StyleProperty, "IconSm");
 
         _text = new Label
         {

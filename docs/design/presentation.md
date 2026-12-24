@@ -491,6 +491,24 @@ view with a tap gesture as a button there, and `Tap` is a no-op, so the selected
 
 Banners are read out through `SemanticScreenReader` when they appear, since focus never moves to them.
 
+## Borders and icons on whole pixels
+
+**A border's stroke is one pixel, not two.** MAUI insets the outline of a `Border` twice on Windows:
+`UpdatePath` asks the shape for bounds that already leave out the stroke, and then moves the path by
+another half stroke. The line is centred a full stroke inside the edge instead of half of one, so a 1px
+line straddles two pixels and is drawn across both at half strength. Every card, chip and input had a
+soft double edge. `TapPanel` (the platform view of every `Border`, see above) rebuilds the outline half a
+stroke in, each time MAUI sets it. It listens to the path's `RenderTransform` because that is the last
+thing MAUI assigns, after a resize as well as after a change of shape. A border without a stroke is
+left alone.
+
+**Icon glyphs are centred by their line height.** WinUI gives Font Awesome a line 1.25 times the font
+size and leaves the spare room under the glyph, so an icon centred beside text still sat 2 to 3px
+above it. A larger `LineHeight` adds its room above the glyph instead, and at 1.45 the two are even.
+`LineHeight="1"` looks like the neutral value and is the worst one: it cuts the line from the top. The
+`Icon` style sets 1.45 on Windows only; macOS centres the glyph by itself, and there a line height
+would push it down. Icons made in code take the `IconSm` style rather than repeating the font.
+
 ## A `Picker` bound to a value needs its items first
 
 `UpdateDriveViewModel` loads `AvailableLetters` **before** it assigns `Drive`. A `Picker`

@@ -140,7 +140,7 @@
     <Style x:Key="Icon" TargetType="Label" BasedOn="{StaticResource LabelBase}">
         <Setter Property="FontFamily" Value="{StaticResource FontIcon}"/>
         <Setter Property="FontSize" Value="15"/>
-        <Setter Property="LineHeight" Value="1"/>
+        <Setter Property="LineHeight" Value="{OnPlatform WinUI=1.45, Default=1}"/>
         <Setter Property="HorizontalTextAlignment" Value="Center"/>
         <Setter Property="VerticalTextAlignment" Value="Center"/>
     </Style>
