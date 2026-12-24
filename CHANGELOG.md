@@ -9,6 +9,48 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+## [2.6.1] - 2026-12-24
+
+Clearer storage and drop charts, and fixes for sync jobs, NAS checks and the Mac app.
+
+### Added
+
+- **See when drives drop.** Insights shows lost connections by weekday and hour over the past twelve
+  weeks, and names the worst hour when one stands out.
+- **See how full each drive is.** Connected drives, and each volume on the dashboard, have a bar that
+  turns yellow from 80% and red from 90%.
+
+### Changed
+
+- **Storage over time is easier to read.** The chart has dates and percentages, shows days without
+  readings as a dotted line, and continues with a dashed forecast when a volume is filling up.
+- Drops by drive are drawn as bars, and charts redraw only when their numbers change.
+- Borders are sharper on Windows, and icons line up with their text.
+- **Diagnosis tells a blocked check from a silent server.** When a firewall or the name server gets in
+  the way, Helix says so and still tests the share.
+
+### Fixed
+
+- **macOS: a sync job could copy to the Mac itself.** With the NAS drive disconnected, the job filled
+  the empty folder left behind and reported success. It now stops and says the folder isn't available.
+- **macOS:** importing a vault failed before the file picker opened, Helix could freeze while the menu
+  bar icon was updating, and an open menu could run a different item than the one you chose.
+- **NAS health alerts could stop for every NAS** when one server refused Helix's first request or sent a
+  page in an encoding Helix didn't know.
+- **A slow save could close or change the next window you opened**, losing what you had typed there. The
+  same went for looking up a MAC address, browsing shares and changing a server password.
+- Ctrl+A no longer empties an Add drive window you are filling in.
+- **Recovery times were too short.** A drive that came back at the first attempt was recorded as
+  recovering in no time. Drops recorded before this version keep their old times.
+- Changing whether a drive is persistent was reported as not saved when only reconnecting it failed.
+- Away from home, testing a connection or changing a server password could try the password on another
+  computer that has your NAS's home address.
+- Signing in as someone else while drives were still connecting could show the previous user's drives.
+- The startup and desktop shortcuts work when your Windows user name has letters such as Ł or 日.
+- Removing duplicates failed if you chose another folder during the scan.
+- Helix starts in your Windows display language, not the language of your regional format.
+- The tray menu on Windows shows `&` in drive and group names.
+
 ## [2.6.0] - 2026-12-21
 
 Safer mirror backups, a check on who your NAS really is, and daily copies of the Helix database.
@@ -343,7 +385,8 @@ Helix now watches the NAS itself, not only the drives mounted from it.
   and 9999 for UGREEN) is not found.
 - macOS builds are not attached to this release.
 
-[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.6.0...HEAD
+[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.6.1...HEAD
+[2.6.1]: https://github.com/HilthonTT/Helix/compare/v2.6.0...v2.6.1
 [2.6.0]: https://github.com/HilthonTT/Helix/compare/v2.5.6...v2.6.0
 [2.5.6]: https://github.com/HilthonTT/Helix/compare/v2.5.5...v2.5.6
 [2.5.5]: https://github.com/HilthonTT/Helix/compare/v2.5.4...v2.5.5
