@@ -2432,4 +2432,13 @@
   <data name="VaultExportNudge" xml:space="preserve">
     <value>Anda tidak memiliki ekspor drive terbaru. Pilih Ekspor Drive di dasbor untuk menyimpan brankas yang dapat dipulihkan di komputer mana pun.</value>
   </data>
+  <data name="DropPatternTitle" xml:space="preserve">
+    <value>Kapan koneksi drive hilang</value>
+  </data>
+  <data name="DropPatternHint" xml:space="preserve">
+    <value>Koneksi hilang menurut hari dan jam, dalam waktu setempat Anda.</value>
+  </data>
+  <data name="DropPatternPeak" xml:space="preserve">
+    <value>Paling sering pada hari {0} sekitar pukul {1}. Periksa apa yang berjalan saat itu, misalnya pencadangan atau router yang dimulai ulang.</value>
+  </data>
 </root>

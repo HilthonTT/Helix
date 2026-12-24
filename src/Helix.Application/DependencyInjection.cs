@@ -48,6 +48,7 @@ public static class DependencyInjection
     {
         services.AddScoped<GetAuditlogs>();
         services.AddScoped<GetActivityTrend>();
+        services.AddScoped<GetDropPattern>();
         services.AddScoped<PruneAuditlogs>();
         services.AddScoped<ExportAuditlogs>();
 

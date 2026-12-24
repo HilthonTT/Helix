@@ -2,6 +2,8 @@
 using CommunityToolkit.Mvvm.Input;
 using Helix.App.Models;
 using Helix.App.Resources.Languages;
+using Helix.Application.Features.Auditlogs.Contracts;
+using Helix.Application.Features.Auditlogs.Queries;
 using Helix.Application.Features.Drives.Contracts;
 using Helix.Application.Features.Drives.Queries;
 using Helix.Application.Features.Storage.Contracts;
@@ -64,6 +66,12 @@ internal sealed partial class InsightsViewModel : BaseViewModel
     [NotifyPropertyChangedFor(nameof(ShowNoDrops))]
     public partial bool ReliabilityLoaded { get; set; }
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasDropPattern))]
+    public partial DropPatternDisplay? DropPattern { get; set; }
+
+    public bool HasDropPattern => DropPattern is not null;
+
     public bool HasReliability => Reliability.Count > 0;
 
     public bool ShowNoDrops => ReliabilityLoaded && !HasReliability;
@@ -85,7 +93,7 @@ internal sealed partial class InsightsViewModel : BaseViewModel
         {
             IsBusy = true;
 
-            await Task.WhenAll(LoadHistoryAsync(), LoadReliabilityAsync());
+            await Task.WhenAll(LoadHistoryAsync(), LoadReliabilityAsync(), LoadDropPatternAsync());
         }
         catch (Exception ex)
         {
@@ -157,5 +165,19 @@ internal sealed partial class InsightsViewModel : BaseViewModel
             .Where(entry => entry.Reliability.HasDropped)
             .Select(entry => new ReliabilityRowDisplay(entry))];
         ReliabilityLoaded = true;
+    }
+
+    private async Task LoadDropPatternAsync()
+    {
+        Result<DropPattern> result = await Task.Run(
+            () => ScopedHandler.HandleAsync((GetDropPattern h) => h.Handle()));
+
+        if (result.IsFailure)
+        {
+            await DisplayErrorAsync(result.Error);
+            return;
+        }
+
+        DropPattern = result.Value.Total == 0 ? null : new DropPatternDisplay(result.Value);
     }
 }

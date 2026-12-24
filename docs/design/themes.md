@@ -96,7 +96,7 @@ happily. Soft glows are radial gradients instead.
 ## Charts
 
 Charts are `Controls/DonutChart` (also the ring gauges, with `Maximum="1"`, and the audit
-log's pie, with a thickness of half its size), `Controls/StackedBarChart` and `Controls/TrendChart`, drawn with
+log's pie, with a thickness of half its size), `Controls/StackedBarChart`, `Controls/TrendChart` and `Controls/HeatmapChart`, drawn with
 SkiaSharp on `Controls/ChartCanvas`. They take **resource keys**, not colors, and resolve them
 at paint time, repainting on `ThemeSwitcher.Changed`; legend dots are `Controls/Swatch`, which
 binds the same key as a `DynamicResource`. So a theme switch recolors a chart without its

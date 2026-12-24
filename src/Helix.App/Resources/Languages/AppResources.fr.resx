@@ -2432,4 +2432,13 @@
   <data name="VaultExportNudge" xml:space="preserve">
     <value>Vous n'avez pas d'export récent de vos lecteurs. Choisissez « Exporter les lecteurs » sur le tableau de bord pour enregistrer un coffre restaurable sur n'importe quel ordinateur.</value>
   </data>
+  <data name="DropPatternTitle" xml:space="preserve">
+    <value>Quand les lecteurs se coupent</value>
+  </data>
+  <data name="DropPatternHint" xml:space="preserve">
+    <value>Coupures par jour de la semaine et par heure, à votre heure locale.</value>
+  </data>
+  <data name="DropPatternPeak" xml:space="preserve">
+    <value>Le plus souvent le {0} vers {1}. Cherchez ce qui s’exécute à ce moment-là, par exemple une sauvegarde ou un redémarrage du routeur.</value>
+  </data>
 </root>

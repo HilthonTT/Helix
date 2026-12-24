@@ -2432,4 +2432,13 @@
   <data name="VaultExportNudge" xml:space="preserve">
     <value>Es gibt keinen aktuellen Export Ihrer Laufwerke. Wählen Sie im Dashboard „Laufwerke exportieren“, um einen Tresor zu speichern, den Sie auf jedem Computer wiederherstellen können.</value>
   </data>
+  <data name="DropPatternTitle" xml:space="preserve">
+    <value>Wann Verbindungen abbrechen</value>
+  </data>
+  <data name="DropPatternHint" xml:space="preserve">
+    <value>Verbindungsabbrüche nach Wochentag und Uhrzeit, in Ihrer Ortszeit.</value>
+  </data>
+  <data name="DropPatternPeak" xml:space="preserve">
+    <value>Am häufigsten am {0} gegen {1}. Prüfen Sie, was dann läuft, etwa eine Sicherung oder ein Neustart des Routers.</value>
+  </data>
 </root>

@@ -149,6 +149,32 @@
                     </VerticalStackLayout>
                 </Border>
 
+                <Border Style="{StaticResource Card}" IsVisible="{Binding HasDropPattern}">
+                    <VerticalStackLayout Spacing="14" Padding="20">
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{l10n:Translate DropPatternTitle}" Style="{StaticResource Title1}"/>
+                                <Label Text="{l10n:Translate DropPatternHint}" Style="{StaticResource Caption}"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding DropPattern.Window}" Style="{StaticResource Faint}"/>
+                        </Grid>
+
+                        <controls:HeatmapChart HeightRequest="216"
+                                               Cells="{Binding DropPattern.Cells}"
+                                               RowLabels="{Binding DropPattern.RowLabels}"
+                                               ColumnLabels="{Binding DropPattern.ColumnLabels}"/>
+
+                        <HorizontalStackLayout Spacing="8" IsVisible="{Binding DropPattern.HasPeak, FallbackValue=False}">
+                            <Label Text="{x:Static icons:IconFont.ExclamationCircle}"
+                                   Style="{StaticResource IconSm}"
+                                   VerticalOptions="Center"
+                                   TextColor="{DynamicResource Warning}"/>
+                            <Label Text="{Binding DropPattern.Peak}" Style="{StaticResource Caption}" VerticalOptions="Center"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
                 <Border Style="{StaticResource Card}">
                     <VerticalStackLayout Spacing="14" Padding="20">
 

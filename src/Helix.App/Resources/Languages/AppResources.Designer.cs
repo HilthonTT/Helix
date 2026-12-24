@@ -7176,5 +7176,32 @@ namespace Helix.App.Resources.Languages {
                 return ResourceManager.GetString("LetterColumn", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When drives drop.
+        /// </summary>
+        internal static string DropPatternTitle {
+            get {
+                return ResourceManager.GetString("DropPatternTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lost connections by weekday and hour, in your local time..
+        /// </summary>
+        internal static string DropPatternHint {
+            get {
+                return ResourceManager.GetString("DropPatternHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Most often on {0} around {1}. Look for something that runs then, such as a backup or a router restart..
+        /// </summary>
+        internal static string DropPatternPeak {
+            get {
+                return ResourceManager.GetString("DropPatternPeak", resourceCulture);
+            }
+        }
     }
 }

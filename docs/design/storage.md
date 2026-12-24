@@ -57,7 +57,7 @@ claiming a precision the data does not have.
 
 ## Insights
 
-The **Insights** page (`Views/Insights`, route `insights`) shows two things Helix already
+The **Insights** page (`Views/Insights`, route `insights`) shows what Helix already
 recorded and had nowhere to show.
 
 **Storage over time** is `GetStorageHistory` over the `StorageSample` rows the alert service
@@ -79,6 +79,15 @@ under it, since nobody measured there. A volume with a days-until-full figure co
 `Warning` line from its last reading at the same fitted rate as the caption, until it is full or for a
 third of the range shown, whichever comes first. The line is `Series1` and not the accent, which reads
 as a fault in Crimson.
+
+**When drives drop** is `GetDropPattern`: every drop of the past twelve weeks in a grid of weekday by
+hour (`Controls/HeatmapChart`). A list of drops says how often; only the grid shows that they all fall
+at three on a Tuesday morning, which is what points at a backup, a router restart or a disk going to
+sleep. The window is whole weeks so that no weekday gets one more chance than another, and days and
+hours are local. The line under the grid names the worst hour only when it has at least
+`MinimumPeak` drops and no other hour ties with it: two drops in the same hour are a coincidence. The
+card is hidden while there are no drops. Each cell carries its number, so the shade is never the only
+way to read it.
 
 **Drive reliability** is `GetEstateReliability`: one audit-log read for the window rather than
 a query per drive, grouped by drive id and summarized by `Core/Drives/ReliabilitySummary`,

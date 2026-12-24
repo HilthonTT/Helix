@@ -2432,4 +2432,13 @@
   <data name="VaultExportNudge" xml:space="preserve">
     <value>ドライブの最近のエクスポートがありません。ダッシュボードの「ドライブのエクスポート」で、どのコンピューターでも復元できるボールトを保存してください。</value>
   </data>
+  <data name="DropPatternTitle" xml:space="preserve">
+    <value>接続切れが起きる時間帯</value>
+  </data>
+  <data name="DropPatternHint" xml:space="preserve">
+    <value>曜日と時刻ごとの接続切れ（現地時間）。</value>
+  </data>
+  <data name="DropPatternPeak" xml:space="preserve">
+    <value>最も多いのは{0}の{1}頃です。バックアップやルーターの再起動など、その時間に動いているものを確認してください。</value>
+  </data>
 </root>

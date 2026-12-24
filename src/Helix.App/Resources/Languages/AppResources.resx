@@ -2432,4 +2432,13 @@
   <data name="VaultExportNudge" xml:space="preserve">
     <value>You have no recent export of your drives. Choose Export Drives on the dashboard to save a vault you can restore on any computer.</value>
   </data>
+  <data name="DropPatternTitle" xml:space="preserve">
+    <value>When drives drop</value>
+  </data>
+  <data name="DropPatternHint" xml:space="preserve">
+    <value>Lost connections by weekday and hour, in your local time.</value>
+  </data>
+  <data name="DropPatternPeak" xml:space="preserve">
+    <value>Most often on {0} around {1}. Look for something that runs then, such as a backup or a router restart.</value>
+  </data>
 </root>

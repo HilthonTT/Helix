@@ -2432,4 +2432,13 @@
   <data name="VaultExportNudge" xml:space="preserve">
     <value>U hebt geen recente export van uw schijven. Kies Schijven exporteren op het dashboard om een kluis op te slaan die u op elke computer kunt herstellen.</value>
   </data>
+  <data name="DropPatternTitle" xml:space="preserve">
+    <value>Wanneer schijven wegvallen</value>
+  </data>
+  <data name="DropPatternHint" xml:space="preserve">
+    <value>Onderbrekingen per weekdag en uur, in uw lokale tijd.</value>
+  </data>
+  <data name="DropPatternPeak" xml:space="preserve">
+    <value>Meestal op {0} rond {1}. Kijk wat er dan draait, zoals een back-up of een herstart van de router.</value>
+  </data>
 </root>
