@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using Helix.App.Resources.Languages;
 using Helix.Application.Abstractions.Connector;
+using Helix.Application.Abstractions.Storage;
 using Helix.Domain.Drives;
 
 namespace Helix.App.Models;
@@ -37,6 +38,15 @@ internal sealed partial class DriveDisplay : ObservableObject
 
     [ObservableProperty]
     public partial string StorageUsage { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(UsageKey))]
+    public partial double UsedFraction { get; set; }
+
+    [ObservableProperty]
+    public partial bool HasUsage { get; set; }
+
+    public string UsageKey => StorageUsageHelper.FillKey(UsedFraction);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(LastConnected))]
@@ -115,6 +125,23 @@ internal sealed partial class DriveDisplay : ObservableObject
     public override string ToString() => $"{Letter}: {Name}";
 
     private bool IsOffline => !Connected && !IsBusy;
+
+    public void ShowUsage(VolumeUsage volume)
+    {
+        StorageUsage = StorageUsageHelper.FormatUsedOf(
+            volume.UsedBytes,
+            volume.TotalBytes,
+            AppResources.StorageUsedOf);
+        UsedFraction = StorageUsageHelper.Fraction(volume.UsedBytes, volume.TotalBytes);
+        HasUsage = volume.TotalBytes > 0;
+    }
+
+    public void ClearUsage()
+    {
+        StorageUsage = AppResources.DriveNotReady;
+        UsedFraction = 0;
+        HasUsage = false;
+    }
 
     public void RefreshLocalizedText()
     {

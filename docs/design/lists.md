@@ -59,6 +59,14 @@ Rows filtered out are **deselected** on the way. Acting on a ticked row that is 
 screen is the one outcome worth ruling out — "disconnect" has to mean the rows the user can
 see.
 
+**A connected row draws its storage as a bar** under the figure (`Controls/Meter`), set from the same
+volume by `DriveDisplay.ShowUsage` and cleared with it by `ClearUsage`, so a bar never outlives its
+text. There is no bar at all on a drive that is not ready: an empty track reads as an empty disk. When
+nothing could be measured the last bar stays, like the last text. The color comes from
+`StorageUsageHelper.FillKey` (blue, `Warning` from 80%, `Danger` from 90%), which the NAS health card
+uses too, so one volume cannot be amber in one place and red in the other. It is not the accent,
+because Crimson's accent is red and every healthy drive would look full.
+
 Sorting reorders `Drives` with `Move` rather than removing and re-inserting rows. A `Move`
 event lists the row in both `NewItems` and `OldItems`, so the handler that watches each row's
 `IsSelected` **ignores `Move`**: treating it as an add followed by a remove left every row a

@@ -725,7 +725,7 @@ internal sealed partial class HomeViewModel : BaseViewModel
 
         foreach (DriveDisplay row in rows.Where((_, i) => !up[i]))
         {
-            row.StorageUsage = AppResources.DriveNotReady;
+            row.ClearUsage();
         }
 
         IReadOnlyList<VolumeUsage> volumes = await _storageProbe.ProbeAsync([.. connected.Select(row => row.Letter)]);
@@ -739,14 +739,11 @@ internal sealed partial class HomeViewModel : BaseViewModel
 
             if (volume is not null)
             {
-                row.StorageUsage = StorageUsageHelper.FormatUsedOf(
-                    volume.UsedBytes,
-                    volume.TotalBytes,
-                    AppResources.StorageUsedOf);
+                row.ShowUsage(volume);
             }
             else if (!measuredNothing || row.StorageUsage.Length == 0)
             {
-                row.StorageUsage = AppResources.DriveNotReady;
+                row.ClearUsage();
             }
         }
 

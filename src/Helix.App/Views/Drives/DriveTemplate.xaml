@@ -5,6 +5,7 @@
              xmlns:common="clr-namespace:Helix.App.Common"
              xmlns:icons="clr-namespace:Helix.App.Icons"
              xmlns:behaviors="clr-namespace:Helix.App.Behaviors"
+             xmlns:controls="clr-namespace:Helix.App.Controls"
              xmlns:l10n="clr-namespace:Helix.App.Localization"
              x:Class="Helix.App.Views.Drives.DriveTemplate"
              x:Name="RowRoot"
@@ -91,13 +92,19 @@
                        MaxLines="1"/>
             </VerticalStackLayout>
 
-            <Label Grid.Column="3"
-                   Text="{Binding StorageUsage}"
-                   Style="{StaticResource Caption}"
-                   VerticalOptions="Center"
-                   LineBreakMode="TailTruncation"
-                   MaxLines="1"
-                   IsVisible="{Binding Source={x:Static common:DriveListLayout.Instance}, Path=ShowStorage, x:DataType=common:DriveListLayout}"/>
+            <VerticalStackLayout Grid.Column="3"
+                                 Spacing="5"
+                                 VerticalOptions="Center"
+                                 IsVisible="{Binding Source={x:Static common:DriveListLayout.Instance}, Path=ShowStorage, x:DataType=common:DriveListLayout}">
+                <Label Text="{Binding StorageUsage}"
+                       Style="{StaticResource Caption}"
+                       LineBreakMode="TailTruncation"
+                       MaxLines="1"/>
+                <controls:Meter HeightRequest="4"
+                                FillKey="{Binding UsageKey}"
+                                Progress="{Binding UsedFraction}"
+                                IsVisible="{Binding HasUsage}"/>
+            </VerticalStackLayout>
 
             <Grid Grid.Column="4" VerticalOptions="Center">
                 <Border Style="{StaticResource PillSuccess}"

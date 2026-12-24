@@ -37,7 +37,10 @@
         </Style>
 
         <DataTemplate x:Key="LegendRow" x:DataType="models:LegendRowDisplay">
-            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" ToolTipProperties.Text="{Binding Detail}">
+            <Grid ColumnDefinitions="Auto,*,Auto"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="10"
+                  ToolTipProperties.Text="{Binding Detail}">
                 <controls:Swatch ColorKey="{Binding ColorKey}"/>
                 <Label Grid.Column="1"
                        Text="{Binding Label}"
@@ -51,6 +54,14 @@
                        FontFamily="{StaticResource FontMonoBold}"
                        TextColor="{DynamicResource Text}"
                        VerticalOptions="Center"/>
+                <controls:Meter Grid.Row="1"
+                                Grid.Column="1"
+                                Grid.ColumnSpan="2"
+                                HeightRequest="4"
+                                Margin="0,5,0,0"
+                                FillKey="{Binding ColorKey}"
+                                Progress="{Binding Bar}"
+                                IsVisible="{Binding HasBar}"/>
             </Grid>
         </DataTemplate>
     </ContentView.Resources>

@@ -70,12 +70,7 @@ public sealed class NasHealthRowDisplay(NasSystemHealth health)
 
     public string StorageShare => NasText.Percent(StorageFraction * 100);
 
-    public string StorageMeterKey => StorageFraction switch
-    {
-        >= 0.9 => "Danger",
-        >= 0.8 => "Warning",
-        _ => "Series1",
-    };
+    public string StorageMeterKey => StorageUsageHelper.FillKey(StorageFraction);
 
     public IReadOnlyList<Helix.App.Controls.ChartSegment> CpuGauge =>
         [new(CpuFraction, GaugeKey(CpuFraction), AppResources.NasCpu)];

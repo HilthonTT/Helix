@@ -172,7 +172,8 @@ The overview is one three-column grid of Helix's own cards and tokens, two rows 
   dropped-this-week lines beside it, and the reliability figures (drops, recoveries, failed reconnects over
   `GetEstateReliability.WindowDays`) under a rule;
 - **Storage by volume**: the same shape, with a legend per volume and used / free / capacity
-  under the rule, where the forecast also sits;
+  under the rule, where the forecast also sits. Each legend row has a bar for how full that volume is,
+  which the donut cannot show: its arcs compare the volumes with each other;
 - **Recent events**: the newest six audit rows with a colored swatch and a relative time;
 - **Connection activity**, two columns wide: a stacked bar per day for the past
   `GetActivityTrend.DefaultDays` days (dropped, reconnected, reconnect failed, drive changes);

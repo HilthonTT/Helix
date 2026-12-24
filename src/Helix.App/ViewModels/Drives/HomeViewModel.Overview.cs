@@ -331,7 +331,8 @@ internal sealed partial class HomeViewModel
                 key,
                 label,
                 volume.TotalBytes <= 0 ? "–" : Share(volume.UsedBytes, volume.TotalBytes),
-                StorageUsageHelper.FormatCombined(volume.UsedBytes, volume.TotalBytes)));
+                StorageUsageHelper.FormatCombined(volume.UsedBytes, volume.TotalBytes),
+                StorageUsageHelper.Fraction(volume.UsedBytes, volume.TotalBytes)));
         }
 
         if (ordered.Length > LegendSlots)
@@ -345,7 +346,8 @@ internal sealed partial class HomeViewModel
                 "TextFaint",
                 AppResources.Others,
                 restTotal <= 0 ? "–" : Share(restUsed, restTotal),
-                StorageUsageHelper.FormatCombined(restUsed, restTotal)));
+                StorageUsageHelper.FormatCombined(restUsed, restTotal),
+                StorageUsageHelper.Fraction(restUsed, restTotal)));
         }
 
         StorageSegments = segments;
