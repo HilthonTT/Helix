@@ -382,6 +382,9 @@ internal sealed partial class HomeViewModel
             .Where(entry => entry.Reliability.Drops > 0)
             .OrderByDescending(entry => entry.Reliability.Drops)];
 
+        int rest = dropped.Skip(LegendSlots).Sum(entry => entry.Reliability.Drops);
+        double most = Math.Max(rest, dropped.Length == 0 ? 0 : dropped[0].Reliability.Drops);
+
         List<LegendRowDisplay> legend = [];
 
         for (int i = 0; i < dropped.Length && i < LegendSlots; i++)
@@ -390,14 +393,16 @@ internal sealed partial class HomeViewModel
             string key = $"Series{i + 1}";
             string label = $"{entry.Letter}: {entry.Name}";
 
-            legend.Add(new LegendRowDisplay(key, label, Count(entry.Reliability.Drops)));
+            legend.Add(new LegendRowDisplay(
+                key,
+                label,
+                Count(entry.Reliability.Drops),
+                Fraction: entry.Reliability.Drops / most));
         }
 
         if (dropped.Length > LegendSlots)
         {
-            int rest = dropped[LegendSlots..].Sum(entry => entry.Reliability.Drops);
-
-            legend.Add(new LegendRowDisplay("TextFaint", AppResources.Others, Count(rest)));
+            legend.Add(new LegendRowDisplay("TextFaint", AppResources.Others, Count(rest), Fraction: rest / most));
         }
 
         DropLegend = SameList.Keep(DropLegend, legend);

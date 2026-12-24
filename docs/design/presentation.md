@@ -177,7 +177,8 @@ The overview is one three-column grid of Helix's own cards and tokens, two rows 
 - **Recent events**: the newest six audit rows with a colored swatch and a relative time;
 - **Connection activity**, two columns wide: a stacked bar per day for the past
   `GetActivityTrend.DefaultDays` days (dropped, reconnected, reconnect failed, drive changes);
-- **NAS health** counts above **Drops by drive**, sharing the third column;
+- **NAS health** counts above **Drops by drive**, sharing the third column. Each drive's drops are a bar
+  against the longest one, so the one that stands out is seen before any number is read;
 - below the grid, the NAS host cards (`Views/NasSystems/NasHealthCard`, see `nas-monitor.md`).
 
 It used to be four rows, following Synology Active Insight: status lists, then stat tiles, then
