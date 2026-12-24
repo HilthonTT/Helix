@@ -1,9 +1,6 @@
+using Helix.App.Controls;
 using Helix.App.Resources.Languages;
-using Helix.App.Theming;
 using Helix.Application.Features.Storage.Contracts;
-using Microcharts;
-using SkiaSharp;
-using SkiaSharp.Views.Maui;
 using System.Globalization;
 
 namespace Helix.App.Models;
@@ -12,12 +9,15 @@ public sealed class VolumeHistoryDisplay
 {
     private const double BytesPerGigabyte = 1_000_000_000d;
 
+    private const int MinimumForecastDays = 7;
+
     private readonly VolumeHistory _volume;
 
     public VolumeHistoryDisplay(VolumeHistory volume)
     {
         _volume = volume;
-        Chart = BuildChart(volume.Points);
+        Points = [.. volume.Points.Select(Describe)];
+        Forecast = Project(volume);
     }
 
     public string Title => string.Join(", ", _volume.DriveNames);
@@ -58,36 +58,43 @@ public sealed class VolumeHistoryDisplay
             _volume.Points[^1].Day.ToString("d", CultureInfo.CurrentCulture),
             _volume.Points.Count);
 
-    public Chart Chart { get; }
+    public IReadOnlyList<ChartPoint> Points { get; }
 
-    private static LineChart BuildChart(IReadOnlyList<StoragePoint> points)
+    public ChartPoint? Forecast { get; }
+
+    private static ChartPoint Describe(StoragePoint point)
     {
-        ThemePalette palette = ThemeSwitcher.Palette;
-        SKColor line = palette.Accent.ToSKColor();
+        long usedBytes = point.TotalBytes - point.FreeBytes;
+        double fraction = StorageUsageHelper.Fraction(usedBytes, point.TotalBytes);
 
-        ChartEntry[] entries =
-        [
-            .. points.Select(point => new ChartEntry(UsedPercentOf(point)) { Color = line }),
-        ];
-
-        return new LineChart
-        {
-            Entries = entries,
-            LineMode = LineMode.Straight,
-            LineSize = 3,
-            PointMode = points.Count > 45 ? PointMode.None : PointMode.Circle,
-            PointSize = 6,
-            LineAreaAlpha = 40,
-            MinValue = 0,
-            MaxValue = 100,
-            IsAnimated = false,
-            LabelTextSize = 0,
-            ValueLabelOption = ValueLabelOption.None,
-            BackgroundColor = SKColors.Transparent,
-        };
+        return new ChartPoint(
+            point.Day,
+            fraction,
+            string.Join(
+                Environment.NewLine,
+                point.Day.ToString("D", CultureInfo.CurrentCulture),
+                $"{fraction.ToString("P0", CultureInfo.CurrentCulture)} · {StorageUsageHelper.FormatCombined(usedBytes, point.TotalBytes)}"));
     }
 
-    private static float UsedPercentOf(StoragePoint point) => point.TotalBytes <= 0
-        ? 0
-        : (float)(100d * (point.TotalBytes - point.FreeBytes) / point.TotalBytes);
+    private ChartPoint? Project(VolumeHistory volume)
+    {
+        if (volume is not { Points.Count: > 0, BytesPerDay: double rate and < 0, DaysUntilFull: int daysUntilFull })
+        {
+            return null;
+        }
+
+        StoragePoint last = volume.Points[^1];
+
+        int shownDays = last.Day.DayNumber - volume.Points[0].Day.DayNumber;
+        int days = Math.Min(daysUntilFull, Math.Max(MinimumForecastDays, shownDays / 3));
+
+        if (days < 1)
+        {
+            return null;
+        }
+
+        long usedBytes = last.TotalBytes - last.FreeBytes + (long)(-rate * days);
+
+        return new ChartPoint(last.Day.AddDays(days), StorageUsageHelper.Fraction(usedBytes, last.TotalBytes), Trend);
+    }
 }

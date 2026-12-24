@@ -96,7 +96,7 @@ happily. Soft glows are radial gradients instead.
 ## Charts
 
 Charts are `Controls/DonutChart` (also the ring gauges, with `Maximum="1"`, and the audit
-log's pie, with a thickness of half its size) and `Controls/StackedBarChart`, both drawn with
+log's pie, with a thickness of half its size), `Controls/StackedBarChart` and `Controls/TrendChart`, drawn with
 SkiaSharp on `Controls/ChartCanvas`. They take **resource keys**, not colors, and resolve them
 at paint time, repainting on `ThemeSwitcher.Changed`; legend dots are `Controls/Swatch`, which
 binds the same key as a `DynamicResource`. So a theme switch recolors a chart without its
@@ -120,7 +120,7 @@ property does not change and nothing is redrawn. That needs the items to compare
 `Controls/Meter` animates its fill with `ScaleX` from the left edge, not with its width. A width is a
 layout pass per frame for the row it sits in, and a drive list has one bar per row.
 
-Microcharts still draws the NAS page's CPU/memory history and the Insights storage lines.
+Microcharts still draws the NAS page's CPU/memory history.
 
 ## The tray and taskbar icon
 

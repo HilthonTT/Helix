@@ -72,6 +72,14 @@ gets **no trend and no days-until-full**, exactly as the tile drops it: a volume
 grown (new total size, so a new id) or whose drives stopped being sampled would otherwise
 be forecast from days-old free space and sorted to the top as filling soonest.
 
+The chart is `Controls/TrendChart`, with the percentage and the dates on its axes and each day's
+figures on hover. Days are placed by **date**, not by position in the list, so a week Helix was not
+running is a week wide; a gap of more than three days is bridged by a dotted line with nothing shaded
+under it, since nobody measured there. A volume with a days-until-full figure continues as a dashed
+`Warning` line from its last reading at the same fitted rate as the caption, until it is full or for a
+third of the range shown, whichever comes first. The line is `Series1` and not the accent, which reads
+as a fault in Crimson.
+
 **Drive reliability** is `GetEstateReliability`: one audit-log read for the window rather than
 a query per drive, grouped by drive id and summarized by `Core/Drives/ReliabilitySummary`,
 which is the same code `GetDriveReliability` runs for the diagnosis sheet — so the page and the

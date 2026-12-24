@@ -95,7 +95,7 @@
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="models:VolumeHistoryDisplay">
                                     <Border Style="{StaticResource Card}" Padding="16">
-                                        <Grid RowDefinitions="Auto,Auto,140,Auto" RowSpacing="6">
+                                        <Grid RowDefinitions="Auto,Auto,160,Auto" RowSpacing="6">
                                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                                 <Label Text="{Binding Title}"
                                                        Style="{StaticResource BodyStrong}"
@@ -121,7 +121,7 @@
                                                        VerticalOptions="Center"/>
                                             </HorizontalStackLayout>
 
-                                            <controls:ChartView Grid.Row="2" Chart="{Binding Chart}"/>
+                                            <controls:TrendChart Grid.Row="2" Points="{Binding Points}" Forecast="{Binding Forecast}"/>
 
                                             <Label Grid.Row="3"
                                                    Text="{Binding Span}"
