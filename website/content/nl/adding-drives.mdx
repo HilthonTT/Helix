@@ -1,0 +1,118 @@
+export const metadata = { title: "Schijven toevoegen" };
+
+# Schijven toevoegen
+
+Een schijf in Helix is één share op één server, gekoppeld aan één letter. Voeg ze één voor één toe, meerdere van dezelfde server tegelijk, of neem koppelingen over die al op de computer bestaan.
+
+<Media src="add-drive.gif" alt="Het venster voor een nieuwe schijf invullen en opslaan" caption="Het venster voor een nieuwe schijf invullen en opslaan." />
+
+## Het toevoegvenster
+
+Druk op het dashboard op **Schijf toevoegen**, of op <Kbd>Ctrl</Kbd>+<Kbd>A</Kbd>.
+
+| Veld | Wat je invult |
+| --- | --- |
+| **Letter** | de stationsletter om aan te koppelen. Alleen letters die op deze computer vrij zijn worden aangeboden, dus een letter die een USB-stick gebruikt, staat er nooit bij |
+| **Naam van de schijf** | de naam van de **share** op de server, zoals `Photos` |
+| **NAS-adres** | de server — zie hieronder |
+| **NAS-gebruikersnaam** / **NAS-wachtwoord** | het account op de NAS. **Inloggegevens tonen** laat zien wat je hebt getypt |
+| **Adres voor onderweg** | optioneel — een tweede adres, voor een VPN of Tailscale. Zie [Onderweg](/docs/away-from-home/) |
+| **Hardwareadres voor Wake-on-LAN** | optioneel — het MAC-adres van de NAS, zodat Helix hem kan wekken |
+
+Op macOS bestaan geen stationsletters: de letter is daar de naam van een map onder `~/Helix Drives`, dus `Z` wordt gekoppeld op `~/Helix Drives/Z`.
+
+### Vormen van het adres
+
+| Vorm | Voorbeeld |
+| --- | --- |
+| IPv4-adres | `192.168.1.6` |
+| IPv6-adres | `fd00::5` |
+| Hostnaam | `nas.local`, `nas.example.com` |
+| NetBIOS-naam | `MYNAS` |
+
+Een naam blijft werken als de NAS via DHCP een ander adres krijgt; een adres is sneller te bereiken als het opzoeken van namen traag is.
+
+## Protocollen: SMB, WebDAV en NFS
+
+Met de keuzelijst **Protocol** boven in het venster bepaal je hoe de share wordt gekoppeld. SMB is de standaard en wordt door vrijwel elke NAS aangeboden.
+
+| Protocol | Gebruik het voor | Wat je invult bij **Naam van de schijf** | Inloggegevens |
+| --- | --- | --- | --- |
+| **SMB (Windows-bestandsdeling)** | Synology, QNAP, TrueNAS, bestandsdeling van Windows en Mac | de naam van de share, zoals `Photos` | het NAS-account |
+| **WebDAV (HTTPS)** | Nextcloud, ownCloud, de WebDAV-server van een NAS | het mappad, zoals `home` of `remote.php/dav/files/me` | het account op die server |
+| **NFS** | een Linux-server of een NAS-export | het exportpad, zoals `/volume1/media` | geen: de server beslist op basis van adres en gebruikers-ID |
+
+**WebDAV** gebruikt altijd HTTPS. Windows weigert een wachtwoord over gewoon HTTP te sturen, en een NAS-wachtwoord hoort sowieso niet onversleuteld over het netwerk te gaan. Laat **Poort** leeg voor de standaardpoort 443, of typ de poort die je server gebruikt, zoals 5006 bij Synology. Een leeg pad koppelt de WebDAV-hoofdmap van de server.
+
+**NFS** heeft geen velden voor gebruikersnaam of wachtwoord. De toegang wordt op de server geregeld, meestal op basis van het IP-adres van de client. Sta deze computer dus toe in de NFS-machtigingen van de share.
+
+Voor elk protocol is op Windows de bijbehorende client nodig:
+
+| Protocol | Nodig op Windows | Als het ontbreekt |
+| --- | --- | --- |
+| WebDAV | de service **WebClient** moet draaien. Die hoort bij Windows, maar staat vaak ingesteld op handmatig starten | Helix meldt dat de WebDAV-client niet draait. Zie [Problemen oplossen](/docs/troubleshooting/) |
+| NFS | **Services voor NFS → Client voor NFS**, onder *Windows-onderdelen in- of uitschakelen*. In de Home-edities van Windows zit dit niet | Helix meldt dat de Client voor NFS niet is geïnstalleerd |
+
+macOS bevat beide clients, dus daar hoef je niets te installeren.
+
+Sommige functies werken alleen met SMB, omdat ze afhangen van hoe Windows met SMB-aanmelding omgaat: **Shares bekijken**, **Bestaande koppelingen toevoegen**, **Verbinden via de servernaam** en de afhandeling van conflicterende inloggegevens in [Problemen oplossen](/docs/troubleshooting/). De verbindingscontrole, Wake-on-LAN, het adres voor onderweg en het vastzetten aan een thuisnetwerk werken met elk protocol. Elk protocol wordt op zijn eigen poort gecontroleerd: 445 (of 139) voor SMB, 2049 voor NFS, en de WebDAV-poort (443, tenzij anders ingesteld).
+
+## Schakelaars
+
+| Schakelaar | Effect | Platform |
+| --- | --- | --- |
+| **Automatisch verbinden** | neem deze schijf mee als Helix bij het opstarten schijven verbindt en als het weggevallen schijven op de achtergrond opnieuw verbindt. Staat dit uit, dan blijft de schijf losgekoppeld tot je erom vraagt | beide |
+| **Opnieuw verbinden bij Windows-aanmelding** | een permanente koppeling: Windows herstelt de schijf bij het aanmelden, ook als Helix niet draait | Windows |
+| **Verbinden via de servernaam** | koppel via de naam van de server in plaats van het IP-adres dat je hebt getypt, wat [conflicterende inloggegevens](/docs/troubleshooting/) met andere koppelingen van dezelfde NAS voorkomt. Alleen van belang als het adres een IP-adres is | Windows |
+
+Klik je op een schijf, een groep, een selectie of **Alles verbinden**, dan wordt er altijd verbonden, wat er ook bij **Automatisch verbinden** staat.
+
+## Test voordat je opslaat
+
+**Verbinding testen** controleert het adres, de share en de inloggegevens bij de server. Er wordt niets gekoppeld en geen letter in gebruik genomen, dus je kunt het gerust doen als het formulier nog maar half is ingevuld.
+
+## De NAS op het netwerk zoeken
+
+Weet je het adres niet zeker? **Zoeken op netwerk**, naast het adresveld, doorzoekt het netwerk waarop deze computer zit naar alles wat bestanden deelt. Dat zijn apparaten die zichzelf aankondigen (de meeste van Synology, QNAP, TrueNAS en Macs doen dat) en alles wat antwoordt op de poort voor Windows-bestandsdeling. Het duurt een paar seconden. Bij elk resultaat staan de naam, het adres en, als de NAS dat doorgeeft, het model. Bij een server waarop je al schijven hebt, staan de letters daarvan. Klik op een resultaat om het adres in te vullen.
+
+Het adres wordt ingevuld, niet de naam. Verandert het adres van de NAS af en toe, typ dan de naam uit de lijst, of zet **Verbinden via de servernaam** aan.
+
+Alleen je eigen netwerk wordt doorzocht. Een NAS die je via een VPN of Tailscale bereikt, moet je zelf intypen.
+
+## De shares van een server bekijken
+
+Zijn het adres en de inloggegevens ingevuld, dan toont **Shares bekijken** op Windows wat de server deelt. Vink er één aan om de naam in te vullen. Vink er meerdere aan en **Opslaan** maakt voor elke share een schijf: de eerste op de letter die je hebt gekozen, de rest op de volgende vrije letters, aflopend. Shares die je al als schijf hebt, staan er met hun letter bij en kun je niet aanvinken.
+
+## Een schijf dupliceren
+
+De tweede schijf op een NAS is gelijk aan de eerste, op de share na. Klik met de rechtermuisknop op een rij en kies **Dupliceren** (of <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>D</Kbd>): het toevoegvenster opent met de server, inloggegevens, schakelaars, het thuisnetwerk en het adres voor onderweg ingevuld, en de share leeg.
+
+## Bestaande koppelingen overnemen
+
+Heb je je shares al in Verkenner gekoppeld? **Schijven → Bestaande koppelingen toevoegen** (ook te vinden op een leeg dashboard) toont de netwerkletters op deze computer die Helix nog niet beheert. Vink aan welke je wilt overnemen, vul de inloggegevens in die ze gebruiken en druk op **Selectie toevoegen**. Het worden permanente schijven, en je hoeft vooraf niets los te koppelen. Alleen op Windows.
+
+## Een schijf bewerken
+
+Bewerk een schijf met de potloodknop, <Kbd>F2</Kbd> of **Schijf bijwerken** in het snelmenu. Het bewerkvenster bevat alles wat ook in het toevoegvenster staat, plus het **vastzetten aan een thuisnetwerk** dat in [Onderweg](/docs/away-from-home/) wordt beschreven.
+
+Wijzig je de share of het adres van een schijf die daarmee gekoppeld is, dan koppelt Helix hem eerst los, zodat de letter niet verwijst naar iets wat bij geen enkele schijf hoort.
+
+### Eén server, één set inloggegevens
+
+Wijzig je de gebruikersnaam of het wachtwoord van een schijf en heeft dezelfde server nog andere schijven in Helix, dan biedt het bewerkvenster **Deze inloggegevens ook voor de andere schijven op deze server gebruiken** aan. Dit staat standaard uit, omdat een NAS vaak een beheershare en een gastshare met verschillende accounts heeft. “Dezelfde server” betekent letterlijk hetzelfde adres, dus een NAS die je één keer op IP-adres en één keer op naam hebt toegevoegd, telt als twee.
+
+### Wachtwoord op de NAS gewijzigd?
+
+Klik met de rechtermuisknop op een schijf op die server en kies **Serverwachtwoord wijzigen…**. Typ het nieuwe wachtwoord, en Helix werkt elke schijf op die server bij die zich met **hetzelfde account** aanmeldt. Schijven met een ander account, zoals een gastshare, blijven ongemoeid. Het venster toont welke letters worden gewijzigd.
+
+Helix controleert het nieuwe wachtwoord bij de server voordat het iets opslaat, zodat een typefout meteen aan het licht komt. Zolang er schijven op die server verbonden zijn, antwoordt Windows met de sessie die het al heeft en kan het wachtwoord niet worden gecontroleerd. Helix slaat het dan toch op, meldt dat het niet is gecontroleerd en gebruikt het bij de volgende verbinding. Is de server helemaal niet bereikbaar, dan bewaar je het alsnog met **Opslaan zonder controle**.
+
+Heeft de [NAS-monitor](/docs/nas-monitor/) voor die server een eigen aanmelding met hetzelfde account en hetzelfde oude wachtwoord, dan wordt die ook bijgewerkt.
+
+<Callout>
+Zolang andere shares van een NAS gekoppeld zijn, gebruikt Windows hun sessie ook voor een nieuwe koppeling en wordt het opgeslagen wachtwoord niet echt gecontroleerd. Als je een wachtwoord wijzigt en één schijf opnieuw verbindt, lijkt het daardoor te werken, wat je ook typt. Zie [Problemen oplossen](/docs/troubleshooting/).
+</Callout>
+
+## Een schijf verwijderen
+
+Verwijder je een schijf die gekoppeld is, dan wordt hij eerst losgekoppeld; mislukt dat, dan blijft de schijf behouden. Een verwijderde schijf verdwijnt ook uit de groepen waar hij in zat.

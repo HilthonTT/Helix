@@ -1,0 +1,42 @@
+export const metadata = { title: "Inzichten" };
+
+# Inzichten
+
+**Inzichten**, in de zijbalk, toont twee dingen die Helix op de achtergrond bijhoudt: hoe vol elk NAS-volume in de loop van de tijd was, en welke schijven hun verbinding zijn kwijtgeraakt.
+
+<Media src="insights.png" alt="De pagina Inzichten voordat er opslagmetingen zijn vastgelegd" />
+
+## Opslagverloop
+
+Helix meet elk verbonden volume tot vier keer per dag zolang het draait en bewaart één meting per volume per dag, ongeveer dertien maanden lang. Inzichten zet die metingen in grafieken, één per volume.
+
+| Knop | Wat hij doet |
+| --- | --- |
+| **30 dagen** / **90 dagen** / **1 jaar** | hoeveel geschiedenis de grafieken tonen. Standaard is dat 90 dagen |
+
+Bij elk volume zie je:
+
+- **hoe vol het nu is**, als percentage en als gebruikte ten opzichte van totale ruimte,
+- **een trendregel**: *Vrije ruimte daalt met 3,2 GB per dag*, *Vrije ruimte is stabiel of groeit* of *Nog te weinig geschiedenis voor een trend*,
+- **de grafiek**, die het gebruikte percentage weergeeft, zodat een volume van 2 TB en een pool van 40 TB dezelfde schaal hebben,
+- **de periode** van de getoonde metingen, en hoeveel het er zijn.
+
+Volumes die het eerst vol zijn, staan bovenaan.
+
+De trend komt altijd uit de **laatste 30 dagen**, welke periode je ook bekijkt. Het is hetzelfde cijfer als achter de regel *Over ongeveer … vol in het huidige tempo* op het [dashboard](/docs/dashboard/), dus de twee spreken elkaar nooit tegen. Een jaar geschiedenis is er om te bekijken, niet om mee te voorspellen.
+
+Een volume wordt herkend aan zijn totale grootte, op dezelfde manier waarop het dashboard volumes telt. Vergroot je een volume, dan begint er een nieuwe geschiedenis en verdwijnt de oude vanzelf na verloop van tijd.
+
+Staat er **Nog niets vastgelegd** op de pagina, dan heeft Helix nog geen verbonden schijf gemeten. Laat het draaien met je schijven verbonden, en de grafieken vullen zich vanaf de eerste dag.
+
+## Betrouwbaarheid van de schijven
+
+De tweede helft toont elke schijf die de afgelopen 30 dagen **de verbinding verloor**, met:
+
+- hoe vaak dat gebeurde, en hoe vaak in de afgelopen week,
+- wanneer het voor het laatst gebeurde,
+- of de schijf vanzelf terugkwam, en hoe snel dat meestal ging.
+
+Een schijf die in de afgelopen week drie keer of vaker wegviel, krijgt een waarschuwing. Schijven die nooit wegvielen, worden weggelaten, zodat de ene die steeds de verbinding verliest niet verdwijnt tussen dertien andere die dat nooit doen. Viel er geen enkele weg, dan staat dat er ook.
+
+De cijfers komen uit het [auditlogboek](/docs/settings/) en worden op dezelfde manier geteld als de regels over betrouwbaarheid in [Een schijf diagnosticeren](/docs/diagnosing/). Onderbrekingen worden alleen opgemerkt terwijl Helix draait: een schijf die wegviel terwijl de app gesloten was, telt niet mee.

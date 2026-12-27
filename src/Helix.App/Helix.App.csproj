@@ -59,7 +59,7 @@
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0F141C" BaseSize="128,128" />
 
 		<MauiImage Include="Resources\Images\*" />
-		<MauiImage Update="Resources\Images\helix_logo.svg" BaseSize="128,128" />
+		<MauiImage Update="Resources\Images\helix_logo*.svg" BaseSize="128,128" />
 
 		<MauiFont Include="Resources\Fonts\*" />
 	</ItemGroup>

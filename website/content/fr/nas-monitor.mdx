@@ -1,0 +1,61 @@
+export const metadata = { title: "Moniteur NAS" };
+
+# Moniteur NAS
+
+**NAS**, dans la barre latérale, trouve le NAS derrière vos lecteurs, se connecte à sa propre interface web et montre comment va l’appareil lui-même : processeur et mémoire, températures, trafic réseau, pools de stockage, chaque disque, ventilateurs et onduleur. Helix prend en charge **QNAP** (QTS et QuTS hero), **Synology** (DSM 7 et DSM 6.2) et **UGREEN** (UGOS Pro).
+
+## Trouver votre NAS
+
+Il n’y a rien à configurer. Helix cherche une interface web QNAP, Synology ou UGREEN sur chaque serveur auquel vos lecteurs se connectent, et chaque NAS trouvé apparaît de lui-même sur la page. Il se connecte avec les noms d’utilisateur et mots de passe que vos lecteurs utilisent déjà, en commençant par le plus récemment utilisé.
+
+Hors du domicile, Helix joint le NAS de la même façon que vos lecteurs : par l’**adresse hors du domicile** d’un lecteur, par exemple son adresse Tailscale ou VPN. Si la page reste vide, choisissez **Rechercher à nouveau** une fois le NAS allumé. Un NAS quitte la page quand vous supprimez le dernier lecteur qui s’y trouve.
+
+### Quand les comptes de vos lecteurs ne suffisent pas
+
+La lecture de l’état nécessite un compte **administrateur**, ce que l’utilisateur d’un partage n’est souvent pas. Si aucun compte de lecteur ne fonctionne, la page l’indique et propose **Utiliser un autre compte** :
+
+| Champ | Que saisir |
+| --- | --- |
+| **Se connecter avec les comptes de mes lecteurs** | à désactiver pour saisir un compte propre à ce NAS |
+| **Nom d’utilisateur / Mot de passe** | un compte administrateur qui n’utilise **pas** la vérification en deux étapes |
+| **Port / Utiliser HTTPS** | seulement si Helix n’a pas trouvé les bons. Par défaut : 8080 (443 en HTTPS) sur QNAP, 5000 (5001 en HTTPS) sur Synology, 9999 (9443) sur UGREEN |
+
+Son mot de passe est conservé dans la base de données chiffrée de Helix, avec ceux des lecteurs. Helix préfère HTTPS quand le NAS le propose. Il accepte le certificat auto-signé du NAS la première fois et le mémorise. Si le NAS en présente un autre par la suite, Helix ne lui envoie rien et vous interroge d’abord : ne choisissez **Approuver le nouveau certificat** que si vous avez renouvelé le certificat ou réinitialisé le NAS.
+
+## Ce que montre la page
+
+La page s’actualise toutes les cinq secondes tant qu’elle est ouverte :
+
+- des tuiles **Processeur, mémoire, réseau et température**, avec un graphique du processeur et de la mémoire sur les cinq dernières minutes,
+- **État** : tout ce qui demande votre attention, ou *Tout semble en bon état*,
+- **Pools de stockage** : niveau RAID, état (*Sain*, *Dégradé*, *Reconstruction* …) et remplissage de chacun,
+- **Disques** : modèle, taille, température, état et heures sous tension, et si le disque est en veille,
+- **Refroidissement et alimentation** : vitesse des ventilateurs et charge de l’onduleur,
+- une mention quand un **nouveau micrologiciel** est disponible.
+
+Les boutons crayon, redémarrage et alimentation ouvrent les paramètres de connexion, redémarrent le NAS ou l’éteignent. Helix demande confirmation avant de redémarrer ou d’éteindre. Les lecteurs montés depuis ce NAS se coupent pendant son arrêt, et la surveillance les reconnecte à son retour.
+
+## Ce qui compte comme un problème
+
+| Problème | Quand |
+| --- | --- |
+| Pool dégradé, corrompu, en reconstruction ou en avertissement | selon ce que signale le NAS |
+| Pool presque plein | 90 % utilisés (critique à 97 %) |
+| Disque défaillant ou en avertissement | selon ce que signale le NAS |
+| Disque qui chauffe | 55 °C (critique à 62 °C) |
+| Processeur qui chauffe | 85 °C (critique à 95 °C) |
+| Panne de ventilateur | quand le NAS signale un ventilateur comme défectueux |
+
+La carte **État du NAS** du tableau de bord montre chaque NAS avec son processeur, sa mémoire, son disque le plus chaud et son premier problème. Tant que Helix tourne, il vérifie toutes les deux minutes et annonce chaque **nouveau** problème une seule fois, dans la zone de notification, ou par une bannière quand l’icône n’y est pas.
+
+Sur un Synology, Helix affiche chaque **volume** plutôt que chaque pool de stockage : un pool compte comme utilisé l’espace attribué à ses volumes, et paraît donc presque plein sur tous les Synology. L’état du volume est le pire entre le sien et celui de son pool, et DSM ne communique pas de température distincte pour le processeur, seulement celle du système.
+
+L’API de QNAP ne communique pas l’état RAID de tous les volumes. Quand il manque, le pool n’affiche aucun état et seule la règle d’espace s’applique. Helix ne lit jamais les données SMART directement, car ces lectures empêchent les disques de se mettre en veille. Il se fie à l’état que le NAS déduit déjà de SMART.
+
+## Dépannage
+
+- **Aucun NAS trouvé** : ouvrez l’interface web du NAS dans un navigateur sur le même ordinateur, avec l’adresse que vos lecteurs utilisent. Helix cherche sur les ports 443, 8081, 8080 et 80 pour QNAP, 5001 et 5000 pour Synology, et 9443 et 9999 pour UGREEN. Une interface web déplacée vers un autre port n’est pas trouvée.
+- **Le NAS a refusé les noms d’utilisateur et mots de passe** : Helix attend 30 minutes avant de réessayer un compte refusé, pour ne jamais faire bloquer votre ordinateur. Choisissez **Utiliser un autre compte**, ou corrigez le mot de passe du lecteur.
+- **Vérification en deux étapes** : créez pour Helix un compte administrateur sans elle, ou désactivez-la pour le compte que vous utilisez.
+- **Le NAS a refusé la demande** : le compte s’est connecté mais n’est pas administrateur. Choisissez **Utiliser un autre compte**.
+- **Le NAS a bloqué cet ordinateur** (Synology) : le **Blocage automatique** de DSM bloque une adresse après trop de connexions échouées. Helix cesse de se connecter à ce NAS pendant 30 minutes dès qu’il le constate. Retirez l’adresse de votre ordinateur sous **Panneau de configuration → Sécurité → Protection → Liste d’autorisation/de blocage**, puis choisissez **Rechercher à nouveau**. Les comptes Synology avec vérification en 2 étapes sont refusés comme les autres : utilisez un compte administrateur sans elle.

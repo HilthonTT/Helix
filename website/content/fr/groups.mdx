@@ -1,0 +1,60 @@
+export const metadata = { title: "Groupes et sélections" };
+
+# Groupes et sélections
+
+Deux façons d’agir sur certains de vos lecteurs plutôt que sur un seul ou sur tous : un **groupe**, que vous créez une fois et réutilisez, et une **sélection**, que vous cochez sur le moment.
+
+## Groupes de lecteurs
+
+Un groupe est un ensemble de lecteurs qui porte un nom — « Maison », « Bureau », « Sauvegarde » — et qui se connecte ou se déconnecte en une seule action.
+
+<Media src="groups.png" alt="Le gestionnaire de groupes, qui liste les groupes et leurs lecteurs" caption="Le gestionnaire de groupes, ouvert avec Ctrl+G." />
+
+### En créer un
+
+Ouvrez **Lecteurs → Groupes** (<Kbd>Ctrl</Kbd>+<Kbd>G</Kbd>) ou cliquez sur le bouton **Groupes** au-dessus de la liste des lecteurs, puis sur **Nouveau groupe** ; donnez-lui un nom et cochez les lecteurs qui en font partie.
+
+- Un lecteur peut appartenir à plusieurs groupes.
+- Supprimer un groupe ne touche jamais à ses lecteurs.
+- Supprimer un lecteur le retire de tous les groupes dont il faisait partie.
+- Supprimer un groupe supprime aussi toute [planification](/docs/schedules/) qui le désigne.
+
+### En utiliser un
+
+| Depuis | Comment |
+| --- | --- |
+| Le bandeau **Groupes** du tableau de bord | les boutons de connexion et de déconnexion de chaque groupe |
+| La barre latérale | de même, depuis n’importe quelle page |
+| Le gestionnaire de groupes | **Connecter le groupe** / **Déconnecter le groupe** |
+| Le menu de la zone de notification | **Connecter** suivi du nom du groupe |
+| La ligne de commande | `--connect-group <name>` / `--disconnect-group <name>` |
+
+Un groupe connecte **tous** ses membres, y compris les lecteurs dont la **Connexion automatique** est désactivée — cette option ne retient un lecteur que pour ce que Helix fait sans vous, alors que cliquer sur le bouton d’un groupe est un choix délibéré.
+
+## Sélections
+
+Chaque ligne a une case à cocher. Cochez-en quelques-unes — ou placez-vous sur une ligne et appuyez sur <Kbd>Space</Kbd> — et la barre au-dessus de la liste remplace les boutons qui agissent sur tous les lecteurs par la barre de sélection.
+
+<Media src="selection.gif" alt="Des lignes de lecteurs sont cochées et la barre de sélection apparaît avec Connecter, Déconnecter et Désélectionner" caption="Cocher des lignes remplace les boutons globaux par la barre de sélection." />
+
+| Bouton | Action |
+| --- | --- |
+| **Connecter** | connecte les lecteurs cochés qui sont déconnectés |
+| **Déconnecter** | déconnecte les lecteurs cochés qui sont connectés |
+| **Désélectionner** | décoche tout |
+
+La case de l’en-tête sélectionne toutes les lignes affichées. La barre de sélection **remplace** **Tout connecter** et **Tout déconnecter** tant qu’elle est affichée : il n’y a donc jamais de doute sur le bouton qui signifie « tout ».
+
+La sélection reste en place après une action : vous pouvez connecter trois lecteurs et déconnecter les mêmes trois plus tard. Les lignes masquées par une recherche sont décochées ; une action ne porte donc que sur les lignes que vous voyez.
+
+## La confirmation de déconnexion
+
+Démonter un partage le retire à tout ce qui y a un fichier ouvert. Déconnecter plusieurs lecteurs demande donc d’abord confirmation : « *N* lecteurs vont être démontés. Les fichiers que vous y avez ouverts risquent de ne pas pouvoir être enregistrés. » Cela vaut pour **Tout déconnecter**, pour une sélection et pour la déconnexion d’un groupe.
+
+Sous Windows, la question nomme aussi les lecteurs qui ont encore des **fichiers ou dossiers ouverts** — une fenêtre de l’Explorateur, un document, une sauvegarde en cours — comptés de la même façon que `net use`. Déconnecter une seule ligne ne demande confirmation que dans ce cas ; une ligne que rien n’utilise est déconnectée aussitôt, comme avant. Helix peut dire *que* quelque chose est ouvert, mais pas *quel programme* l’utilise. macOS ne fournit pas cette information : la question y reste donc sous sa forme simple.
+
+La question n’est pas posée quand rien ne serait réellement déconnecté. **Déconnecter tous les lecteurs** dans la zone de notification, le raccourci global et la ligne de commande ne demandent rien non plus — on les utilise quand il n’y a pas de fenêtre où poser la question. Un [lien](/docs/command-line/#liens) qui déconnecte demande toujours.
+
+## En cas d’échec
+
+Un groupe ou une sélection monte ses lecteurs en parallèle et affiche une seule bannière qui liste chaque lecteur en échec, précédé de sa lettre. Les lecteurs qui se sont connectés le restent ; rien n’est annulé.

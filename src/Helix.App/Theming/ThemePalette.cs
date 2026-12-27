@@ -18,8 +18,15 @@ public sealed record ThemePalette(
     Color AccentHover,
     Color AccentPressed,
     Color AccentText,
-    Color AccentSoft)
+    Color AccentSoft,
+    string? Art = null)
 {
+    public string LogoFile => ArtFile("helix_logo");
+
+    public string BrandBackgroundFile => ArtFile("brand_background");
+
+    public string BrandHelixFile => ArtFile("brand_helix");
+
     public Color SurfaceRaised => IsDark ? SurfaceAlt : Surface;
 
     public Color BorderControl => IsDark ? Border : BorderStrong;
@@ -29,6 +36,8 @@ public sealed record ThemePalette(
     public float StatusWashAlpha => IsDark ? 0.15f : 0.12f;
 
     public IReadOnlyList<Color> Series => IsDark ? DarkSeries : LightSeries;
+
+    private string ArtFile(string name) => Art is null ? $"{name}.png" : $"{name}_{Art}.png";
 
     private static readonly Color[] LightSeries =
     [

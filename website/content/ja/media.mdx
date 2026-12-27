@@ -1,0 +1,42 @@
+export const metadata = { title: "メディアの収録" };
+
+# メディアの収録
+
+このサイトの GIF とスクリーンショットは、すべて実際のアプリを収録したもので、作り物の画面ではありません。
+
+## デモ アカウント
+
+収録には、架空のドライブを登録した使い捨てのアカウントを使います。アドレスは [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737) の文書用アドレスです。例示のために予約された範囲で、どのネットワークでも何にも届かないため、実際の NAS、共有、資格情報が画面に映ることはありません。ドライブが未接続と表示され、ストレージの数値がゼロなのも、このためです。
+
+## 収録スクリプト
+
+`website/scripts/record-media.py` がすべての処理を行います。
+
+1. `-p:Company=HelixMedia -p:AssemblyTitle=HelixMedia` を付けて、ソースからクリーンなコピーを発行します。これでデータ フォルダーが `%LOCALAPPDATA%\HelixMedia` に移るため、実際にインストールされている Helix のアカウントとドライブには影響しません。
+2. アプリを起動し、使用中のフォルダーが上記と異なる場合はすぐに停止します。同じであれば、デモ アカウントを登録し、デモ用のドライブとグループを追加します。
+3. Windows UI Automation でウィンドウを操作し、`PrintWindow` でキャプチャします。デスクトップ上のほかのウィンドウがフレームに入ることはありません。
+4. Pillow でフレームを GIF にまとめ、静止画を PNG として `website/public/media` に保存します。
+5. アプリを終了し、同じデモ データを使って `helix-tui` を収録します。画面は、`terminal.py` が描画する疑似ターミナルです。
+6. デモのデータ フォルダーを削除し、`helix://` リンクのハンドラーを元に戻します。
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install pywinauto pillow pywinpty pyte
+.venv\Scripts\python website\scripts\record-media.py
+```
+
+<Callout type="warn">
+先に、実行中の Helix をすべて終了してください。終了していないと、多重起動の確認によって、起動の要求が実行中の Helix に渡されます。一部の手順では実際のマウスでクリックするため、実行中はコンピューターに触れないでください。
+</Callout>
+
+`--no-publish` を付けると、前回発行したビルドを再利用します。
+
+## 収録を更新する
+
+スクリプト内のシーンを変更して実行し、`website/public/media` の変更をコミットします。ページからは、ファイル名でメディアを参照します。
+
+```mdx
+<Media src="dashboard.png" alt="The Helix dashboard" caption="Optional caption." />
+```
+
+`alt` は必須、`caption` は省略可能です。

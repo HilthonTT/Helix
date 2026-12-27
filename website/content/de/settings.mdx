@@ -1,0 +1,77 @@
+export const metadata = { title: "Einstellungen & Designs" };
+
+# Einstellungen & Designs
+
+Die Einstellungen finden Sie in der Seitenleiste, und **Datei → Einstellungen** öffnet sie vom Dashboard aus. Sie haben zwei Hälften: Ihr **Konto** und Ihre **Einstellungen**. Die Einstellungen gelten pro Konto, mit Ausnahme des Designs.
+
+<Media src="settings.png" alt="Die Seite mit den Einstellungen, mit Schaltern und Zahlenfeldern" caption="Einstellungen: oben die Schalter, unten die Zahlen." />
+
+## Schalter
+
+| Einstellung | Was sie macht |
+| --- | --- |
+| **Laufwerke beim Start automatisch verbinden** | verbindet Ihre Laufwerke, sobald Sie sich anmelden. Laufwerke mit ausgeschaltetem **Automatisch verbinden** und gebundene Laufwerke außerhalb ihres Heimnetzes werden ausgelassen |
+| **App automatisch minimieren** | blendet Helix nach einem Countdown im Dashboard in den Infobereich aus |
+| **In den Infobereich schließen** | standardmäßig ein: Die Schließen-Schaltfläche blendet Helix in den Infobereich aus, statt es zu beenden. Nur Windows |
+| **Benachrichtigen, wenn im Infobereich ausgeblendet** | standardmäßig ein: weist darauf hin, wenn Helix sich in einer Sitzung zum ersten Mal ausblendet. Nur Windows |
+| **Globale Tastenkürzel** | standardmäßig aus: <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>Shift</Kbd>+<Kbd>C</Kbd> / <Kbd>D</Kbd> aus jeder App — siehe [Infobereich & Tastenkürzel](/docs/tray-and-shortcuts/) |
+| **Automatisch starten** | startet Helix, wenn Sie sich an Ihrem Computer anmelden (unter Windows eine Verknüpfung im Autostart-Ordner, unter macOS ein LaunchAgent) |
+| **Desktop-Verknüpfung erstellen** | hält eine Helix-Verknüpfung auf dem Desktop bereit |
+
+Ein Schalter wirkt, sobald Sie ihn umlegen.
+
+## Zahlen
+
+Jede Zahl hat Schaltflächen zum Erhöhen und Verringern und eine Einheit; ein eingegebener Wert wird gespeichert, wenn Sie <Kbd>Enter</Kbd> drücken oder das Feld verlassen. Bei mehreren hat die Null eine besondere Bedeutung.
+
+| Einstellung | Standard | Null bedeutet |
+| --- | --- | --- |
+| **Timerdauer in Sekunden** — der Countdown bis zum automatischen Minimieren | 15 Sekunden | — |
+| **Aufbewahrung des Prüfprotokolls** — wie viele Tage Verlauf behalten werden | 90 Tage | alles behalten |
+| **Warnung bei wenig Speicher** — warnen, wenn auf einem Volume weniger als dieser Anteil frei ist | 10 % | aus |
+| **Bei Inaktivität sperren** — nach so vielen Minuten ohne Eingabe nach dem Passwort fragen | 0 | nie sperren |
+
+### Der Countdown bis zum Minimieren
+
+Ist **App automatisch minimieren** eingeschaltet, zeigt der Kopf des Dashboards einen kleinen Countdown (`m:ss`). Erreicht er null, wird das Fenster in den Infobereich ausgeblendet. Sie können ihn direkt an der Anzeige abbrechen; er läuft nur, solange das Dashboard zu sehen ist.
+
+### Die Warnung bei wenig Speicher
+
+Alle 15 Minuten misst Helix den freien Speicher auf den Volumes, auf denen Ihre verbundenen Laufwerke liegen. Fällt einer unter den Schwellenwert, erhalten Sie eine Benachrichtigung mit den Laufwerken auf diesem Volume, und die Warnleuchte in der Seitenleiste geht an. Ein Volume wird einmal gemeldet, nicht jede Viertelstunde, und kann erneut warnen, nachdem es sich erholt hat.
+
+### Die Sperre bei Inaktivität
+
+Nach der eingestellten Zahl von Minuten ohne Tastatur- oder Mauseingabe **irgendwo auf dem Computer** legt Helix einen Sperrbildschirm über sich und fragt nach Ihrem Passwort. Das ist eine Sperre, keine Abmeldung: Ihre Laufwerke bleiben eingebunden, und Wiederverbindungen und Zeitpläne laufen dahinter weiter. Die Schaltfläche **Sperren** in der Seitenleiste sperrt sofort, egal was hier eingestellt ist. Passwort vergessen? Melden Sie sich auf dem Sperrbildschirm ab und verwenden Sie **Passwort vergessen?**.
+
+## Designs
+
+| Design | Aussehen |
+| --- | --- |
+| **Dunkel** | der Standard: Schiefergrau mit einem Akzent in Kobaltblau |
+| **System** | Hell oder Dunkel, je nach Betriebssystem |
+| **Hell** | hell |
+| **Mitternacht**, **Amethyst**, **Sand**, **Gletscher**, **Karmesin** | eigene Farbpaletten |
+
+Das Design gilt sofort, auch für die Anmelde- und die Sperrseite, und Logo und Grafiken im Fenster nehmen seine Farbe an. Es wird pro Benutzer des Computers gespeichert, nicht pro Helix-Konto.
+
+<Media src="themes.gif" alt="Wechsel zwischen den Designs von Helix in den Einstellungen" caption="Zwischen Designs wechseln." />
+
+## Sprache
+
+Englisch, Französisch, Deutsch, Niederländisch, Indonesisch und Japanisch. Das Prüfprotokoll erscheint in der gewählten Sprache, auch Einträge, die vor dem Wechsel geschrieben wurden.
+
+## Diagnoseprotokolle
+
+**Exportieren** speichert die Protokolldateien von Helix — 14 Tage dessen, was es getan hat, einschließlich unbeaufsichtigter Wiederverbindungen — als Zip-Datei in einem Ordner Ihrer Wahl, zum Anhängen an einen Fehlerbericht. Siehe [Fehlerbehebung](/docs/troubleshooting/).
+
+## Updates
+
+**Nach Updates suchen** vergleicht Ihre Version mit dem neuesten Release auf GitHub und bietet an, ein neueres herunterzuladen und zu installieren. Siehe [Installation](/docs/installation/).
+
+## Konto
+
+| Eintrag | Was er macht |
+| --- | --- |
+| **Benutzername** | Ihren Benutzernamen ändern |
+| **Passwort** | Ihr Passwort ändern; das aktuelle wird abgefragt |
+| **Wiederherstellungsschlüssel** | **Neuen Wiederherstellungsschlüssel erstellen**, nachdem Sie Ihr Passwort eingegeben haben. Der alte Schlüssel wird ungültig. Für Konten, die angelegt wurden, bevor es Wiederherstellungsschlüssel gab, sollten Sie einen erstellen — Helix erinnert Sie bei jeder Anmeldung daran, bis Sie es tun |

@@ -1,0 +1,195 @@
+import type { Messages } from "./en";
+
+export const nl: Messages = {
+  meta: {
+    tagline: "Je NAS-schijven, verbonden en dat blijven ze",
+    description:
+      "Helix is een desktopapp voor Windows en macOS die NAS-shares aan stationsletters koppelt, ze verbonden houdt en je vertelt waarom een schijf geen verbinding maakt.",
+  },
+  header: {
+    home: "Startpagina van Helix",
+    features: "Functies",
+    screens: "Schermen",
+    docs: "Documentatie",
+    commandLine: "Opdrachtregel",
+    language: "Taal",
+    openMenu: "Menu openen",
+    closeMenu: "Menu sluiten",
+  },
+  footer: {
+    project: "Project",
+    documentation: "Documentatie",
+    download: "Downloaden",
+    issues: "Issues",
+    license: "MIT-licentie",
+    platforms: ".NET MAUI · Windows en macOS",
+  },
+  download: {
+    download: "Downloaden",
+    downloadFor: "Downloaden voor {platform}",
+    lastMac: "laatste macOS-build",
+    alsoFor: "Ook voor",
+    allReleases: "alle releases",
+  },
+  copyCommand: "Opdracht kopiëren",
+  readMore: "Meer lezen",
+  docs: {
+    menu: "Documentatiemenu",
+    previous: "Vorige",
+    next: "Volgende",
+    sections: {
+      start: "Aan de slag",
+      using: "Helix gebruiken",
+      reference: "Naslag",
+      contributing: "Bijdragen",
+    },
+    pages: {
+      introduction: "Inleiding",
+      installation: "Installatie",
+      "quick-start": "Snel aan de slag",
+      dashboard: "Het dashboard",
+      insights: "Inzichten",
+      "nas-monitor": "NAS-monitor",
+      "adding-drives": "Schijven toevoegen",
+      diagnosing: "Een schijf diagnosticeren",
+      groups: "Groepen en selecties",
+      schedules: "Planningen",
+      files: "Bestanden",
+      "away-from-home": "Onderweg",
+      "tray-and-shortcuts": "Systeemvak en sneltoetsen",
+      "command-line": "Opdrachtregel",
+      terminal: "Terminal",
+      "import-export": "Importeren en exporteren",
+      settings: "Instellingen en thema’s",
+      security: "Beveiliging",
+      platforms: "Platformondersteuning",
+      troubleshooting: "Problemen oplossen",
+      architecture: "Architectuur",
+      development: "Ontwikkeling",
+      releasing: "Releases uitbrengen",
+      media: "Media opnemen",
+    },
+  },
+  hero: {
+    badge: "Windows 10+ en macOS 15+",
+    tagline: "Je NAS-schijven, verbonden en dat blijven ze.",
+    text: "Helix koppelt netwerkshares aan stationsletters, houdt ze in de gaten en haalt ze terug als ze wegvallen: na de slaapstand, op een nieuw netwerk of als de NAS wakker wordt. Maakt een schijf geen verbinding, dan vertelt het je waarom.",
+    getStarted: "Aan de slag",
+    star: "Geef een ster op GitHub",
+    protocols: "Protocollen",
+    platforms: "Platforms",
+    license: "Licentie",
+    overviewAlt: "Aanmelden bij Helix en daarna de schijven, bestanden, het auditlogboek en de instellingen bekijken",
+  },
+  features: {
+    eyebrow: "Functies",
+    title: "Gemaakt voor de schijven die je echt hebt.",
+    intro:
+      "Dertien shares op één NAS, een laptop die de deur uit gaat, een server die ’s nachts slaapt. Daar is Helix omheen gebouwd, op de Win32 WNet-API op Windows en NetFS op macOS.",
+    add: {
+      title: "In een paar seconden een schijf toevoegen",
+      text: "Kies een vrije letter, typ de server en de share, test zonder iets te koppelen en sla op.",
+      alt: "Het venster voor een nieuwe schijf invullen en de schijf opslaan",
+    },
+    diagnose: {
+      title: "Weet waarom hij geen verbinding maakt",
+      text: "De verbindingscontrole loopt de naam, de server, de share en de letter na en zegt welke stap mislukte.",
+      alt: "De verbindingscontrole uitvoeren op een schijf waarvan de server niet antwoordt",
+    },
+    groups: {
+      title: "Meerdere schijven tegelijk",
+      text: "Vink rijen aan voor een eenmalige selectie, of bewaar groepen zoals Thuis en Kantoor voor de schijven die je dagelijks gebruikt.",
+      alt: "Drie schijfrijen aanvinken zodat de selectiebalk verschijnt",
+    },
+    themes: {
+      title: "Geef het je eigen uiterlijk",
+      text: "Standaard Donker, en verder Systeem, Licht, Middernacht, Amethist, Zand, Gletsjer en Karmijn.",
+      alt: "Wisselen tussen de thema’s van Helix in Instellingen",
+    },
+    reconnect: {
+      title: "Verbindt vanzelf opnieuw",
+      text: "Een bewaker haalt weggevallen shares terug en pakt de draad op zodra de laptop ontwaakt.",
+    },
+    wake: {
+      title: "Wekt een slapende NAS",
+      text: "Bewaar het hardwareadres, en Helix stuurt een Wake-on-LAN-pakket voordat het opgeeft.",
+    },
+    away: {
+      title: "Onderweg",
+      text: "Zet een schijf vast aan zijn netwerk, of geef hem een VPN-adres voor overal elders.",
+    },
+    schedules: {
+      title: "Planningen",
+      text: "Verbind Kantoor op werkdagen om 07:00 en koppel om 23:00 alles los.",
+    },
+    tray: {
+      title: "Zit in het systeemvak",
+      text: "Verbind schijven, koppel ze los en open ze vanuit het systeemvak, met een melding als er een wegvalt.",
+    },
+    script: {
+      title: "Te gebruiken in scripts",
+      text: "--connect-all, --wake Z, --status: bestuur de draaiende app vanuit Taakplanner.",
+    },
+    encrypted: {
+      title: "Versleuteld opgeslagen",
+      text: "SQLCipher-database, wachtwoorden met PBKDF2, een herstelsleutel en kluisexports met AES-256-GCM.",
+    },
+    languages: {
+      title: "Zes talen",
+      text: "Engels, Frans, Duits, Nederlands, Indonesisch en Japans, direct om te schakelen.",
+    },
+  },
+  screens: {
+    eyebrow: "Schermen",
+    title: "Eén venster, al je schijven.",
+    intro:
+      "Elke schermafbeelding is opgenomen in de echte app, met een demoaccount waarvan de schijven naar documentatieadressen wijzen.",
+    items: {
+      dashboard: { label: "Dashboard", note: "Verbindingen, opslag en recente gebeurtenissen" },
+      drives: { label: "Schijven", note: "Elke schijf, met status en acties" },
+      diagnose: { label: "Verbindingscontrole", note: "Waarom een schijf geen verbinding maakt" },
+      groups: { label: "Groepen", note: "Sets met een naam, met één klik verbonden" },
+      files: { label: "Bestanden", note: "Mappen synchroniseren, vergelijken en opruimen" },
+      auditLog: { label: "Auditlogboek", note: "Wat er gebeurde, en wanneer" },
+      settings: { label: "Instellingen", note: "Systeemvak, opstarten, sneltoetsen, vergrendeling" },
+      signIn: { label: "Aanmelden", note: "Eén account per persoon" },
+      terminal: { label: "Terminal", note: "Dezelfde schijven, met het toetsenbord" },
+    },
+  },
+  terminal: {
+    eyebrow: "Terminal",
+    title: "Dezelfde schijven, zonder de terminal te verlaten.",
+    intro:
+      "helix-tui meldt zich aan bij hetzelfde account en werkt met het toetsenbord. Zolang Helix open is, geeft het je wijzigingen daaraan door, zodat de twee elkaar nooit tegenspreken.",
+    alt: "Aanmelden bij helix-tui, een schijf controleren en de groepen openen",
+  },
+  security: {
+    eyebrow: "Beveiliging",
+    title: "Inloggegevens die blijven waar ze horen.",
+    intro: "Helix bewaart de wachtwoorden van je NAS en gaat er ook zo mee om.",
+    scriptComment: "# bestuur de draaiende app vanuit een script",
+    waitComment: "# PowerShell wacht alleen als je erom vraagt",
+    points: [
+      { title: "Versleutelde database.", text: "SQLite met SQLCipher, met een sleutel uit de beveiligde opslag van het platform." },
+      {
+        title: "Nooit op een opdrachtregel.",
+        text: "Wachtwoorden van shares gaan naar de koppel-API van het besturingssysteem, waar geen ander proces ze kan lezen.",
+      },
+      { title: "Een weg terug.", text: "Met een eenmalige herstelsleutel stel je een vergeten accountwachtwoord opnieuw in." },
+      {
+        title: "Gecontroleerde updates.",
+        text: "Een gedownloade release wordt vergeleken met de digest die GitHub publiceert voordat er iets wordt vervangen.",
+      },
+    ],
+    link: "Lees meer over de beveiliging",
+  },
+  cta: {
+    title: "Uitpakken, registreren, schijf toevoegen",
+    text: "Releases zijn compleet: je hoeft er niets bij te installeren. Of bouw het zelf met de .NET 11 SDK en de MAUI-workload.",
+  },
+  notFound: {
+    title: "Deze pagina bestaat niet",
+    text: "Misschien is hij verplaatst. In het documentatiemenu staat elke pagina.",
+    link: "Naar de documentatie",
+  },
+};

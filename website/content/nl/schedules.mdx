@@ -1,0 +1,60 @@
+export const metadata = { title: "Planningen" };
+
+# Planningen
+
+Een planning verbindt een groep of alle schijven, koppelt ze los, of voert een [synchronisatietaak](/docs/files/) uit, op een vast tijdstip op de dagen die je kiest: “verbind *Kantoor* om 07:00 op werkdagen”, “koppel alles los om 23:00”, “voer *Foto-back-up* elke dag om 02:00 uit”.
+
+## Een planning maken
+
+Open **Schijven → Planningen** (<Kbd>Ctrl</Kbd>+<Kbd>T</Kbd>) en druk op **Nieuwe planning**.
+
+| Veld | Keuzes |
+| --- | --- |
+| **Actie** | Verbinden, Loskoppelen of Synchronisatietaak uitvoeren |
+| **Schijven** / **Synchronisatietaak** | **Alle schijven** of een van je [groepen](/docs/groups/); bij **Synchronisatietaak uitvoeren** een van je [synchronisatietaken](/docs/files/) |
+| **Tijd** | een tijdstip |
+| **Dagen** | vink de dagen van de week aan waarop hij wordt uitgevoerd |
+
+De lijst beschrijft elke planning in woorden — wat hij doet en wanneer, zoals “Werkdagen om 07:00”. Met de schakelaar op elke rij (**Deze planning uitvoeren**) zet je een planning uit zonder hem te verwijderen; met de knoppen met het potlood en de prullenbak bewerk en verwijder je hem.
+
+## Wanneer hij wordt uitgevoerd
+
+Planningen worden uitgevoerd zolang je bij Helix bent aangemeld — **ook achter het vergrendelscherm**, want een planning is een vaste opdracht, net als de herverbindingen op de achtergrond. Ze stoppen als je je afmeldt of Helix afsluit.
+
+Het tijdstip is de lokale tijd van je computer. Ben je op reis en verandert de tijdzone, dan betekent 07:00 gewoon 07:00 op de plek waar je bent.
+
+### De marge van tien minuten
+
+Een planning wordt uitgevoerd als het tijdstip **niet meer dan tien minuten geleden** is verstreken. Is het langer geleden gemist — de computer sliep, Helix draaide niet, niemand was aangemeld — dan wordt het **overgeslagen en niet te laat uitgevoerd**:
+
+- Open je om 08:00 een laptop die om 23:00 sliep, dan worden niet meteen al je schijven losgekoppeld.
+- “Verbinden om 07:00” dat tot 10:00 is gemist, wordt overgeslagen; daar is automatisch verbinden bij het opstarten voor.
+- Tien minuten is nog wel genoeg als de computer een paar minuten na het hele uur ontwaakt, of als je je precies op dat moment aanmeldt.
+
+Een planning die je maakt of bewerkt **nadat** het tijdstip van vandaag voorbij is, wacht op de volgende keer en gaat niet meteen af.
+
+Elke keer wordt één keer uitgevoerd. Mislukt het, dan wordt dat gemeld en niet opnieuw geprobeerd; vanaf daar is het aan jou en de herverbinding op de achtergrond.
+
+## Wat hij doet
+
+Een geplande uitvoering is hetzelfde als op een groepsknop drukken: elke schijf in het doel wordt verbonden of losgekoppeld, of **Automatisch verbinden** nu aan staat of niet.
+
+De enige uitzondering is het vastzetten aan een thuisnetwerk. Bij **verbinden** wordt een schijf die [aan zijn thuisnetwerk is vastgezet](/docs/away-from-home/) en geen adres voor onderweg heeft, overgeslagen als deze computer ergens anders is. Zo probeert “Kantoor verbinden” om 07:00 op een zaterdag thuis geen NAS aan de andere kant van de stad te bereiken — of te wekken. Bij **loskoppelen** telt het vastzetten niet: een schijf die via een VPN is gekoppeld, wordt om 23:00 gewoon losgekoppeld.
+
+## Een synchronisatietaak uitvoeren
+
+Een planning die een synchronisatietaak uitvoert, start die op de achtergrond en gaat verder; de schijfplanningen die op hetzelfde moment aan de beurt zijn, wachten er niet op. Zorg dat de schijven waarvan de taak leest en waarnaar hij schrijft dan verbonden zijn: een planning die ze een paar minuten eerder verbindt, regelt dat. Is de bron of het doel er niet, dan wordt de uitvoering als mislukt gemeld en wordt er niets op de lokale schijf aangemaakt.
+
+<Callout type="warn">
+Een **spiegeltaak** die door een planning wordt uitgevoerd, **kopieert maar verwijdert nooit**. Helix vraagt om bevestiging vóór elke spiegeling die bestanden verwijdert, en om 02:00 is er niemand om te antwoorden. De bestanden die een spiegeling zou verwijderen, blijven dus in het doel staan en de melding vertelt hoeveel het er zijn. Voer de taak uit op de pagina **Bestanden** om ze te verwijderen.
+</Callout>
+
+Een taak die al wordt uitgevoerd, vanaf de pagina Bestanden of door een eerdere planning, wordt niet nog een keer gestart; die uitvoering wordt als mislukt gemeld.
+
+## Meldingen
+
+Elke uitvoering vertelt wat er is gedaan — “Kantoor is volgens planning verbonden” — via een melding in het systeemvak als het systeemvakpictogram er is, en anders via een banner in het venster. Waren sommige schijven niet bereikbaar, dan staat dat erbij.
+
+<Callout>
+Planningen en groepen gaan mee in een [schijfexport](/docs/import-export/), dus als je een kluis op een andere computer herstelt, komen ze samen met de schijven terug. Planningen die een synchronisatietaak uitvoeren, gaan niet mee, net als de synchronisatietaken zelf. Verwijder je een synchronisatietaak, dan verdwijnen ook de planningen die hem uitvoeren.
+</Callout>

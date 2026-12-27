@@ -1,0 +1,52 @@
+export const metadata = { title: "Terminal" };
+
+# Terminal
+
+`helix-tui` adalah Helix di jendela terminal: akun yang sama, drive yang sama, semuanya dari keyboard. Gunakan jika Anda lebih suka tidak meninggalkan shell.
+
+<Media src="tui.gif" alt="Masuk ke helix-tui, memeriksa drive, dan membuka grup" caption="Masuk, memeriksa drive, dan membuka grup." />
+
+<Callout>
+Untuk saat ini `helix-tui` hanya tersedia di Windows. Program ini belum termasuk dalam unduhan Helix: buat sendiri dari sumber seperti di bawah ini.
+</Callout>
+
+## Membuat build
+
+Anda memerlukan [.NET 11 SDK dan workload MAUI](/docs/development/).
+
+```powershell
+./scripts/publish.ps1 -Tui
+./publish/tui-win-x64/helix-tui.exe
+```
+
+Jalankan Helix sekali dan buat akun sebelum pertama kali memakainya. `helix-tui` membuka data yang dipakai aplikasi terpasang dan tidak pernah membuat datanya sendiri.
+
+## Tombol
+
+| Tombol | Tindakan |
+| --- | --- |
+| <Kbd>Enter</Kbd> atau <Kbd>Space</Kbd> | sambungkan atau putuskan drive yang dipilih |
+| <Kbd>C</Kbd> / <Kbd>D</Kbd> | sambungkan / putuskan |
+| <Kbd>Shift</Kbd>+<Kbd>C</Kbd> / <Kbd>Shift</Kbd>+<Kbd>D</Kbd> | sambungkan / putuskan semua drive |
+| <Kbd>G</Kbd> | [grup](/docs/groups/) |
+| <Kbd>N</Kbd> | tambahkan drive |
+| <Kbd>Del</Kbd> | hapus drive |
+| <Kbd>I</Kbd> | jalankan [pemeriksaan koneksi](/docs/diagnosing/) |
+| <Kbd>W</Kbd> | bangunkan NAS-nya |
+| <Kbd>O</Kbd> | buka foldernya |
+| <Kbd>L</Kbd> | log audit |
+| <Kbd>R</Kbd> | segarkan |
+| <Kbd>?</Kbd> | tampilkan tombol-tombol ini |
+| <Kbd>X</Kbd> / <Kbd>Q</Kbd> | keluar dari akun / tutup program |
+
+Pemutusan akan bertanya dulu jika masih ada file yang terbuka di drive, dan selalu bertanya untuk grup atau semua drive.
+
+<Media src="tui-diagnose.png" alt="Pemeriksaan koneksi di helix-tui, menunjukkan bahwa server tidak menjawab" caption="Pemeriksaan koneksi." />
+
+## Bersama aplikasi
+
+Selama Helix terbuka, `helix-tui` menyerahkan penyambungan dan pemutusan kepadanya. Jika tidak, Helix akan melihat drive terputus dan langsung menyambungkannya kembali. Keduanya harus masuk ke akun yang sama, dan Helix tidak boleh terkunci.
+
+Saat Helix ditutup, `helix-tui` melakukan pekerjaannya sendiri. Program ini tidak menyambungkan kembali drive yang koneksinya hilang dan tidak menjalankan [jadwal](/docs/schedules/); untuk itu, biarkan Helix berjalan.
+
+`helix-tui` mengikuti bahasa dan kunci otomatis Anda: setelah waktu yang diatur di [Pengaturan](/docs/settings/), Anda dikeluarkan dari akun.

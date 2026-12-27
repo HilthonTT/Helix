@@ -1,0 +1,195 @@
+export const en = {
+  meta: {
+    tagline: "Your NAS drives, connected and kept that way",
+    description:
+      "Helix is a desktop app for Windows and macOS that maps NAS shares to drive letters, keeps them connected, and tells you why one will not connect.",
+  },
+  header: {
+    home: "Helix home",
+    features: "Features",
+    screens: "Screens",
+    docs: "Docs",
+    commandLine: "Command line",
+    language: "Language",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+  },
+  footer: {
+    project: "Project",
+    documentation: "Documentation",
+    download: "Download",
+    issues: "Issues",
+    license: "MIT licensed",
+    platforms: ".NET MAUI · Windows and macOS",
+  },
+  download: {
+    download: "Download",
+    downloadFor: "Download for {platform}",
+    lastMac: "last macOS build",
+    alsoFor: "Also for",
+    allReleases: "all releases",
+  },
+  copyCommand: "Copy command",
+  readMore: "Read more",
+  docs: {
+    menu: "Documentation menu",
+    previous: "Previous",
+    next: "Next",
+    sections: {
+      start: "Getting started",
+      using: "Using Helix",
+      reference: "Reference",
+      contributing: "Contributing",
+    },
+    pages: {
+      introduction: "Introduction",
+      installation: "Installation",
+      "quick-start": "Quick start",
+      dashboard: "The dashboard",
+      insights: "Insights",
+      "nas-monitor": "NAS monitor",
+      "adding-drives": "Adding drives",
+      diagnosing: "Diagnosing a drive",
+      groups: "Groups & selections",
+      schedules: "Schedules",
+      files: "Files",
+      "away-from-home": "Away from home",
+      "tray-and-shortcuts": "Tray & shortcuts",
+      "command-line": "Command line",
+      terminal: "Terminal",
+      "import-export": "Import & export",
+      settings: "Settings & themes",
+      security: "Security",
+      platforms: "Platform support",
+      troubleshooting: "Troubleshooting",
+      architecture: "Architecture",
+      development: "Development",
+      releasing: "Releasing",
+      media: "Recording media",
+    },
+  },
+  hero: {
+    badge: "Windows 10+ and macOS 15+",
+    tagline: "Your NAS drives, connected and kept that way.",
+    text: "Helix maps network shares to drive letters, watches them, and brings them back when they drop: after sleep, on a new network, or when the NAS wakes up. When one will not connect, it tells you why.",
+    getStarted: "Get started",
+    star: "Star on GitHub",
+    protocols: "Protocols",
+    platforms: "Platforms",
+    license: "License",
+    overviewAlt: "Signing in to Helix, then visiting the drives, files, audit log and settings",
+  },
+  features: {
+    eyebrow: "Features",
+    title: "Built for the drives you actually have.",
+    intro:
+      "Thirteen shares on one NAS, a laptop that leaves the house, a server that sleeps at night. Helix is written around that, on the Win32 WNet API on Windows and NetFS on macOS.",
+    add: {
+      title: "Add a drive in seconds",
+      text: "Pick a free letter, type the server and the share, test it without mounting anything, save.",
+      alt: "Filling in the add-drive sheet and saving a new drive",
+    },
+    diagnose: {
+      title: "Know why it will not connect",
+      text: "The connection check walks the name, the server, the share and the letter, and says which step failed.",
+      alt: "Running the connection check on a drive whose server does not answer",
+    },
+    groups: {
+      title: "Act on several at once",
+      text: "Tick rows for a one-off selection, or save groups like Home and Office for the sets you use daily.",
+      alt: "Ticking three drive rows so the selection bar appears",
+    },
+    themes: {
+      title: "Make it yours",
+      text: "Dark by default, plus System, Light, Midnight, Amethyst, Sand, Glacier and Crimson.",
+      alt: "Switching between Helix's themes in Settings",
+    },
+    reconnect: {
+      title: "Reconnects on its own",
+      text: "A watchdog brings dropped shares back, and catches up the moment the laptop wakes.",
+    },
+    wake: {
+      title: "Wakes a sleeping NAS",
+      text: "Store its hardware address and Helix sends a Wake-on-LAN packet before giving up.",
+    },
+    away: {
+      title: "Away from home",
+      text: "Pin a drive to its network, or give it a VPN address to use everywhere else.",
+    },
+    schedules: {
+      title: "Schedules",
+      text: "Connect Office at 07:00 on weekdays, take everything down at 23:00.",
+    },
+    tray: {
+      title: "Lives in the tray",
+      text: "Connect, disconnect and open drives from the tray, with a toast when one drops.",
+    },
+    script: {
+      title: "Scriptable",
+      text: "--connect-all, --wake Z, --status: drive the running app from Task Scheduler.",
+    },
+    encrypted: {
+      title: "Encrypted at rest",
+      text: "SQLCipher database, PBKDF2 passwords, a recovery key, AES-256-GCM vault exports.",
+    },
+    languages: {
+      title: "Six languages",
+      text: "English, French, German, Dutch, Indonesian and Japanese, switched live.",
+    },
+  },
+  screens: {
+    eyebrow: "Screens",
+    title: "One window, the whole estate.",
+    intro:
+      "Every screenshot is recorded from the real app against a demo account whose drives point at documentation addresses.",
+    items: {
+      dashboard: { label: "Dashboard", note: "Connections, storage and recent events" },
+      drives: { label: "Drives", note: "Every drive, its status and its actions" },
+      diagnose: { label: "Connection check", note: "Why a drive will not connect" },
+      groups: { label: "Groups", note: "Named sets, connected in one click" },
+      files: { label: "Files", note: "Sync, compare and tidy folders" },
+      auditLog: { label: "Audit log", note: "What happened, and when" },
+      settings: { label: "Settings", note: "Tray, startup, shortcuts, idle lock" },
+      signIn: { label: "Sign in", note: "One account per person" },
+      terminal: { label: "Terminal", note: "The same drives from the keyboard" },
+    },
+  },
+  terminal: {
+    eyebrow: "Terminal",
+    title: "The same drives, without leaving the terminal.",
+    intro:
+      "helix-tui signs in to the same account and works from the keyboard. While Helix is open it passes your changes to it, so the two never disagree.",
+    alt: "Signing in to helix-tui, checking a drive and opening the groups",
+  },
+  security: {
+    eyebrow: "Security",
+    title: "Credentials that stay where they belong.",
+    intro: "Helix holds the passwords to your NAS, so it treats them that way.",
+    scriptComment: "# drive the running app from a script",
+    waitComment: "# PowerShell waits only when asked",
+    points: [
+      { title: "Encrypted database.", text: "SQLite under SQLCipher, keyed from the platform's secure store." },
+      {
+        title: "Never on a command line.",
+        text: "Share passwords go to the OS mount API, where no other process can read them.",
+      },
+      { title: "A way back in.", text: "A one-time recovery key resets a forgotten account password." },
+      {
+        title: "Verified updates.",
+        text: "A downloaded release is checked against the digest GitHub publishes before anything is replaced.",
+      },
+    ],
+    link: "Read the security notes",
+  },
+  cta: {
+    title: "Unzip it, register, add a drive",
+    text: "Releases are self-contained: nothing to install beside them. Or build it yourself with the .NET 11 SDK and the MAUI workload.",
+  },
+  notFound: {
+    title: "This page does not exist",
+    text: "It may have moved. The documentation menu lists every page.",
+    link: "Go to the documentation",
+  },
+};
+
+export type Messages = typeof en;

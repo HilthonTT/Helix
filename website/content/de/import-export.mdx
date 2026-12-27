@@ -1,0 +1,60 @@
+export const metadata = { title: "Import & Export" };
+
+# Import & Export
+
+Ihre Laufwerke, Gruppen und Zeitpläne lassen sich in einer einzigen verschlüsselten Datei speichern, einem **Tresor**, und daraus wiederherstellen — auf diesem Computer nach einer Neuinstallation oder auf einem anderen, ob Windows oder Mac.
+
+## Exportieren
+
+Drücken Sie im Dashboard **Laufwerke exportieren** oder <Kbd>Ctrl</Kbd>+<Kbd>E</Kbd>.
+
+1. Geben Sie eine **Passphrase** ein und zur Bestätigung noch einmal.
+2. Wählen Sie einen Ordner.
+
+Helix schreibt dort eine `.helixvault`-Datei. Eine NAS-Freigabe ist ein guter Platz dafür.
+
+<Callout type="warn">
+Der Tresor enthält Ihre NAS-Passwörter. Er ist mit AES-256-GCM verschlüsselt, mit einem Schlüssel, der per PBKDF2-SHA512 aus Ihrer Passphrase abgeleitet wird, und deshalb nur so stark wie die Passphrase. Wählen Sie eine lange und verlieren Sie sie nicht — ohne sie lässt sich ein Tresor nicht öffnen.
+</Callout>
+
+## Importieren
+
+Drücken Sie **Laufwerke importieren** oder <Kbd>Ctrl</Kbd>+<Kbd>I</Kbd>, wählen Sie die `.helixvault`-Datei und geben Sie die Passphrase ein, mit der sie exportiert wurde. Die Laufwerke werden dem Konto hinzugefügt, mit dem Sie angemeldet sind.
+
+- Ein Laufwerk, dessen Buchstaben Sie schon für ein Laufwerk verwenden, wird übersprungen.
+- Ein Laufwerk, dessen Buchstabe auf diesem Computer von etwas anderem belegt ist — einem USB-Stick, einer anderen Zuordnung —, wird übersprungen.
+- Ein Laufwerk, dessen Buchstabe **bereits genau dieser Freigabe zugeordnet** ist, wird importiert. Das ist der übliche Zustand nach einer Neuinstallation: Die Windows-Zuordnungen sind noch da, und der Tresor bringt die Einträge zurück, die sie beschreiben.
+- Eine Gruppe, deren Namen Sie schon verwenden, wird übersprungen. Ihre Laufwerke werden über den Buchstaben zugeordnet; eine Gruppe mit einem Laufwerk, das Sie schon hatten, verweist also auf dieses Laufwerk.
+- Ein Zeitplan, den Sie schon haben — gleiche Gruppe, Aktion, Uhrzeit und Tage —, wird übersprungen, ebenso einer, dessen Gruppe weder im Tresor noch auf diesem Computer vorhanden ist.
+- Konnte nichts importiert werden, sagt Helix das, statt einen Erfolg zu melden.
+- Bei einer falschen Passphrase oder einer beschädigten Datei wird nichts importiert.
+
+## Was enthalten ist
+
+| Im Tresor | Nicht im Tresor |
+| --- | --- |
+| Buchstabe, Name der Freigabe und NAS-Adresse | Einstellungen und Design |
+| Benutzername und Passwort | das Prüfprotokoll und der Speicherverlauf |
+| **Automatisch verbinden**, **Bei der Windows-Anmeldung wiederherstellen**, **Über den Servernamen verbinden** | Ihr Helix-Konto und der Wiederherstellungsschlüssel |
+| Adresse für unterwegs | |
+| Hardwareadresse für Wake-on-LAN | |
+| Bindung an das Heimnetz | |
+| Gruppen, mit Namen und den Buchstaben ihrer Laufwerke | |
+| Zeitpläne, auch ob sie ausgeschaltet sind | |
+
+Die Bindung an das Heimnetz ist die Hardwareadresse des Routers, und die gilt auf einem anderen Computer im selben Netzwerk genauso. Gebundene Laufwerke bleiben also nach einer Wiederherstellung gebunden.
+
+Eine ungültige Adresse für unterwegs oder Hardwareadresse wird beim Import weggelassen, statt dass das ganze Laufwerk scheitert.
+
+Tresore aus der Zeit, bevor Gruppen und Zeitpläne enthalten waren, lassen sich weiterhin importieren. Ein Tresor aus dieser Version lässt sich mit einem älteren Helix nicht öffnen; es meldet ihn als ungültig — aktualisieren Sie zuerst.
+
+## Zwischen Windows und macOS wechseln
+
+Ein auf einer Plattform exportierter Tresor lässt sich auf der anderen importieren. Auf einem Mac wird aus dem Buchstaben eines Laufwerks ein Ordner unter `~/Helix Drives`, und die Schalter, die es nur unter Windows gibt, bleiben erhalten, haben aber keine Wirkung.
+
+## Auf einen neuen Computer umziehen
+
+1. Exportieren Sie auf dem alten Computer einen Tresor.
+2. [Installieren](/docs/installation/) Sie Helix auf dem neuen und registrieren Sie ein Konto.
+3. Importieren Sie den Tresor.
+4. Nehmen Sie Ihre [Einstellungen](/docs/settings/) vor. Ihre [Gruppen](/docs/groups/) und [Zeitpläne](/docs/schedules/) sind mit den Laufwerken umgezogen.

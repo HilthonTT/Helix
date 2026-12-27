@@ -1,0 +1,109 @@
+export const metadata = { title: "Entwicklung" };
+
+# Entwicklung
+
+Helix aus dem Quellcode bauen, seine Tests ausführen und was die CI prüft.
+
+## Voraussetzungen
+
+| | Windows | macOS |
+| --- | --- | --- |
+| SDK | [.NET 11 SDK](https://dotnet.microsoft.com/download) | .NET 11 SDK |
+| Workload | .NET MAUI (Visual-Studio-Installer oder `dotnet workload install maui`) | `dotnet workload install maui` |
+| IDE / Werkzeuge | Visual Studio 2026 | Xcode |
+
+Die Mac-Catalyst-Variante lässt sich nur auf einem Mac kompilieren.
+
+## Bauen
+
+```sh
+git clone https://github.com/HilthonTT/Helix.git
+cd Helix
+dotnet build Helix.slnx
+```
+
+`Helix.App` und `Helix.Infrastructure` wählen ihr Zielframework nach dem Betriebssystem des Rechners — `net11.0-windows10.0.19041.0` unter Windows, `net11.0-maccatalyst` auf einem Mac —, ein `-f` ist also nicht nötig. Bauen Sie auf einem Mac nur das App-Projekt, denn die Projektmappe enthält auch Testprojekte, die es nur für Windows gibt:
+
+```sh
+dotnet build src/Helix.App/Helix.App.csproj
+```
+
+## Starten
+
+Öffnen Sie unter Windows `Helix.slnx` in Visual Studio 2026, legen Sie `Helix.App` als Startprojekt fest und drücken Sie <Kbd>F5</Kbd>. Die App wird wegen ihrer Windows-Paketkonfiguration aus der IDE gestartet und nicht mit `dotnet run`.
+
+## Testen
+
+```sh
+dotnet test Helix.slnx
+dotnet test tests/Application.UnitTests/Application.UnitTests.csproj
+dotnet test tests/Infrastructure.UnitTests/Infrastructure.UnitTests.csproj
+dotnet test tests/ArchitectureTests/ArchitectureTests.csproj
+
+# ein einzelner Test
+dotnet test tests/Application.UnitTests/Application.UnitTests.csproj --filter "FullyQualifiedName~CreateDriveTests"
+```
+
+| Suite | Ziel | Läuft auf |
+| --- | --- | --- |
+| `Application.UnitTests` | `net11.0` | überall |
+| `Infrastructure.UnitTests` | Windows-Variante | Windows |
+| `ArchitectureTests` | Windows-Variante | Windows |
+
+## Skripte
+
+`scripts/` verpackt die gängigen Befehle für Windows PowerShell 5.1 und PowerShell 7. Jedes Skript hat eine Dokumentation über `Get-Help` und wählt die richtigen Projekte für das Betriebssystem des Rechners.
+
+```powershell
+./scripts/build.ps1 [-Configuration Release] [-Clean]
+./scripts/test.ps1 [-Suite Application,Architecture] [-Filter CreateDriveTests] [-NoBuild] [-Trx]
+./scripts/clean.ps1
+./scripts/publish.ps1 [-Runtime win-x64,win-arm64] [-Zip] [-Tag v2.2.8]
+./scripts/migration.ps1 add <Name> | remove | list
+```
+
+| Skript | Was es macht |
+| --- | --- |
+| `build.ps1` | baut die Projektmappe (Windows) oder das App-Projekt (macOS); `-Clean` führt vorher `clean.ps1` aus |
+| `test.ps1` | führt die Suites aus und macht nach einer fehlgeschlagenen weiter; auf einem Mac läuft nur Application |
+| `clean.ps1` | löscht alle `bin`- und `obj`-Ordner unter `src` und `tests` — die Abhilfe, wenn ein Build weiter die alte Version meldet |
+| `publish.ps1` | dasselbe Windows-Publish wie im Release-Workflow — siehe [Releases veröffentlichen](/docs/releasing/) |
+| `migration.ps1` | EF-Core-Migrationen mit den richtigen Projekten und dem richtigen Framework |
+
+## Datenbankmigrationen
+
+Migrationen liegen in `Helix.Infrastructure`, aber die EF-Werkzeuge werden von `Helix.App` referenziert. Deshalb ist die App das Startprojekt, und `--framework` ist nötig, weil die Projekte mehrere Zielframeworks haben:
+
+```sh
+dotnet ef migrations add <Name> --project src/Helix.Infrastructure --startup-project src/Helix.App --framework net11.0-windows10.0.19041.0
+```
+
+`./scripts/migration.ps1 add <Name>` macht dasselbe und stellt vorher `dotnet-ef` aus dem lokalen Tool-Manifest wieder her.
+
+## Konventionen
+
+- Central Package Management: Jede NuGet-Version steht in `Directory.Packages.props`, und Projektdateien verweisen ohne `Version` auf Pakete.
+- `.editorconfig` legt den Stil fest; führen Sie `dotnet format Helix.slnx` aus.
+- Dateiweite Namespaces, primäre Konstruktoren, standardmäßig `sealed`, Nullable aktiviert und keine Warnungen.
+- Protokollieren Sie über `ILogger<T>`, nie mit `Debug.WriteLine`.
+- Jeder für Benutzer sichtbare Text gehört in `Resources/Languages/AppResources.resx`; es genügt, den englischen Text hinzuzufügen, Übersetzungen können folgen.
+- Die Website gibt es in denselben sechs Sprachen. Ihre Seiten liegen in `website/content/<language>/` und ihre eigenen Texte in `website/messages/<language>.ts`.
+
+## Continuous Integration
+
+Jeder Push und jeder Pull Request auf `main` startet `.github/workflows/ci.yml`:
+
+| Job | Runner | Was er macht |
+| --- | --- | --- |
+| **Build & Test (Windows)** | `windows-latest` | baut `Helix.slnx` in Release und führt alle drei Suites aus |
+| **Build (macOS)** | `xcode-27` | baut die Mac-Catalyst-Variante und führt die Application-Suite aus |
+
+<Callout>
+Das Mac-Catalyst-SDK von .NET 11 braucht Xcode 27.2, das `macos-latest` nicht hat. Beide macOS-Jobs, hier und unter [Releases veröffentlichen](/docs/releasing/), laufen auf GitHubs Image `xcode-27` und wählen dessen neuestes Xcode.
+</Callout>
+
+CodeQL prüft die C#-Quellen und die Workflows bei jedem Push, jedem Pull Request und wöchentlich, und Dependabot öffnet wöchentlich gebündelte Updates für NuGet-Pakete und GitHub Actions.
+
+## Pull Requests
+
+Führen Sie den Build und alle drei Suites aus, bevor Sie einen Pull Request öffnen; genau das macht auch die CI. Beschränken Sie jeden PR auf eine logische Änderung, ergänzen Sie Tests, wenn sich Verhalten ändert, und fügen Sie bei Änderungen an der Oberfläche Screenshots von vorher und nachher bei. Committen Sie nie Anmeldedaten, echte NAS-Adressen oder `.helixvault`-Dateien.

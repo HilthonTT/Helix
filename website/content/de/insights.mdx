@@ -1,0 +1,42 @@
+export const metadata = { title: "Einblicke" };
+
+# Einblicke
+
+**Einblicke** in der Seitenleiste zeigt zwei Dinge, die Helix im Hintergrund aufzeichnet: wie voll jedes NAS-Volume im Lauf der Zeit war und welche Laufwerke ihre Verbindung verloren haben.
+
+<Media src="insights.png" alt="Die Seite „Einblicke“, bevor Speichermessungen aufgezeichnet wurden" />
+
+## Speicher im Zeitverlauf
+
+Helix misst jedes verbundene Volume bis zu viermal am Tag, solange es läuft, und behält einen Messwert pro Volume und Tag, etwa dreizehn Monate lang. „Einblicke“ stellt diese Messwerte dar, mit einem Diagramm pro Volume.
+
+| Bedienelement | Was es macht |
+| --- | --- |
+| **30 Tage** / **90 Tage** / **1 Jahr** | wie viel Verlauf die Diagramme zeigen. Standard sind 90 Tage |
+
+Jedes Volume zeigt:
+
+- **wie voll es jetzt ist**, in Prozent und als belegter gegenüber gesamtem Speicher,
+- **eine Trendzeile**: *Freier Speicher sinkt um 3,2 GB pro Tag*, *Freier Speicher bleibt gleich oder wächst* oder *Noch zu wenig Verlauf für einen Trend*,
+- **das Diagramm** mit dem belegten Anteil in Prozent, sodass ein 2-TB-Volume und ein 40-TB-Pool dieselbe Skala haben,
+- **den Zeitraum** der gezeigten Messwerte und ihre Anzahl.
+
+Volumes, die am ehesten voll sind, stehen zuerst.
+
+Der Trend beruht immer auf den **letzten 30 Tagen**, egal welchen Zeitraum Sie gerade ansehen. Es ist derselbe Wert wie hinter der Zeile *Beim aktuellen Tempo in etwa … voll* im [Dashboard](/docs/dashboard/), die beiden widersprechen sich also nie. Ein Jahr Verlauf ist zum Ansehen da, nicht für Vorhersagen.
+
+Ein Volume wird an seiner Gesamtgröße erkannt, genau wie das Dashboard Volumes zählt. Wenn Sie ein Volume vergrößern, beginnt ein neuer Verlauf, und der alte läuft aus.
+
+Steht auf der Seite **Noch nichts aufgezeichnet**, hat Helix noch kein verbundenes Laufwerk gemessen. Lassen Sie Helix mit verbundenen Laufwerken laufen, und die Diagramme füllen sich ab dem ersten Tag.
+
+## Zuverlässigkeit der Laufwerke
+
+Die zweite Hälfte listet jedes Laufwerk auf, das in den letzten 30 Tagen **die Verbindung verloren** hat, mit:
+
+- der Zahl der Abbrüche und wie viele davon in die letzte Woche fielen,
+- dem Zeitpunkt des letzten Abbruchs,
+- der Angabe, ob es von selbst zurückkam und wie schnell das meist ging.
+
+Ein Laufwerk, das in der letzten Woche dreimal oder öfter abgebrochen ist, wird mit einer Warnung markiert. Laufwerke ohne Abbrüche werden weggelassen, damit das eine, das ständig die Verbindung verliert, nicht zwischen dreizehn unauffälligen untergeht. Ist keines abgebrochen, sagt die Seite das.
+
+Die Zahlen stammen aus dem [Prüfprotokoll](/docs/settings/) und werden genauso gezählt wie die Zeilen zur Zuverlässigkeit unter [Diagnose eines Laufwerks](/docs/diagnosing/). Abbrüche werden nur bemerkt, während Helix läuft: Ein Laufwerk, das bei geschlossener App ausfiel, wird nicht gezählt.

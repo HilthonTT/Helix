@@ -1,0 +1,61 @@
+export const metadata = { title: "Pemantau NAS" };
+
+# Pemantau NAS
+
+**NAS**, di bilah sisi, menemukan NAS di balik drive Anda, masuk ke antarmuka webnya sendiri, dan menampilkan keadaan perangkat itu: CPU dan memori, suhu, lalu lintas jaringan, kumpulan penyimpanan, setiap disk, kipas, dan UPS. Helix mendukung **QNAP** (QTS dan QuTS hero), **Synology** (DSM 7, dan DSM 6.2), serta **UGREEN** (UGOS Pro).
+
+## Menemukan NAS Anda
+
+Tidak ada yang perlu disiapkan. Helix memeriksa setiap server yang dihubungi drive Anda untuk mencari antarmuka web QNAP, Synology, atau UGREEN, dan setiap yang ditemukan muncul sendiri di halaman. Helix masuk dengan nama pengguna dan kata sandi yang sudah dipakai drive Anda, mulai dari yang terakhir digunakan.
+
+Di luar rumah, Helix menjangkau NAS dengan cara yang sama seperti drive Anda: lewat **alamat saat di luar rumah** milik sebuah drive, misalnya alamat Tailscale atau VPN-nya. Jika halaman tetap kosong, pilih **Cari lagi** setelah NAS menyala. NAS hilang dari halaman saat Anda menghapus drive terakhir yang ada di sana.
+
+### Jika akun drive Anda tidak cukup
+
+Membaca status memerlukan akun **administrator**, dan pengguna share sering kali bukan administrator. Jika tidak ada akun drive yang berhasil, halaman memberi tahu dan menawarkan **Gunakan akun lain**:
+
+| Kolom | Yang diisi |
+| --- | --- |
+| **Masuk dengan akun drive saya** | nonaktifkan untuk memasukkan akun tersendiri bagi NAS ini |
+| **Nama pengguna / Kata sandi** | akun administrator yang **tidak** memakai verifikasi dua langkah |
+| **Port / Gunakan HTTPS** | hanya jika Helix menemukan yang salah. Bawaan: 8080 (443 dengan HTTPS) di QNAP, 5000 (5001 dengan HTTPS) di Synology, 9999 (9443) di UGREEN |
+
+Kata sandinya disimpan di basis data Helix yang terenkripsi bersama kata sandi drive. Helix mengutamakan HTTPS jika NAS menawarkannya. Helix menerima sertifikat yang ditandatangani sendiri oleh NAS pada kali pertama dan mengingatnya. Jika kemudian NAS menampilkan sertifikat lain, Helix tidak mengirim apa pun dan bertanya kepada Anda dulu: pilih **Percayai sertifikat baru** hanya jika Anda memperbarui sertifikat atau mereset NAS.
+
+## Yang ditampilkan halaman ini
+
+Halaman diperbarui setiap lima detik selama terbuka:
+
+- petak **CPU, memori, jaringan, dan suhu**, dengan grafik CPU dan memori selama lima menit terakhir,
+- **Kesehatan**: apa pun yang perlu perhatian, atau *Semuanya tampak sehat*,
+- **Kumpulan penyimpanan**: level RAID, status (*Sehat*, *Terdegradasi*, *Membangun ulang* …), dan seberapa penuh masing-masing,
+- **Disk**: model, ukuran, suhu, kesehatan, dan jam menyala, serta apakah disk sedang tidur,
+- **Pendinginan dan daya**: kecepatan kipas dan daya UPS,
+- catatan saat **firmware baru** tersedia.
+
+Tombol pensil, mulai ulang, dan daya membuka pengaturan masuk, memulai ulang NAS, atau mematikannya. Helix bertanya sebelum memulai ulang atau mematikan. Drive yang terpasang dari NAS itu terputus selama NAS mati, dan pemantau latar belakang menyambungkannya kembali setelah NAS menyala.
+
+## Apa yang dianggap masalah
+
+| Masalah | Kapan |
+| --- | --- |
+| Kumpulan terdegradasi, rusak, sedang dibangun ulang, atau peringatan | sesuai laporan NAS |
+| Kumpulan hampir penuh | 90% terpakai (kritis pada 97%) |
+| Disk gagal atau peringatan | sesuai laporan NAS |
+| Disk terlalu panas | 55 °C (kritis pada 62 °C) |
+| CPU terlalu panas | 85 °C (kritis pada 95 °C) |
+| Gangguan kipas | saat NAS menandai sebuah kipas bermasalah |
+
+Kartu **Kesehatan NAS** di dasbor menampilkan setiap NAS dengan CPU, memori, dan disk terpanasnya, serta masalah pertamanya. Selama berjalan, Helix memeriksa setiap dua menit dan mengumumkan setiap masalah **baru** satu kali, di baki sistem, atau sebagai banner jika tidak ada baki.
+
+Di Synology, Helix menampilkan setiap **volume**, bukan setiap kumpulan penyimpanan: kumpulan menghitung ruang yang diberikan ke volumenya sebagai terpakai, sehingga tampak hampir penuh di setiap Synology. Status volume adalah yang terburuk antara statusnya sendiri dan status kumpulannya, dan DSM tidak melaporkan suhu CPU secara terpisah, hanya suhu sistem.
+
+API QNAP tidak melaporkan status RAID untuk setiap volume. Jika tidak dilaporkan, kumpulan tidak menampilkan status dan hanya aturan ruang yang berlaku. Helix tidak pernah membaca data SMART secara langsung, karena pembacaan itu mencegah disk masuk mode tidur. Helix mengandalkan status kesehatan yang sudah disimpulkan NAS dari SMART.
+
+## Pemecahan masalah
+
+- **Tidak ada NAS yang ditemukan**: buka antarmuka web NAS di browser dari komputer yang sama, memakai alamat yang dipakai drive Anda. Helix mencari di port 443, 8081, 8080, dan 80 untuk QNAP, 5001 dan 5000 untuk Synology, serta 9443 dan 9999 untuk UGREEN. Antarmuka web yang dipindahkan ke port lain tidak akan ditemukan.
+- **NAS menolak nama pengguna dan kata sandi**: Helix menunggu 30 menit sebelum mencoba lagi akun yang ditolak, sehingga komputer Anda tidak pernah sampai diblokir. Gunakan **Gunakan akun lain**, atau perbaiki kata sandi drive.
+- **Verifikasi dua langkah**: buat akun admin tanpa verifikasi itu untuk Helix, atau nonaktifkan untuk akun yang Anda pakai.
+- **NAS menolak permintaan**: akun berhasil masuk tetapi bukan administrator. Gunakan **Gunakan akun lain**.
+- **NAS telah memblokir komputer ini** (Synology): **Auto Block** di DSM memblokir alamat setelah terlalu banyak upaya masuk yang gagal. Helix berhenti masuk ke NAS itu selama 30 menit begitu melihatnya. Hapus alamat komputer Anda di **Control Panel → Security → Protection → Allow/Block List**, lalu pilih **Cari lagi**. Akun Synology dengan verifikasi 2 langkah ditolak seperti akun lainnya: gunakan akun administrator tanpa verifikasi itu.

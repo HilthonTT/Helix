@@ -1,0 +1,57 @@
+export const metadata = { title: "Platformondersteuning" };
+
+# Platformondersteuning
+
+Helix draait op Windows en macOS vanuit één codebase. De pagina’s, de versleutelde database, het auditlogboek en het importeren en exporteren van kluizen werken op beide hetzelfde; wat verschilt, is hoe een share wordt gekoppeld en welke integraties met het bureaublad er zijn.
+
+## In één oogopslag
+
+| | Windows | macOS |
+| --- | --- | --- |
+| Minimale versie | Windows 10 build 19041 | macOS 15 |
+| Architecturen | x64, Arm64 | universeel (Intel en Apple Silicon) |
+| Aangeboden als | op zichzelf staand zipbestand | niet-ondertekende `.app` in een zipbestand |
+| Koppelpunt | een stationsletter, `Z:\` | een map, `~/Helix Drives/Z` |
+| Koppel-API | Win32 WNet (`mpr.dll`) | NetFS |
+| Protocollen | SMB, WebDAV (vereist de service WebClient), NFS (vereist Client voor NFS; niet in Home-edities) | SMB, WebDAV, NFS |
+| Starten bij aanmelden | snelkoppeling in de map Opstarten | LaunchAgent |
+| Snelkoppeling op het bureaublad | `.lnk` op het bureaublad | koppeling naar de `.app` |
+| Systeemvakpictogram | systeemvak | menubalk |
+| Meldingen | ballonmeldingen in het systeemvak | Berichtencentrum |
+| Vastzetten aan thuisnetwerk | ja | ja |
+| Wake-on-LAN | ja | ja |
+| Hardwareadres **Opzoeken** | ja | nee — typ het zelf |
+| Shares van een server bekijken | ja | nee |
+| Bestaande koppelingen toevoegen | ja | nee |
+| Permanente koppeling (herstellen bij aanmelden) | ja | nee |
+| Verbinden via de servernaam | ja | nee |
+| Aantal open bestanden vóór het loskoppelen | ja | nee — de bevestiging kan niet zeggen hoeveel bestanden er open zijn |
+| Sluiten naar het systeemvak, verbergen bij automatisch minimaliseren | ja | nee — het venster blijft in het Dock |
+| Globale sneltoetsen | ja | ja, met toegang via Toegankelijkheid |
+| Met het toetsenbord door schijfrijen | ja | nee — alleen met de muis |
+| Opdrachtregel | ja | nee |
+| Updates vanuit de app | ja | ja, als de release een macOS-build bevat. Zie hieronder |
+
+Schakelaars die op macOS niet van toepassing zijn, worden verborgen in plaats van getoond en genegeerd.
+
+## Stationsletters op macOS
+
+macOS heeft geen stationsletters, dus de letter van een schijf is daar de naam van een map onder `~/Helix Drives`: schijf `Z` wordt gekoppeld op `~/Helix Drives/Z`. De gegevens worden op beide platforms op dezelfde manier opgeslagen, en daarom kan een kluis ongewijzigd van het ene naar het andere.
+
+## Inloggegevens per server
+
+Windows staat voor je hele aanmeldsessie één set inloggegevens per server toe. Dat is de oorzaak van de meeste verbindingsproblemen met meerdere shares op één NAS — zie [Problemen oplossen](/docs/troubleshooting/). macOS meldt zich per koppeling aan, dus daar speelt dit allemaal niet, en waarschuwt de verbindingscontrole nooit dat een wachtwoord niet is getest.
+
+## Geen macOS-versie in 2.4.0 – 2.5.0
+
+De releases **2.4.0** tot en met **2.5.0** hebben geen download voor macOS. Helix stapte over op .NET 11, waarvan de Mac-toolchain Xcode 27.2 nodig heeft, en de macOS-buildmachines van GitHub hadden dat toen nog niet. Van die releases is wel gecontroleerd dat ze voor de Mac compileren, maar er is geen appbundel gebouwd of gepubliceerd.
+
+**2.5.1** wordt gebouwd op de Xcode 27-machines van GitHub en heeft weer een download voor macOS. Een Mac die nog op 2.3.6 zit, ziet die release en kan hem zoals gewoonlijk vanuit de app **Downloaden en installeren**.
+
+## Waarom de macOS-build niet is ondertekend
+
+Om een Mac-app te ondertekenen en te notariseren is een betaalde Apple Developer-identiteit nodig, en die kan niet in een openbare repository staan. De app draait ook met de App Sandbox uitgeschakeld, omdat een app in de sandbox geen netwerkbestandssysteem kan koppelen, geen LaunchAgent kan schrijven en niet bij je echte bureaublad kan. Daarom is het een rechtstreekse download en geen app in de Mac App Store. Zie [Installatie](/docs/installation/) voor hoe je langs Gatekeeper komt.
+
+## Niet ondersteund
+
+Er is geen versie voor Linux, iOS of Android.

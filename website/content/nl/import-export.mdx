@@ -1,0 +1,60 @@
+export const metadata = { title: "Importeren en exporteren" };
+
+# Importeren en exporteren
+
+Je kunt je schijven, groepen en planningen in één versleuteld bestand opslaan, een **kluis**, en ze daaruit herstellen — op deze computer na een herinstallatie, of op een andere, Windows of Mac.
+
+## Exporteren
+
+Druk op het dashboard op **Schijven exporteren**, of op <Kbd>Ctrl</Kbd>+<Kbd>E</Kbd>.
+
+1. Voer een **wachtwoordzin** in, en daarna nog een keer ter bevestiging.
+2. Kies een map.
+
+Helix schrijft daar een `.helixvault`-bestand. Een NAS-share is er een prima plek voor.
+
+<Callout type="warn">
+De kluis bevat je NAS-wachtwoorden. Hij is versleuteld met AES-256-GCM, met een sleutel die met PBKDF2-SHA512 van je wachtwoordzin is afgeleid, en is dus maar zo sterk als die wachtwoordzin. Kies een lange en raak hem niet kwijt — zonder de wachtwoordzin is een kluis op geen enkele manier te openen.
+</Callout>
+
+## Importeren
+
+Druk op **Schijven importeren**, of op <Kbd>Ctrl</Kbd>+<Kbd>I</Kbd>, kies het `.helixvault`-bestand en voer de wachtwoordzin in waarmee het is geëxporteerd. De schijven worden toegevoegd aan het account waarmee je bent aangemeld.
+
+- Een schijf met een letter waarop je al een schijf hebt, wordt overgeslagen.
+- Een schijf met een letter die door iets anders op deze computer wordt gebruikt — een USB-stick, een andere koppeling — wordt overgeslagen.
+- Een schijf met een letter die **al aan diezelfde share is gekoppeld**, wordt geïmporteerd. Dat is de gebruikelijke situatie na een herinstallatie: de Windows-koppelingen bestaan nog, en de kluis brengt de gegevens terug die erbij horen.
+- Een groep met een naam die je al hebt, wordt overgeslagen. De schijven in een groep worden op letter teruggevonden, dus een groep met een schijf die je al had, verwijst naar die schijf.
+- Een planning die je al hebt — zelfde groep, actie, tijd en dagen — wordt overgeslagen, net als een planning waarvan de groep niet in de kluis of op deze computer staat.
+- Kon er niets worden geïmporteerd, dan zegt Helix dat, in plaats van te melden dat het gelukt is.
+- Met een verkeerde wachtwoordzin of een beschadigd bestand wordt er niets geïmporteerd.
+
+## Wat er meegaat
+
+| In de kluis | Niet in de kluis |
+| --- | --- |
+| letter, naam van de share en NAS-adres | instellingen en thema |
+| gebruikersnaam en wachtwoord | het auditlogboek en de opslaggeschiedenis |
+| **Automatisch verbinden**, **Opnieuw verbinden bij Windows-aanmelding**, **Verbinden via de servernaam** | je Helix-account en herstelsleutel |
+| adres voor onderweg | |
+| hardwareadres voor Wake-on-LAN | |
+| vastgezet thuisnetwerk | |
+| groepen, op naam en letters van de schijven | |
+| planningen, inclusief of ze zijn uitgeschakeld | |
+
+Het vastgezette thuisnetwerk is het hardwareadres van de router. Dat is op een andere computer in hetzelfde netwerk net zo geldig, dus vastgezette schijven blijven na het herstellen vastgezet.
+
+Een ongeldig adres voor onderweg of hardwareadres wordt bij het importeren weggelaten; de schijf zelf wordt wel geïmporteerd.
+
+Kluizen van voordat groepen en planningen meegingen, kun je nog steeds importeren. Een kluis die met deze versie is gemaakt, kan niet worden geopend door een oudere Helix, die hem als ongeldig meldt — werk die eerst bij.
+
+## Wisselen tussen Windows en macOS
+
+Een kluis die op het ene platform is geëxporteerd, kun je op het andere importeren. Op een Mac wordt de letter van een schijf een map onder `~/Helix Drives`, en de schakelaars die alleen voor Windows gelden, blijven bewaard maar doen niets.
+
+## Overstappen op een nieuwe computer
+
+1. Exporteer een kluis op de oude computer.
+2. [Installeer](/docs/installation/) Helix op de nieuwe en registreer een account.
+3. Importeer de kluis.
+4. Stel je [voorkeuren](/docs/settings/) in. Je [groepen](/docs/groups/) en [planningen](/docs/schedules/) zijn met de schijven meegekomen.

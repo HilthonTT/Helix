@@ -1,0 +1,91 @@
+export const metadata = { title: "Problemen oplossen" };
+
+# Problemen oplossen
+
+Begin met de [verbindingscontrole](/docs/diagnosing/) op de schijf in kwestie — die beantwoordt de meeste vragen van het type “waarom maakt deze geen verbinding” al. Deze pagina behandelt wat de controle niet kan.
+
+## “Meerdere verbindingen met een server” — conflicterende inloggegevens
+
+Windows staat **voor je hele aanmeldsessie één set inloggegevens per server** toe. Is er al iets onder een bepaald account met de NAS verbonden — een share die je in Verkenner hebt gekoppeld, een back-upprogramma, een Verkenner-venster op een `\\NAS\share`-pad — dan wordt een koppeling met een ander account geweigerd.
+
+Helix vangt het meeste hiervan zelf op:
+
+- Het koppelt de shares van één NAS na elkaar, zodat “alles verbinden” niet over zichzelf struikelt.
+- Houdt iets de server nog bezet, dan sluit de schijf zich bij die sessie aan en gebruikt hij het account daarvan.
+- Is de sessie een overblijfsel dat niemand gebruikt, dan ruimt Helix die op en probeert het de eigen inloggegevens van de schijf.
+- Als laatste redmiddel koppelt het via de andere naam van de server (IP-adres in plaats van hostnaam, of omgekeerd), die Windows als een andere server ziet.
+
+Meldt de controle toch een **sessieconflict**, sluit dan elk Verkenner-venster en verbreek elke koppeling die de NAS gebruikt, en probeer het opnieuw. Spreek je de NAS met een IP-adres aan, dan voorkom je de botsing door bij de schijf **Verbinden via de servernaam** aan te zetten. Op macOS speelt dit niet: dat meldt zich per koppeling aan.
+
+## Een nieuw wachtwoord “werkt”, wat je ook typt
+
+Door de regel hierboven wordt een schijf, zolang **andere shares van dezelfde NAS gekoppeld zijn**, via hun bestaande sessie gekoppeld en wordt zijn eigen opgeslagen wachtwoord nooit gecontroleerd. Wijzig je een wachtwoord en verbind je die ene schijf opnieuw, dan lijkt het te werken, ook als het wachtwoord verkeerd is.
+
+Wil je een wachtwoord echt testen, koppel dan eerst elke schijf op die NAS los en maak daarna verbinding of voer de verbindingscontrole uit. De controle waarschuwt je als het wachtwoord niet is getest.
+
+## WebDAV- of NFS-schijven maken geen verbinding
+
+Op Windows lopen WebDAV en NFS elk via een client die niet altijd draait of geïnstalleerd is.
+
+**“De WebDAV-client van Windows draait niet”**: start de service **WebClient**. Open *Services* (`services.msc`), zoek **WebClient**, zet **Opstarttype** op *Automatisch* zodat de service ook na een herstart draait, en druk op **Starten**. Of gebruik een opdrachtprompt met beheerdersrechten:
+
+```powershell
+Set-Service WebClient -StartupType Automatic
+Start-Service WebClient
+```
+
+**“De Client voor NFS van Windows is niet geïnstalleerd”**: open *Windows-onderdelen in- of uitschakelen*, vink **Services voor NFS → Client voor NFS** aan en start opnieuw op. In de Home-edities van Windows zit dit niet; gebruik op die computers SMB.
+
+Draait de client en mislukt de schijf nog steeds:
+
+- **WebDAV** verbindt alleen via HTTPS. Controleer of HTTPS op de server aan staat en of **Poort** ermee overeenkomt. Synology gebruikt 5006 voor WebDAV via HTTPS; laat het veld alleen leeg als de server op 443 antwoordt. Een certificaat dat Windows niet vertrouwt, zoals het zelfondertekende certificaat van de NAS, wordt geweigerd: installeer een vertrouwd certificaat op de NAS, of voeg het certificaat ervan toe aan de vertrouwde basiscertificaten van Windows.
+- Bij **NFS** beslist de server. Sta het IP-adres van deze computer toe in de NFS-machtigingen van de export, en controleer of het pad bij **Naam van de schijf** precies het exportpad is zoals de server het vermeldt, zoals `/volume1/media`.
+
+De verbindingscontrole test elk protocol op zijn eigen poort. Zo weet je of de server op 2049 antwoordt voor NFS, of op de WebDAV-poort, voordat je in de machtigingen gaat zoeken.
+
+## Verbindingen krijgen een time-out
+
+Een koppeling wacht maximaal dertig seconden voordat hij opgeeft. Bij een NAS die je met een naam aanspreekt, kan alleen het vinden al enkele seconden duren, vooral vlak na het aanmelden.
+
+- Meldde een schijf **Time-out bij het verbinden** en kwam de verbinding er daarna toch, dan merkt Helix dat, haalt het de fout weg en markeert het de schijf als verbonden.
+- Komen time-outs vaak voor, probeer dan het IP-adres van de NAS in plaats van de naam, of andersom.
+- Een afwezige NAS wordt in ongeveer twee seconden opgemerkt en getoond als **Onbereikbaar**, niet als time-out.
+
+## Schijven tonen Onbereikbaar of Buiten netwerk
+
+**Onbereikbaar** betekent dat de NAS helemaal niet antwoordde: hij staat uit, slaapt of zit op een ander netwerk. Helix probeert het elke 30 seconden opnieuw. Geef de schijf een [adres voor Wake-on-LAN](/docs/away-from-home/) als de NAS slaapt, of een adres voor onderweg als je hem via een VPN bereikt.
+
+**Buiten netwerk** betekent dat de schijf aan zijn thuisnetwerk is vastgezet en dat je ergens anders bent. Dat is geen fout; klik op het label om toch te verbinden.
+
+## Een schijf die ik had losgekoppeld, kwam terug
+
+Schijven die je zelf loskoppelt, worden nooit door Helix opnieuw verbonden. Een schijf waarbij **Opnieuw verbinden bij Windows-aanmelding** aan staat, wordt bij de volgende aanmelding echter door Windows zelf hersteld; zet dat uit als je het niet wilt.
+
+## Logboeken en het zipbestand met diagnosegegevens
+
+Helix houdt 14 dagen lang een logboek bij van wat het deed — ook van herverbindingen zonder jouw tussenkomst — en begint elke 2 MB een nieuw bestand.
+
+| Platform | Logboekmap (releasebuilds) |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\Helix.App\Helix.App\Data\logs` |
+| macOS | `logs` in de gegevensmap van de app in je persoonlijke Bibliotheek |
+
+**Instellingen → Diagnostische logboeken → Exporteren** bewaart ze allemaal in één zipbestand. Voeg dat toe aan een [GitHub-issue](https://github.com/HilthonTT/Helix/issues). Wachtwoorden, hosts en namen van shares blijven buiten de logboeken, op de stationsletter na, maar lees ze door voordat je ze verstuurt als je twijfelt. Het updateprogramma schrijft een eigen `helix-updates.log` in dezelfde map.
+
+<Media src="audit-log.png" alt="De auditlogboekpagina met onderbrekingen en herverbindingen, de nieuwste bovenaan" caption="Ook het auditlogboek legt elke onderbreking en automatische herverbinding vast." />
+
+## Lege database na een update
+
+Toont Helix na een update plotseling de registratiepagina en geen schijven, dan leest het vrijwel zeker een andere gegevensmap en is er niets verwijderd. Releasebuilds bewaren hun gegevens in `%LOCALAPPDATA%\Helix.App\Helix.App\Data`. Een Helix die vanuit de broncode is gebouwd met een andere pakketnaam, bewaart zijn gegevens ergens anders onder `%LOCALAPPDATA%`.
+
+1. Registreer nog geen nieuw account.
+2. Zoek onder `%LOCALAPPDATA%` naar een andere map met `helix.db` erin.
+3. Open een issue met het zipbestand met diagnosegegevens; in het logboek staat welke map bij elke start is gebruikt.
+
+## Helix start niet
+
+Kan de database niet worden geopend of de sleutel niet worden gelezen, dan toont Helix één bericht met de reden en de logboekmap en sluit het af, in plaats van een nieuwe database over je gegevens heen te zetten. Voordat een database wordt bijgewerkt, komt er een kopie naast te staan als `helix.db.bak`. Helix bewaart ook een kopie van elk van de laatste zeven dagen waarop het is gestart, in de map `Backups` naast `helix.db`. Wil je er een terugzetten, sluit Helix dan af, verwijder `helix.db-wal` en `helix.db-shm` als die er staan, en zet de kopie op de plaats van `helix.db`. De kopieën kun je alleen openen op de computer die ze heeft gemaakt.
+
+## Kom je er nog niet uit?
+
+Open een [issue](https://github.com/HilthonTT/Helix/issues) of een [discussie](https://github.com/HilthonTT/Helix/discussions) met je Helix-versie, je besturingssysteem en het zipbestand met diagnosegegevens.

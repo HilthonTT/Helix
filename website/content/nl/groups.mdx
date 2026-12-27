@@ -1,0 +1,60 @@
+export const metadata = { title: "Groepen en selecties" };
+
+# Groepen en selecties
+
+Er zijn twee manieren om iets met een deel van je schijven te doen in plaats van met één of met allemaal: een **groep** die je één keer instelt en steeds opnieuw gebruikt, en een **selectie** die je ter plekke aanvinkt.
+
+## Schijvengroepen
+
+Een groep is een verzameling schijven met een naam — “Thuis”, “Kantoor”, “Back-up” — die je in één handeling verbindt of loskoppelt.
+
+<Media src="groups.png" alt="Het venster voor groepsbeheer met groepen en de schijven die erin zitten" caption="Het groepsbeheer, geopend met Ctrl+G." />
+
+### Een groep maken
+
+Open **Schijven → Groepen** (<Kbd>Ctrl</Kbd>+<Kbd>G</Kbd>) of klik op de knop **Groepen** boven de schijvenlijst, druk op **Nieuwe groep**, geef hem een naam en vink de schijven aan die erbij horen.
+
+- Een schijf kan in meerdere groepen zitten.
+- Als je een groep verwijdert, blijven de schijven erin ongemoeid.
+- Als je een schijf verwijdert, verdwijnt hij uit elke groep waar hij in zat.
+- Als je een groep verwijdert, worden ook de [planningen](/docs/schedules/) voor die groep verwijderd.
+
+### Een groep gebruiken
+
+| Vanuit | Hoe |
+| --- | --- |
+| De strook **Groepen** op het dashboard | de knoppen om te verbinden en los te koppelen bij elke groep |
+| De zijbalk | hetzelfde, vanaf elke pagina |
+| Het groepsbeheer | **Groep verbinden** / **Groep loskoppelen** |
+| Het systeemvakmenu | de naam van de groep gevolgd door **verbinden** |
+| De opdrachtregel | `--connect-group <name>` / `--disconnect-group <name>` |
+
+Een groep verbindt **elke** schijf erin, ook schijven waarbij **Automatisch verbinden** uit staat — die schakelaar houdt een schijf alleen buiten wat Helix uit zichzelf doet, en op een groepsknop drukken doe je bewust.
+
+## Selecties
+
+Elke rij heeft een selectievakje. Vink er een paar aan — of ga naar een rij en druk op <Kbd>Space</Kbd> — en de balk boven de lijst verandert van de knoppen voor alle schijven in de selectiebalk.
+
+<Media src="selection.gif" alt="Rijen aanvinken zodat de selectiebalk verschijnt met Verbinden, Loskoppelen en Deselecteren" caption="Rijen aanvinken vervangt de knoppen voor alle schijven door de selectiebalk." />
+
+| Knop | Actie |
+| --- | --- |
+| **Verbinden** | verbind de aangevinkte schijven die losgekoppeld zijn |
+| **Loskoppelen** | koppel de aangevinkte schijven los die verbonden zijn |
+| **Deselecteren** | haal alle vinkjes weg |
+
+Het selectievakje in de kop selecteert elke getoonde rij. Zolang de selectiebalk zichtbaar is, **vervangt** hij **Alles verbinden** en **Alles loskoppelen**, zodat er nooit twijfel is over welke knop “alles” betekent.
+
+De selectie blijft na een actie staan, dus je kunt drie schijven verbinden en later dezelfde drie weer loskoppelen. Rijen die door een zoekopdracht verborgen raken, worden uitgevinkt, zodat een actie alleen geldt voor rijen die je kunt zien.
+
+## De bevestiging bij het loskoppelen
+
+Loskoppelen trekt een share weg onder alles wat er een bestand op open heeft. Koppel je meerdere schijven los, dan vraagt Helix daarom eerst: “*N* schijven worden losgekoppeld. Bestanden die je erop open hebt staan, kunnen mogelijk niet worden opgeslagen.” Dit geldt voor **Alles loskoppelen**, voor een selectie en voor het loskoppelen van een groep.
+
+Op Windows noemt de vraag ook de schijven waarop nog **bestanden of mappen geopend** zijn — een Verkenner-venster, een document, een lopende back-up — geteld zoals `net use` ze telt. Bij één rij wordt alleen in dat geval iets gevraagd; een rij die door niets wordt gebruikt, wordt meteen losgekoppeld, zoals voorheen. Helix kan zien *dat* er iets open is, niet *welk programma* het open heeft. macOS geeft dit niet door, dus daar krijg je de gewone vraag.
+
+De vraag wordt overgeslagen als er in werkelijkheid niets losgekoppeld zou worden. **Alle schijven loskoppelen** in het systeemvak, de globale sneltoets en de opdrachtregel vragen ook niets — die gebruik je als er geen venster is om de vraag in te stellen. Een [link](/docs/command-line/#links) die loskoppelt, vraagt het altijd.
+
+## Wat er bij een fout gebeurt
+
+Een groep of selectie koppelt zijn schijven tegelijk en meldt in één banner elke schijf die mislukte, voorafgegaan door zijn letter. Schijven die verbonden zijn, blijven verbonden; er wordt niets teruggedraaid.

@@ -1,0 +1,52 @@
+export const metadata = { title: "Terminal" };
+
+# Terminal
+
+`helix-tui` ist Helix in einem Terminalfenster: dasselbe Konto, dieselben Laufwerke, alles über die Tastatur. Verwenden Sie es, wenn Sie die Shell lieber nicht verlassen möchten.
+
+<Media src="tui.gif" alt="Anmeldung bei helix-tui, Prüfen eines Laufwerks und Öffnen der Gruppen" caption="Anmelden, ein Laufwerk prüfen und die Gruppen öffnen." />
+
+<Callout>
+`helix-tui` gibt es vorerst nur für Windows. Es ist noch nicht im Helix-Download enthalten: Bauen Sie es wie unten gezeigt aus dem Quellcode.
+</Callout>
+
+## Bauen
+
+Sie brauchen das [.NET 11 SDK und den MAUI-Workload](/docs/development/).
+
+```powershell
+./scripts/publish.ps1 -Tui
+./publish/tui-win-x64/helix-tui.exe
+```
+
+Starten Sie vor dem ersten Aufruf einmal Helix und legen Sie ein Konto an. `helix-tui` öffnet die Daten der installierten App und legt nie eigene an.
+
+## Tasten
+
+| Taste | Aktion |
+| --- | --- |
+| <Kbd>Enter</Kbd> oder <Kbd>Space</Kbd> | das ausgewählte Laufwerk verbinden oder trennen |
+| <Kbd>C</Kbd> / <Kbd>D</Kbd> | verbinden / trennen |
+| <Kbd>Shift</Kbd>+<Kbd>C</Kbd> / <Kbd>Shift</Kbd>+<Kbd>D</Kbd> | alle Laufwerke verbinden / trennen |
+| <Kbd>G</Kbd> | [Gruppen](/docs/groups/) |
+| <Kbd>N</Kbd> | ein Laufwerk hinzufügen |
+| <Kbd>Del</Kbd> | das Laufwerk löschen |
+| <Kbd>I</Kbd> | die [Verbindungsprüfung](/docs/diagnosing/) starten |
+| <Kbd>W</Kbd> | sein NAS wecken |
+| <Kbd>O</Kbd> | seinen Ordner öffnen |
+| <Kbd>L</Kbd> | Prüfprotokoll |
+| <Kbd>R</Kbd> | aktualisieren |
+| <Kbd>?</Kbd> | diese Tasten anzeigen |
+| <Kbd>X</Kbd> / <Kbd>Q</Kbd> | abmelden / beenden |
+
+Vor dem Trennen wird nachgefragt, wenn auf dem Laufwerk noch Dateien geöffnet sind, und immer bei einer Gruppe oder allen Laufwerken.
+
+<Media src="tui-diagnose.png" alt="Die Verbindungsprüfung in helix-tui zeigt, dass der Server nicht antwortet" caption="Die Verbindungsprüfung." />
+
+## Zusammen mit der App
+
+Solange Helix geöffnet ist, überlässt `helix-tui` ihm das Verbinden und Trennen. Sonst würde Helix sehen, dass das Laufwerk verschwindet, und es sofort zurückholen. Beide müssen mit demselben Konto angemeldet sein, und Helix muss entsperrt sein.
+
+Ist Helix geschlossen, erledigt `helix-tui` die Arbeit selbst. Es verbindet abgebrochene Laufwerke nicht wieder und führt keine [Zeitpläne](/docs/schedules/) aus; lassen Sie dafür Helix laufen.
+
+Es richtet sich nach Ihrer Sprache und Ihrer Sperre bei Inaktivität: Nach der in den [Einstellungen](/docs/settings/) festgelegten Zeit meldet es Sie ab.

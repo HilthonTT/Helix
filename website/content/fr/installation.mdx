@@ -1,0 +1,77 @@
+export const metadata = { title: "Installation" };
+
+# Installation
+
+Helix est distribué sous forme d’archive zip avec chaque [version publiée sur GitHub](https://github.com/HilthonTT/Helix/releases). Il n’y a pas de programme d’installation : décompressez l’archive et lancez Helix.
+
+Le bouton ci-dessous choisit l’archive adaptée à votre ordinateur et démarre aussitôt le téléchargement. Il cherche la dernière version par l’API publique de GitHub ; si GitHub est injoignable, il renvoie vers la page des versions.
+
+<div className="not-prose my-6 flex justify-start"><DownloadButton align="start" /></div>
+
+## Configuration requise
+
+| | Windows | macOS |
+| --- | --- | --- |
+| Version minimale | Windows 10 build 19041 | macOS 15 |
+| Architectures | x64 et Arm64 | Intel et Apple Silicon (un seul bundle universel) |
+| Autre chose à installer | rien | rien |
+
+## Windows
+
+Téléchargez l’archive de votre machine depuis la dernière version :
+
+| Fichier | Pour |
+| --- | --- |
+| `Helix-<tag>-win-x64.zip` | la plupart des PC |
+| `Helix-<tag>-win-arm64.zip` | Windows sur Arm |
+
+Décompressez-la dans un dossier qui lui est réservé, par exemple `C:\Helix`, et lancez `Helix.App.exe`. L’application est autonome : le runtime .NET, le Windows App SDK et la bibliothèque native SQLCipher se trouvent tous dans le dossier.
+
+<Callout type="warn">
+Donnez à Helix un dossier à lui. L’archive ne contient pas de dossier racine, et l’outil de mise à jour remplace le dossier entier depuis lequel l’application s’exécute : il refuse donc de mettre à jour une installation placée directement dans Téléchargements, sur le Bureau ou à la racine d’un disque.
+</Callout>
+
+Les archives n’ont pas de signature de code : SmartScreen peut donc afficher un avertissement au premier lancement. Choisissez **Informations complémentaires** puis **Exécuter quand même** pour une version téléchargée depuis la page des versions.
+
+## macOS
+
+<Callout>
+Les versions 2.4.0 à 2.5.0 n’ont pas de téléchargement pour macOS ; la 2.5.1 est la première version sous .NET 11 à en avoir un. [Plateformes prises en charge](/docs/platforms/) explique cette interruption.
+</Callout>
+
+Téléchargez `Helix-<tag>-macos.zip`, décompressez-le et faites glisser `Helix.app` dans `/Applications`.
+
+Le bundle n’est **ni signé ni notarié** : Gatekeeper refuse donc le premier lancement. Faites un clic droit sur l’application, choisissez **Ouvrir** et confirmez, ou retirez l’attribut de quarantaine :
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Helix.app
+```
+
+Ne faites cela que pour une version téléchargée depuis la page des versions de Helix.
+
+macOS demande l’autorisation **Accessibilité** avant qu’une application puisse écouter les touches globales. Sans elle, Helix fonctionne normalement, mais les raccourcis globaux et le raccourci Ctrl+Entrée de la page de connexion ne font rien. Accordez-la dans Réglages Système, Confidentialité et sécurité, Accessibilité.
+
+## Où se trouvent vos données
+
+Vos données ne sont jamais conservées à côté de l’application : remplacer ou déplacer son dossier ne touche donc ni à vos lecteurs, ni à vos paramètres, ni à votre historique.
+
+| Quoi | Où (versions publiées pour Windows) |
+| --- | --- |
+| Base de données chiffrée | `%LOCALAPPDATA%\Helix.App\Helix.App\Data\helix.db` |
+| Clé de la base de données | `Settings\securestorage.dat` dans le même dossier, protégée par Windows |
+| Journaux | `logs\` dans le même dossier, conservés 14 jours |
+
+Sur macOS, les mêmes fichiers se trouvent dans le dossier de données de l’application, dans la Bibliothèque de votre utilisateur, et la clé de la base de données est conservée dans le trousseau.
+
+## Mettre à jour
+
+Les paramètres ont un bouton **Rechercher des mises à jour**, et Helix vérifie une fois à chaque connexion ; quand une version plus récente existe, un badge apparaît dans la barre latérale.
+
+**Télécharger et installer** télécharge l’archive de votre machine, la compare à l’empreinte SHA-256 publiée par GitHub, la décompresse et confirme qu’elle contient bien Helix — le tout pendant que l’application continue de tourner. Une version qui embarque la clé de signature du projet vérifie aussi la signature de l’archive, et refuse une mise à jour non signée ou signée par quelqu’un d’autre. [Publier une version](/docs/releasing/) explique comment les versions sont signées. **Installer et redémarrer** ferme ensuite Helix, met la nouvelle version en place et le relance. Si quelque chose échoue pendant le remplacement, la version précédente est remise en place.
+
+- Les préversions ne sont jamais proposées.
+- Vos lecteurs, vos paramètres et votre journal d’audit sont conservés.
+- Une machine Windows sur Arm utilise la version x64 si une publication n’a pas de version Arm64.
+- Ce qu’a fait l’outil de mise à jour est écrit dans `helix-updates.log`, dans le dossier des journaux.
+
+Vous pouvez toujours faire la mise à jour à la main : quittez Helix, remplacez le dossier (ou le `.app`) par le nouveau et relancez-le.

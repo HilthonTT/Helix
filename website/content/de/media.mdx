@@ -1,0 +1,42 @@
+export const metadata = { title: "Medien aufnehmen" };
+
+# Medien aufnehmen
+
+Jedes GIF und jeder Screenshot auf dieser Website ist in der echten App aufgenommen, nicht nachgestellt.
+
+## Das Demokonto
+
+Die Aufnahmen laufen mit einem Wegwerfkonto mit erfundenen Laufwerken. Deren Adressen sind Dokumentationsadressen nach [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737), also Bereiche, die für Beispiele reserviert sind und in keinem Netzwerk etwas erreichen. So erscheint nie ein echtes NAS, eine echte Freigabe oder ein echtes Passwort im Bild. Deshalb stehen die Laufwerke auch als getrennt da, und die Speicherwerte sind null.
+
+## Das Aufnahmeskript
+
+`website/scripts/record-media.py` erledigt den ganzen Ablauf:
+
+1. veröffentlicht eine saubere Kopie des Quellcodes mit `-p:Company=HelixMedia -p:AssemblyTitle=HelixMedia`, wodurch der Datenordner nach `%LOCALAPPDATA%\HelixMedia` wandert und Konto und Laufwerke einer echten Installation nie berührt werden,
+2. startet sie, bricht sofort ab, wenn nicht dieser Ordner verwendet wird, registriert das Demokonto und fügt die Demo-Laufwerke und -Gruppen hinzu,
+3. steuert das Fenster über Windows UI Automation und nimmt es mit `PrintWindow` auf, sodass andere Fenster auf dem Desktop nie im Bild landen,
+4. setzt die Einzelbilder mit Pillow zu GIFs zusammen und speichert die Standbilder als PNG in `website/public/media`,
+5. schließt die App und nimmt `helix-tui` mit denselben Demodaten auf, in einem Pseudoterminal, das `terminal.py` zeichnet,
+6. löscht den Demo-Datenordner und stellt die Verknüpfung für `helix://`-Links wieder her.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install pywinauto pillow pywinpty pyte
+.venv\Scripts\python website\scripts\record-media.py
+```
+
+<Callout type="warn">
+Beenden Sie zuerst jedes laufende Helix: Sonst würde die Prüfung auf eine einzige Instanz den Start dorthin weiterreichen. Einige Schritte klicken mit der echten Maus, lassen Sie den Rechner während der Aufnahme also in Ruhe.
+</Callout>
+
+Mit `--no-publish` wird der zuletzt veröffentlichte Build wiederverwendet.
+
+## Eine Aufnahme aktualisieren
+
+Ändern Sie die Szene im Skript, führen Sie es aus und committen Sie, was sich unter `website/public/media` geändert hat. Seiten verweisen über den Dateinamen auf Medien:
+
+```mdx
+<Media src="dashboard.png" alt="The Helix dashboard" caption="Optional caption." />
+```
+
+`alt` ist erforderlich; `caption` ist optional.

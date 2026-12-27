@@ -1,0 +1,57 @@
+export const metadata = { title: "Plateformes prises en charge" };
+
+# Plateformes prises en charge
+
+Helix fonctionne sous Windows et macOS à partir d’une seule base de code. Les pages, la base de données chiffrée, le journal d’audit, l’import et l’export de coffres se comportent de la même façon sur les deux ; ce qui change, c’est la manière de monter un partage et les intégrations au bureau disponibles.
+
+## En un coup d’œil
+
+| | Windows | macOS |
+| --- | --- | --- |
+| Version minimale | Windows 10 build 19041 | macOS 15 |
+| Architectures | x64, Arm64 | universel (Intel et Apple Silicon) |
+| Distribué sous forme de | zip autonome | `.app` non signé dans un zip |
+| Emplacement du montage | une lettre de lecteur, `Z:\` | un dossier, `~/Helix Drives/Z` |
+| API de montage | Win32 WNet (`mpr.dll`) | NetFS |
+| Protocoles | SMB, WebDAV (nécessite le service WebClient), NFS (nécessite le client pour NFS ; absent des éditions Famille) | SMB, WebDAV, NFS |
+| Lancement à l’ouverture de session | raccourci dans le dossier Démarrage | LaunchAgent |
+| Raccourci sur le bureau | `.lnk` sur le Bureau | lien vers le `.app` |
+| Icône | zone de notification | barre des menus |
+| Notifications | bulles de la zone de notification | centre de notifications |
+| Limitation au réseau d’origine | oui | oui |
+| Wake-on-LAN | oui | oui |
+| **Rechercher** l’adresse matérielle | oui | non — à saisir |
+| Parcourir les partages d’un serveur | oui | non |
+| Ajouter les lecteurs existants | oui | non |
+| Lecteur réseau persistant (rétabli à l’ouverture de session) | oui | non |
+| Se connecter via le nom du serveur | oui | non |
+| Nombre de fichiers ouverts avant la déconnexion | oui | non — la confirmation ne peut pas dire combien de fichiers sont ouverts |
+| Fermeture dans la zone de notification, réduction automatique | oui | non — la fenêtre reste dans le Dock |
+| Raccourcis globaux | oui | oui, avec l’autorisation Accessibilité |
+| Navigation au clavier dans les lignes de lecteurs | oui | non — souris uniquement |
+| Ligne de commande | oui | non |
+| Mises à jour dans l’application | oui | oui, quand la publication a une version macOS. Voir plus bas |
+
+Les options qui ne s’appliquent pas à macOS sont masquées, plutôt qu’affichées et sans effet.
+
+## Lettres de lecteur sur macOS
+
+macOS n’a pas de lettres de lecteur : la lettre d’un lecteur désigne donc un dossier sous `~/Helix Drives`, et le lecteur `Z` est monté dans `~/Helix Drives/Z`. Les données sont stockées de la même façon sur les deux plateformes, ce qui permet à un coffre de passer de l’une à l’autre sans modification.
+
+## Identifiants par serveur
+
+Windows n’autorise qu’un seul jeu d’identifiants par serveur pour toute votre session, ce qui explique la plupart des problèmes de connexion avec plusieurs partages d’un même NAS — voir [Dépannage](/docs/troubleshooting/). macOS se connecte séparément pour chaque montage : rien de cela ne s’y applique, et la vérification de la connexion n’y avertit jamais qu’un mot de passe n’a pas été testé.
+
+## L’interruption macOS de 2.4.0 à 2.5.0
+
+Les versions **2.4.0** à **2.5.0** n’ont pas de téléchargement pour macOS. Helix est passé à .NET 11, dont la chaîne d’outils Mac nécessite Xcode 27.2, et les machines de compilation macOS de GitHub ne l’avaient pas à ce moment-là. La compilation de ces versions pour Mac a été vérifiée, mais aucun bundle n’a été produit ni publié.
+
+La **2.5.1** est compilée sur les machines Xcode 27 de GitHub et propose de nouveau un téléchargement pour macOS. Un Mac resté en 2.3.6 la voit et peut la **Télécharger et installer** depuis l’application, comme d’habitude.
+
+## Pourquoi la version macOS n’est pas signée
+
+Signer et notarier une application Mac demande une identité Apple Developer payante, qui ne peut pas se trouver dans un dépôt public. L’application s’exécute aussi sans l’App Sandbox, car une application isolée ne peut ni monter un système de fichiers réseau, ni écrire un LaunchAgent, ni toucher à votre vrai Bureau. Elle est donc proposée en téléchargement direct et non sur le Mac App Store. Voir [Installation](/docs/installation/) pour passer Gatekeeper.
+
+## Non pris en charge
+
+Il n’existe pas de version Linux, iOS ou Android.

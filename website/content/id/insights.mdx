@@ -1,0 +1,42 @@
+export const metadata = { title: "Wawasan" };
+
+# Wawasan
+
+**Wawasan**, di bilah sisi, menampilkan dua hal yang dicatat Helix di latar belakang: seberapa penuh setiap volume NAS dari waktu ke waktu, dan drive mana yang kehilangan koneksi.
+
+<Media src="insights.png" alt="Halaman Wawasan sebelum ada pembacaan penyimpanan yang tercatat" />
+
+## Penyimpanan dari waktu ke waktu
+
+Helix mengukur setiap volume yang tersambung hingga empat kali sehari selama berjalan dan menyimpan satu pembacaan per volume per hari, selama sekitar tiga belas bulan. Wawasan menampilkan pembacaan itu dalam grafik, satu grafik per volume.
+
+| Kontrol | Fungsinya |
+| --- | --- |
+| **30 hari** / **90 hari** / **1 tahun** | seberapa jauh riwayat yang ditampilkan grafik. Bawaannya 90 hari |
+
+Setiap volume menampilkan:
+
+- **seberapa penuh saat ini**, dalam persentase serta ruang terpakai dibandingkan ruang total,
+- **baris tren**: *Ruang kosong berkurang 3,2 GB per hari*, *Ruang kosong stabil atau bertambah*, atau *Riwayat belum cukup untuk tren*,
+- **grafik**, yang menggambarkan persentase terpakai, sehingga volume 2 TB dan kumpulan 40 TB memakai skala yang sama,
+- **rentang** pembacaan yang ditampilkan, dan berapa jumlahnya.
+
+Volume yang akan penuh paling cepat ditampilkan lebih dulu.
+
+Tren selalu dihitung dari **30 hari terakhir**, rentang mana pun yang sedang Anda lihat. Angkanya sama dengan yang dipakai baris *Penuh dalam sekitar … dengan laju saat ini* di [dasbor](/docs/dashboard/), jadi keduanya tidak pernah berbeda. Riwayat setahun ada untuk dilihat, bukan untuk membuat prediksi.
+
+Volume dikenali dari ukuran totalnya, sama seperti cara dasbor menghitung volume. Jika Anda memperbesar volume, riwayat baru dimulai, dan yang lama akan kedaluwarsa.
+
+Jika halaman menampilkan **Belum ada yang tercatat**, Helix belum mengukur drive yang tersambung. Biarkan Helix berjalan dengan drive tersambung, dan grafik akan terisi sejak hari pertama.
+
+## Keandalan drive
+
+Bagian kedua menampilkan setiap drive yang **kehilangan koneksinya** dalam 30 hari terakhir, beserta:
+
+- berapa kali koneksinya hilang, dan berapa di antaranya dalam seminggu terakhir,
+- kapan terakhir kali koneksinya hilang,
+- apakah drive tersambung kembali sendiri, dan biasanya seberapa cepat.
+
+Drive yang kehilangan koneksi tiga kali atau lebih dalam seminggu terakhir ditandai dengan peringatan. Drive yang tidak pernah kehilangan koneksi tidak ditampilkan, jadi drive yang terus terputus tidak tenggelam di antara tiga belas drive yang baik-baik saja. Jika tidak ada satu pun, halaman ini mengatakannya.
+
+Angka-angka ini berasal dari [log audit](/docs/settings/) dan dihitung dengan cara yang sama seperti baris keandalan di [Mendiagnosis drive](/docs/diagnosing/). Koneksi yang hilang hanya terdeteksi saat Helix berjalan: drive yang terputus saat aplikasi ditutup tidak dihitung.

@@ -1,0 +1,91 @@
+export const metadata = { title: "Dépannage" };
+
+# Dépannage
+
+Commencez par la [vérification de la connexion](/docs/diagnosing/) du lecteur concerné — elle répond à elle seule à la plupart des questions du type « pourquoi ne se connecte-t-il pas ? ». Cette page couvre ce qu’elle ne peut pas traiter.
+
+## « Connexions multiples à un serveur » — conflits d’identifiants
+
+Windows n’autorise qu’**un seul jeu d’identifiants par serveur pour toute votre session**. Si quelque chose est déjà connecté au NAS avec un compte — un partage connecté dans l’Explorateur, un outil de sauvegarde, une fenêtre de l’Explorateur ouverte sur un chemin `\\NAS\share` — un montage avec un autre compte est refusé.
+
+Helix contourne de lui-même la plupart de ces cas :
+
+- Il monte les partages d’un même NAS un par un, pour que « tout connecter » ne se gêne pas lui-même.
+- Quand autre chose occupe encore le serveur, le lecteur rejoint cette session et se connecte avec le compte qu’elle utilise.
+- Quand la session est un reste que plus personne n’utilise, Helix la ferme et essaie les identifiants du lecteur.
+- En dernier recours, il monte le partage sous l’autre nom du serveur (adresse IP ou nom d’hôte), que Windows traite comme un serveur différent.
+
+Si la vérification signale encore un **conflit de session**, fermez toutes les fenêtres de l’Explorateur, déconnectez tous les lecteurs réseau qui utilisent le NAS, puis réessayez. Activer **Se connecter via le nom du serveur** pour le lecteur évite d’emblée le conflit quand vous désignez le NAS par son IP. macOS n’a rien de tout cela : il se connecte séparément pour chaque montage.
+
+## Un nouveau mot de passe « fonctionne » quoi que vous saisissiez
+
+À cause de la règle ci-dessus, tant que **d’autres partages du même NAS sont montés**, un lecteur se monte sur leur session existante et son propre mot de passe enregistré n’est jamais vérifié. Modifier un mot de passe puis reconnecter ce seul lecteur semble fonctionner même si le mot de passe est faux.
+
+Pour vraiment tester un mot de passe, déconnectez d’abord tous les lecteurs de ce NAS, puis connectez-vous ou lancez la vérification de la connexion. Celle-ci vous avertit quand le mot de passe n’a pas été testé.
+
+## Les lecteurs WebDAV ou NFS ne se connectent pas
+
+Sous Windows, WebDAV et NFS passent chacun par un client que Windows ne lance ou n’installe pas toujours.
+
+**« Le client WebDAV de Windows n’est pas en cours d’exécution »** : démarrez le service **WebClient**. Ouvrez *Services* (`services.msc`), trouvez **WebClient**, réglez **Type de démarrage** sur *Automatique* pour qu’il survive à un redémarrage, puis cliquez sur **Démarrer**. Ou, dans une invite avec droits d’administrateur :
+
+```powershell
+Set-Service WebClient -StartupType Automatic
+Start-Service WebClient
+```
+
+**« Le client pour NFS de Windows n’est pas installé »** : ouvrez *Activer ou désactiver des fonctionnalités Windows*, cochez **Services pour NFS → Client pour NFS** et redémarrez. Les éditions Famille de Windows ne l’incluent pas ; utilisez SMB sur ces machines.
+
+Si le client fonctionne et que le lecteur échoue toujours :
+
+- **WebDAV** ne se connecte qu’en HTTPS. Vérifiez que HTTPS est activé sur le serveur et que **Port** correspond. Synology utilise 5006 pour WebDAV en HTTPS ; ne laissez le champ vide que si le serveur répond sur 443. Un certificat que Windows n’approuve pas, comme le certificat auto-signé du NAS, est refusé : installez un certificat approuvé sur le NAS, ou ajoutez le sien au magasin des autorités racines de confiance de Windows.
+- **NFS** dépend du serveur. Autorisez l’adresse IP de cet ordinateur dans les permissions NFS de l’export, et vérifiez que le chemin dans **Nom du lecteur** est exactement le chemin d’export indiqué par le serveur, par exemple `/volume1/media`.
+
+La vérification de la connexion sonde chaque protocole sur son propre port : elle vous dit donc si le serveur répond sur 2049 pour NFS ou sur le port WebDAV avant que vous n’alliez examiner les permissions.
+
+## Les connexions dépassent le délai
+
+Un montage attend jusqu’à trente secondes avant d’abandonner. Un NAS désigné par son nom peut prendre plusieurs secondes rien que pour être trouvé, surtout juste après l’ouverture de session.
+
+- Si un lecteur a signalé **Délai de connexion dépassé** puis s’est quand même connecté, Helix le remarque, retire l’erreur et marque le lecteur comme connecté.
+- Si les délais dépassés sont fréquents, essayez l’adresse IP du NAS au lieu de son nom, ou l’inverse.
+- Un NAS absent est détecté en deux secondes environ et affiché comme **Injoignable**, et non comme un délai dépassé.
+
+## Des lecteurs affichent Injoignable ou Autre réseau
+
+**Injoignable** signifie que le NAS n’a pas répondu du tout : éteint, en veille ou sur un autre réseau. Helix réessaie toutes les 30 secondes. Donnez au lecteur une [adresse Wake-on-LAN](/docs/away-from-home/) si le NAS se met en veille, ou une adresse hors du domicile si vous le joignez par un VPN.
+
+**Autre réseau** signifie que le lecteur est limité à son réseau d’origine et que vous êtes ailleurs. Ce n’est pas une erreur ; cliquer sur la pastille le connecte quand même.
+
+## Un lecteur que j’ai déconnecté est revenu
+
+Helix ne reconnecte jamais les lecteurs que vous déconnectez vous-même. En revanche, un lecteur dont l’option **Reconnecter à l’ouverture de session Windows** est activée est rétabli par Windows lui-même à la prochaine ouverture de session ; désactivez-la si vous ne le voulez pas.
+
+## Les journaux et le zip de diagnostic
+
+Helix tient un journal de ce qu’il a fait — y compris les reconnexions faites sans vous — pendant 14 jours, avec un nouveau fichier tous les 2 Mo.
+
+| Plateforme | Dossier des journaux (versions publiées) |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\Helix.App\Helix.App\Data\logs` |
+| macOS | `logs` dans le dossier de données de l’application, dans la Bibliothèque de votre utilisateur |
+
+**Paramètres → Journaux de diagnostic → Exporter** les enregistre tous dans un seul zip. Joignez-le à un [ticket GitHub](https://github.com/HilthonTT/Helix/issues). Les journaux ne contiennent ni mots de passe, ni hôtes, ni noms de partage, seulement la lettre du lecteur, mais lisez-les avant de les envoyer en cas de doute. L’outil de mise à jour écrit son propre `helix-updates.log` dans le même dossier.
+
+<Media src="audit-log.png" alt="La page du journal d’audit, avec les coupures et les reconnexions de la plus récente à la plus ancienne" caption="Le journal d’audit enregistre aussi chaque coupure et chaque reconnexion automatique." />
+
+## Base de données vide après une mise à jour
+
+Si Helix affiche soudain la page d’inscription et aucun lecteur après une mise à jour, il lit presque certainement un autre dossier de données : le vôtre n’a pas été supprimé. Les versions publiées conservent leurs données dans `%LOCALAPPDATA%\Helix.App\Helix.App\Data`. Une copie de Helix compilée à partir des sources avec un autre nom de package les conserve ailleurs sous `%LOCALAPPDATA%`.
+
+1. Ne créez pas encore de nouveau compte.
+2. Cherchez sous `%LOCALAPPDATA%` un autre dossier contenant `helix.db`.
+3. Ouvrez un ticket avec le zip de diagnostic ; le journal indique le dossier utilisé à chaque exécution.
+
+## Helix ne démarre pas
+
+Si la base de données ne peut pas être ouverte ou si sa clé ne peut pas être lue, Helix affiche un seul message indiquant la raison et le dossier des journaux, puis se ferme, plutôt que de créer une nouvelle base par-dessus vos données. Avant une mise à jour de la base de données, une copie est laissée à côté sous le nom `helix.db.bak`. Helix conserve aussi une copie pour chacun des sept derniers jours où il a été démarré, dans le dossier `Backups` à côté de `helix.db`. Pour revenir à l’une d’elles, quittez Helix, supprimez `helix.db-wal` et `helix.db-shm` s’ils existent, et mettez la copie à la place de `helix.db`. Les copies ne s’ouvrent que sur l’ordinateur qui les a créées.
+
+## Toujours bloqué ?
+
+Ouvrez un [ticket](https://github.com/HilthonTT/Helix/issues) ou une [discussion](https://github.com/HilthonTT/Helix/discussions) en indiquant votre version de Helix et votre système d’exploitation, avec le zip de diagnostic.

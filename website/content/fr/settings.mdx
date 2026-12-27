@@ -1,0 +1,77 @@
+export const metadata = { title: "Paramètres et thèmes" };
+
+# Paramètres et thèmes
+
+Les paramètres se trouvent dans la barre latérale, et **Fichier → Préférences** les ouvre depuis le tableau de bord. Ils comportent deux parties : votre **compte** et vos **préférences**. Les préférences sont propres à chaque compte, sauf le thème.
+
+<Media src="settings.png" alt="La page des préférences avec des interrupteurs et des champs numériques" caption="Les préférences : les interrupteurs en haut, les nombres en bas." />
+
+## Interrupteurs
+
+| Paramètre | Ce qu’il fait |
+| --- | --- |
+| **Connexion automatique des lecteurs au lancement** | connecte vos lecteurs dès que vous vous connectez à Helix. Les lecteurs dont la **Connexion automatique** est désactivée, et ceux qui sont limités à un réseau d’origine où vous n’êtes pas, sont laissés de côté |
+| **Réduire automatiquement l’application** | masque Helix dans la zone de notification après un compte à rebours sur le tableau de bord |
+| **Fermer dans la zone de notification** | activé par défaut : le bouton de fermeture masque Helix dans la zone de notification au lieu de le quitter. Windows uniquement |
+| **Prévenir lors du masquage dans la zone de notification** | activé par défaut : le signale la première fois que Helix se masque à chaque session. Windows uniquement |
+| **Raccourcis globaux** | désactivé par défaut : <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>Shift</Kbd>+<Kbd>C</Kbd> / <Kbd>D</Kbd> depuis n’importe quelle application — voir [Zone de notification et raccourcis](/docs/tray-and-shortcuts/) |
+| **Lancer au démarrage** | démarre Helix quand vous ouvrez votre session sur l’ordinateur (un raccourci dans le dossier Démarrage sous Windows, un LaunchAgent sur macOS) |
+| **Créer un raccourci sur le bureau** | conserve un raccourci Helix sur votre bureau |
+
+Un interrupteur prend effet dès que vous le basculez.
+
+## Nombres
+
+Chaque nombre a des boutons d’incrémentation et une unité ; une valeur saisie est enregistrée quand vous appuyez sur <Kbd>Enter</Kbd> ou quittez le champ. Pour plusieurs d’entre eux, zéro a un sens particulier.
+
+| Paramètre | Par défaut | Zéro signifie |
+| --- | --- | --- |
+| **Durée du minuteur en secondes** — le compte à rebours de la réduction automatique | 15 secondes | — |
+| **Conservation du journal** — jours d’historique à conserver | 90 jours | tout conserver |
+| **Alerte d’espace faible** — avertit quand un volume a moins que cette part d’espace libre | 10 % | désactivé |
+| **Verrouiller après inactivité** — demande le mot de passe après ce nombre de minutes sans activité | 0 | ne jamais verrouiller |
+
+### Le compte à rebours de la réduction automatique
+
+Quand **Réduire automatiquement l’application** est activé, l’en-tête du tableau de bord affiche un petit compte à rebours (`m:ss`). Quand il atteint zéro, la fenêtre se masque dans la zone de notification. Vous pouvez l’annuler en cliquant dessus ; il ne tourne que lorsque le tableau de bord est à l’écran.
+
+### L’alerte d’espace faible
+
+Toutes les 15 minutes, Helix mesure l’espace libre des volumes sur lesquels se trouvent vos lecteurs connectés. Quand l’un d’eux passe sous le seuil, vous recevez une notification qui nomme les lecteurs concernés, et le voyant d’alerte de la barre latérale s’allume. Un volume est signalé une fois, et non tous les quarts d’heure, et peut l’être à nouveau après être repassé au-dessus du seuil.
+
+### Le verrouillage après inactivité
+
+Après le nombre de minutes défini sans activité du clavier ou de la souris **nulle part sur l’ordinateur**, Helix se couvre d’un écran de verrouillage et demande votre mot de passe. C’est un verrouillage, pas une déconnexion du compte : vos lecteurs restent montés, et les reconnexions et planifications continuent derrière lui. Le bouton **Verrouiller** de la barre latérale verrouille immédiatement, quelle que soit la valeur de ce réglage. Mot de passe oublié ? Déconnectez-vous depuis l’écran de verrouillage et utilisez **Mot de passe oublié ?**.
+
+## Thèmes
+
+| Thème | Apparence |
+| --- | --- |
+| **Sombre** | le thème par défaut : ardoise avec un accent cobalt |
+| **Système** | Clair ou Sombre, selon votre système d’exploitation |
+| **Clair** | clair |
+| **Minuit**, **Améthyste**, **Sable**, **Glacier**, **Cramoisi** | palettes personnalisées |
+
+Le thème s’applique aussitôt, y compris aux pages de connexion et de verrouillage, et le logo et les illustrations de la fenêtre prennent sa couleur. Il est mémorisé par utilisateur de l’ordinateur plutôt que par compte Helix.
+
+<Media src="themes.gif" alt="Passage d’un thème de Helix à l’autre dans les paramètres" caption="Changer de thème." />
+
+## Langue
+
+Anglais, français, allemand, néerlandais, indonésien et japonais. Le journal d’audit s’affiche dans la langue choisie, y compris les entrées écrites avant que vous ne la changiez.
+
+## Journaux de diagnostic
+
+**Exporter** enregistre les fichiers journaux de Helix — 14 jours d’activité, y compris les reconnexions faites sans vous — dans un zip placé dans le dossier de votre choix, à joindre à un rapport de bogue. Voir [Dépannage](/docs/troubleshooting/).
+
+## Mises à jour
+
+**Rechercher des mises à jour** compare votre version à la dernière version publiée sur GitHub et, s’il en existe une plus récente, propose de la télécharger et de l’installer. Voir [Installation](/docs/installation/).
+
+## Compte
+
+| Élément | Ce qu’il fait |
+| --- | --- |
+| **Nom d’utilisateur** | change votre nom d’utilisateur |
+| **Mot de passe** | change votre mot de passe ; demande le mot de passe actuel |
+| **Clé de récupération** | **Créer une nouvelle clé de récupération** après avoir saisi votre mot de passe. L’ancienne clé ne fonctionne plus. Les comptes créés avant l’existence des clés de récupération devraient en créer une — Helix vous le rappelle à chaque connexion jusqu’à ce que ce soit fait |

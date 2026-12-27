@@ -1,0 +1,103 @@
+export const metadata = { title: "Le tableau de bord" };
+
+# Le tableau de bord
+
+Le tableau de bord est la page sur laquelle Helix s’ouvre après la connexion. Il résume vos lecteurs et votre NAS sous forme de graphiques. La liste de tous les lecteurs se trouve juste en dessous dans la barre latérale, sous **Lecteurs**. Helix rouvre celle des deux pages que vous avez quittée.
+
+<Media src="dashboard.png" alt="Vue d’ensemble du tableau de bord de Helix, avec des cartes d’état, les événements récents, des tuiles de fiabilité et de stockage, des graphiques en anneau et un graphique de l’activité des connexions" caption="Le tableau de bord." />
+
+## La vue d’ensemble
+
+| Élément | Ce qu’il montre |
+| --- | --- |
+| **Lecteurs** | combien de lecteurs sont connectés, demandent votre attention ou sont simplement déconnectés, ainsi que les coupures, les reconnexions et les reconnexions échouées des 30 derniers jours |
+| **Stockage par volume** | le taux de remplissage de chaque volume, et l’espace utilisé, libre et total des volumes du NAS sur lesquels se trouvent vos lecteurs connectés |
+| **Événements récents** | les dernières connexions, coupures et modifications tirées du [journal d’audit](/docs/settings/) |
+| **État du NAS** | combien de vos NAS sont en état critique, en avertissement, sains ou injoignables |
+| **Coupures par lecteur** | les lecteurs qui se sont le plus souvent coupés au cours des 30 derniers jours |
+| **Activité des connexions** | une barre par jour pour les 14 derniers jours : coupures, reconnexions, reconnexions échouées et modifications de lecteurs |
+| **Cartes d’état des NAS** | une carte par [NAS](/docs/nas-monitor/), avec des jauges de processeur et de mémoire, le débit réseau et l’utilisation du stockage |
+
+Le rouge signale un problème. Un lecteur qui s’est coupé, qui a été refusé ou qui est injoignable **demande votre attention** ; un lecteur que vous avez déconnecté vous-même, ou jamais connecté, est gris. Dans une fenêtre étroite, les cartes se rangent sur deux colonnes ou une seule.
+
+Survolez une part ou une barre pour voir ses chiffres. Les légendes donnent les mêmes chiffres : rien ne dépend donc de la capacité à distinguer les couleurs.
+
+## La page Lecteurs
+
+<Media src="drives.png" alt="La page Lecteurs avec la liste des lecteurs, son champ de recherche et les boutons qui agissent sur tous les lecteurs" />
+
+| Élément | Ce qu’il montre |
+| --- | --- |
+| **Groupes** | vos [groupes de lecteurs](/docs/groups/), chacun avec ses boutons de connexion et de déconnexion |
+| **Vos lecteurs** | la liste des lecteurs, avec un champ de recherche et les boutons qui agissent sur tous les lecteurs |
+
+Le total du stockage compte chaque volume du NAS **une seule fois**, quel que soit le nombre de ses partages que vous avez connectés : treize partages d’un même pool comptent donc pour un seul pool. Les lecteurs qui ne sont pas connectés ne sont pas mesurés.
+
+Helix conserve aussi un relevé quotidien de l’espace libre de chaque volume, pendant environ treize mois. Dès qu’il dispose d’au moins une semaine de relevés et qu’un volume se remplit, la carte Stockage par volume ajoute une ligne comme **Plein dans environ 4 mois au rythme actuel**, pour le volume qui sera plein le premier ; survolez-la pour savoir de quels lecteurs il s’agit et à quelle vitesse il se remplit. Un volume stable, qui se vide ou qui ne sera pas plein avant plus d’un an n’affiche aucune ligne. L’estimation est une droite tracée sur les 30 derniers jours : la copie ponctuelle d’un gros dossier la modifie, puis elle se stabilise au fil des jours.
+
+La barre latérale reprend l’essentiel sur chaque page : vos groupes, le nombre de lecteurs connectés et le total du stockage, un voyant d’alerte d’espace faible, un badge de mise à jour quand une nouvelle version existe, et les boutons **Verrouiller** et **Se déconnecter**.
+
+## La liste des lecteurs
+
+Chaque ligne indique la lettre, le nom du lecteur, son hôte et sa dernière connexion, l’espace libre, une pastille de statut et des boutons d’action : ouvrir le dossier, diagnostiquer, modifier et supprimer.
+
+### Pastilles de statut
+
+| Pastille | Signification | Cliquez pour |
+| --- | --- | --- |
+| **Connecté** | monté et actif | déconnecter |
+| **Déconnecté** | non monté, et aucun problème à signaler | connecter |
+| **Coupé** | la connexion a été perdue sans que vous l’ayez déconnecté | reconnecter |
+| **Injoignable** | à la dernière tentative, le NAS ne répondait pas — éteint, en veille ou sur un autre réseau. Helix continue d’essayer | connecter maintenant |
+| **Échec** | le NAS a répondu mais a refusé le montage, par exemple à cause d’un mauvais mot de passe ou d’un partage introuvable. Survolez pour voir la raison | réessayer |
+| **Autre réseau** | le lecteur est limité à un réseau d’origine et cet ordinateur est ailleurs ; il n’est donc pas reconnecté automatiquement | connecter quand même |
+
+Un lecteur que personne n’a encore essayé reste sur **Déconnecté** plutôt que d’afficher une supposition, et une connexion réussie efface un ancien statut Coupé, Injoignable ou Échec. Voir [Hors du domicile](/docs/away-from-home/) pour la limitation à un réseau.
+
+### Rechercher et trier
+
+Le champ de recherche filtre la liste pendant la saisie, par lettre, nom ou hôte. <Kbd>Ctrl</Kbd>+<Kbd>F</Kbd> y mène directement, y compris depuis le tableau de bord. Une recherche sans résultat propose de l’effacer.
+
+Cliquez sur l’en-tête de colonne **Lettre**, **Nom** ou **Statut** pour trier ; cliquez à nouveau pour inverser l’ordre. L’utilisation du stockage ne se trie pas.
+
+<Media src="search.gif" alt="Saisie dans le champ de recherche des lecteurs, puis tri de la liste par nom et par statut" caption="Filtrer pendant la saisie, puis trier par colonne." />
+
+La vue d’ensemble décrit toujours tous les lecteurs, pas seulement ceux que la recherche laisse à l’écran.
+
+## Clavier
+
+Sous Windows, <Kbd>Tab</Kbd> entre dans la liste, et <Kbd>Up</Kbd> / <Kbd>Down</Kbd> passent d’une ligne à l’autre. Chaque ligne constitue un seul arrêt, et les touches agissent sur elle :
+
+| Touche | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> | connecter ou déconnecter |
+| <Kbd>Space</Kbd> | cocher la ligne pour une [sélection](/docs/groups/) |
+| <Kbd>Delete</Kbd> | supprimer le lecteur |
+| <Kbd>F2</Kbd> | modifier le lecteur |
+| <Kbd>Ctrl</Kbd>+<Kbd>D</Kbd> | lancer la [vérification de la connexion](/docs/diagnosing/) |
+| <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>D</Kbd> | dupliquer le lecteur |
+| <Kbd>Ctrl</Kbd>+<Kbd>O</Kbd> | ouvrir son dossier (uniquement s’il est connecté) |
+| <Kbd>Ctrl</Kbd>+<Kbd>W</Kbd> | envoyer un paquet de réveil à son NAS (uniquement si une adresse matérielle est définie) |
+
+Le menu **Lecteurs** a ses propres raccourcis :
+
+| Raccourci | Action |
+| --- | --- |
+| <Kbd>Ctrl</Kbd>+<Kbd>A</Kbd> | ajouter un lecteur |
+| <Kbd>Ctrl</Kbd>+<Kbd>G</Kbd> | gérer les groupes |
+| <Kbd>Ctrl</Kbd>+<Kbd>T</Kbd> | gérer les planifications |
+| <Kbd>Ctrl</Kbd>+<Kbd>F</Kbd> | rechercher |
+| <Kbd>Ctrl</Kbd>+<Kbd>E</Kbd> | exporter les lecteurs |
+| <Kbd>Ctrl</Kbd>+<Kbd>I</Kbd> | importer des lecteurs |
+
+## Le menu contextuel
+
+Faites un clic droit sur une ligne pour retrouver les mêmes actions : connecter ou déconnecter, **Ouvrir dans le gestionnaire de fichiers**, **Diagnostiquer**, **Réveiller le NAS**, **Modifier le lecteur**, **Dupliquer** et **Supprimer le lecteur**.
+
+## Affichage compact
+
+Quand la fenêtre est étroite, la liste des lecteurs passe d’elle-même à un affichage compact : les boutons au-dessus de la liste perdent leur libellé (survolez-les pour voir une info-bulle) et la colonne d’utilisation du stockage est masquée, afin que le nom du lecteur garde sa place.
+
+## Le journal d’audit
+
+La page **Journal d’audit** de la barre latérale répertorie chaque lecteur que vous avez ajouté, modifié ou supprimé, ainsi que chaque coupure et chaque reconnexion automatique, du plus récent au plus ancien. D’autres entrées se chargent au fil du défilement, le champ de recherche les filtre comme dans la liste des lecteurs, et elles s’affichent dans votre langue actuelle. La durée de conservation de l’historique se règle dans les [Paramètres](/docs/settings/).

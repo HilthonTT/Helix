@@ -1,6 +1,6 @@
 export const site = {
   name: "Helix",
-  tagline: "Your NAS drives, connected and kept that way",
+  origin: "https://hilthontt.github.io",
   repo: "https://github.com/HilthonTT/Helix",
   releases: "https://github.com/HilthonTT/Helix/releases/latest",
   install: "git clone https://github.com/HilthonTT/Helix && cd Helix && dotnet build Helix.slnx",

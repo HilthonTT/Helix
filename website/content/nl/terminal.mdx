@@ -1,0 +1,52 @@
+export const metadata = { title: "Terminal" };
+
+# Terminal
+
+`helix-tui` is Helix in een terminalvenster: hetzelfde account, dezelfde schijven, helemaal met het toetsenbord. Gebruik het als je liever in de shell blijft.
+
+<Media src="tui.gif" alt="Aanmelden bij helix-tui, een schijf controleren en de groepen openen" caption="Aanmelden, een schijf controleren en de groepen openen." />
+
+<Callout>
+`helix-tui` is er voorlopig alleen voor Windows. Het zit nog niet in de download van Helix: bouw het vanuit de broncode zoals hieronder.
+</Callout>
+
+## Bouwen
+
+Je hebt de [.NET 11 SDK en de MAUI-workload](/docs/development/) nodig.
+
+```powershell
+./scripts/publish.ps1 -Tui
+./publish/tui-win-x64/helix-tui.exe
+```
+
+Start Helix één keer en maak een account aan voordat je het voor het eerst gebruikt. `helix-tui` opent de gegevens van de geïnstalleerde app en maakt nooit eigen gegevens aan.
+
+## Toetsen
+
+| Toets | Actie |
+| --- | --- |
+| <Kbd>Enter</Kbd> of <Kbd>Space</Kbd> | de geselecteerde schijf verbinden of loskoppelen |
+| <Kbd>C</Kbd> / <Kbd>D</Kbd> | verbinden / loskoppelen |
+| <Kbd>Shift</Kbd>+<Kbd>C</Kbd> / <Kbd>Shift</Kbd>+<Kbd>D</Kbd> | alle schijven verbinden / loskoppelen |
+| <Kbd>G</Kbd> | [groepen](/docs/groups/) |
+| <Kbd>N</Kbd> | een schijf toevoegen |
+| <Kbd>Del</Kbd> | de schijf verwijderen |
+| <Kbd>I</Kbd> | de [verbindingscontrole](/docs/diagnosing/) uitvoeren |
+| <Kbd>W</Kbd> | de NAS ervan wekken |
+| <Kbd>O</Kbd> | de map ervan openen |
+| <Kbd>L</Kbd> | auditlogboek |
+| <Kbd>R</Kbd> | vernieuwen |
+| <Kbd>?</Kbd> | deze toetsen tonen |
+| <Kbd>X</Kbd> / <Kbd>Q</Kbd> | afmelden / afsluiten |
+
+Bij het loskoppelen wordt eerst om bevestiging gevraagd als er nog bestanden op de schijf open zijn, en altijd bij een groep of bij alle schijven.
+
+<Media src="tui-diagnose.png" alt="De verbindingscontrole in helix-tui, die laat zien dat de server niet antwoordt" caption="De verbindingscontrole." />
+
+## Samen met de app
+
+Zolang Helix open is, geeft `helix-tui` het verbinden en loskoppelen daaraan door. Anders zou Helix de schijf zien verdwijnen en hem meteen terughalen. Beide moeten bij hetzelfde account zijn aangemeld, en Helix moet ontgrendeld zijn.
+
+Is Helix gesloten, dan doet `helix-tui` het werk zelf. Het verbindt weggevallen schijven niet opnieuw en voert geen [planningen](/docs/schedules/) uit; laat Helix daarvoor draaien.
+
+Het volgt je taal en je vergrendeling bij inactiviteit: na de tijd die in [Instellingen](/docs/settings/) staat, word je afgemeld.

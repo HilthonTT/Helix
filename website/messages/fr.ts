@@ -1,0 +1,195 @@
+import type { Messages } from "./en";
+
+export const fr: Messages = {
+  meta: {
+    tagline: "Vos lecteurs NAS, connectés et qui le restent",
+    description:
+      "Helix est une application de bureau pour Windows et macOS qui associe les partages d’un NAS à des lettres de lecteur, les garde connectés et vous dit pourquoi l’un d’eux ne se connecte pas.",
+  },
+  header: {
+    home: "Accueil de Helix",
+    features: "Fonctionnalités",
+    screens: "Écrans",
+    docs: "Docs",
+    commandLine: "Ligne de commande",
+    language: "Langue",
+    openMenu: "Ouvrir le menu",
+    closeMenu: "Fermer le menu",
+  },
+  footer: {
+    project: "Projet",
+    documentation: "Documentation",
+    download: "Télécharger",
+    issues: "Tickets",
+    license: "Sous licence MIT",
+    platforms: ".NET MAUI · Windows et macOS",
+  },
+  download: {
+    download: "Télécharger",
+    downloadFor: "Télécharger pour {platform}",
+    lastMac: "dernière version macOS",
+    alsoFor: "Aussi pour",
+    allReleases: "toutes les versions",
+  },
+  copyCommand: "Copier la commande",
+  readMore: "En savoir plus",
+  docs: {
+    menu: "Menu de la documentation",
+    previous: "Précédent",
+    next: "Suivant",
+    sections: {
+      start: "Premiers pas",
+      using: "Utiliser Helix",
+      reference: "Référence",
+      contributing: "Contribuer",
+    },
+    pages: {
+      introduction: "Introduction",
+      installation: "Installation",
+      "quick-start": "Démarrage rapide",
+      dashboard: "Le tableau de bord",
+      insights: "Analyses",
+      "nas-monitor": "Moniteur NAS",
+      "adding-drives": "Ajouter des lecteurs",
+      diagnosing: "Diagnostiquer un lecteur",
+      groups: "Groupes et sélections",
+      schedules: "Planifications",
+      files: "Fichiers",
+      "away-from-home": "Hors du domicile",
+      "tray-and-shortcuts": "Zone de notification et raccourcis",
+      "command-line": "Ligne de commande",
+      terminal: "Terminal",
+      "import-export": "Import et export",
+      settings: "Paramètres et thèmes",
+      security: "Sécurité",
+      platforms: "Plateformes prises en charge",
+      troubleshooting: "Dépannage",
+      architecture: "Architecture",
+      development: "Développement",
+      releasing: "Publier une version",
+      media: "Enregistrer les médias",
+    },
+  },
+  hero: {
+    badge: "Windows 10+ et macOS 15+",
+    tagline: "Vos lecteurs NAS, connectés et qui le restent.",
+    text: "Helix associe des partages réseau à des lettres de lecteur, les surveille et les rétablit quand ils se coupent : après une mise en veille, sur un nouveau réseau ou quand le NAS se réveille. Quand l’un d’eux ne se connecte pas, il vous dit pourquoi.",
+    getStarted: "Commencer",
+    star: "Mettre une étoile sur GitHub",
+    protocols: "Protocoles",
+    platforms: "Plateformes",
+    license: "Licence",
+    overviewAlt: "Connexion à Helix, puis visite des lecteurs, des fichiers, du journal d’audit et des paramètres",
+  },
+  features: {
+    eyebrow: "Fonctionnalités",
+    title: "Conçu pour les lecteurs que vous avez vraiment.",
+    intro:
+      "Treize partages sur un seul NAS, un ordinateur portable qui quitte la maison, un serveur qui dort la nuit. Helix est écrit pour cela, sur l’API Win32 WNet sous Windows et sur NetFS sur macOS.",
+    add: {
+      title: "Ajoutez un lecteur en quelques secondes",
+      text: "Choisissez une lettre libre, saisissez le serveur et le partage, testez sans rien monter, enregistrez.",
+      alt: "Remplissage du formulaire d’ajout de lecteur et enregistrement d’un nouveau lecteur",
+    },
+    diagnose: {
+      title: "Sachez pourquoi il ne se connecte pas",
+      text: "La vérification de la connexion passe en revue le nom, le serveur, le partage et la lettre, et dit quelle étape a échoué.",
+      alt: "Vérification de la connexion d’un lecteur dont le serveur ne répond pas",
+    },
+    groups: {
+      title: "Agissez sur plusieurs à la fois",
+      text: "Cochez des lignes pour une sélection ponctuelle, ou enregistrez des groupes comme Maison et Bureau pour vos ensembles de tous les jours.",
+      alt: "Trois lignes de lecteurs sont cochées et la barre de sélection apparaît",
+    },
+    themes: {
+      title: "À votre goût",
+      text: "Sombre par défaut, plus Système, Clair, Minuit, Améthyste, Sable, Glacier et Cramoisi.",
+      alt: "Passage d’un thème de Helix à l’autre dans les paramètres",
+    },
+    reconnect: {
+      title: "Se reconnecte tout seul",
+      text: "Une surveillance rétablit les partages coupés et rattrape son retard dès que l’ordinateur sort de veille.",
+    },
+    wake: {
+      title: "Réveille un NAS en veille",
+      text: "Enregistrez son adresse matérielle, et Helix envoie un paquet Wake-on-LAN avant d’abandonner.",
+    },
+    away: {
+      title: "Hors du domicile",
+      text: "Limitez un lecteur à son réseau, ou donnez-lui une adresse VPN à utiliser partout ailleurs.",
+    },
+    schedules: {
+      title: "Planifications",
+      text: "Connectez Bureau à 07:00 en semaine, déconnectez tout à 23:00.",
+    },
+    tray: {
+      title: "Vit dans la zone de notification",
+      text: "Connectez, déconnectez et ouvrez vos lecteurs depuis la zone de notification, avec une alerte quand l’un d’eux se coupe.",
+    },
+    script: {
+      title: "Pilotable par script",
+      text: "--connect-all, --wake Z, --status : pilotez l’application ouverte depuis le Planificateur de tâches.",
+    },
+    encrypted: {
+      title: "Données chiffrées",
+      text: "Base SQLCipher, mots de passe PBKDF2, clé de récupération, exports de coffre en AES-256-GCM.",
+    },
+    languages: {
+      title: "Six langues",
+      text: "Anglais, français, allemand, néerlandais, indonésien et japonais, à changer à la volée.",
+    },
+  },
+  screens: {
+    eyebrow: "Écrans",
+    title: "Une seule fenêtre pour tous vos lecteurs.",
+    intro:
+      "Chaque capture d’écran vient de la vraie application, avec un compte de démonstration dont les lecteurs pointent vers des adresses réservées à la documentation.",
+    items: {
+      dashboard: { label: "Tableau de bord", note: "Connexions, stockage et événements récents" },
+      drives: { label: "Lecteurs", note: "Chaque lecteur, son statut et ses actions" },
+      diagnose: { label: "Vérification de la connexion", note: "Pourquoi un lecteur ne se connecte pas" },
+      groups: { label: "Groupes", note: "Des ensembles nommés, connectés en un clic" },
+      files: { label: "Fichiers", note: "Synchroniser, comparer et ranger les dossiers" },
+      auditLog: { label: "Journal d’audit", note: "Ce qui s’est passé, et quand" },
+      settings: { label: "Paramètres", note: "Zone de notification, démarrage, raccourcis, verrouillage" },
+      signIn: { label: "Se connecter", note: "Un compte par personne" },
+      terminal: { label: "Terminal", note: "Les mêmes lecteurs, au clavier" },
+    },
+  },
+  terminal: {
+    eyebrow: "Terminal",
+    title: "Les mêmes lecteurs, sans quitter le terminal.",
+    intro:
+      "helix-tui se connecte au même compte et s’utilise au clavier. Quand Helix est ouvert, il lui transmet vos modifications : les deux ne se contredisent donc jamais.",
+    alt: "Connexion à helix-tui, vérification d’un lecteur et ouverture des groupes",
+  },
+  security: {
+    eyebrow: "Sécurité",
+    title: "Des identifiants qui restent à leur place.",
+    intro: "Helix détient les mots de passe de votre NAS et les traite en conséquence.",
+    scriptComment: "# piloter l’application ouverte depuis un script",
+    waitComment: "# PowerShell n’attend que si on le lui demande",
+    points: [
+      { title: "Base de données chiffrée.", text: "SQLite sous SQLCipher, avec une clé conservée dans le stockage sécurisé de la plateforme." },
+      {
+        title: "Jamais sur une ligne de commande.",
+        text: "Les mots de passe des partages vont à l’API de montage du système, où aucun autre processus ne peut les lire.",
+      },
+      { title: "Un moyen de revenir.", text: "Une clé de récupération à usage unique réinitialise un mot de passe de compte oublié." },
+      {
+        title: "Mises à jour vérifiées.",
+        text: "Une version téléchargée est comparée à l’empreinte publiée par GitHub avant tout remplacement.",
+      },
+    ],
+    link: "Lire les notes de sécurité",
+  },
+  cta: {
+    title: "Décompressez, inscrivez-vous, ajoutez un lecteur",
+    text: "Les versions sont autonomes : rien d’autre à installer. Ou compilez-le vous-même avec le SDK .NET 11 et la charge de travail MAUI.",
+  },
+  notFound: {
+    title: "Cette page n’existe pas",
+    text: "Elle a peut-être été déplacée. Le menu de la documentation liste toutes les pages.",
+    link: "Aller à la documentation",
+  },
+};

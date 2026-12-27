@@ -1,0 +1,46 @@
+export const metadata = { title: "Bestanden" };
+
+# Bestanden
+
+De pagina **Bestanden** in de zijbalk werkt met de mappen achter je schijven: houd een kopie van een map bij in een andere map, zie wat de ruimte inneemt, vergelijk twee mappen met elkaar en ruim dubbele kopieën op. Elk hulpmiddel accepteert elk mappad, dus het werkt zowel op een verbonden schijf als in een lokale map. De schijfknop naast elk padveld toont de schijven die op dat moment verbonden zijn.
+
+Bewerkingen die lang duren, tonen hun voortgang en kun je annuleren. Er draait niets op de achtergrond terwijl je op een andere pagina bent.
+
+## Synchronisatietaken
+
+Een synchronisatietaak kopieert een **bronmap** naar een **doelmap**. Sla hem één keer op en voer hem uit wanneer je wilt.
+
+| Modus | Wat hij doet |
+| --- | --- |
+| **Kopiëren** | Voegt nieuwe en gewijzigde bestanden aan het doel toe. Verwijdert nooit iets. |
+| **Spiegelen** | Maakt het doel gelijk aan de bron, en verwijdert daarbij ook bestanden die niet meer in de bron staan. |
+
+Bestanden worden standaard vergeleken op **grootte en wijzigingstijd**, met een marge van twee seconden, omdat sommige NAS-bestandssystemen tijden afronden. Kies **Checksum** om in plaats daarvan de inhoud van even grote bestanden te vergelijken. Dat is exact, maar leest elk bestand aan beide kanten.
+
+**Voorbeeld** toont wat een uitvoering zou kopiëren en verwijderen, zonder iets te wijzigen. Gebruik het voordat je een spiegeling voor het eerst uitvoert.
+
+<Callout type="warn">
+Spiegelen verwijdert bestanden. Vóór elke spiegeling toont Helix hoeveel bestanden er verwijderd zouden worden en vraagt het om bevestiging. Alleen die bestanden worden verwijderd. In twee situaties houdt het zich bovendien in: kon een deel van de bron niet worden gelezen of een bestand niet worden gekopieerd, dan kopieert het wat kan maar verwijdert het niets; is de bron leeg maar het doel niet, dan doet het helemaal niets. Een lege bron betekent meestal dat een share niet is gekoppeld, niet dat je de map wilde wissen.
+</Callout>
+
+Kopieën worden onder een tijdelijke naam geschreven en pas hernoemd als ze compleet zijn, dus een onderbroken uitvoering laat nooit een half geschreven bestand achter. Bij elke taak staat wanneer hij voor het laatst is uitgevoerd en hoeveel bestanden er zijn gekopieerd, verwijderd of mislukt.
+
+Synchronisatietaken worden uitgevoerd als je op **Uitvoeren** drukt, of op een vast tijdstip via een [planning](/docs/schedules/). Een spiegeling die door een planning is gestart, kopieert wel, maar laat het verwijderen aan jou over: dat bevestig je met **Uitvoeren**. Synchronisatietaken worden niet opgenomen in een kluisexport.
+
+## Mapgroottes
+
+Scan een map om te zien welke submappen de ruimte innemen. Een kaart bovenaan tekent elke submap als een blok naar verhouding van zijn aandeel, zodat de grote meteen opvallen; wijs een blok aan voor de naam en grootte. Daaronder staan dezelfde mappen in een lijst, de grootste eerst, met een balk voor het aandeel van elke map. Tik op een map, in de kaart of in de lijst, om die te openen, gebruik de pijl om terug omhoog te gaan, en **Openen in bestandsbeheer** om er in Verkenner of Finder naartoe te springen. De map wordt één keer ingelezen, dus door de resultaten bladeren gaat direct. [Inzichten](/docs/insights/) laat zien hoe vol elk volume in de loop van de tijd is; hier zie je waarmee.
+
+## Vergelijken
+
+Kies twee mappen, en Helix toont de bestanden die alleen in de bron staan, alleen in het doel, of aan beide kanten verschillen, met de grootte en welke kant nieuwer is. Er wordt op dezelfde manier vergeleken als bij een synchronisatietaak. Zijn er geen verschillen, dan zou een kopieertaak dus niets te doen hebben. De wisselknop verwisselt de twee mappen.
+
+## Duplicaten
+
+Scan een map op bestanden met identieke inhoud. Bestanden worden eerst op grootte gegroepeerd en daarna op checksum vergeleken, dus bestanden die alleen dezelfde naam of grootte hebben, komen nooit in de lijst. Bij elke groep staat hoeveel ruimte de extra kopieën verspillen.
+
+In elke groep blijft het bestand met **Behouden** staan en worden de andere verwijderd. Tik op een ander bestand om dat te behouden. Verwijder één groep tegelijk, of alle extra kopieën in één keer.
+
+<Callout type="warn">
+Bij het verwijderen van duplicaten worden bestanden definitief verwijderd. Bestanden op een netwerkshare gaan niet naar de Prullenbak of Prullenmand. Voordat Helix iets verwijdert, vergelijkt het elke kopie nog een keer met het bestand dat je bewaart, en slaat het alles over wat sinds de scan is gewijzigd.
+</Callout>

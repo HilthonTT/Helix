@@ -1,0 +1,85 @@
+export const metadata = { title: "リリース" };
+
+# リリース
+
+リリースは、`v*` タグをプッシュすることで行います。リリース ワークフローがすべてのアーカイブをビルドし、必要に応じて署名して、GitHub リリースに添付します。アプリ内の更新機能は、このリリースを参照します。
+
+## 1. バージョンを上げる
+
+バージョンは `src/Helix.App/Helix.App.csproj` にあります。
+
+```xml
+<ApplicationDisplayVersion>2.2.8</ApplicationDisplayVersion>
+<ApplicationVersion>3</ApplicationVersion>
+```
+
+`ApplicationDisplayVersion` は、タグ（`v2.2.8`）に合わせて 3 つの部分で構成します。変更するのは `.csproj` だけです。
+
+<Callout type="warn">
+`Platforms/Windows/Package.appxmanifest` は、プレースホルダーの `0.0.0.0` のままにしてください。Windows では、実行中のバージョンをこのマニフェストから読み取ります。MAUI が `ApplicationDisplayVersion` を書き込むのは、値がプレースホルダーの場合だけです。実際の番号があるとそちらが優先され、アプリが自分自身への更新を通知してしまいます。また、`.csproj` のビルド ターゲットは、バージョンが変わったときに `obj` の下の古い生成済みマニフェストを更新します。サイドバーに古いバージョンが表示され続ける場合は、`./scripts/clean.ps1` を実行してビルドし直してください。
+</Callout>
+
+## 2. 変更履歴を書く
+
+`CHANGELOG.md` の `## [Unreleased]` の項目を、新しい見出し `## [x.y.z] - YYYY-MM-DD` の下に移し、その上に空の `## [Unreleased]` を残して、末尾に比較リンクを追加します。
+
+```md
+[x.y.z]: https://github.com/HilthonTT/Helix/compare/v<previous>...vx.y.z
+```
+
+リリース ワークフローは、このセクションと比較リンクを GitHub リリースのノートとして使います。対応するセクションがないタグでは、警告を出したうえで GitHub が生成するノートを使います。
+
+## 3. ローカルで発行を試す
+
+`publish.ps1` は、ワークフローと同じ Windows 用の発行を実行します。
+
+```powershell
+./scripts/publish.ps1                                        # publish/win-x64
+./scripts/publish.ps1 -Runtime win-x64, win-arm64 -Zip -Tag v2.2.8
+```
+
+各ランタイムは、自己完結型として `publish/<rid>` に発行されます。このフォルダーは事前に空にされます。`-Zip` を付けると、`artifacts/Helix-<tag>-<rid>.zip` としてアーカイブされます。`-Tag` を省略すると、`HEAD` からたどれる最新のタグが使われます。ローカルのアーカイブが署名されることはありません。macOS 用のアーカイブは Mac でしか作成できず、通常はワークフローで作成します。
+
+## 4. タグを付けてプッシュする
+
+```sh
+git tag v2.2.8
+git push origin v2.2.8
+```
+
+`.github/workflows/release.yml` は、タグを入力として手動で開始することもできます。
+
+| ジョブ | ランナー | 成果物 |
+| --- | --- | --- |
+| **Publish win-x64** / **win-arm64** | `windows-latest` | `Helix-<tag>-win-x64.zip`、`Helix-<tag>-win-arm64.zip` |
+| **Publish maccatalyst** | `xcode-27` | `Helix-<tag>-macos.zip`。`ditto` でアーカイブした、ユニバーサルで未署名の `.app` です。リリースは、このジョブと 2 つの Windows ジョブがすべて成功した場合にのみ作成されます |
+| **Create GitHub release** | `ubuntu-latest` | キーが設定されていればアーカイブに署名し、そのバージョンの `CHANGELOG.md` のセクションをノートとしてリリースを作成します。リリースがすでにある場合は、そこにアップロードし、ノートも更新します |
+
+## アセット名の重要性
+
+更新機能は、ファイル名に含まれる識別子（`-win-x64.`、`-win-arm64.`、`-macos.`）でダウンロードするファイルを選び、`.zip` ファイルだけを対象とします。`Helix-<tag>-<moniker>.zip` のパターンを正確に守り、名前に識別子を含む別のアセットは決して公開しないでください。
+
+## 署名
+
+リリースには、各アーカイブの SHA-256 に対する分離型の **ECDSA P-256** 署名を付けることができます。アプリは、組み込まれた公開キーでこの署名を確認します。GitHub のダイジェストが証明するのはデータが正しく届いたことだけですが、署名は誰がビルドしたかを証明します。
+
+1. キー ペアを、信頼できる場所で、リポジトリの外に一度だけ生成します。
+
+   ```sh
+   openssl ecparam -name prime256v1 -genkey -noout -out helix-release.pem
+   openssl ec -in helix-release.pem -pubout -outform DER | base64 -w0
+   ```
+
+2. 秘密キーの `.pem` 全体を、リポジトリの Actions シークレットに `RELEASE_SIGNING_KEY` として登録します。これがない場合、リリースは警告付きで未署名のまま公開されます。
+3. base64 の公開キーを `UpdateConfiguration.SigningPublicKey` に設定します。
+4. 秘密キーをオフラインでバックアップします。失うと、キーを組み込んだインストールは、手動で置き換えるまで更新を受け付けなくなります。
+
+<Callout type="warn">
+手順 2 と 3 は **1 リリースずらして** 行ってください。先に署名付きのリリースを公開し、その次にキーを組み込んだビルドを公開します。キーが空の間は何も確認されませんが、設定すると、署名がない、または正しくない更新は拒否されます。
+</Callout>
+
+署名付きのリリースには、`Helix-<tag>-signatures.txt` というアセットが 1 つ追加されます。アーカイブごとに `<asset name> <base64 signature>` の形式で 1 行ずつ記載されます。各アーカイブに `.sig` を添えず、1 つのマニフェストにまとめているのは、古いビルドが拡張子を確認せずに識別子だけでダウンロードを選ぶため、`Helix-<tag>-win-x64.zip.sig` も一致してしまうからです。**識別子を含む名前に変更しないでください。**
+
+失効リストはありません。キーを交換するには、両方のキーで署名したリリースを 1 回公開するか、古いインストールでは一度だけ手動の更新が必要になることを受け入れます。
+
+この署名は、アーカイブのコード署名にはなりません。SmartScreen と Gatekeeper にとっては未知のファイルのままで、リリース ページからの最初のダウンロードでは、GitHub とそのアカウントを信頼することになります。詳細はリポジトリの `docs/release-signing.md` にあります。

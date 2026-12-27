@@ -1,0 +1,66 @@
+export const metadata = { title: "Systeemvak en sneltoetsen" };
+
+# Systeemvak en sneltoetsen
+
+Het meeste wat Helix doet, gebeurt terwijl het venster uit het zicht is. Via het systeemvakpictogram, meldingen en globale sneltoetsen kun je er dan toch bij.
+
+## Het systeemvakpictogram
+
+Zolang je bent aangemeld, zet Helix een pictogram in het systeemvak van Windows — op macOS in de menubalk. Het laat zien hoeveel schijven verbonden zijn, en via het menu bereik je elke schijf zonder het venster te openen.
+
+| Menu-item | Actie |
+| --- | --- |
+| **Helix openen** | haal het venster terug |
+| **Map openen** | een submenu met de gekoppelde schijven; kies er een om die te openen |
+| *Z: — naam* **verbinden** / **loskoppelen** | één item per schijf, om die om te schakelen |
+| **Alle schijven verbinden** / **Alle schijven loskoppelen** | alle schijven tegelijk, zonder eerst iets te vragen |
+| *groep* **verbinden** | één item per [groep](/docs/groups/) |
+| **Helix afsluiten** | echt afsluiten |
+
+Mislukt een actie vanuit het systeemvak, dan zie je dat in een melding en in het [diagnostische logboek](/docs/troubleshooting/), omdat er geen venster is om een banner in te tonen.
+
+## Meldingen
+
+Helix toont een systeemmelding (op macOS via Berichtencentrum) als:
+
+- een schijf wegvalt, en als de herverbinding op de achtergrond hem terughaalt,
+- een NAS-volume weinig ruimte overheeft (zie de waarschuwing voor weinig ruimte in [Instellingen](/docs/settings/)),
+- een [planning](/docs/schedules/) wordt uitgevoerd,
+- Helix zich voor het eerst in een sessie in het systeemvak verbergt.
+
+Resultaten van wat je in het venster doet — een schijf verbinden, een instelling opslaan — verschijnen als banner boven aan de pagina, die vanzelf weer verdwijnt.
+
+## Het venster sluiten
+
+Op Windows bepalen twee schakelaars in Instellingen wat de sluitknop van het venster doet.
+
+| Instelling | Standaard | Effect |
+| --- | --- | --- |
+| **Sluiten naar het systeemvak** | aan | sluiten verbergt Helix in het systeemvak, waar het onderbroken schijven blijft verbinden, voor weinig ruimte blijft waarschuwen en planningen blijft uitvoeren. Staat dit uit, dan sluit de sluitknop de app af |
+| **Melden bij verbergen naar het systeemvak** | aan | de eerste keer dat Helix zich in een sessie verbergt, laat een melding weten dat het nog draait |
+
+<Callout>
+Helix doet zijn werk alleen zolang het draait. Zet je **Sluiten naar het systeemvak** uit, dan verbindt niets je schijven opnieuw nadat het venster is gesloten. Staat het aan, dan sluit je de app af met **Helix afsluiten** in het systeemvakmenu.
+</Callout>
+
+**App automatisch minimaliseren** (zie [Instellingen](/docs/settings/)) verbergt het venster in het systeemvak nadat op het dashboard een timer is afgelopen. Op macOS zijn beide sluitschakelaars er niet; daar blijft het venster in het Dock.
+
+## Globale sneltoetsen
+
+Zet **Globale sneltoetsen** aan in Instellingen om je schijven vanuit elke toepassing te bedienen:
+
+| Sneltoets | Actie |
+| --- | --- |
+| <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>Shift</Kbd>+<Kbd>C</Kbd> | alle schijven verbinden |
+| <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>Shift</Kbd>+<Kbd>D</Kbd> | alle schijven loskoppelen |
+
+- Standaard uitgeschakeld.
+- Drie extra toetsen, omdat <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd> op veel Europese toetsenborden AltGr is, waar AltGr+C en AltGr+D tekens typen.
+- Ze vragen niet om bevestiging, en het resultaat verschijnt in een systeemvakmelding.
+- Ze doen niets als je bent afgemeld of als de [vergrendeling bij inactiviteit](/docs/settings/) actief is.
+- De toetsen worden niet onderschept, dus een andere app die dezelfde combinatie gebruikt, krijgt ze ook.
+- Op macOS heeft Helix er toegang via Toegankelijkheid voor nodig.
+
+## Sneltoetsen in het venster
+
+De sneltoetsen voor de schijvenlijst en het menu **Schijven** staan op de pagina [Het dashboard](/docs/dashboard/).

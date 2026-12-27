@@ -1,0 +1,61 @@
+export const metadata = { title: "NAS-monitor" };
+
+# NAS-monitor
+
+**NAS**, in de zijbalk, zoekt de NAS achter je schijven, meldt zich aan bij de eigen webinterface ervan en laat zien hoe het met het apparaat zelf gaat: processor en geheugen, temperaturen, netwerkverkeer, opslagpools, elke schijf, ventilatoren en de UPS. Helix ondersteunt **QNAP** (QTS en QuTS hero), **Synology** (DSM 7 en DSM 6.2) en **UGREEN** (UGOS Pro).
+
+## Je NAS vinden
+
+Je hoeft niets in te stellen. Helix controleert elke server waarmee je schijven verbinden op een webinterface van QNAP, Synology of UGREEN, en elke NAS die het vindt, verschijnt vanzelf op de pagina. Het meldt zich aan met de gebruikersnamen en wachtwoorden die je schijven al gebruiken, de laatst gebruikte eerst.
+
+Onderweg bereikt Helix de NAS op dezelfde manier als je schijven: via het **adres voor onderweg** van een schijf, zoals het Tailscale- of VPN-adres. Blijft de pagina leeg, kies dan **Opnieuw zoeken** zodra de NAS aanstaat. Een NAS verdwijnt van de pagina als je de laatste schijf erop verwijdert.
+
+### Als de accounts van je schijven niet genoeg zijn
+
+Voor het lezen van de status is een **beheerdersaccount** nodig, en dat is een sharegebruiker vaak niet. Werkt geen van de schijfaccounts, dan meldt de pagina dat en biedt hij **Ander account gebruiken** aan:
+
+| Veld | Wat je invult |
+| --- | --- |
+| **Aanmelden met de accounts van mijn schijven** | zet dit uit om voor deze NAS een eigen account in te vullen |
+| **Gebruikersnaam / Wachtwoord** | een beheerdersaccount dat **geen** verificatie in twee stappen gebruikt |
+| **Poort / HTTPS gebruiken** | alleen als Helix de verkeerde heeft gevonden. Standaard: 8080 (443 met HTTPS) bij QNAP, 5000 (5001 met HTTPS) bij Synology, 9999 (9443) bij UGREEN |
+
+Het wachtwoord wordt samen met de schijfwachtwoorden in de versleutelde database van Helix bewaard. Helix geeft de voorkeur aan HTTPS als de NAS dat aanbiedt. Het zelfondertekende certificaat van de NAS wordt de eerste keer geaccepteerd en onthouden. Toont de NAS later een ander certificaat, dan stuurt Helix niets en vraagt het eerst wat je wilt: kies **Nieuw certificaat vertrouwen** alleen als je het certificaat hebt vernieuwd of de NAS hebt gereset.
+
+## Wat de pagina toont
+
+De pagina wordt elke vijf seconden vernieuwd zolang hij open is:
+
+- tegels voor **processor, geheugen, netwerk en temperatuur**, met grafieken van processor en geheugen over de laatste vijf minuten,
+- **Gezondheid**: alles wat aandacht vraagt, of *Alles ziet er gezond uit*,
+- **Opslagpools**: RAID-niveau, status (*Gezond*, *Gedegradeerd*, *Herbouwen* …) en hoe vol elke pool is,
+- **Schijven**: model, grootte, temperatuur, gezondheid en aantal ingeschakelde uren, en of de schijf slaapt,
+- **Koeling en stroom**: ventilatorsnelheden en de lading van de UPS,
+- een melding als er **nieuwe firmware** beschikbaar is.
+
+De knoppen met het potlood, de herstartpijl en het aan/uit-symbool openen de aanmeldinstellingen, herstarten de NAS of sluiten hem af. Helix vraagt om bevestiging voordat het herstart of afsluit. Schijven die van die NAS zijn gekoppeld, vallen weg zolang hij uit is, en de bewaking verbindt ze opnieuw als hij terug is.
+
+## Wat als probleem telt
+
+| Probleem | Wanneer |
+| --- | --- |
+| Pool gedegradeerd, beschadigd, wordt herbouwd of geeft een waarschuwing | zoals de NAS het meldt |
+| Pool bijna vol | 90% gebruikt (kritiek bij 97%) |
+| Schijf defect of met een waarschuwing | zoals de NAS het meldt |
+| Schijf warm | 55 °C (kritiek bij 62 °C) |
+| Processor warm | 85 °C (kritiek bij 95 °C) |
+| Ventilatorstoring | als de NAS een ventilator als defect aanmerkt |
+
+De kaart **NAS-gezondheid** op het dashboard toont elke NAS met zijn processor, geheugen en warmste schijf, en het eerste probleem. Zolang Helix draait, controleert het elke twee minuten en meldt het elk **nieuw** probleem één keer, in het systeemvak, of als banner als er geen systeemvakpictogram is.
+
+Bij een Synology toont Helix elk **volume** in plaats van elke opslagpool: een pool telt de ruimte die aan zijn volumes is toegewezen als gebruikt, en lijkt daardoor op elke Synology bijna vol. De status van het volume is de slechtste van die van het volume zelf en die van de pool, en DSM meldt geen aparte processortemperatuur, alleen die van het systeem.
+
+De API van QNAP meldt niet voor elk volume de RAID-status. Ontbreekt die, dan toont de pool geen status en geldt alleen de regel voor de ruimte. Helix leest nooit zelf SMART-gegevens, omdat schijven daardoor niet in slaapstand gaan. Het vertrouwt op de gezondheid die de NAS al uit SMART afleidt.
+
+## Problemen oplossen
+
+- **Geen NAS gevonden**: open de webinterface van de NAS in een browser op dezelfde computer, met het adres dat je schijven gebruiken. Helix zoekt op de poorten 443, 8081, 8080 en 80 voor QNAP, 5001 en 5000 voor Synology, en 9443 en 9999 voor UGREEN. Een webinterface die naar een andere poort is verplaatst, wordt niet gevonden.
+- **De NAS weigerde de gebruikersnamen en wachtwoorden**: Helix wacht 30 minuten voordat het een geweigerd account opnieuw probeert, zodat je computer er nooit door wordt geblokkeerd. Gebruik **Ander account gebruiken**, of corrigeer het wachtwoord van de schijf.
+- **Verificatie in twee stappen**: maak voor Helix een beheerdersaccount zonder deze verificatie, of zet die uit voor het account dat je gebruikt.
+- **De NAS weigerde het verzoek**: het account is aangemeld, maar is geen beheerder. Gebruik **Ander account gebruiken**.
+- **De NAS heeft deze computer geblokkeerd** (Synology): **Automatisch blokkeren** in DSM sluit een adres buiten na te veel mislukte aanmeldingen. Zodra Helix dit ziet, meldt het zich 30 minuten lang niet meer bij die NAS aan. Verwijder het adres van je computer onder **Configuratiescherm → Beveiliging → Bescherming → Lijst toestaan/blokkeren** en kies daarna **Opnieuw zoeken**. Synology-accounts met verificatie in twee stappen worden net als andere geweigerd: gebruik een beheerdersaccount zonder.

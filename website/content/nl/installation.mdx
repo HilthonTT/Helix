@@ -1,0 +1,77 @@
+export const metadata = { title: "Installatie" };
+
+# Installatie
+
+Helix wordt bij elke [GitHub-release](https://github.com/HilthonTT/Helix/releases) als zipbestand aangeboden. Er is geen installatieprogramma: pak het uit en start het.
+
+De knop hieronder kiest het archief voor jouw computer en begint meteen met downloaden. Hij zoekt de nieuwste release op via de openbare API van GitHub; is GitHub niet bereikbaar, dan opent hij in plaats daarvan de releasepagina.
+
+<div className="not-prose my-6 flex justify-start"><DownloadButton align="start" /></div>
+
+## Vereisten
+
+| | Windows | macOS |
+| --- | --- | --- |
+| Minimale versie | Windows 10 build 19041 | macOS 15 |
+| Architecturen | x64 en Arm64 | Intel en Apple Silicon (één universele bundel) |
+| Verder nog te installeren | niets | niets |
+
+## Windows
+
+Download het archief voor jouw computer uit de nieuwste release:
+
+| Bestand | Voor |
+| --- | --- |
+| `Helix-<tag>-win-x64.zip` | de meeste pc’s |
+| `Helix-<tag>-win-arm64.zip` | Windows op Arm |
+
+Pak het uit in een eigen map, bijvoorbeeld `C:\Helix`, en start `Helix.App.exe`. De build heeft verder niets nodig: de .NET-runtime, de Windows App SDK en de native SQLCipher-bibliotheek zitten allemaal in de map.
+
+<Callout type="warn">
+Geef Helix een eigen map. Het zipbestand bevat geen overkoepelende map, en het updateprogramma vervangt de hele map waaruit de app draait. Daarom weigert het een installatie bij te werken die rechtstreeks in Downloads, op het bureaublad of in de hoofdmap van een schijf staat.
+</Callout>
+
+De archieven zijn niet voorzien van een codehandtekening, dus SmartScreen kan bij de eerste start een waarschuwing tonen. Kies **Meer info** en **Toch uitvoeren** voor een build die je van de releasepagina hebt gedownload.
+
+## macOS
+
+<Callout>
+De releases 2.4.0 tot en met 2.5.0 hebben geen download voor macOS; 2.5.1 is de eerste .NET 11-release die er wel een heeft. [Platformondersteuning](/docs/platforms/) legt uit hoe dat komt.
+</Callout>
+
+Download `Helix-<tag>-macos.zip`, pak het uit en sleep `Helix.app` naar `/Applications`.
+
+De bundel is **niet ondertekend en niet genotariseerd**, dus Gatekeeper weigert de eerste start. Klik met de rechtermuisknop op de app, kies **Open** en bevestig, of verwijder de quarantainemarkering:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Helix.app
+```
+
+Doe dit alleen voor een build die je van de releasepagina van Helix hebt gedownload.
+
+macOS vraagt om toegang via **Toegankelijkheid** voordat een app naar globale toetsen mag luisteren. Zonder die toegang werkt Helix gewoon, maar doen de globale sneltoetsen en de sneltoets Ctrl+Enter op de aanmeldpagina niets. Je geeft toegang via Systeeminstellingen, Privacy en beveiliging, Toegankelijkheid.
+
+## Waar je gegevens staan
+
+Je gegevens worden nooit naast de app bewaard. Als je de appmap vervangt of verplaatst, blijven je schijven, instellingen en geschiedenis dus ongemoeid.
+
+| Wat | Waar (Windows-releasebuilds) |
+| --- | --- |
+| Versleutelde database | `%LOCALAPPDATA%\Helix.App\Helix.App\Data\helix.db` |
+| Databasesleutel | `Settings\securestorage.dat` in dezelfde map, beveiligd door Windows |
+| Logboeken | `logs\` in dezelfde map, 14 dagen bewaard |
+
+Op macOS staan dezelfde bestanden in de gegevensmap van de app in je persoonlijke Bibliotheek, en wordt de databasesleutel in de Sleutelhanger bewaard.
+
+## Bijwerken
+
+In Instellingen staat een knop **Controleren op updates**, en Helix controleert ook één keer bij elke aanmelding; is er een nieuwere release, dan verschijnt er een badge in de zijbalk.
+
+Kies je **Downloaden en installeren**, dan downloadt Helix het archief voor jouw computer, controleert het aan de hand van de SHA-256-digest die GitHub publiceert, pakt het uit en gaat na of er echt Helix in zit — terwijl de app gewoon blijft draaien. Een build die de ondertekeningssleutel van het project bevat, controleert ook de handtekening van het archief en weigert een update die niet of door iemand anders is ondertekend. In [Releases uitbrengen](/docs/releasing/) lees je hoe releases worden ondertekend. **Installeren en herstarten** sluit daarna Helix, zet de nieuwe versie op zijn plaats en start de app weer. Gaat er tijdens het wisselen iets mis, dan wordt de vorige versie teruggezet.
+
+- Voorlopige releases worden nooit aangeboden.
+- Je schijven, instellingen en auditlogboek blijven behouden.
+- Een computer met Windows op Arm valt terug op de x64-build als een release geen Arm64-versie bevat.
+- Wat het updateprogramma heeft gedaan, staat in `helix-updates.log` in de map met logboeken.
+
+Je kunt ook altijd handmatig bijwerken: sluit Helix af, vervang de map (of de `.app`) door de nieuwe en start het weer.

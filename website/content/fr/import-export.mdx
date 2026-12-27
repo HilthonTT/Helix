@@ -1,0 +1,60 @@
+export const metadata = { title: "Import et export" };
+
+# Import et export
+
+Vos lecteurs, groupes et planifications peuvent être enregistrés dans un seul fichier chiffré, un **coffre**, et restaurés à partir de celui-ci — sur cet ordinateur après une réinstallation, ou sur un autre, Windows ou Mac.
+
+## Exporter
+
+Cliquez sur **Exporter les lecteurs** dans le tableau de bord, ou appuyez sur <Kbd>Ctrl</Kbd>+<Kbd>E</Kbd>.
+
+1. Saisissez une **phrase secrète**, puis saisissez-la une seconde fois pour la confirmer.
+2. Choisissez un dossier.
+
+Helix y écrit un fichier `.helixvault`. Un partage de NAS convient très bien.
+
+<Callout type="warn">
+Le coffre contient les mots de passe de votre NAS. Il est chiffré en AES-256-GCM avec une clé dérivée de votre phrase secrète par PBKDF2-SHA512 : il n’est donc pas plus solide que la phrase secrète. Choisissez-en une longue et ne la perdez pas — il n’existe aucun moyen d’ouvrir un coffre sans elle.
+</Callout>
+
+## Importer
+
+Cliquez sur **Importer les lecteurs**, ou appuyez sur <Kbd>Ctrl</Kbd>+<Kbd>I</Kbd>, choisissez le fichier `.helixvault` et saisissez la phrase secrète utilisée lors de l’export. Les lecteurs sont ajoutés au compte avec lequel vous êtes connecté.
+
+- Un lecteur dont la lettre est déjà celle d’un de vos lecteurs est ignoré.
+- Un lecteur dont la lettre est utilisée par autre chose sur cet ordinateur — une clé USB, un autre lecteur réseau — est ignoré.
+- Un lecteur dont la lettre est **déjà attribuée à ce même partage** est importé. C’est la situation habituelle après une réinstallation : les lecteurs réseau de Windows ont survécu, et le coffre rétablit les fiches qui les décrivent.
+- Un groupe dont vous avez déjà le nom est ignoré. Ses membres sont retrouvés par leur lettre : un groupe qui désigne un lecteur que vous aviez déjà pointe donc vers ce lecteur.
+- Une planification que vous avez déjà — même groupe, même action, même heure et mêmes jours — est ignorée, tout comme celle dont le groupe n’est ni dans le coffre ni sur cet ordinateur.
+- Si rien n’a pu être importé, Helix le dit au lieu d’annoncer une réussite.
+- Une mauvaise phrase secrète ou un fichier endommagé n’importe rien.
+
+## Ce qui est transféré
+
+| Dans le coffre | Pas dans le coffre |
+| --- | --- |
+| lettre, nom du partage et adresse du NAS | paramètres et thème |
+| nom d’utilisateur et mot de passe | le journal d’audit et l’historique du stockage |
+| **Connexion automatique**, **Reconnecter à l’ouverture de session Windows**, **Se connecter via le nom du serveur** | votre compte Helix et votre clé de récupération |
+| adresse hors du domicile | |
+| adresse matérielle pour Wake-on-LAN | |
+| limitation au réseau d’origine | |
+| groupes, par nom et lettres des membres | |
+| planifications, y compris si chacune est désactivée | |
+
+La limitation au réseau d’origine est l’adresse matérielle du routeur, tout aussi valable sur un autre ordinateur du même réseau : les lecteurs limités à un réseau le restent donc après une restauration.
+
+Une adresse hors du domicile ou une adresse matérielle non valide est abandonnée à l’import, sans faire échouer le lecteur.
+
+Les coffres créés avant que les groupes et les planifications ne soient inclus peuvent toujours être importés. Un coffre créé par cette version ne peut pas être ouvert par un Helix plus ancien, qui le déclare non valide — faites d’abord la mise à jour.
+
+## Passer de Windows à macOS et inversement
+
+Un coffre exporté sur une plateforme s’importe sur l’autre. Sur un Mac, la lettre d’un lecteur devient un dossier sous `~/Helix Drives`, et les options propres à Windows sont conservées mais sans effet.
+
+## Changer d’ordinateur
+
+1. Exportez un coffre sur l’ancien ordinateur.
+2. [Installez](/docs/installation/) Helix sur le nouveau et créez un compte.
+3. Importez le coffre.
+4. Réglez vos [préférences](/docs/settings/). Vos [groupes](/docs/groups/) et vos [planifications](/docs/schedules/) ont été transférés avec les lecteurs.

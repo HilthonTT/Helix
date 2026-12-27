@@ -13,6 +13,7 @@ import {
   type PlatformDownload,
 } from "@/lib/releases";
 import { site } from "@/lib/site";
+import type { Messages } from "@/messages";
 
 type Downloads = Partial<Record<Platform, PlatformDownload>>;
 
@@ -22,9 +23,11 @@ type Downloads = Partial<Record<Platform, PlatformDownload>>;
  * cannot be reached) every link points at the releases page, so the button always works.
  */
 export function DownloadButton({
+  text,
   showOthers = true,
   align = "center",
 }: {
+  text: Messages["download"];
   showOthers?: boolean;
   align?: "center" | "start";
 }) {
@@ -45,14 +48,14 @@ export function DownloadButton({
   const primary = platform ? downloads[platform] : undefined;
   const others = platforms.filter((p) => p !== platform && downloads[p]);
 
-  const label = platform ? `Download for ${platformLabels[platform]}` : "Download";
+  const label = platform ? text.downloadFor.replace("{platform}", platformLabels[platform]) : text.download;
 
   return (
     <div className={`flex flex-col gap-2 ${align === "start" ? "items-start" : "items-center"}`}>
       <a
         href={primary?.url ?? site.releases}
         download={primary ? "" : undefined}
-        className="inline-flex items-center gap-2 bg-signal rounded-md px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
+        className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-signal bg-signal px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
       >
         <Download className="size-4" /> {label}
       </a>
@@ -60,13 +63,13 @@ export function DownloadButton({
       {primary && (
         <span className="font-mono text-xs text-mist-400">
           {primary.tag} · {formatSize(primary.size)} zip
-          {primary.platform === "macos" && " · last macOS build"}
+          {primary.platform === "macos" && ` · ${text.lastMac}`}
         </span>
       )}
 
       {showOthers && others.length > 0 && (
-        <span className="text-xs text-mist-400">
-          Also for{" "}
+        <span className={`text-xs text-mist-400 ${align === "start" ? "w-0 min-w-full whitespace-nowrap" : ""}`}>
+          {text.alsoFor}{" "}
           {others.map((p, index) => (
             <span key={p}>
               {index > 0 && " · "}
@@ -84,7 +87,7 @@ export function DownloadButton({
             href={site.releases}
             className="underline decoration-white/20 underline-offset-2 transition hover:text-white"
           >
-            all releases
+            {text.allReleases}
           </a>
         </span>
       )}

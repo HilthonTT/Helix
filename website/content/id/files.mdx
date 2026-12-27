@@ -1,0 +1,46 @@
+export const metadata = { title: "File" };
+
+# File
+
+Halaman **File** di bilah sisi menangani folder di balik drive Anda: menjaga satu folder tetap tersalin ke folder lain, melihat apa yang memakan ruang, membandingkan dua folder, dan membersihkan salinan duplikat. Setiap alat menerima jalur folder apa pun, jadi bisa dipakai pada drive yang tersambung maupun folder lokal. Tombol drive di samping setiap kolom jalur menampilkan drive yang sedang tersambung.
+
+Operasi yang lama menampilkan kemajuannya dan dapat dibatalkan. Tidak ada yang berjalan di latar belakang saat Anda berada di halaman lain.
+
+## Tugas sinkronisasi
+
+Tugas sinkronisasi menyalin folder **sumber** ke folder **tujuan**. Simpan sekali, lalu jalankan kapan pun Anda mau.
+
+| Mode | Fungsinya |
+| --- | --- |
+| **Salin** | Menambahkan file baru dan yang berubah ke tujuan. Tidak pernah menghapus apa pun. |
+| **Cerminkan** | Membuat tujuan identik dengan sumber, termasuk menghapus file yang sudah tidak ada di sumber. |
+
+Secara bawaan file dibandingkan berdasarkan **ukuran dan waktu diubah**, dengan toleransi dua detik, karena beberapa sistem file NAS membulatkan waktu. Pilih **Checksum** untuk membandingkan isi file yang berukuran sama. Cara ini akurat, tetapi membaca setiap file di kedua sisi.
+
+**Pratinjau** menampilkan apa yang akan disalin dan dihapus, tanpa mengubah apa pun. Gunakan sebelum pertama kali menjalankan pencerminan.
+
+<Callout type="warn">
+Pencerminan menghapus file. Sebelum setiap pencerminan, Helix menampilkan berapa file yang akan dihapus dan meminta konfirmasi. Hanya file itulah yang dihapus. Helix juga menahan diri dalam dua situasi: jika sebagian sumber tidak dapat dibaca atau ada file yang tidak dapat disalin, Helix menyalin yang bisa disalin tetapi tidak menghapus apa pun; jika sumber kosong tetapi tujuan tidak, Helix tidak melakukan apa-apa. Sumber yang kosong biasanya berarti share yang gagal terpasang, bukan folder yang memang ingin Anda kosongkan.
+</Callout>
+
+Salinan ditulis dengan nama sementara dan diganti namanya setelah selesai, jadi proses yang terputus tidak pernah meninggalkan file setengah jadi. Setiap tugas menampilkan kapan terakhir dijalankan serta berapa file yang disalin, dihapus, atau gagal.
+
+Tugas sinkronisasi berjalan saat Anda menekan **Jalankan**, atau pada waktu yang ditentukan lewat [jadwal](/docs/schedules/). Pencerminan yang dimulai oleh jadwal menyalin, tetapi menyerahkan penghapusan kepada Anda untuk dikonfirmasi dengan **Jalankan**. Tugas sinkronisasi tidak disertakan dalam ekspor vault.
+
+## Ukuran folder
+
+Pindai sebuah folder untuk melihat subfolder mana yang memakan ruang. Peta di bagian atas menggambar setiap subfolder sebagai blok sesuai porsinya, sehingga yang besar langsung terlihat; arahkan kursor ke sebuah blok untuk melihat nama dan ukurannya. Di bawahnya, folder yang sama diurutkan dari yang terbesar, dengan batang untuk porsi masing-masing. Ketuk sebuah folder, di peta atau di daftar, untuk membukanya, gunakan panah untuk naik kembali, dan **Buka di pengelola file** untuk melompat ke sana di Explorer atau Finder. Pemindaian hanya dibaca sekali, jadi menjelajahi hasilnya berlangsung seketika. [Wawasan](/docs/insights/) menampilkan seberapa penuh setiap volume dari waktu ke waktu; halaman ini menampilkan apa yang memenuhinya.
+
+## Bandingkan
+
+Pilih dua folder, dan Helix menampilkan file yang hanya ada di sumber, hanya ada di tujuan, atau berbeda di kedua sisi, beserta ukurannya dan sisi mana yang lebih baru. Perbandingannya sama seperti pada tugas sinkronisasi, jadi hasil yang bersih berarti tugas salin tidak punya apa-apa untuk dikerjakan. Tombol tukar membalik kedua folder.
+
+## Duplikat
+
+Pindai sebuah folder untuk mencari file dengan isi identik. File dikelompokkan dulu menurut ukuran, lalu dibandingkan dengan checksum, jadi file yang sekadar bernama atau berukuran sama tidak pernah ditampilkan. Setiap set menunjukkan berapa ruang yang terbuang oleh salinan berlebih.
+
+Di setiap set, file yang ditandai **Dipertahankan** tetap ada dan yang lain dihapus. Ketuk file lain untuk mempertahankan file itu. Hapus satu set demi satu, atau semua salinan berlebih sekaligus.
+
+<Callout type="warn">
+Menghapus duplikat berarti menghapus file secara permanen. File di share jaringan tidak masuk ke Keranjang Sampah atau Tong Sampah. Sebelum menghapus, Helix memeriksa lagi setiap salinan terhadap file yang Anda pertahankan, dan melewati yang berubah sejak pemindaian.
+</Callout>

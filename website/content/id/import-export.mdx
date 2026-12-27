@@ -1,0 +1,60 @@
+export const metadata = { title: "Impor & ekspor" };
+
+# Impor & ekspor
+
+Drive, grup, dan jadwal Anda dapat disimpan ke satu file terenkripsi, yaitu **vault**, dan dipulihkan darinya — di komputer ini setelah pemasangan ulang, atau di komputer lain, Windows maupun Mac.
+
+## Mengekspor
+
+Tekan **Ekspor Drive** di dasbor, atau <Kbd>Ctrl</Kbd>+<Kbd>E</Kbd>.
+
+1. Masukkan **frasa sandi**, lalu masukkan sekali lagi untuk konfirmasi.
+2. Pilih folder.
+
+Helix menulis file `.helixvault` di sana. Share NAS adalah tempat yang cocok untuknya.
+
+<Callout type="warn">
+Vault berisi kata sandi NAS Anda. Vault dienkripsi dengan AES-256-GCM memakai kunci yang diturunkan dari frasa sandi Anda dengan PBKDF2-SHA512, jadi kekuatannya hanya sekuat frasa sandi itu. Pilih yang panjang, dan jangan sampai hilang — tidak ada cara membuka vault tanpanya.
+</Callout>
+
+## Mengimpor
+
+Tekan **Impor Drive**, atau <Kbd>Ctrl</Kbd>+<Kbd>I</Kbd>, pilih file `.helixvault`, lalu masukkan frasa sandi yang dipakai saat mengekspornya. Drive ditambahkan ke akun yang sedang Anda pakai.
+
+- Drive yang hurufnya sudah dipakai drive Anda yang lain dilewati.
+- Drive yang hurufnya sedang dipakai hal lain di komputer ini — stik USB, pemetaan lain — dilewati.
+- Drive yang hurufnya **sudah dipetakan ke share yang sama itu** tetap diimpor. Itulah keadaan biasa setelah pemasangan ulang: pemetaan Windows masih ada, dan vault mengembalikan catatan yang menjelaskannya.
+- Grup yang namanya sudah Anda miliki dilewati. Anggotanya dicocokkan menurut huruf, jadi grup yang menyebut drive yang sudah Anda miliki mengarah ke drive itu.
+- Jadwal yang sudah Anda miliki — grup, tindakan, waktu, dan hari yang sama — dilewati, begitu pula jadwal yang grupnya tidak ada di vault maupun di komputer ini.
+- Jika tidak ada yang bisa diimpor, Helix mengatakannya dan tidak melaporkannya sebagai berhasil.
+- Frasa sandi yang salah atau file yang rusak tidak mengimpor apa pun.
+
+## Apa yang ikut dibawa
+
+| Di dalam vault | Tidak di dalam vault |
+| --- | --- |
+| huruf, nama share, dan alamat NAS | pengaturan dan tema |
+| nama pengguna dan kata sandi | log audit dan riwayat penyimpanan |
+| **Sambungkan otomatis**, **Sambungkan kembali saat masuk Windows**, **Sambungkan melalui nama server** | akun Helix dan kunci pemulihan Anda |
+| alamat saat di luar rumah | |
+| alamat perangkat keras Wake-on-LAN | |
+| penyematan jaringan asal | |
+| grup, menurut nama dan huruf anggotanya | |
+| jadwal, termasuk apakah masing-masing dinonaktifkan | |
+
+Penyematan jaringan asal adalah alamat perangkat keras router, yang sama berlakunya di komputer lain dalam jaringan yang sama, jadi drive yang disematkan tetap disematkan setelah pemulihan.
+
+Alamat saat di luar rumah atau alamat perangkat keras yang tidak valid dibuang saat impor, tanpa menggagalkan drive-nya.
+
+Vault yang dibuat sebelum grup dan jadwal ikut dibawa tetap dapat diimpor. Vault yang dibuat versi ini tidak dapat dibuka oleh Helix yang lebih lama, yang akan melaporkannya sebagai tidak valid — perbarui terlebih dahulu.
+
+## Berpindah antara Windows dan macOS
+
+Vault yang diekspor di satu platform dapat diimpor di platform lain. Di Mac, huruf drive menjadi folder di bawah `~/Helix Drives`, dan sakelar khusus Windows tetap disimpan tetapi tidak berpengaruh.
+
+## Pindah ke komputer baru
+
+1. Ekspor vault di komputer lama.
+2. [Pasang](/docs/installation/) Helix di komputer baru dan daftarkan akun.
+3. Impor vault.
+4. Atur [preferensi](/docs/settings/) Anda. [Grup](/docs/groups/) dan [jadwal](/docs/schedules/) Anda sudah ikut terbawa bersama drive.

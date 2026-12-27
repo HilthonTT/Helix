@@ -1,0 +1,56 @@
+export const metadata = { title: "Unterwegs" };
+
+# Unterwegs
+
+Helix ist für Laptops genauso gemacht wie für Desktop-PCs. Ein NAS außer Reichweite ist kein Fehler, ein schlafendes NAS lässt sich wecken, und Laufwerke kommen von selbst zurück, sobald Sie den Deckel öffnen.
+
+## Das Wiederverbinden im Hintergrund
+
+Solange Sie angemeldet sind, überwacht Helix jedes eingebundene Laufwerk. Bricht eines ab, wird es im Hintergrund wieder verbunden, mit einer Benachrichtigung im Infobereich, wenn es verschwindet und wenn es zurückkommt, und einem Eintrag im Prüfprotokoll. Wieder verbunden werden nur Laufwerke, bei denen **Automatisch verbinden** eingeschaltet ist.
+
+| Der Abbruch | Was Helix macht |
+| --- | --- |
+| Das NAS hat das Einbinden abgelehnt | versucht es in wachsenden Abständen erneut |
+| Das NAS antwortet nicht (**Nicht erreichbar**) | versucht es alle 30 Sekunden, ohne es als Fehler zu zählen, und verbindet so wenige Sekunden, nachdem das NAS zurück ist |
+| Das Laufwerk ist gebunden und Sie sind woanders (**Unterwegs**) | wartet; es wird nichts versucht |
+| Sie haben es selbst getrennt | nichts — ein absichtliches Trennen wird nie „repariert“ |
+
+Vor dem Einbinden prüft Helix, ob das NAS überhaupt antwortet. Ein abwesendes NAS kostet also eine Prüfung von zwei Sekunden statt eines Zeitlimits von dreißig Sekunden.
+
+### Nach dem Ruhezustand und bei Netzwerkwechseln
+
+Wacht der Computer aus dem Ruhezustand auf oder ist das Netzwerk nach einem Ausfall wieder da, prüft Helix sofort alle Laufwerke und verbindet die getrennten, für die automatisches Verbinden eingeschaltet ist, statt die bis dahin angewachsene Wartezeit abzuwarten.
+
+## Das Heimnetz eines Laufwerks
+
+Bearbeiten Sie ein Laufwerk und schalten Sie **Nur in** *Ihrem Netzwerk* **automatisch verbinden** ein. Das Laufwerk ist dann an das Netzwerk gebunden, in dem Sie gerade sind.
+
+- **In diesem Netzwerk** ändert sich nichts.
+- **Überall sonst** lassen das Wiederverbinden im Hintergrund und das Verbinden beim Start das Laufwerk in Ruhe. Seine Zeile zeigt eine neutrale graue Anzeige **Unterwegs** statt einer gelben „Nicht erreichbar“.
+- **Bei der Rückkehr** ins Heimnetz werden die gebundenen Laufwerke mit automatischem Verbinden, die getrennt sind, verbunden.
+- Alles, was Sie selbst anklicken — die Zeile, eine Gruppe, eine Auswahl, **Alle verbinden** —, verbindet weiterhin.
+
+Ein Netzwerk wird an der Hardwareadresse seines Routers erkannt, nicht am WLAN-Namen. Deshalb funktioniert es auch an einer verkabelten Dockingstation, und zwei Cafés mit dem Namen „Guest“ werden nicht verwechselt. Lässt sich das Netzwerk nicht bestimmen, nimmt Helix an, dass Sie zu Hause sind, statt Laufwerke fälschlich zurückzuhalten.
+
+## Eine Adresse für unterwegs
+
+Wenn Sie das NAS von anderswo erreichen — über ein VPN oder Tailscale —, geben Sie dem Laufwerk eine **Adresse für unterwegs**, etwa `nas.example.ts.net` oder `100.64.0.5`.
+
+| Situation | Verwendete Adresse |
+| --- | --- |
+| Gebunden und außerhalb des Heimnetzes | direkt die Adresse für unterwegs |
+| Im Heimnetz, nicht gebunden oder Netzwerk unbekannt | die Heimadresse und, wenn sie nicht antwortet, die Adresse für unterwegs |
+| Keine von beiden antwortet | das Laufwerk zeigt **Nicht erreichbar**, und Helix versucht es weiter |
+
+Ein Laufwerk mit einer Adresse für unterwegs steht nie auf „Unterwegs“ — es kann sich ja immer irgendwohin verbinden. Eine Einbindung über das VPN bleibt auf dem VPN, bis sie abbricht; Helix stellt sie bei der Rückkehr nicht auf die Heimadresse um, denn dazu müsste es eine Freigabe trennen, auf der Sie vielleicht eine Datei geöffnet haben.
+
+## Ein schlafendes NAS wecken
+
+Tragen Sie bei einem Laufwerk die **Hardwareadresse für Wake-on-LAN** seines NAS ein (MAC-Adresse, etwa `1a-2b-3c-4d-5e-6f`). Antwortet das NAS nicht, sendet Helix ihm ein Weckpaket und verbindet, sobald es hochgefahren ist.
+
+- Unter Windows findet **Ermitteln** neben dem Feld die Adresse für Sie. Das klappt, solange Sie im Netzwerk des NAS sind und das NAS wach ist — also meist genau dann, wenn Sie es hinzufügen. Unter macOS gibt es das nicht; geben Sie die Adresse dort ein.
+- Pakete werden höchstens alle fünf Minuten pro NAS gesendet; dreizehn Freigaben eines NAS senden also ein Paket.
+- Es wird kein Paket gesendet, wenn der Computer außerhalb des Heimnetzes eines gebundenen Laufwerks ist — es könnte das NAS ohnehin nicht erreichen.
+- **NAS wecken** im Kontextmenü, <Kbd>Ctrl</Kbd>+<Kbd>W</Kbd> auf einer Zeile oder `--wake` in der [Befehlszeile](/docs/command-line/) sendet sofort eines.
+
+Auf dem NAS selbst muss Wake-on-LAN aktiviert sein, und das Paket verlässt das lokale Netzwerk nicht.

@@ -1,0 +1,103 @@
+export const metadata = { title: "Het dashboard" };
+
+# Het dashboard
+
+Helix opent met het dashboard nadat je je hebt aangemeld. Het vat je schijven en NAS samen in grafieken. De lijst met alle schijven staat er in de zijbalk direct onder, bij **Schijven**. Helix opent de volgende keer de pagina waar je gebleven was.
+
+<Media src="dashboard.png" alt="Het dashboardoverzicht van Helix met statuskaarten, recente gebeurtenissen, tegels voor betrouwbaarheid en opslag, ringdiagrammen en een grafiek van de verbindingsactiviteit" caption="Het dashboard." />
+
+## Het overzicht
+
+| Onderdeel | Wat het toont |
+| --- | --- |
+| **Schijven** | hoeveel schijven verbonden zijn, aandacht vragen of gewoon losgekoppeld zijn, plus de onderbrekingen, herstelde verbindingen en mislukte herverbindingen van de afgelopen 30 dagen |
+| **Opslag per volume** | hoe vol elk volume is, en de gebruikte, vrije en totale ruimte van de NAS-volumes waarop je verbonden schijven staan |
+| **Recente gebeurtenissen** | de laatste verbindingen, onderbrekingen en wijzigingen uit het [auditlogboek](/docs/settings/) |
+| **NAS-gezondheid** | hoeveel van je NAS-systemen kritiek of gezond zijn, een waarschuwing geven of onbereikbaar zijn |
+| **Onderbrekingen per schijf** | welke schijven de afgelopen 30 dagen het vaakst wegvielen |
+| **Verbindingsactiviteit** | een staaf per dag voor de afgelopen 14 dagen: onderbrekingen, herverbindingen, mislukte herverbindingen en schijfwijzigingen |
+| **Kaarten met NAS-gezondheid** | één kaart per [NAS](/docs/nas-monitor/), met meters voor processor en geheugen, netwerksnelheid en opslaggebruik |
+
+Rood betekent dat er iets mis is. Een schijf die is weggevallen, geweigerd of niet bereikbaar is, **vraagt aandacht**; een schijf die je zelf hebt losgekoppeld of nooit hebt verbonden, is grijs. In een smal venster schuiven de kaarten in twee kolommen of één.
+
+Wijs een segment of staaf aan om de cijfers te zien. In de legenda’s staan dezelfde cijfers, dus je hoeft de kleuren niet uit elkaar te kunnen houden.
+
+## De pagina Schijven
+
+<Media src="drives.png" alt="De pagina Schijven met de schijvenlijst, het zoekvak en de knoppen voor alle schijven" />
+
+| Onderdeel | Wat het toont |
+| --- | --- |
+| **Groepen** | je [schijvengroepen](/docs/groups/), elk met knoppen om te verbinden en los te koppelen |
+| **Je schijven** | de schijvenlijst, met een zoekvak en de knoppen voor alle schijven |
+
+Het opslagtotaal telt elk NAS-volume **één keer**, hoeveel shares ervan je ook hebt gekoppeld. Dertien shares van één pool tellen dus als één pool. Schijven die niet verbonden zijn, worden niet gemeten.
+
+Helix bewaart ook één keer per dag een meting van de vrije ruimte op elk volume, ongeveer dertien maanden lang. Zijn er metingen van een week of langer en raakt een volume vol, dan toont de kaart Opslag per volume een regel zoals **Over ongeveer 4 maanden vol in het huidige tempo**, voor het volume dat het eerst vol is; wijs de regel aan om te zien om welke schijven het gaat en hoe snel het gaat. Bij een volume dat stabiel is, leger wordt of pas over meer dan een jaar vol is, staat er geen regel. De schatting is een rechte lijn door de laatste 30 dagen, dus eenmalig een grote map kopiëren heeft invloed, maar dat trekt in de dagen erna weer bij.
+
+De zijbalk toont op elke pagina dezelfde hoofdzaken: je groepen, het aantal verbonden schijven en het opslagtotaal, een waarschuwingslampje bij weinig ruimte, een updatebadge als er een nieuwe release is, en de knoppen **Vergrendelen** en **Afmelden**.
+
+## De schijvenlijst
+
+Elke rij toont de letter, de naam van de schijf, de host en wanneer de schijf het laatst verbonden was, hoeveel ruimte er vrij is, een statuslabel en actieknoppen: de map openen, een diagnose uitvoeren, bewerken en verwijderen.
+
+### Statuslabels
+
+| Label | Betekenis | Klik erop om |
+| --- | --- | --- |
+| **Verbonden** | gekoppeld en actief | los te koppelen |
+| **Losgekoppeld** | niet gekoppeld, en er is niets misgegaan | te verbinden |
+| **Onderbroken** | de verbinding ging verloren zonder dat je die zelf verbrak | opnieuw te verbinden |
+| **Onbereikbaar** | bij de laatste poging antwoordde de NAS niet — uit, in slaapstand of op een ander netwerk. Helix blijft het proberen | nu te verbinden |
+| **Mislukt** | de NAS antwoordde maar weigerde de koppeling, bijvoorbeeld door een verkeerd wachtwoord of een ontbrekende share. Wijs het label aan voor de reden | het opnieuw te proberen |
+| **Buiten netwerk** | de schijf is vastgezet aan een thuisnetwerk en deze computer is ergens anders, dus de schijf wordt niet automatisch opnieuw verbonden | toch te verbinden |
+
+Een schijf die nog niemand heeft geprobeerd, blijft op **Losgekoppeld** staan in plaats van dat Helix ernaar raadt, en een geslaagde verbinding wist een oud label Onderbroken, Onbereikbaar of Mislukt. Zie [Onderweg](/docs/away-from-home/) voor het vastzetten.
+
+### Zoeken en sorteren
+
+Het zoekvak filtert de lijst terwijl je typt, op letter, naam of host. Met <Kbd>Ctrl</Kbd>+<Kbd>F</Kbd> spring je ernaartoe, ook vanaf het dashboard. Levert een zoekopdracht niets op, dan kun je hem meteen wissen.
+
+Klik op de kolomkop **Letter**, **Naam** of **Status** om daarop te sorteren; klik nog een keer om de volgorde om te keren. Op opslaggebruik kun je niet sorteren.
+
+<Media src="search.gif" alt="In het zoekvak voor schijven typen en daarna de lijst op naam en status sorteren" caption="Filteren terwijl je typt, daarna sorteren op kolom." />
+
+Het overzicht gaat altijd over alle schijven, niet alleen over de schijven die na het zoeken nog zichtbaar zijn.
+
+## Toetsenbord
+
+Op Windows ga je met <Kbd>Tab</Kbd> naar de lijst en met <Kbd>Up</Kbd> / <Kbd>Down</Kbd> van rij naar rij. Elke rij is één tabstop, en de toetsen werken op die rij:
+
+| Toets | Actie |
+| --- | --- |
+| <Kbd>Enter</Kbd> | verbinden of loskoppelen |
+| <Kbd>Space</Kbd> | de rij aanvinken voor een [selectie](/docs/groups/) |
+| <Kbd>Delete</Kbd> | de schijf verwijderen |
+| <Kbd>F2</Kbd> | de schijf bewerken |
+| <Kbd>Ctrl</Kbd>+<Kbd>D</Kbd> | de [verbindingscontrole](/docs/diagnosing/) uitvoeren |
+| <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>D</Kbd> | de schijf dupliceren |
+| <Kbd>Ctrl</Kbd>+<Kbd>O</Kbd> | de map openen (alleen als de schijf verbonden is) |
+| <Kbd>Ctrl</Kbd>+<Kbd>W</Kbd> | een wekpakket naar de NAS sturen (alleen als er een hardwareadres is ingesteld) |
+
+Het menu **Schijven** heeft eigen sneltoetsen:
+
+| Sneltoets | Actie |
+| --- | --- |
+| <Kbd>Ctrl</Kbd>+<Kbd>A</Kbd> | een schijf toevoegen |
+| <Kbd>Ctrl</Kbd>+<Kbd>G</Kbd> | groepen beheren |
+| <Kbd>Ctrl</Kbd>+<Kbd>T</Kbd> | planningen beheren |
+| <Kbd>Ctrl</Kbd>+<Kbd>F</Kbd> | zoeken |
+| <Kbd>Ctrl</Kbd>+<Kbd>E</Kbd> | schijven exporteren |
+| <Kbd>Ctrl</Kbd>+<Kbd>I</Kbd> | schijven importeren |
+
+## Het snelmenu
+
+Klik met de rechtermuisknop op een rij voor dezelfde acties: verbinden of loskoppelen, **Openen in bestandsbeheer**, **Diagnose**, **NAS wekken**, **Schijf bijwerken**, **Dupliceren** en **Schijf verwijderen**.
+
+## Compacte weergave
+
+In een smal venster schakelt de schijvenlijst vanzelf over op een compacte weergave: de knoppen boven de lijst verliezen hun tekst (wijs ze aan voor knopinfo) en de kolom met opslaggebruik verdwijnt, zodat er genoeg ruimte blijft voor de naam van de schijf.
+
+## Het auditlogboek
+
+De pagina **Auditlogboek** in de zijbalk toont elke schijf die je hebt toegevoegd, gewijzigd of verwijderd, en elke onderbreking en automatische herverbinding, de nieuwste bovenaan. Tijdens het scrollen worden meer items geladen, het zoekvak filtert net als in de schijvenlijst, en de items staan in de taal die je nu gebruikt. Hoelang de geschiedenis bewaard blijft, stel je in bij [Instellingen](/docs/settings/).

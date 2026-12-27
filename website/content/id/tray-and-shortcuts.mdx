@@ -1,0 +1,66 @@
+export const metadata = { title: "Baki sistem & pintasan" };
+
+# Baki sistem & pintasan
+
+Sebagian besar pekerjaan Helix berlangsung saat jendelanya tidak terlihat. Ikon baki, notifikasi, dan pintasan global adalah cara Anda menjangkaunya saat itu.
+
+## Ikon baki sistem
+
+Selama Anda masuk, Helix menampilkan ikon di area notifikasi Windows — di macOS, di bar menu. Ikon ini menunjukkan berapa drive yang tersambung, dan menunya menjangkau setiap drive tanpa membuka jendela.
+
+| Item menu | Tindakan |
+| --- | --- |
+| **Buka Helix** | menampilkan kembali jendela |
+| **Buka folder** | submenu berisi drive yang terpasang; pilih salah satu untuk membukanya |
+| **Sambungkan** / **Putuskan** *Z: — nama* | satu entri per drive, untuk menyambungkan atau memutuskannya |
+| **Sambungkan semua drive** / **Putuskan semua drive** | semua drive sekaligus, tanpa bertanya dulu |
+| **Sambungkan** *grup* | satu entri per [grup](/docs/groups/) |
+| **Keluar dari Helix** | benar-benar menghentikan Helix |
+
+Tindakan dari baki yang gagal diberitahukan lewat notifikasi dan [log diagnostik](/docs/troubleshooting/), karena tidak ada jendela untuk menampilkan banner.
+
+## Notifikasi
+
+Helix memunculkan notifikasi sistem (di macOS, lewat Pusat Pemberitahuan) saat:
+
+- koneksi sebuah drive hilang, dan saat penyambungan kembali di latar belakang memulihkannya,
+- ruang sebuah volume NAS menipis (lihat peringatan ruang menipis di [Pengaturan](/docs/settings/)),
+- sebuah [jadwal](/docs/schedules/) berjalan,
+- Helix menyembunyikan diri ke baki sistem untuk pertama kali dalam satu sesi.
+
+Hasil dari hal yang Anda lakukan di jendela — menyambungkan drive, menyimpan pengaturan — muncul sebagai banner di bagian atas halaman, yang hilang dengan sendirinya.
+
+## Menutup jendela
+
+Di Windows, dua sakelar di Pengaturan menentukan apa yang dilakukan tombol tutup jendela.
+
+| Pengaturan | Bawaan | Efek |
+| --- | --- | --- |
+| **Tutup ke baki sistem** | aktif | menutup jendela menyembunyikan Helix ke baki sistem, dan Helix tetap memulihkan koneksi yang hilang, memperingatkan tentang ruang, dan menjalankan jadwal. Jika nonaktif, tombol tutup menghentikan Helix |
+| **Beri tahu saat disembunyikan ke baki sistem** | aktif | saat Helix pertama kali menyembunyikan diri di setiap sesi, sebuah notifikasi memberi tahu bahwa Helix masih berjalan |
+
+<Callout>
+Helix hanya bekerja selama berjalan. Jika Anda menonaktifkan **Tutup ke baki sistem**, tidak ada yang menyambungkan kembali drive Anda setelah jendela ditutup. Jika sakelar itu aktif, **Keluar dari Helix** di menu baki adalah cara untuk menghentikannya.
+</Callout>
+
+**Minimalkan aplikasi otomatis** (lihat [Pengaturan](/docs/settings/)) menyembunyikan jendela ke baki sistem setelah hitungan mundur di dasbor. Kedua sakelar penutupan itu tidak tersedia di macOS, tempat jendela tetap berada di Dock.
+
+## Pintasan global
+
+Aktifkan **Pintasan global** di Pengaturan untuk mengendalikan drive Anda dari aplikasi mana pun:
+
+| Pintasan | Tindakan |
+| --- | --- |
+| <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>Shift</Kbd>+<Kbd>C</Kbd> | sambungkan semua drive |
+| <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>Shift</Kbd>+<Kbd>D</Kbd> | putuskan semua drive |
+
+- Nonaktif secara bawaan.
+- Memakai tiga tombol pengubah, karena <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd> adalah AltGr di banyak keyboard Eropa, tempat AltGr+C dan AltGr+D mengetikkan karakter.
+- Pintasan ini tidak meminta konfirmasi, dan hasilnya muncul di notifikasi baki sistem.
+- Pintasan ini tidak berfungsi selama Anda belum masuk atau selama [kunci otomatis](/docs/settings/) aktif.
+- Penekanan tombol tidak ditahan, jadi aplikasi lain yang memakai kombinasi yang sama tetap menerimanya.
+- Di macOS, Helix memerlukan akses Aksesibilitas agar pintasan ini berfungsi.
+
+## Pintasan di dalam jendela
+
+Pintasan keyboard untuk daftar drive dan menu **Drive** tercantum di halaman [dasbor](/docs/dashboard/).

@@ -1,0 +1,69 @@
+export const metadata = { title: "Diagnostiquer un lecteur" };
+
+# Diagnostiquer un lecteur
+
+Un lecteur dont le NAS est éteint, un lecteur dont le partage a été renommé, un lecteur avec un mauvais mot de passe et un lecteur dont le serveur est occupé par la session de quelqu’un d’autre : aucun ne se connecte. La **vérification de la connexion** permet de les distinguer.
+
+Lancez-la avec le bouton stéthoscope d’une ligne, **Diagnostiquer** dans le menu contextuel, ou <Kbd>Ctrl</Kbd>+<Kbd>D</Kbd> sur une ligne active.
+
+<Media src="diagnose.gif" alt="Lancement de la vérification de la connexion sur un lecteur et lecture de ses quatre étapes" caption="La vérification suit le même chemin qu’un montage, une étape à la fois." />
+
+## Les quatre étapes
+
+La vérification suit l’ordre réel d’un montage : le nom du serveur, l’accès au serveur, le partage et les identifiants, puis la lettre de lecteur. Chaque étape est marquée comme réussie, en avertissement, en échec ou ignorée.
+
+### 1. Nom du serveur
+
+Helix cherche l’autre nom du serveur — le nom d’hôte pour une adresse IP, ou l’adresse pour un nom.
+
+| Résultat | Signification |
+| --- | --- |
+| Le serveur répond également à ... | trouvé ; Helix connaît les deux formes |
+| Aucun autre nom n’a pu être trouvé | un **avertissement**, pas un échec. Les routeurs domestiques n’ont souvent pas de résolution inverse pour leurs appareils. Helix utilise l’adresse telle que vous l’avez saisie |
+
+### 2. Accès au serveur
+
+Une nouvelle tentative de connexion aux ports SMB, 445 puis 139.
+
+| Résultat | Signification |
+| --- | --- |
+| A répondu sur le port SMB 445 (ou 139) | le serveur est allumé et joignable |
+| N’a répondu ni sur le port 445 ni sur le port 139 | il est éteint, en veille ou sur un autre réseau. L’étape du partage est **ignorée**, puisqu’il n’y a personne à interroger |
+
+Si le lecteur a une [adresse hors du domicile](/docs/away-from-home/) et que l’adresse du domicile ne répond pas alors que l’autre répond, la suite du rapport concerne l’adresse hors du domicile — c’est celle qu’une connexion utiliserait.
+
+### 3. Partage et identifiants
+
+Helix essaie le partage avec les identifiants enregistrés, sans toucher à la lettre du lecteur.
+
+| Résultat | Signification |
+| --- | --- |
+| Le partage existe et les identifiants ont été acceptés | tout va bien du côté du serveur |
+| Accepté, avec un avertissement indiquant que le mot de passe n’a pas été vérifié | un autre lecteur est déjà connecté à ce serveur, et Windows a réutilisé cette session. Le mot de passe enregistré peut quand même être faux. Déconnectez les autres lecteurs du serveur et vérifiez à nouveau pour le tester réellement |
+| Déjà monté, donc pas testé à nouveau | le lecteur est connecté ; un test ne porterait que sur la session existante |
+| Le serveur est connecté avec d’autres identifiants | un **conflit de session** : autre chose sur cet ordinateur occupe le serveur avec un autre compte. Déconnectez tous les lecteurs et fermez toutes les fenêtres de l’Explorateur qui l’utilisent, puis réessayez |
+| L’erreur du serveur lui-même | dans tous les autres cas — mauvais mot de passe, partage inexistant — le message du système d’exploitation est affiché tel quel |
+
+### 4. Lettre de lecteur
+
+Cette étape s’exécute toujours, même quand le serveur est éteint — il est utile de savoir dans tous les cas qu’une clé USB a pris la lettre.
+
+| Résultat | Signification |
+| --- | --- |
+| La lettre est libre | rien ne bloque |
+| Déjà monté depuis ce partage | c’est ce lecteur, déjà connecté |
+| Utilisée par autre chose | un autre appareil ou un autre lecteur réseau occupe la lettre. Modifiez le lecteur et choisissez une lettre libre |
+
+## Lire le résultat
+
+Le titre indique soit **Rien n’empêche ce lecteur de fonctionner**, soit **Voici ce qui empêche le lecteur de se connecter**, et **Vérifier à nouveau** relance la vérification. Le rapport est dans votre langue, sauf en cas de refus des identifiants : le message du système d’exploitation est alors repris tel quel.
+
+<Media src="diagnose.png" alt="La fenêtre de vérification de la connexion, avec un serveur qui ne répond pas et l’étape du partage ignorée" />
+
+## Les 30 derniers jours
+
+Sous les étapes, le rapport lit l’historique du lecteur dans le [journal d’audit](/docs/settings/) : combien de fois il a perdu sa connexion, combien de ces coupures datent de la semaine écoulée, combien de fois il est revenu de lui-même et en combien de temps. Un lecteur qui s’est coupé au moins trois fois en une semaine est marqué d’un avertissement — un partage qui va et vient s’explique le plus souvent par un NAS qui se met en veille, une liaison Wi-Fi instable ou une carte réseau en économie d’énergie, plutôt que par ce que la vérification ci-dessus peut voir.
+
+Les coupures ne sont détectées que pendant l’exécution de Helix, et l’historique ne remonte pas plus loin que la durée de conservation du journal d’audit.
+
+Sur macOS, chaque lecteur se connecte séparément : l’avertissement « le mot de passe n’a pas été vérifié » n’y apparaît donc jamais. Si la vérification n’explique pas le problème, voir [Dépannage](/docs/troubleshooting/).

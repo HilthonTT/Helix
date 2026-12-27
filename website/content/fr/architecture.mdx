@@ -1,0 +1,94 @@
+export const metadata = { title: "Architecture" };
+
+# Architecture
+
+Helix suit la Clean Architecture : quatre couches et un noyau partagé, avec des dépendances dirigées uniquement vers l’intérieur. Des tests font respecter cette règle : une modification qui l’enfreint fait échouer la compilation.
+
+```
+Helix.App               pages MAUI, viewmodels, zone de notification, localisation, composition DI
+   │
+Helix.Infrastructure    EF Core + SQLCipher, services de plateforme, recherche de mises à jour
+   │
+Helix.Application       cas d’usage (handlers) et les interfaces dont ils ont besoin
+   │
+Helix.Domain            entités, erreurs du domaine, interfaces de dépôts de données
+   │
+SharedKernel            Result, Error, Entity, Enumeration — sans framework
+```
+
+## Les couches
+
+| Projet | Contient | Ne doit pas référencer |
+| --- | --- | --- |
+| `SharedKernel` | `Result`, `Result<T>`, `Error`, `Entity`, `Enumeration`, `Ensure` | MAUI, EF Core, ni rien d’autre du dépôt |
+| `Helix.Domain` | les entités et les interfaces de dépôts de données, un dossier par agrégat (`Drives/`, `DriveGroups/`, `Schedules/`, `Settings/`, `Users/`, `Auditlogs/`) | MAUI, EF Core, Application, Infrastructure |
+| `Helix.Application` | `Features/` (un dossier par fonctionnalité, divisé en `Commands` et `Queries`), `Abstractions/` (interfaces uniquement), `Core/` (utilitaires communs à plusieurs fonctionnalités) | Infrastructure, MAUI |
+| `Helix.Infrastructure` | la base de données, les dépôts de données, la cryptographie et tous les services de plateforme | la couche de présentation |
+| `Helix.App` | les pages XAML, les viewmodels, les services d’arrière-plan, la zone de notification, la localisation | — |
+| `Helix.Tui` | l’[interface en terminal](/docs/terminal/), Windows uniquement ; partage les traductions de l’application et appelle les mêmes handlers | `Helix.App` |
+
+Ce qui demande la réponse d’une personne — sélecteurs de fichiers et de dossiers, saisie de la phrase secrète — passe par des interfaces dans `Application/Abstractions/Desktop`, implémentées dans la couche de présentation. Chaque handler reste ainsi testable unitairement sur n’importe quel système.
+
+**Les espaces de noms reflètent exactement les dossiers.** Si vous déplacez un fichier, déplacez son espace de noms.
+
+## Handlers
+
+Chaque cas d’usage est une classe sealed qui implémente l’interface marqueur `IHandler`, sous `Helix.Application/Features/` :
+
+```csharp
+public sealed class CreateDrive(IDriveRepository repo, IUnitOfWork uow, ...) : IHandler
+{
+    public sealed record Request(/* entrées */);
+
+    public async Task<Result<Drive>> Handle(Request request, CancellationToken ct = default)
+    {
+        // 1. valider la requête
+        // 2. autoriser via ILoggedInUser
+        // 3. vérifier les règles du domaine via les dépôts de données
+        // 4. modifier via le dépôt de données
+        // 5. await uow.SaveChangesAsync(ct)
+        // 6. renvoyer Result / Result<T>
+    }
+}
+```
+
+Les handlers **ne lèvent jamais d’exception pour un échec prévu** ; ils renvoient un `Result` portant une `Error` issue d’une classe d’erreurs statique comme `DriveErrors`. Les nouveaux handlers sont enregistrés dans `Helix.Application/DependencyInjection.cs`.
+
+Les handlers sont scoped. La couche de présentation les appelle dans un nouveau scope d’injection de dépendances par opération, et chacun reçoit donc son propre `AppDbContext` :
+
+```csharp
+Result result = await ScopedHandler.HandleAsync(
+    (ConnectDrive h) => h.Handle(new ConnectDrive.Request(driveId)));
+```
+
+Ne conservez jamais un handler dans un champ de viewmodel ou de page. Seuls quelques singletons — `ILoggedInUser`, `INasConnector`, `IDriveMonitor` et similaires — peuvent être résolus depuis `App.ServiceProvider` et conservés.
+
+## Points de jonction avec la plateforme
+
+Sept abstractions ont une implémentation réellement différente selon le système, liée dans `AddPlatformServices()` derrière `#if WINDOWS` / `#elif MACCATALYST` :
+
+| Abstraction | Windows | macOS |
+| --- | --- | --- |
+| `INasConnector` | WNet (`mpr.dll`), monte sur `Z:` | `NetFSMountURLSync`, monte dans `~/Helix Drives/Z` |
+| `IStartupService` | `.lnk` dans le dossier Démarrage | plist LaunchAgent |
+| `IDesktopService` | `.lnk` sur le Bureau | lien symbolique vers le `.app` |
+| `ITrayIcon` | `Shell_NotifyIcon` | `NSStatusItem` via le runtime Objective-C |
+| `IStorageProbe` | mesure `Z:\` | mesure `~/Helix Drives/Z` |
+| `IIdleTimeProvider` | `GetLastInputInfo` | `CGEventSourceSecondsSinceLastEventType` |
+| `INetworkLocation` | adresse MAC de la passerelle par défaut via `SendARP` | `route get default` et `arp` |
+
+Tout le reste de ce qui touche au système — accessibilité des hôtes, Wake-on-LAN, choix de l’adresse, diagnostic d’un lecteur, ouverture d’un dossier — a une seule implémentation pour les deux plateformes.
+
+## Persistance
+
+`AppDbContext` implémente à la fois `IDbContext` et `IUnitOfWork`. La base SQLite est chiffrée avec SQLCipher, avec une clé conservée dans le stockage sécurisé de la plateforme ; les configurations d’entités se trouvent dans `Database/Configurations/`, et un intercepteur EF écrit les entrées du journal d’audit à l’enregistrement.
+
+## Tests d’architecture
+
+`tests/ArchitectureTests` utilise NetArchTest pour maintenir la conception en place :
+
+- `Layers/LayerTests.cs` — le sens des dépendances entre les couches, et l’absence de dépendance à MAUI dans Application.
+- `Infrastructure/InfrastructureTests.cs` — les espaces de noms reflètent les dossiers dans Infrastructure.
+- `Application/ApplicationTests.cs` — les conventions des handlers et les espaces de noms.
+
+Si l’un d’eux échoue, c’est la conception qu’il faut corriger, pas le test. Le fichier `CLAUDE.md` du dépôt consigne en détail le raisonnement derrière les points les plus délicats.

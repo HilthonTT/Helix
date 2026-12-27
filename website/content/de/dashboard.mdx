@@ -1,0 +1,103 @@
+export const metadata = { title: "Das Dashboard" };
+
+# Das Dashboard
+
+Nach der Anmeldung öffnet sich Helix mit dem Dashboard. Es fasst Ihre Laufwerke und Ihr NAS in Diagrammen zusammen. Die Liste aller Laufwerke liegt in der Seitenleiste einen Eintrag darunter, unter **Laufwerke**. Helix öffnet wieder die Seite, die Sie zuletzt verlassen haben.
+
+<Media src="dashboard.png" alt="Die Übersicht im Helix-Dashboard mit Statuskarten, letzten Ereignissen, Kacheln für Zuverlässigkeit und Speicher, Ringdiagrammen und einem Diagramm der Verbindungsaktivität" caption="Das Dashboard." />
+
+## Die Übersicht
+
+| Teil | Was er zeigt |
+| --- | --- |
+| **Laufwerke** | wie viele Laufwerke verbunden sind, Handlungsbedarf haben oder einfach getrennt sind, dazu Abbrüche, Wiederherstellungen und fehlgeschlagene Wiederverbindungen der letzten 30 Tage |
+| **Speicher nach Volume** | wie voll jedes Volume ist, dazu belegter, freier und gesamter Speicher der NAS-Volumes, auf denen Ihre verbundenen Laufwerke liegen |
+| **Letzte Ereignisse** | die neuesten Verbindungen, Abbrüche und Änderungen aus dem [Prüfprotokoll](/docs/settings/) |
+| **NAS-Zustand** | wie viele Ihrer NAS-Systeme kritisch, mit Warnung, gesund oder nicht erreichbar sind |
+| **Abbrüche nach Laufwerk** | welche Laufwerke in den letzten 30 Tagen am häufigsten abgebrochen sind |
+| **Verbindungsaktivität** | ein Balken pro Tag für die letzten 14 Tage: Abbrüche, Wiederverbindungen, fehlgeschlagene Wiederverbindungen und Laufwerksänderungen |
+| **NAS-Zustandskarten** | eine Karte pro [NAS](/docs/nas-monitor/), mit Anzeigen für CPU und Arbeitsspeicher, Netzwerkgeschwindigkeit und Speichernutzung |
+
+Rot bedeutet, dass etwas nicht stimmt. Bei einem Laufwerk, das abgebrochen ist, abgelehnt wurde oder nicht erreichbar ist, besteht **Handlungsbedarf**; eines, das Sie selbst getrennt oder nie verbunden haben, ist grau. In einem schmalen Fenster ordnen sich die Karten in zwei Spalten oder einer an.
+
+Fahren Sie mit der Maus über ein Segment oder einen Balken, um die Zahlen zu sehen. Die Legenden zeigen dieselben Zahlen, sodass nichts davon abhängt, Farben unterscheiden zu können.
+
+## Die Seite „Laufwerke“
+
+<Media src="drives.png" alt="Die Seite „Laufwerke“ mit der Laufwerksliste, dem Suchfeld und den Schaltflächen für alle Laufwerke" />
+
+| Teil | Was er zeigt |
+| --- | --- |
+| **Gruppen** | Ihre [Laufwerksgruppen](/docs/groups/), jede mit Schaltflächen zum Verbinden und Trennen |
+| **Ihre Laufwerke** | die Laufwerksliste mit Suchfeld und den Schaltflächen für alle Laufwerke |
+
+Die Speichersumme zählt jedes NAS-Volume **einmal**, egal wie viele seiner Freigaben Sie zugeordnet haben. Dreizehn Freigaben eines Pools zählen also als ein Pool. Nicht verbundene Laufwerke werden nicht gemessen.
+
+Helix speichert außerdem einmal am Tag einen Messwert zum freien Speicher jedes Volumes und behält ihn etwa dreizehn Monate. Sobald Messwerte aus mindestens einer Woche vorliegen und ein Volume sich füllt, ergänzt die Karte „Speicher nach Volume“ eine Zeile wie **Beim aktuellen Tempo in etwa 4 Monaten voll**, und zwar für das Volume, das zuerst voll sein wird; fahren Sie mit der Maus darüber, um zu sehen, um welche Laufwerke es geht und wie schnell es sich füllt. Ein Volume, dessen Belegung gleich bleibt oder schrumpft oder das erst in über einem Jahr voll ist, zeigt keine Zeile. Die Schätzung ist eine Gerade durch die letzten 30 Tage; eine einmalige Kopie eines großen Ordners verschiebt sie also, und mit der Zeit pendelt sie sich wieder ein.
+
+Die Seitenleiste zeigt das Wichtigste auf jeder Seite: Ihre Gruppen, die Zahl der verbundenen Laufwerke und die Speichersumme, eine Warnleuchte bei wenig Speicher, einen Update-Hinweis, wenn es ein neues Release gibt, und die Schaltflächen **Sperren** und **Abmelden**.
+
+## Die Laufwerksliste
+
+Jede Zeile zeigt den Buchstaben, den Namen des Laufwerks, seinen Host und die letzte Verbindung, den freien Speicher, eine Statusanzeige und Schaltflächen für Aktionen: Ordner öffnen, Diagnose, bearbeiten und löschen.
+
+### Statusanzeigen
+
+| Anzeige | Bedeutung | Ein Klick |
+| --- | --- | --- |
+| **Verbunden** | eingebunden und aktiv | trennt |
+| **Getrennt** | nicht eingebunden, und nichts ist schiefgegangen | verbindet |
+| **Unterbrochen** | die Verbindung ging verloren, ohne dass Sie sie getrennt haben | verbindet wieder |
+| **Nicht erreichbar** | beim letzten Versuch hat das NAS nicht geantwortet — es ist aus, schläft oder ist in einem anderen Netzwerk. Helix versucht es weiter | verbindet jetzt |
+| **Fehlgeschlagen** | das NAS hat geantwortet, aber das Einbinden abgelehnt, etwa wegen eines falschen Passworts oder einer fehlenden Freigabe. Den Grund sehen Sie, wenn Sie mit der Maus darüberfahren | versucht es erneut |
+| **Unterwegs** | das Laufwerk ist an ein Heimnetz gebunden und dieser Computer ist woanders, daher wird es nicht automatisch wieder verbunden | verbindet trotzdem |
+
+Ein Laufwerk, das noch niemand zu verbinden versucht hat, bleibt auf **Getrennt**, statt dass Helix rät, und eine erfolgreiche Verbindung löscht ein altes „Unterbrochen“, „Nicht erreichbar“ oder „Fehlgeschlagen“. Mehr zur Bindung an ein Netzwerk steht unter [Unterwegs](/docs/away-from-home/).
+
+### Suchen und sortieren
+
+Das Suchfeld filtert die Liste während der Eingabe nach Buchstabe, Name oder Host. <Kbd>Ctrl</Kbd>+<Kbd>F</Kbd> springt dorthin, auch vom Dashboard aus. Findet eine Suche nichts, wird angeboten, sie zurückzusetzen.
+
+Klicken Sie auf die Spaltenüberschrift **Lw.**, **Name** oder **Status**, um danach zu sortieren; ein weiterer Klick kehrt die Reihenfolge um. Nach Speichernutzung lässt sich nicht sortieren.
+
+<Media src="search.gif" alt="Eingabe im Suchfeld der Laufwerke, danach Sortieren der Liste nach Name und Status" caption="Filtern während der Eingabe, danach Sortieren nach Spalten." />
+
+Die Übersicht beschreibt immer alle Laufwerke, nicht nur die, die nach der Suche noch zu sehen sind.
+
+## Tastatur
+
+Unter Windows wechselt <Kbd>Tab</Kbd> in die Liste, und <Kbd>Up</Kbd> / <Kbd>Down</Kbd> bewegen sich zwischen den Zeilen. Jede Zeile ist ein Halt, und die Tasten wirken auf sie:
+
+| Taste | Aktion |
+| --- | --- |
+| <Kbd>Enter</Kbd> | verbinden oder trennen |
+| <Kbd>Space</Kbd> | die Zeile für eine [Auswahl](/docs/groups/) anhaken |
+| <Kbd>Delete</Kbd> | das Laufwerk löschen |
+| <Kbd>F2</Kbd> | das Laufwerk bearbeiten |
+| <Kbd>Ctrl</Kbd>+<Kbd>D</Kbd> | die [Verbindungsprüfung](/docs/diagnosing/) starten |
+| <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>D</Kbd> | das Laufwerk duplizieren |
+| <Kbd>Ctrl</Kbd>+<Kbd>O</Kbd> | seinen Ordner öffnen (nur wenn verbunden) |
+| <Kbd>Ctrl</Kbd>+<Kbd>W</Kbd> | seinem NAS ein Weckpaket senden (nur mit eingetragener Hardwareadresse) |
+
+Das Menü **Laufwerke** hat eigene Tastenkürzel:
+
+| Tastenkürzel | Aktion |
+| --- | --- |
+| <Kbd>Ctrl</Kbd>+<Kbd>A</Kbd> | ein Laufwerk hinzufügen |
+| <Kbd>Ctrl</Kbd>+<Kbd>G</Kbd> | Gruppen verwalten |
+| <Kbd>Ctrl</Kbd>+<Kbd>T</Kbd> | Zeitpläne verwalten |
+| <Kbd>Ctrl</Kbd>+<Kbd>F</Kbd> | suchen |
+| <Kbd>Ctrl</Kbd>+<Kbd>E</Kbd> | Laufwerke exportieren |
+| <Kbd>Ctrl</Kbd>+<Kbd>I</Kbd> | Laufwerke importieren |
+
+## Das Kontextmenü
+
+Ein Rechtsklick auf eine Zeile bietet dieselben Aktionen: verbinden oder trennen, **Im Dateimanager öffnen**, **Diagnose**, **NAS wecken**, **Laufwerk bearbeiten**, **Duplizieren** und **Laufwerk löschen**.
+
+## Kompakte Ansicht
+
+Ist das Fenster schmal, wechselt die Laufwerksliste von selbst in eine kompakte Ansicht: Die Schaltflächen über der Liste verlieren ihre Beschriftung (ein Tooltip erscheint, wenn Sie mit der Maus darüberfahren), und die Spalte mit der Speichernutzung wird ausgeblendet, damit der Name des Laufwerks genug Platz behält.
+
+## Das Prüfprotokoll
+
+Die Seite **Prüfprotokoll** in der Seitenleiste listet jedes Laufwerk auf, das Sie hinzugefügt, geändert oder entfernt haben, sowie jeden Abbruch und jede automatische Wiederverbindung, die neuesten zuerst. Beim Scrollen wird nachgeladen, das Suchfeld filtert wie in der Laufwerksliste, und die Einträge erscheinen in Ihrer aktuellen Sprache. Wie lange der Verlauf aufbewahrt wird, legen Sie in den [Einstellungen](/docs/settings/) fest.

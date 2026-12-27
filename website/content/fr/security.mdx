@@ -1,0 +1,51 @@
+export const metadata = { title: "Sécurité" };
+
+# Sécurité
+
+Helix conserve les mots de passe de votre NAS et celui de votre compte sur la machine où il s’exécute. Cette page explique ce qui les protège et comment signaler un problème.
+
+## Comment vos données sont protégées
+
+| Quoi | Comment |
+| --- | --- |
+| **La base de données** | une base SQLite locale chiffrée avec SQLCipher. La clé est aléatoire, produite par un générateur cryptographiquement sûr et conservée dans le stockage sécurisé de la plateforme — celui de Windows, ou le trousseau de macOS |
+| **Le mot de passe de votre compte** | haché avec PBKDF2-SHA512 et 600 000 itérations. Les hachages plus anciens et plus faibles sont renforcés à votre prochaine connexion |
+| **La clé de récupération** | 125 bits aléatoires, enregistrés uniquement sous forme de hachage comme le mot de passe, et affichés une seule fois |
+| **Les exports de coffre** | AES-256-GCM, avec une clé dérivée de votre phrase secrète par PBKDF2-SHA512 |
+| **Les identifiants du NAS** | transmis à l’API de montage du système d’exploitation comme identifiants séparés, jamais sur une ligne de commande où un autre processus pourrait les lire |
+| **Les autres comptes** | chaque requête est limitée au compte connecté ; un compte ne peut pas lire les lecteurs, les paramètres ou l’historique d’un autre |
+| **La ligne de commande** | un canal nommé que seul votre propre compte utilisateur peut ouvrir, et qui refuse toute commande quand personne n’est connecté ou que Helix est verrouillé |
+
+Helix refuse de créer une base de données dont il n’a pas pu enregistrer la clé, et ne génère jamais de nouvelle clé tant qu’une base existe : une défaillance passagère ne peut donc pas vous laisser avec une base que rien ne peut ouvrir.
+
+## Verrouillage et récupération
+
+- Le [verrouillage après inactivité](/docs/settings/) demande votre mot de passe après un certain temps sans activité, et le bouton **Verrouiller** de la barre latérale verrouille immédiatement. Les raccourcis globaux et les demandes en ligne de commande sont refusés pendant le verrouillage.
+- **Mot de passe oublié ?** sur la page de connexion demande votre nom d’utilisateur et votre clé de récupération. Une mauvaise clé et un nom d’utilisateur inconnu reçoivent la même réponse : le formulaire ne révèle donc pas quels comptes existent.
+
+## Mises à jour
+
+La recherche de mises à jour est une lecture sans authentification de l’API publique des versions de GitHub. Quand vous choisissez d’installer une mise à jour, le téléchargement est comparé à l’empreinte SHA-256 publiée par GitHub avant toute décompression, et le dossier d’installation n’est remplacé qu’une fois la nouvelle version vérifiée. Les versions peuvent aussi être signées avec une clé de publication ; voir [Publier une version](/docs/releasing/) pour ce que cela prouve ou non.
+
+<Callout type="warn">
+Les archives publiées n’ont pas de signature de code. Windows SmartScreen et macOS Gatekeeper ne savent rien d’elles, et l’application macOS n’est pas notariée. Ne téléchargez Helix que depuis la [page des versions](https://github.com/HilthonTT/Helix/releases).
+</Callout>
+
+## Ce contre quoi Helix ne protège pas
+
+Helix ne peut pas vous défendre contre quelqu’un qui a déjà ouvert votre session sur l’ordinateur, ou qui dispose d’un accès administrateur ou physique. Le mot de passe d’un NAS circule aussi jusqu’au NAS avec la protection que lui donne votre configuration SMB.
+
+## Signaler une vulnérabilité
+
+Merci de **ne pas ouvrir de ticket public**. Signalez-la en privé par les [avis de sécurité de GitHub](https://github.com/HilthonTT/Helix/security/advisories/new), en décrivant le problème, la version concernée et la façon de le reproduire.
+
+N’incluez jamais d’identifiants réels, d’adresses de NAS réelles ni de vrai fichier `.helixvault` — utilisez des valeurs fictives.
+
+| À attendre | Sous |
+| --- | --- |
+| Un accusé de réception | 7 jours |
+| Une évaluation et un calendrier de correction | 14 jours |
+
+Les correctifs ne sont livrés que dans la dernière version ; les versions plus anciennes ne sont pas corrigées. Vous êtes cité dans les notes de version, sauf si vous préférez ne pas l’être.
+
+Dans le périmètre : la base de données chiffrée et sa clé, le hachage des mots de passe et la connexion, le chiffrement des coffres, la transmission des identifiants du NAS au système d’exploitation, et l’isolation entre les comptes. Hors périmètre : les attaques qui nécessitent un compte déjà compromis ou un accès administrateur, et les vulnérabilités de Windows, de macOS, de .NET ou de packages tiers, à signaler à leurs éditeurs.

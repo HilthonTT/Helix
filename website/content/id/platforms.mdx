@@ -1,0 +1,57 @@
+export const metadata = { title: "Dukungan platform" };
+
+# Dukungan platform
+
+Helix berjalan di Windows dan macOS dari satu basis kode. Halaman, basis data terenkripsi, log audit, serta impor dan ekspor vault berperilaku sama di keduanya; yang berbeda adalah cara share dipasang dan integrasi desktop yang tersedia.
+
+## Sekilas
+
+| | Windows | macOS |
+| --- | --- | --- |
+| Versi minimum | Windows 10 build 19041 | macOS 15 |
+| Arsitektur | x64, Arm64 | universal (Intel dan Apple Silicon) |
+| Didistribusikan sebagai | zip lengkap (self-contained) | `.app` tanpa tanda tangan dalam zip |
+| Lokasi pemasangan | huruf drive, `Z:\` | folder, `~/Helix Drives/Z` |
+| API pemasangan | Win32 WNet (`mpr.dll`) | NetFS |
+| Protokol | SMB, WebDAV (memerlukan layanan WebClient), NFS (memerlukan Client for NFS; tidak ada di edisi Home) | SMB, WebDAV, NFS |
+| Berjalan saat masuk | pintasan di folder Startup | LaunchAgent |
+| Pintasan desktop | `.lnk` di Desktop | tautan ke `.app` |
+| Ikon baki sistem | area notifikasi | bar menu |
+| Notifikasi | balon area notifikasi | Pusat Pemberitahuan |
+| Penyematan jaringan asal | ya | ya |
+| Wake-on-LAN | ya | ya |
+| **Cari** alamat perangkat keras | ya | tidak — ketik sendiri |
+| Telusuri share di server | ya | tidak |
+| Tambahkan pemetaan yang ada | ya | tidak |
+| Pemetaan persisten (dipulihkan saat masuk) | ya | tidak |
+| Sambungkan melalui nama server | ya | tidak |
+| Jumlah file terbuka sebelum memutuskan | ya | tidak — konfirmasi tidak dapat menyebutkan berapa file yang terbuka |
+| Tutup ke baki, sembunyi lewat minimalkan otomatis | ya | tidak — jendela tetap di Dock |
+| Pintasan global | ya | ya, dengan akses Aksesibilitas |
+| Navigasi keyboard pada baris drive | ya | tidak — hanya mouse |
+| Baris perintah | ya | tidak |
+| Pembaruan dalam aplikasi | ya | ya, jika rilisnya memiliki build macOS. Lihat di bawah |
+
+Sakelar yang tidak berlaku di macOS disembunyikan, bukan ditampilkan lalu diabaikan.
+
+## Huruf drive di macOS
+
+macOS tidak memiliki huruf drive, jadi huruf sebuah drive menjadi nama folder di bawah `~/Helix Drives`: drive `Z` dipasang di `~/Helix Drives/Z`. Datanya disimpan dengan cara yang sama di kedua platform, itulah sebabnya vault dapat berpindah di antara keduanya tanpa perubahan.
+
+## Kredensial per server
+
+Windows mengizinkan satu set kredensial per server untuk seluruh sesi masuk Anda, dan inilah penyebab sebagian besar masalah koneksi dengan beberapa share di satu NAS — lihat [Pemecahan masalah](/docs/troubleshooting/). macOS masuk per pemasangan, jadi semua itu tidak berlaku di sana, dan pemeriksaan koneksi tidak pernah memperingatkan bahwa kata sandi belum diuji.
+
+## Kekosongan macOS di 2.4.0 – 2.5.0
+
+Rilis **2.4.0** sampai **2.5.0** tidak memiliki unduhan macOS. Helix beralih ke .NET 11, yang toolchain Mac-nya memerlukan Xcode 27.2, dan mesin build macOS milik GitHub saat itu belum memilikinya. Rilis-rilis itu diperiksa agar dapat dikompilasi untuk Mac, tetapi tidak ada bundel aplikasi yang dibuat atau diterbitkan.
+
+**2.5.1** dibuat di mesin Xcode 27 milik GitHub dan kembali menyediakan unduhan macOS. Mac yang masih memakai 2.3.6 akan melihatnya dan dapat memilih **Unduh dan pasang** dari aplikasi seperti biasa.
+
+## Mengapa build macOS tidak ditandatangani
+
+Menandatangani dan menotarisasi aplikasi Mac memerlukan identitas Apple Developer berbayar, yang tidak bisa disimpan di repositori publik. Aplikasi ini juga berjalan tanpa App Sandbox, karena aplikasi dalam sandbox tidak dapat memasang sistem file jaringan, menulis LaunchAgent, atau menyentuh Desktop Anda yang sebenarnya. Karena itu, Helix tersedia sebagai unduhan langsung, bukan aplikasi Mac App Store. Lihat [Pemasangan](/docs/installation/) untuk melewati Gatekeeper.
+
+## Tidak didukung
+
+Tidak ada versi Linux, iOS, atau Android.

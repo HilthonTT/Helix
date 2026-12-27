@@ -1,0 +1,109 @@
+export const metadata = { title: "開発" };
+
+# 開発
+
+Helix をソースからビルドする方法、テストの実行方法、CI が確認する内容を説明します。
+
+## 前提条件
+
+| | Windows | macOS |
+| --- | --- | --- |
+| SDK | [.NET 11 SDK](https://dotnet.microsoft.com/download) | .NET 11 SDK |
+| ワークロード | .NET MAUI（Visual Studio インストーラー、または `dotnet workload install maui`） | `dotnet workload install maui` |
+| IDE / ツールチェーン | Visual Studio 2026 | Xcode |
+
+Mac Catalyst ヘッドは Mac でのみコンパイルできます。
+
+## ビルド
+
+```sh
+git clone https://github.com/HilthonTT/Helix.git
+cd Helix
+dotnet build Helix.slnx
+```
+
+`Helix.App` と `Helix.Infrastructure` は、ホスト OS に応じてターゲット フレームワークを選びます。Windows では `net11.0-windows10.0.19041.0`、Mac では `net11.0-maccatalyst` です。そのため `-f` スイッチは不要です。ソリューションには Windows 専用のテスト プロジェクトも含まれているため、Mac ではアプリのプロジェクトだけをビルドします。
+
+```sh
+dotnet build src/Helix.App/Helix.App.csproj
+```
+
+## 実行
+
+Windows では、Visual Studio 2026 で `Helix.slnx` を開き、`Helix.App` をスタートアップ プロジェクトに設定して <Kbd>F5</Kbd> を押します。Windows のパッケージ構成の都合により、`dotnet run` ではなく IDE から実行します。
+
+## テスト
+
+```sh
+dotnet test Helix.slnx
+dotnet test tests/Application.UnitTests/Application.UnitTests.csproj
+dotnet test tests/Infrastructure.UnitTests/Infrastructure.UnitTests.csproj
+dotnet test tests/ArchitectureTests/ArchitectureTests.csproj
+
+# 1 つのテストだけを実行
+dotnet test tests/Application.UnitTests/Application.UnitTests.csproj --filter "FullyQualifiedName~CreateDriveTests"
+```
+
+| スイート | ターゲット | 実行環境 |
+| --- | --- | --- |
+| `Application.UnitTests` | `net11.0` | どこでも |
+| `Infrastructure.UnitTests` | Windows ヘッド | Windows |
+| `ArchitectureTests` | Windows ヘッド | Windows |
+
+## スクリプト
+
+`scripts/` には、よく使うコマンドをまとめた、Windows PowerShell 5.1 と PowerShell 7 用のスクリプトがあります。それぞれに `Get-Help` のドキュメントがあり、ホスト OS に合ったプロジェクトを選びます。
+
+```powershell
+./scripts/build.ps1 [-Configuration Release] [-Clean]
+./scripts/test.ps1 [-Suite Application,Architecture] [-Filter CreateDriveTests] [-NoBuild] [-Trx]
+./scripts/clean.ps1
+./scripts/publish.ps1 [-Runtime win-x64,win-arm64] [-Zip] [-Tag v2.2.8]
+./scripts/migration.ps1 add <Name> | remove | list
+```
+
+| スクリプト | 内容 |
+| --- | --- |
+| `build.ps1` | ソリューション（Windows）またはアプリのプロジェクト（macOS）をビルドします。`-Clean` を付けると先に `clean.ps1` を実行します |
+| `test.ps1` | テスト スイートを実行します。失敗したスイートがあっても続行します。Mac では Application だけを実行します |
+| `clean.ps1` | `src` と `tests` の下の `bin` と `obj` をすべて削除します。ビルドが古いバージョンを報告し続けるときの対処法です |
+| `publish.ps1` | リリース ワークフローと同じ Windows 用の発行を行います。[リリース](/docs/releasing/)を参照してください |
+| `migration.ps1` | 適切なプロジェクトとフレームワークで EF Core のマイグレーションを実行します |
+
+## データベースのマイグレーション
+
+マイグレーションは `Helix.Infrastructure` にありますが、EF のツールは `Helix.App` から参照されているため、アプリがスタートアップ プロジェクトになります。プロジェクトは複数のターゲットを持つので、`--framework` が必須です。
+
+```sh
+dotnet ef migrations add <Name> --project src/Helix.Infrastructure --startup-project src/Helix.App --framework net11.0-windows10.0.19041.0
+```
+
+`./scripts/migration.ps1 add <Name>` は同じ処理を行い、その前にローカル ツール マニフェストから `dotnet-ef` を復元します。
+
+## 規約
+
+- Central Package Management: NuGet のバージョンはすべて `Directory.Packages.props` にあり、プロジェクト ファイルは `Version` なしでパッケージを参照します。
+- スタイルは `.editorconfig` で定義しています。`dotnet format Helix.slnx` を実行してください。
+- ファイル スコープの名前空間、プライマリ コンストラクター、既定で `sealed`、null 許容を有効にして警告なし。
+- ログは `ILogger<T>` で出力し、`Debug.WriteLine` は使いません。
+- ユーザーに表示する文字列はすべて `Resources/Languages/AppResources.resx` に入れます。英語の文字列を追加すれば十分で、翻訳は後からでもかまいません。
+- Web サイトも同じ 6 言語に対応しています。ページは `website/content/<language>/` に、サイト自体の文言は `website/messages/<language>.ts` にあります。
+
+## 継続的インテグレーション
+
+`main` へのプッシュとプル リクエストのたびに `.github/workflows/ci.yml` が実行されます。
+
+| ジョブ | ランナー | 内容 |
+| --- | --- | --- |
+| **Build & Test (Windows)** | `windows-latest` | `Helix.slnx` を Release でビルドし、3 つのスイートをすべて実行します |
+| **Build (macOS)** | `xcode-27` | Mac Catalyst ヘッドをビルドし、Application スイートを実行します |
+
+<Callout>
+.NET 11 の Mac Catalyst SDK には Xcode 27.2 が必要ですが、`macos-latest` にはありません。ここと[リリース](/docs/releasing/)の macOS ジョブは、どちらも GitHub の `xcode-27` イメージで実行され、その中で最も新しい Xcode を選びます。
+</Callout>
+
+CodeQL は、プッシュ、プル リクエスト、および毎週のスケジュールで、C# のソースとワークフローをスキャンします。Dependabot は、NuGet パッケージと GitHub Actions の更新をまとめたプル リクエストを毎週作成します。
+
+## プル リクエスト
+
+プル リクエストを開く前に、ビルドと 3 つのスイートをすべて実行してください。CI が実行する内容とまったく同じです。1 つの PR には論理的に 1 つの変更だけを含め、動作の変更にはテストを追加し、UI の変更には変更前後のスクリーンショットを添えてください。資格情報、実際の NAS のアドレス、`.helixvault` ファイルは決してコミットしないでください。

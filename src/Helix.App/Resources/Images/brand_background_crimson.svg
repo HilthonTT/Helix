@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600">
+<defs><linearGradient id="bg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1113"/><stop offset="1" stop-color="#0A0A0B"/></linearGradient><radialGradient id="bg-glow" cx="0.62" cy="0.4" r="0.6"><stop offset="0" stop-color="#D3173A" stop-opacity="0.22"/><stop offset="1" stop-color="#D3173A" stop-opacity="0"/></radialGradient></defs>
+<rect width="1600" height="1600" fill="url(#bg-sky)"/>
+<rect width="1600" height="1600" fill="url(#bg-glow)"/>
+</svg>

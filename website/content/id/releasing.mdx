@@ -1,0 +1,85 @@
+export const metadata = { title: "Merilis" };
+
+# Merilis
+
+Sebuah rilis adalah tag `v*` yang di-push. Workflow rilis membuat setiap arsip, menandatanganinya jika diinginkan, dan melampirkannya ke rilis GitHub, tempat pembaru dalam aplikasi mencarinya.
+
+## 1. Naikkan versi
+
+Versinya ada di `src/Helix.App/Helix.App.csproj`:
+
+```xml
+<ApplicationDisplayVersion>2.2.8</ApplicationDisplayVersion>
+<ApplicationVersion>3</ApplicationVersion>
+```
+
+`ApplicationDisplayVersion` terdiri dari tiga bagian agar cocok dengan tag (`v2.2.8`). Naikkan hanya di `.csproj`.
+
+<Callout type="warn">
+Biarkan `Platforms/Windows/Package.appxmanifest` pada placeholder `0.0.0.0`. Di Windows, versi yang berjalan dibaca dari manifes itu, dan MAUI hanya menuliskan `ApplicationDisplayVersion` ke dalamnya jika isinya placeholder; angka sungguhan di sana akan menang, dan aplikasi mengumumkan pembaruan ke versinya sendiri. Sebuah target build di `.csproj` juga menyegarkan manifes hasil pembuatan yang usang di bawah `obj` saat versi berubah — jika bilah sisi masih menampilkan versi lama, jalankan `./scripts/clean.ps1` lalu buat ulang build.
+</Callout>
+
+## 2. Tulis changelog
+
+Pindahkan entri `## [Unreleased]` di `CHANGELOG.md` ke bawah judul baru `## [x.y.z] - YYYY-MM-DD`, sisakan `## [Unreleased]` kosong di atasnya, dan tambahkan tautan perbandingan di bagian bawah:
+
+```md
+[x.y.z]: https://github.com/HilthonTT/Helix/compare/v<previous>...vx.y.z
+```
+
+Workflow rilis memakai bagian itu, diikuti tautan perbandingan, sebagai catatan rilis GitHub. Tag tanpa bagian changelog akan memakai catatan buatan GitHub, disertai peringatan.
+
+## 3. Coba publikasi secara lokal
+
+`publish.ps1` menjalankan publikasi Windows yang sama dengan workflow:
+
+```powershell
+./scripts/publish.ps1                                        # publish/win-x64
+./scripts/publish.ps1 -Runtime win-x64, win-arm64 -Zip -Tag v2.2.8
+```
+
+Setiap runtime diterbitkan secara self-contained ke `publish/<rid>`, yang dikosongkan terlebih dahulu, dan dengan `-Zip` diarsipkan sebagai `artifacts/Helix-<tag>-<rid>.zip`. Tanpa `-Tag`, dipakai tag terbaru yang dapat dijangkau dari `HEAD`. Arsip lokal tidak pernah ditandatangani. Arsip macOS hanya dapat dibuat di Mac, dan biasanya berasal dari workflow.
+
+## 4. Beri tag dan push
+
+```sh
+git tag v2.2.8
+git push origin v2.2.8
+```
+
+`.github/workflows/release.yml` juga dapat dijalankan secara manual dengan tag sebagai masukan.
+
+| Job | Runner | Menghasilkan |
+| --- | --- | --- |
+| **Publish win-x64** / **win-arm64** | `windows-latest` | `Helix-<tag>-win-x64.zip`, `Helix-<tag>-win-arm64.zip` |
+| **Publish maccatalyst** | `xcode-27` | `Helix-<tag>-macos.zip`, sebuah `.app` universal tanpa tanda tangan yang diarsipkan dengan `ditto`. Rilis hanya dibuat jika job ini dan kedua job Windows berhasil |
+| **Create GitHub release** | `ubuntu-latest` | menandatangani arsip jika kunci diatur, lalu membuat rilis dengan bagian `CHANGELOG.md` versi itu sebagai catatannya, atau mengunggah ke rilis tersebut (dan menyegarkan catatannya) jika sudah ada |
+
+## Nama aset itu penting
+
+Pembaru memilih unduhannya berdasarkan moniker dalam nama file — `-win-x64.`, `-win-arm64.`, atau `-macos.` — dan hanya mempertimbangkan file `.zip`. Pertahankan pola `Helix-<tag>-<moniker>.zip` secara persis, dan jangan pernah menerbitkan aset lain yang namanya mengandung moniker.
+
+## Penandatanganan
+
+Rilis dapat membawa tanda tangan **ECDSA P-256** terpisah atas SHA-256 setiap arsip, yang diperiksa aplikasi terhadap kunci publik yang dikompilasi di dalamnya. Digest milik GitHub hanya membuktikan bahwa byte-nya tiba dengan utuh; tanda tangan membuktikan siapa yang membuatnya.
+
+1. Buat pasangan kunci satu kali, di tempat yang Anda percayai dan di luar repositori:
+
+   ```sh
+   openssl ecparam -name prime256v1 -genkey -noout -out helix-release.pem
+   openssl ec -in helix-release.pem -pubout -outform DER | base64 -w0
+   ```
+
+2. Masukkan seluruh isi `.pem` privat ke secret Actions repositori sebagai `RELEASE_SIGNING_KEY`. Tanpanya, rilis diterbitkan tanpa tanda tangan, disertai peringatan.
+3. Masukkan kunci publik base64 ke `UpdateConfiguration.SigningPublicKey`.
+4. Cadangkan kunci privat secara offline. Jika hilang, pemasangan yang sudah menyematkan kunci itu berhenti menerima pembaruan sampai diganti secara manual.
+
+<Callout type="warn">
+Terbitkan langkah 2 dan 3 **berselang satu rilis**: terbitkan rilis yang ditandatangani terlebih dahulu, lalu build yang menyematkan kuncinya. Selama kunci kosong, tidak ada yang diperiksa; begitu diatur, tanda tangan yang tidak ada atau salah akan menolak pembaruan.
+</Callout>
+
+Rilis yang ditandatangani mendapat satu aset tambahan, `Helix-<tag>-signatures.txt`, dengan satu baris `<asset name> <base64 signature>` per arsip. Bentuknya satu manifes, bukan `.sig` di samping setiap arsip, karena build lama memilih unduhannya berdasarkan moniker tanpa menyaring ekstensi, dan `Helix-<tag>-win-x64.zip.sig` akan cocok. **Jangan mengganti namanya menjadi apa pun yang mengandung moniker.**
+
+Tidak ada daftar pencabutan. Untuk mengganti kunci, terbitkan satu rilis yang ditandatangani dengan kedua kunci, atau terima bahwa pemasangan lama harus diperbarui secara manual satu kali.
+
+Tanda tangan ini tidak membuat arsip memiliki tanda tangan kode: SmartScreen dan Gatekeeper tetap tidak mengenalnya, dan unduhan pertama dari halaman rilis mengandalkan kepercayaan pada GitHub dan akunnya. `docs/release-signing.md` di repositori memuat rincian lengkapnya.

@@ -1,0 +1,77 @@
+export const metadata = { title: "Pengaturan & tema" };
+
+# Pengaturan & tema
+
+Pengaturan ada di bilah sisi, dan **File → Preferensi** membukanya dari dasbor. Isinya dua bagian: **akun** dan **preferensi** Anda. Preferensi berlaku per akun, kecuali tema.
+
+<Media src="settings.png" alt="Halaman preferensi dengan sakelar dan kolom angka" caption="Preferensi: sakelar di atas, angka di bawah." />
+
+## Sakelar
+
+| Pengaturan | Fungsinya |
+| --- | --- |
+| **Sambungkan drive otomatis saat Helix dibuka** | menyambungkan drive Anda begitu Anda masuk. Drive dengan **Sambungkan otomatis** nonaktif, dan drive yang disematkan saat Anda di luar rumah, dilewati |
+| **Minimalkan aplikasi otomatis** | menyembunyikan Helix ke baki sistem setelah hitungan mundur di dasbor |
+| **Tutup ke baki sistem** | aktif secara bawaan: tombol tutup menyembunyikan Helix ke baki sistem, bukan menghentikannya. Hanya Windows |
+| **Beri tahu saat disembunyikan ke baki sistem** | aktif secara bawaan: memberi tahu saat Helix pertama kali menyembunyikan diri di setiap sesi. Hanya Windows |
+| **Pintasan global** | nonaktif secara bawaan: <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>Shift</Kbd>+<Kbd>C</Kbd> / <Kbd>D</Kbd> dari aplikasi mana pun — lihat [Baki sistem & pintasan](/docs/tray-and-shortcuts/) |
+| **Jalankan saat startup** | menjalankan Helix saat Anda masuk ke komputer (pintasan di folder Startup di Windows, LaunchAgent di macOS) |
+| **Buat pintasan desktop** | menyimpan pintasan Helix di desktop Anda |
+
+Sakelar langsung berlaku begitu Anda mengubahnya.
+
+## Angka
+
+Setiap angka memiliki tombol naik-turun dan satuan; nilai yang Anda ketik disimpan saat Anda menekan <Kbd>Enter</Kbd> atau meninggalkan kolomnya. Beberapa memiliki arti khusus untuk nol.
+
+| Pengaturan | Bawaan | Arti nol |
+| --- | --- | --- |
+| **Durasi timer (detik)** — hitungan mundur untuk minimalkan otomatis | 15 detik | — |
+| **Masa simpan log audit** — jumlah hari riwayat yang disimpan | 90 hari | simpan semua |
+| **Peringatan ruang menipis** — beri peringatan saat ruang kosong sebuah volume kurang dari ini | 10% | nonaktif |
+| **Kunci saat tidak ada aktivitas** — minta kata sandi setelah sekian menit tanpa aktivitas | 0 | tidak pernah mengunci |
+
+### Hitungan mundur minimalkan otomatis
+
+Dengan **Minimalkan aplikasi otomatis** aktif, bagian atas dasbor menampilkan hitungan mundur kecil (`m:ss`). Saat mencapai nol, jendela bersembunyi ke baki sistem. Batalkan dari hitungan mundur itu; hitungan hanya berjalan selama dasbor tampil di layar.
+
+### Peringatan ruang menipis
+
+Setiap 15 menit Helix mengukur ruang kosong pada volume tempat drive Anda yang tersambung berada. Jika ada yang turun di bawah ambang batas, Anda mendapat notifikasi yang menyebutkan drive di volume itu, dan lampu peringatan di bilah sisi menyala. Sebuah volume dilaporkan satu kali, bukan setiap seperempat jam, dan dapat memberi peringatan lagi setelah sempat pulih.
+
+### Kunci otomatis
+
+Setelah sekian menit yang ditentukan tanpa masukan keyboard atau mouse **di mana pun di komputer**, Helix menutupi dirinya dengan layar kunci dan meminta kata sandi Anda. Ini penguncian, bukan keluar dari akun: drive Anda tetap terpasang, dan penyambungan kembali serta jadwal terus berjalan di baliknya. Tombol **Kunci** di bilah sisi langsung mengunci, apa pun isi pengaturan ini. Lupa kata sandi? Keluar dari layar kunci dan gunakan **Lupa kata sandi?**.
+
+## Tema
+
+| Tema | Tampilan |
+| --- | --- |
+| **Gelap** | bawaan: abu-abu kebiruan dengan aksen kobalt |
+| **Sistem** | Terang atau Gelap, mengikuti sistem operasi Anda |
+| **Terang** | terang |
+| **Tengah Malam**, **Ametis**, **Pasir**, **Gletser**, **Krimson** | palet khusus |
+
+Tema langsung berlaku, termasuk pada halaman masuk dan layar kunci, dan logo serta ilustrasi di dalam jendela mengikuti warnanya. Tema diingat per pengguna komputer, bukan per akun Helix.
+
+<Media src="themes.gif" alt="Berganti-ganti tema Helix di Pengaturan" caption="Mengganti tema." />
+
+## Bahasa
+
+Inggris, Prancis, Jerman, Belanda, Indonesia, dan Jepang. Log audit ditampilkan dalam bahasa yang Anda pilih, termasuk entri yang ditulis sebelum Anda mengubahnya.
+
+## Log diagnostik
+
+**Ekspor** menyimpan file log Helix — 14 hari catatan tentang apa yang dilakukannya, termasuk penyambungan kembali tanpa pengawasan — sebagai zip di folder pilihan Anda, untuk dilampirkan pada laporan bug. Lihat [Pemecahan masalah](/docs/troubleshooting/).
+
+## Pembaruan
+
+**Periksa pembaruan** membandingkan versi Anda dengan rilis terbaru di GitHub dan, jika ada yang lebih baru, menawarkan untuk mengunduh dan memasangnya. Lihat [Pemasangan](/docs/installation/).
+
+## Akun
+
+| Item | Fungsinya |
+| --- | --- |
+| **Nama pengguna** | mengubah nama pengguna Anda |
+| **Kata sandi** | mengubah kata sandi Anda; meminta kata sandi saat ini |
+| **Kunci pemulihan** | **Buat kunci pemulihan baru** setelah memasukkan kata sandi Anda. Kunci lama tidak berlaku lagi. Akun yang dibuat sebelum kunci pemulihan tersedia sebaiknya membuatnya — Helix mengingatkan Anda setiap kali masuk sampai Anda melakukannya |

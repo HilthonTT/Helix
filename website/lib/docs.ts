@@ -1,52 +1,56 @@
+import { messages, type Messages } from "@/messages";
+import { localePath, type Locale } from "./i18n";
+
+export type DocPage = keyof Messages["docs"]["pages"];
 export type DocLink = { title: string; href: string };
 export type DocSection = { title: string; links: DocLink[] };
 
-/** Order of the docs sidebar and the previous/next links. */
-export const docs: DocSection[] = [
+/** Order of the docs sidebar and the previous/next links. Each page is content/<locale>/<page>.mdx. */
+const order: { section: keyof Messages["docs"]["sections"]; pages: DocPage[] }[] = [
+  { section: "start", pages: ["introduction", "installation", "quick-start"] },
   {
-    title: "Getting started",
-    links: [
-      { title: "Introduction", href: "/docs/" },
-      { title: "Installation", href: "/docs/installation/" },
-      { title: "Quick start", href: "/docs/quick-start/" },
+    section: "using",
+    pages: [
+      "dashboard",
+      "insights",
+      "nas-monitor",
+      "adding-drives",
+      "diagnosing",
+      "groups",
+      "schedules",
+      "files",
+      "away-from-home",
+      "tray-and-shortcuts",
+      "command-line",
+      "terminal",
+      "import-export",
+      "settings",
     ],
   },
-  {
-    title: "Using Helix",
-    links: [
-      { title: "The dashboard", href: "/docs/dashboard/" },
-      { title: "Insights", href: "/docs/insights/" },
-      { title: "NAS monitor", href: "/docs/nas-monitor/" },
-      { title: "Adding drives", href: "/docs/adding-drives/" },
-      { title: "Diagnosing a drive", href: "/docs/diagnosing/" },
-      { title: "Groups & selections", href: "/docs/groups/" },
-      { title: "Schedules", href: "/docs/schedules/" },
-      { title: "Files", href: "/docs/files/" },
-      { title: "Away from home", href: "/docs/away-from-home/" },
-      { title: "Tray & shortcuts", href: "/docs/tray-and-shortcuts/" },
-      { title: "Command line", href: "/docs/command-line/" },
-      { title: "Terminal", href: "/docs/terminal/" },
-      { title: "Import & export", href: "/docs/import-export/" },
-      { title: "Settings & themes", href: "/docs/settings/" },
-    ],
-  },
-  {
-    title: "Reference",
-    links: [
-      { title: "Security", href: "/docs/security/" },
-      { title: "Platform support", href: "/docs/platforms/" },
-      { title: "Troubleshooting", href: "/docs/troubleshooting/" },
-    ],
-  },
-  {
-    title: "Contributing",
-    links: [
-      { title: "Architecture", href: "/docs/architecture/" },
-      { title: "Development", href: "/docs/development/" },
-      { title: "Releasing", href: "/docs/releasing/" },
-      { title: "Recording media", href: "/docs/media/" },
-    ],
-  },
+  { section: "reference", pages: ["security", "platforms", "troubleshooting"] },
+  { section: "contributing", pages: ["architecture", "development", "releasing", "media"] },
 ];
 
-export const allDocs: DocLink[] = docs.flatMap((s) => s.links);
+/** The introduction is the docs' front page. */
+const frontPage: DocPage = "introduction";
+
+export const docPages: DocPage[] = order.flatMap((s) => s.pages);
+
+export const docParams = docPages.map((page) => ({ slug: page === frontPage ? [] : [page] }));
+
+export function docPath(page: DocPage): string {
+  return page === frontPage ? "/docs/" : `/docs/${page}/`;
+}
+
+export function pageOf(slug: string[] | undefined): DocPage | undefined {
+  const name = slug?.join("/") ?? frontPage;
+  return docPages.find((page) => page === name);
+}
+
+export function docSections(locale: Locale): DocSection[] {
+  const { sections, pages } = messages[locale].docs;
+  return order.map((s) => ({
+    title: sections[s.section],
+    links: s.pages.map((page) => ({ title: pages[page], href: localePath(locale, docPath(page)) })),
+  }));
+}

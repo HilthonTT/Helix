@@ -1,0 +1,40 @@
+export const metadata = { title: "Inleiding" };
+
+# Inleiding
+
+Helix is een desktopapp voor Windows en macOS waarmee je de verbindingen met je NAS-schijven beheert. Het koppelt netwerkshares aan stationsletters, laat in één oogopslag zien welke verbonden zijn, herstelt ze als ze wegvallen en bewaart de inloggegevens die ze gebruiken versleuteld.
+
+<Media src="overview.gif" alt="Aanmelden bij Helix en daarna langs het dashboard, het auditlogboek en de instellingenpagina lopen" caption="Aanmelden, dan het dashboard, het auditlogboek en de instellingen." />
+
+## Wat het doet
+
+- **Verbindt shares en koppelt ze los** — één tegelijk, per opgeslagen groep, als aangevinkte selectie of allemaal in één keer. Bij een fout zie je om welke schijf het gaat en waarom, zonder dat een dialoogvenster je onderbreekt.
+- **Houdt ze in de gaten terwijl je werkt** — een schijf die wegvalt, wordt op de achtergrond opnieuw verbonden, en een melding in het systeemvak vertelt je dat het gebeurd is.
+- **Weet waar je bent** — je kunt een schijf aan zijn thuisnetwerk vastzetten, een tweede adres geven voor gebruik via een VPN, en met Wake-on-LAN wekken als de NAS slaapt.
+- **Legt uit wat er misgaat** — een verbindingscontrole in vier stappen maakt onderscheid tussen “de NAS staat uit”, “het wachtwoord klopt niet” en “de stationsletter is bezet”.
+- **Werkt volgens een rooster** — planningen verbinden ’s ochtends een groep of koppelen ’s avonds alles los.
+- **Zit je niet in de weg** — het draait in het systeemvak (of de menubalk van macOS), reageert op globale sneltoetsen en een opdrachtregel, en kan zichzelf vergrendelen als je wegloopt.
+- **Houdt alles bij** — elke wijziging, onderbreking en automatische herverbinding komt in een auditlogboek, in je eigen taal.
+
+## Hoe het is gebouwd
+
+| Onderdeel | Wat het is |
+| --- | --- |
+| Interface | .NET MAUI, één set pagina’s voor beide platforms |
+| Koppelen | de Win32 WNet-API op Windows, NetFS op macOS |
+| Opslag | een lokale SQLite-database, versleuteld met SQLCipher |
+| Accounts | meerdere lokale accounts per computer, die elk alleen hun eigen schijven zien |
+| Talen | Engels, Frans, Duits, Nederlands, Indonesisch en Japans |
+
+Helix is opensource onder de MIT-licentie.
+
+## Hoe nu verder
+
+| Als je wilt | Lees dan |
+| --- | --- |
+| Het downloaden en starten | [Installatie](/docs/installation/) |
+| Een eerste schijf verbinden | [Snel aan de slag](/docs/quick-start/) |
+| De weg vinden op het hoofdscherm | [Het dashboard](/docs/dashboard/) |
+| Een schijf herstellen die geen verbinding maakt | [Een schijf diagnosticeren](/docs/diagnosing/) en [Problemen oplossen](/docs/troubleshooting/) |
+| Helix op een laptop gebruiken | [Onderweg](/docs/away-from-home/) |
+| Het zelf bouwen of bijdragen | [Architectuur](/docs/architecture/) en [Ontwikkeling](/docs/development/) |

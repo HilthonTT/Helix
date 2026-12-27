@@ -1,0 +1,118 @@
+export const metadata = { title: "Menambahkan drive" };
+
+# Menambahkan drive
+
+Sebuah drive di Helix adalah satu share di satu server, dipasang pada satu huruf. Tambahkan satu per satu, beberapa sekaligus dari satu server, atau dengan mengambil alih pemetaan yang sudah ada di komputer.
+
+<Media src="add-drive.gif" alt="Mengisi lembar tambah drive dan menyimpannya" caption="Mengisi lembar tambah drive lalu menyimpan." />
+
+## Lembar tambah drive
+
+Tekan **Tambahkan Drive** di dasbor, atau <Kbd>Ctrl</Kbd>+<Kbd>A</Kbd>.
+
+| Kolom | Isinya |
+| --- | --- |
+| **Huruf** | huruf drive untuk pemasangan. Hanya huruf yang kosong di komputer ini yang ditawarkan, jadi huruf yang dipakai stik USB tidak pernah muncul |
+| **Nama drive** | nama **share** di server, misalnya `Photos` |
+| **Alamat NAS** | servernya — lihat di bawah |
+| **Nama Pengguna NAS** / **Kata Sandi NAS** | akun di NAS. **Tampilkan kredensial** memperlihatkan apa yang Anda ketik |
+| **Alamat saat di luar rumah** | opsional — alamat kedua, untuk VPN atau Tailscale. Lihat [Di luar rumah](/docs/away-from-home/) |
+| **Alamat perangkat keras Wake-on-LAN** | opsional — alamat MAC NAS, agar Helix dapat membangunkannya |
+
+Di macOS tidak ada huruf drive: huruf menjadi nama folder di bawah `~/Helix Drives`, jadi `Z` dipasang di `~/Helix Drives/Z`.
+
+### Format host
+
+| Bentuk | Contoh |
+| --- | --- |
+| Alamat IPv4 | `192.168.1.6` |
+| Alamat IPv6 | `fd00::5` |
+| Nama host | `nas.local`, `nas.example.com` |
+| Nama NetBIOS | `MYNAS` |
+
+Nama tetap berfungsi saat alamat DHCP NAS berubah; alamat lebih cepat dijangkau jika pencarian nama lambat.
+
+## Protokol: SMB, WebDAV, dan NFS
+
+Pemilih **Protokol** di bagian atas lembar menentukan cara share dipasang. SMB adalah bawaan dan ditawarkan oleh hampir semua NAS.
+
+| Protokol | Gunakan untuk | Isi **Nama drive** | Kredensial |
+| --- | --- | --- | --- |
+| **SMB (berbagi file Windows)** | Synology, QNAP, TrueNAS, berbagi file Windows dan Mac | nama share, misalnya `Photos` | akun NAS |
+| **WebDAV (HTTPS)** | Nextcloud, ownCloud, server WebDAV di NAS | jalur folder, misalnya `home` atau `remote.php/dav/files/me` | akun di server itu |
+| **NFS** | server Linux atau ekspor NAS | jalur ekspor, misalnya `/volume1/media` | tidak ada: server menentukan berdasarkan alamat dan ID pengguna |
+
+**WebDAV** selalu memakai HTTPS. Windows menolak mengirim kata sandi lewat HTTP biasa, dan kata sandi NAS memang tidak seharusnya dikirim tanpa enkripsi. Kosongkan **Port** untuk 443 yang standar, atau ketik port yang dipakai server Anda, misalnya 5006 di Synology. Jalur kosong memasang root WebDAV server.
+
+**NFS** tidak memiliki kolom nama pengguna atau kata sandi. Akses diberikan di server, biasanya berdasarkan alamat IP klien, jadi izinkan komputer ini dalam izin NFS share tersebut.
+
+Setiap protokol memerlukan kliennya di Windows:
+
+| Protokol | Yang diperlukan Windows | Jika tidak ada |
+| --- | --- | --- |
+| WebDAV | layanan **WebClient** harus berjalan. Layanan ini bagian dari Windows, tetapi sering diatur untuk dimulai secara manual | Helix memberi tahu bahwa klien WebDAV tidak berjalan. Lihat [Pemecahan masalah](/docs/troubleshooting/) |
+| NFS | **Services for NFS → Client for NFS**, di *Aktifkan atau nonaktifkan fitur Windows*. Edisi Windows Home tidak menyertakannya | Helix memberi tahu bahwa Client for NFS belum terpasang |
+
+macOS sudah menyertakan kedua klien, jadi tidak ada yang perlu dipasang.
+
+Beberapa fitur hanya berfungsi dengan SMB karena bergantung pada cara Windows menangani proses masuk SMB: **Telusuri share**, **Tambahkan pemetaan yang ada**, **Sambungkan melalui nama server**, dan penanganan konflik kredensial di [Pemecahan masalah](/docs/troubleshooting/). Pemeriksaan koneksi, Wake-on-LAN, alamat saat di luar rumah, dan penyematan jaringan asal berfungsi dengan semua protokol. Setiap protokol diperiksa pada port-nya sendiri: 445 (atau 139) untuk SMB, 2049 untuk NFS, dan port WebDAV (443 kecuali diatur lain).
+
+## Sakelar
+
+| Sakelar | Efek | Platform |
+| --- | --- | --- |
+| **Sambungkan otomatis** | sertakan drive ini saat Helix menyambungkan drive ketika dibuka dan saat memulihkan koneksi yang hilang di latar belakang. Jika nonaktif, drive tetap terputus sampai Anda memintanya | keduanya |
+| **Sambungkan kembali saat masuk Windows** | pemetaan persisten: Windows memulihkan drive saat Anda masuk, bahkan tanpa Helix berjalan | Windows |
+| **Sambungkan melalui nama server** | pasang memakai nama server, bukan alamat IP yang Anda ketik, sehingga menghindari [konflik kredensial](/docs/troubleshooting/) dengan pemetaan lain dari NAS yang sama. Hanya berpengaruh jika alamatnya berupa IP | Windows |
+
+Menekan drive, grup, pilihan, atau **Sambungkan semua** selalu menyambungkan, apa pun setelan **Sambungkan otomatis**.
+
+## Uji sebelum menyimpan
+
+**Uji koneksi** memeriksa alamat, share, dan kredensial ke server. Tidak ada yang dipasang dan tidak ada huruf yang dipakai, jadi aman digunakan pada formulir yang baru terisi sebagian.
+
+## Cari NAS di jaringan
+
+Tidak yakin alamatnya? **Cari di jaringan**, di samping kolom alamat, mencari apa pun yang berbagi file di jaringan komputer ini. Termasuk perangkat yang mengumumkan dirinya (sebagian besar Synology, QNAP, TrueNAS, dan Mac melakukannya) dan apa pun yang menjawab di port berbagi file Windows. Prosesnya memakan beberapa detik. Setiap hasil menampilkan nama, alamat, dan, jika NAS melaporkannya, modelnya. Server yang sudah memiliki drive Anda ditandai dengan huruf-hurufnya. Tekan salah satu untuk mengisikan alamatnya.
+
+Yang diisikan adalah alamat, bukan nama. Jika alamat NAS berubah dari waktu ke waktu, ketik nama yang ditampilkan di daftar, atau aktifkan **Sambungkan melalui nama server**.
+
+Hanya jaringan Anda sendiri yang dicari. NAS yang Anda jangkau lewat VPN atau Tailscale harus diketik sendiri.
+
+## Telusuri share di server
+
+Di Windows, setelah alamat dan kredensial diisi, **Telusuri share** menampilkan apa yang dibagikan server. Centang satu untuk mengisikan namanya. Centang beberapa, dan **Simpan** membuat satu drive per share: yang pertama pada huruf yang Anda pilih, sisanya pada huruf kosong berikutnya secara menurun. Share yang sudah Anda miliki sebagai drive ditampilkan dengan hurufnya dan tidak dapat dicentang.
+
+## Duplikatkan drive
+
+Drive kedua di sebuah NAS sama persis dengan yang pertama, kecuali share-nya. Klik kanan sebuah baris dan pilih **Duplikatkan** (atau <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>D</Kbd>): lembar tambah drive terbuka dengan server, kredensial, sakelar, jaringan asal, dan alamat saat di luar rumah sudah terisi, sementara share dikosongkan.
+
+## Ambil alih pemetaan yang ada
+
+Sudah memetakan share Anda di Explorer? **Drive → Tambahkan pemetaan yang ada** (juga ditawarkan di dasbor yang kosong) menampilkan huruf jaringan di komputer ini yang belum dikelola Helix. Centang yang ingin diambil alih, masukkan kredensial yang digunakan, lalu tekan **Tambahkan yang dipilih**. Semuanya menjadi drive persisten, dan tidak ada pemetaan yang perlu dilepas dulu. Hanya di Windows.
+
+## Mengubah drive
+
+Ubah drive dengan tombol pensil, <Kbd>F2</Kbd>, atau **Perbarui Drive** di menu klik kanan. Lembar ubah berisi semua yang ada di lembar tambah, ditambah **penyematan jaringan asal** yang dijelaskan di [Di luar rumah](/docs/away-from-home/).
+
+Jika Anda mengubah share atau alamat drive yang sedang terpasang lewatnya, Helix melepasnya terlebih dahulu agar hurufnya tidak mengarah ke sesuatu yang tidak dijelaskan oleh drive mana pun.
+
+### Satu server, satu set kredensial
+
+Saat Anda mengubah nama pengguna atau kata sandi drive yang servernya juga dipakai drive lain di Helix, lembar ubah menawarkan **Gunakan kredensial ini untuk drive lain di server ini**. Secara bawaan nonaktif, karena NAS sering memiliki share admin dan share tamu dengan akun berbeda. “Server yang sama” berarti teks alamat yang sama, jadi NAS yang ditambahkan sekali lewat IP dan sekali lewat nama dihitung sebagai dua.
+
+### Mengubah kata sandi di NAS?
+
+Klik kanan drive mana pun di server itu dan pilih **Ubah kata sandi server…**. Ketik kata sandi baru, dan Helix memperbarui setiap drive di server itu yang masuk dengan **akun yang sama**. Drive yang memakai akun lain, misalnya share tamu, tidak diubah. Lembar itu menampilkan huruf-huruf yang akan diubah.
+
+Helix memeriksa kata sandi baru ke server sebelum menyimpan apa pun, jadi salah ketik langsung ketahuan. Selama ada drive di server itu yang tersambung, Windows menjawab dengan sesi yang sudah ada, sehingga kata sandi tidak dapat diperiksa. Helix tetap menyimpannya, memberi tahu bahwa kata sandi belum diperiksa, dan memakainya saat menyambung berikutnya. Jika server sama sekali tidak dapat dijangkau, **Simpan tanpa memeriksa** tetap menyimpannya.
+
+Jika [Pemantau NAS](/docs/nas-monitor/) memiliki pengaturan masuk sendiri untuk server itu dengan akun dan kata sandi lama yang sama, pengaturan itu juga diperbarui.
+
+<Callout>
+Selama share lain dari sebuah NAS terpasang, Windows memakai ulang sesinya untuk pemasangan baru dan kata sandi yang tersimpan tidak benar-benar diperiksa. Mengubah kata sandi lalu menyambungkan kembali satu drive bisa tampak berhasil apa pun yang Anda ketik. Lihat [Pemecahan masalah](/docs/troubleshooting/).
+</Callout>
+
+## Menghapus drive
+
+Menghapus drive yang sedang terpasang akan melepasnya terlebih dahulu; jika pelepasan gagal, drive dipertahankan. Menghapus drive juga mengeluarkannya dari semua grup yang memuatnya.

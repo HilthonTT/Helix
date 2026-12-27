@@ -1,0 +1,56 @@
+export const metadata = { title: "Onderweg" };
+
+# Onderweg
+
+Helix is net zo goed voor laptops gemaakt als voor desktops. Een NAS die buiten bereik is, geldt niet als fout, een NAS die slaapt kan worden gewekt, en schijven komen vanzelf terug nadat je de laptop openklapt.
+
+## De herverbinding op de achtergrond
+
+Zolang je bent aangemeld, houdt Helix elke gekoppelde schijf in de gaten. Valt er een weg, dan wordt hij op de achtergrond opnieuw verbonden, met een melding in het systeemvak als hij verdwijnt en als hij terugkomt, en een item in het auditlogboek. Alleen schijven waarbij **Automatisch verbinden** aan staat, worden opnieuw verbonden.
+
+| De onderbreking | Wat Helix doet |
+| --- | --- |
+| De NAS weigerde de koppeling | probeert het opnieuw met steeds langere tussenpozen |
+| De NAS antwoordt niet (**Onbereikbaar**) | probeert het elke 30 seconden opnieuw, zonder dat als fout te tellen, zodat de schijf binnen enkele seconden terug is als de NAS weer antwoordt |
+| De schijf is vastgezet en je bent ergens anders (**Buiten netwerk**) | wacht; er wordt niets geprobeerd |
+| Je hebt hem zelf losgekoppeld | niets — bewust loskoppelen wordt nooit “hersteld” |
+
+Voordat Helix probeert te koppelen, kijkt het of de NAS wel antwoordt. Een afwezige NAS kost daardoor een controle van twee seconden in plaats van een time-out van dertig seconden.
+
+### Na slaapstand en netwerkwisselingen
+
+Als de computer uit de slaapstand komt, of het netwerk na een onderbreking terug is, controleert Helix meteen elke schijf opnieuw en verbindt het de automatisch te verbinden schijven die weg zijn, in plaats van de opgelopen wachttijd uit te zitten.
+
+## Het thuisnetwerk van een schijf
+
+Bewerk een schijf en zet **Alleen op** *je netwerk* **automatisch verbinden** aan. De schijf is dan vastgezet aan het netwerk waarop je nu zit.
+
+- **Op dat netwerk** verandert er niets.
+- **Overal elders** laten de herverbinding op de achtergrond en het verbinden bij het opstarten de schijf met rust. In de rij staat dan een neutraal grijs label **Buiten netwerk** in plaats van een oranje label Onbereikbaar.
+- **Kom je terug** op het thuisnetwerk, dan worden de vastgezette, automatisch te verbinden schijven die weg zijn weer verbonden.
+- Alles waar je zelf op klikt — de rij, een groep, een selectie, **Alles verbinden** — maakt nog steeds verbinding.
+
+Een netwerk wordt herkend aan het hardwareadres van de router, niet aan de wifinaam. Het werkt dus ook met een bekabeld dockingstation, en twee cafés met de netwerknaam “Guest” worden niet door elkaar gehaald. Kan het netwerk niet worden herkend, dan gaat Helix ervan uit dat je thuis bent, in plaats van schijven ten onrechte tegen te houden.
+
+## Een adres voor onderweg
+
+Kun je de NAS ook van elders bereiken — via een VPN of Tailscale — geef de schijf dan een **Adres voor onderweg**, zoals `nas.example.ts.net` of `100.64.0.5`.
+
+| Situatie | Gebruikt adres |
+| --- | --- |
+| Vastgezet, en niet op het thuisnetwerk | rechtstreeks het adres voor onderweg |
+| Op het thuisnetwerk, niet vastgezet, of netwerk onbekend | het thuisadres, met het adres voor onderweg als terugval wanneer het thuisadres niet antwoordt |
+| Geen van beide antwoordt | de schijf toont **Onbereikbaar** en Helix blijft het proberen |
+
+Een schijf met een adres voor onderweg staat nooit op “Buiten netwerk” — hij heeft altijd iets om mee te verbinden. Een koppeling die via de VPN is gemaakt, blijft op de VPN tot hij wegvalt; Helix zet hem bij thuiskomst niet terug op het thuisadres, want dan zou het een share moeten loskoppelen waarop je misschien een bestand open hebt.
+
+## Een slapende NAS wekken
+
+Geef een schijf het **Hardwareadres voor Wake-on-LAN** van zijn NAS (het MAC-adres, zoals `1a-2b-3c-4d-5e-6f`), en Helix stuurt een wekpakket als de NAS niet antwoordt en verbindt zodra hij is opgestart.
+
+- Op Windows vindt **Opzoeken** naast het veld het adres voor je. Dat werkt zolang je op het netwerk van de NAS zit en de NAS wakker is — meestal precies de situatie waarin je hem toevoegt. macOS heeft geen opzoekfunctie; typ het adres daar zelf.
+- Er wordt per NAS hoogstens één keer per vijf minuten een pakket verstuurd, dus dertien shares van één NAS sturen samen één pakket.
+- Er wordt geen pakket verstuurd als de computer niet op het thuisnetwerk van een vastgezette schijf is — het zou de NAS toch niet bereiken.
+- **NAS wekken** in het snelmenu, <Kbd>Ctrl</Kbd>+<Kbd>W</Kbd> op een rij, of `--wake` op de [opdrachtregel](/docs/command-line/) stuurt er meteen een.
+
+Wake-on-LAN moet op de NAS zelf zijn ingeschakeld, en het pakket komt niet buiten het lokale netwerk.

@@ -1,0 +1,61 @@
+export const metadata = { title: "NAS-Monitor" };
+
+# NAS-Monitor
+
+**NAS** in der Seitenleiste findet das NAS hinter Ihren Laufwerken, meldet sich an dessen Weboberfläche an und zeigt, wie es dem Gerät selbst geht: CPU und Arbeitsspeicher, Temperaturen, Netzwerkverkehr, Speicherpools, jede Festplatte, Lüfter und die USV. Helix unterstützt **QNAP** (QTS und QuTS hero), **Synology** (DSM 7 und DSM 6.2) und **UGREEN** (UGOS Pro).
+
+## Ihr NAS finden
+
+Sie müssen nichts einrichten. Helix prüft jeden Server, mit dem sich Ihre Laufwerke verbinden, auf eine Weboberfläche von QNAP, Synology oder UGREEN, und jedes gefundene NAS erscheint von selbst auf der Seite. Helix meldet sich mit den Benutzernamen und Passwörtern an, die Ihre Laufwerke bereits verwenden, und probiert die zuletzt verwendeten zuerst.
+
+Unterwegs erreicht Helix das NAS auf demselben Weg wie Ihre Laufwerke: über die **Adresse für unterwegs** eines Laufwerks, etwa dessen Tailscale- oder VPN-Adresse. Bleibt die Seite leer, wählen Sie **Erneut suchen**, sobald das NAS eingeschaltet ist. Ein NAS verschwindet von der Seite, wenn Sie das letzte Laufwerk darauf entfernen.
+
+### Wenn die Konten Ihrer Laufwerke nicht reichen
+
+Zum Lesen des Status ist ein **Administratorkonto** nötig, und der Benutzer einer Freigabe hat oft keines. Funktioniert keines der Laufwerkskonten, sagt die Seite das und bietet **Anderes Konto verwenden** an:
+
+| Feld | Was Sie eingeben |
+| --- | --- |
+| **Mit den Konten meiner Laufwerke anmelden** | ausschalten, um für dieses NAS ein eigenes Konto einzugeben |
+| **Benutzername / Passwort** | ein Administratorkonto, das **keine** Zwei-Schritt-Verifizierung verwendet |
+| **Port / HTTPS verwenden** | nur, wenn Helix die falschen Werte gefunden hat. Standard: 8080 (443 mit HTTPS) bei QNAP, 5000 (5001 mit HTTPS) bei Synology, 9999 (9443) bei UGREEN |
+
+Das Passwort wird zusammen mit den Laufwerkspasswörtern in der verschlüsselten Datenbank von Helix gespeichert. Helix bevorzugt HTTPS, wenn das NAS es anbietet. Das selbstsignierte Zertifikat des NAS akzeptiert Helix beim ersten Mal und merkt es sich. Zeigt das NAS später ein anderes, sendet Helix ihm nichts und fragt Sie zuerst: Wählen Sie **Neuem Zertifikat vertrauen** nur, wenn Sie das Zertifikat erneuert oder das NAS zurückgesetzt haben.
+
+## Was die Seite zeigt
+
+Solange die Seite geöffnet ist, aktualisiert sie sich alle fünf Sekunden:
+
+- Kacheln für **CPU, Arbeitsspeicher, Netzwerk und Temperatur**, mit Diagrammen für CPU und Arbeitsspeicher über die letzten fünf Minuten,
+- **Zustand**: alles, was Aufmerksamkeit braucht, oder *Alles sieht gesund aus*,
+- **Speicherpools**: RAID-Level, Status (*Gesund*, *Herabgestuft*, *Wird neu aufgebaut* …) und wie voll jeder ist,
+- **Festplatten**: Modell, Größe, Temperatur, Zustand und Betriebsstunden sowie ob die Festplatte im Ruhezustand ist,
+- **Kühlung und Stromversorgung**: Lüfterdrehzahlen und der Ladestand der USV,
+- ein Hinweis, wenn **neue Firmware** verfügbar ist.
+
+Die Schaltflächen mit Stift, Neustart- und Ein/Aus-Symbol öffnen die Anmeldeeinstellungen, starten das NAS neu oder fahren es herunter. Vor dem Neustart oder Herunterfahren fragt Helix nach. Von diesem NAS eingebundene Laufwerke brechen ab, solange es aus ist, und die Hintergrundüberwachung verbindet sie wieder, sobald es zurück ist.
+
+## Was als Problem gilt
+
+| Problem | Wann |
+| --- | --- |
+| Pool herabgestuft, beschädigt, im Neuaufbau oder mit Warnung | wie vom NAS gemeldet |
+| Pool fast voll | zu 90 % belegt (kritisch ab 97 %) |
+| Festplatte fällt aus oder meldet eine Warnung | wie vom NAS gemeldet |
+| Festplatte zu warm | 55 °C (kritisch ab 62 °C) |
+| CPU zu warm | 85 °C (kritisch ab 95 °C) |
+| Lüfterfehler | wenn das NAS einen Lüfter als fehlerhaft markiert |
+
+Die Karte **NAS-Zustand** im Dashboard zeigt jedes NAS mit CPU, Arbeitsspeicher, wärmster Festplatte und dem ersten Problem. Solange Helix läuft, prüft es alle zwei Minuten und meldet jedes **neue** Problem einmal, im Infobereich oder als Banner, wenn es kein Symbol im Infobereich gibt.
+
+Bei einem Synology zeigt Helix jedes **Volume** statt jedes Speicherpools: Ein Pool zählt den an seine Volumes vergebenen Platz als belegt und wirkt deshalb auf jedem Synology fast voll. Als Status des Volumes gilt der schlechtere von seinem eigenen und dem seines Pools. Eine CPU-Temperatur meldet DSM nicht gesondert, nur die des Systems.
+
+Die API von QNAP meldet nicht für jedes Volume einen RAID-Status. Fehlt er, zeigt der Pool keinen Status, und nur die Regel zum Speicherplatz gilt. Helix liest SMART-Daten nie direkt, denn solche Zugriffe halten Festplatten vom Ruhezustand ab. Es verlässt sich auf den Zustand, den das NAS bereits aus SMART ableitet.
+
+## Fehlerbehebung
+
+- **Kein NAS gefunden**: Öffnen Sie die Weboberfläche des NAS auf demselben Computer im Browser, mit der Adresse, die Ihre Laufwerke verwenden. Helix sucht QNAP auf den Ports 443, 8081, 8080 und 80, Synology auf 5001 und 5000 und UGREEN auf 9443 und 9999. Eine Weboberfläche auf einem anderen Port wird nicht gefunden.
+- **Das NAS hat die Benutzernamen und Passwörter abgelehnt**: Helix wartet 30 Minuten, bevor es ein abgelehntes Konto erneut versucht, damit Ihr Computer nie ausgesperrt wird. Wählen Sie **Anderes Konto verwenden** oder korrigieren Sie das Passwort des Laufwerks.
+- **Zwei-Schritt-Verifizierung**: Legen Sie für Helix ein Administratorkonto ohne sie an, oder schalten Sie sie für das verwendete Konto aus.
+- **Das NAS hat die Anfrage abgelehnt**: Das Konto konnte sich anmelden, ist aber kein Administrator. Wählen Sie **Anderes Konto verwenden**.
+- **Das NAS hat diesen Computer gesperrt** (Synology): Die **automatische Blockierung** von DSM sperrt eine Adresse nach zu vielen fehlgeschlagenen Anmeldungen. Sobald Helix das bemerkt, meldet es sich 30 Minuten lang nicht mehr an diesem NAS an. Entfernen Sie die Adresse Ihres Computers unter **Systemsteuerung → Sicherheit → Schutz → Zulassen-/Blockierliste** und wählen Sie dann **Erneut suchen**. Synology-Konten mit 2-Schritt-Verifizierung werden wie alle anderen abgelehnt: Verwenden Sie ein Administratorkonto ohne sie.

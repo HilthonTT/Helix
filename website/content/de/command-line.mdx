@@ -1,0 +1,110 @@
+export const metadata = { title: "Befehlszeile" };
+
+# Befehlszeile
+
+`Helix.App.exe` nimmt Befehle entgegen, die das bereits laufende Helix steuern. Gedacht ist das für die Aufgabenplanung, für Skripte vor und nach einer Sicherung oder für eine Taste auf dem Stream Deck.
+
+<Callout>
+Die Flags gibt es nur unter Windows: Unter macOS gibt ein zweiter Start einer laufenden App seine Argumente nicht weiter. [Links](#links) funktionieren auf beiden.
+</Callout>
+
+Wenn Sie statt einzelner Befehle eine interaktive Oberfläche möchten, siehe [Terminal](/docs/terminal/).
+
+## Befehle
+
+```text
+--status                  list every drive and whether it is up
+--connect-all             connect every drive
+--disconnect-all          disconnect every drive
+--connect <drive>         connect one drive, by letter or name
+--disconnect <drive>      disconnect one drive, by letter or name
+--connect-group <name>    connect a drive group
+--disconnect-group <name> disconnect a drive group
+--wake <drive>            send that drive's NAS a wake-up packet
+--show                    bring the window forward
+--quit                    close Helix
+--help                    print this
+```
+
+Ein Laufwerk wird über seinen Buchstaben (`Z`, `Z:`) oder seinen Namen angegeben, ohne Unterscheidung von Groß- und Kleinschreibung. Haben zwei Laufwerke denselben Namen, lehnt Helix ab und listet ihre Buchstaben auf, damit Sie einen davon verwenden können. Eine Gruppe wird über ihren Namen angegeben.
+
+```powershell
+Helix.App.exe --connect Z
+Helix.App.exe --connect "Photos"
+Helix.App.exe --disconnect-group Office
+```
+
+`--status` gibt eine Zeile pro Laufwerk aus:
+
+```text
+Y:  Backups  disconnected
+Z:  Photos   connected
+```
+
+## Helix muss laufen und entsperrt sein
+
+Befehle gehen an die bereits laufende Instanz, über eine Named Pipe, die nur Ihr Windows-Konto öffnen kann. Bei geschlossenem Helix lassen sie sich nicht ausführen, weil die Anmeldedaten aller Laufwerke hinter Ihrem Kontopasswort liegen. Ein Befehl wird abgelehnt, wenn:
+
+| Situation | Antwort |
+| --- | --- |
+| Helix nicht läuft | `Helix is not running. Start it and sign in, then try again.` |
+| niemand angemeldet ist | `Helix is not signed in. Sign in, then try again.` |
+| die Sperre bei Inaktivität aktiv ist | `Helix is locked. Unlock it, then try again.` |
+
+`--help` und ein falsch geschriebenes Flag werden auch ohne laufendes Helix beantwortet.
+
+Starten Sie `Helix.App.exe` ohne Argumente, während Helix läuft, kommt dessen Fenster in den Vordergrund, genau wie bei `--show`, auch wenn es im Infobereich ausgeblendet ist.
+
+## Ausgabe und Exitcodes
+
+| Exitcode | Bedeutung |
+| --- | --- |
+| `0` | Erfolg; die Antwort steht in der Standardausgabe |
+| `1` | Fehler; die Antwort steht in der Standardfehlerausgabe |
+
+Die Antworten sind immer auf Englisch, egal welche Sprache in der App eingestellt ist, damit Skripte sich darauf verlassen können.
+
+## Auf das Ergebnis warten
+
+`Helix.App.exe` ist ein GUI-Programm, deshalb **warten PowerShell und cmd** standardmäßig **nicht darauf**: Die Eingabeaufforderung kehrt sofort zurück, und der Exitcode geht verloren. Sagen Sie ihnen, dass sie warten sollen:
+
+```powershell
+# PowerShell
+$p = Start-Process Helix.App.exe -ArgumentList '--connect-all' -Wait -PassThru
+$p.ExitCode
+
+# oder die Ausgabe weiterleiten, auch dann wartet PowerShell
+Helix.App.exe --status | Out-String
+```
+
+```bat
+:: cmd
+start /wait "" Helix.App.exe --connect-all
+echo %ERRORLEVEL%
+```
+
+Das Verbinden kann bis zu etwa dreißig Sekunden pro Laufwerk dauern, wenn ein NAS langsam antwortet. Berücksichtigen Sie das in Skripten mit Zeitlimit.
+
+## Links
+
+Jeden Befehl gibt es auch als `helix://`-Link, den eine Taste auf dem Stream Deck, ein Lesezeichen im Browser oder ein macOS-Kurzbefehl öffnen kann:
+
+```text
+helix://status
+helix://connect-all
+helix://disconnect-all
+helix://connect/Z
+helix://disconnect/Photos
+helix://connect-group/Office
+helix://disconnect-group/Home%20Lab
+helix://wake/Z
+helix://show
+```
+
+Leerzeichen in einem Namen werden als `%20` geschrieben. Helix registriert das Schema bei jedem Start für Ihr Windows-Konto, sodass es nach einem Update weiter auf die richtige Kopie zeigt; unter macOS bringt die App es mit.
+
+Ein Link wird im Fenster beantwortet statt in einer Konsole: Das Ergebnis erscheint als Benachrichtigung im Infobereich oder als Banner, wenn das Symbol dort ausgeschaltet ist. Es gelten dieselben Regeln wie für die Flags — Helix muss laufen, angemeldet und entsperrt sein. Ein Link, der bei geschlossenem Helix geöffnet wird, startet es nur.
+
+<Callout type="warn">
+Jede Webseite kann Ihren Browser bitten, einen Link zu öffnen. Ein Link, der **etwas trennt oder Helix beendet**, wirkt deshalb nicht sofort: Helix holt sein Fenster in den Vordergrund und fragt zuerst nach. Verwenden Sie in einem Skript die Flags, wenn Sie ohne Rückfrage trennen möchten.
+</Callout>

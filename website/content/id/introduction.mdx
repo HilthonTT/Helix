@@ -1,0 +1,40 @@
+export const metadata = { title: "Pengantar" };
+
+# Pengantar
+
+Helix adalah aplikasi desktop untuk mengelola koneksi ke drive NAS Anda, di Windows dan macOS. Helix memetakan share jaringan ke huruf drive, menampilkan sekilas mana yang tersambung, memulihkannya saat koneksinya hilang, dan menyimpan kredensial yang dipakai dalam keadaan terenkripsi.
+
+<Media src="overview.gif" alt="Masuk ke Helix, lalu membuka dasbor, log audit, dan halaman pengaturan" caption="Masuk, lalu dasbor, log audit, dan pengaturan." />
+
+## Apa yang dilakukannya
+
+- **Menyambungkan dan memutuskan share** — satu per satu, per grup tersimpan, per pilihan yang dicentang, atau semuanya sekaligus. Jika ada yang gagal, Helix menyebutkan drive dan alasannya tanpa menyela Anda dengan dialog.
+- **Memantaunya selagi Anda bekerja** — drive yang koneksinya hilang disambungkan kembali di latar belakang, dan notifikasi baki sistem memberi tahu Anda.
+- **Tahu di mana Anda berada** — drive dapat disematkan ke jaringan asalnya, diberi alamat kedua untuk dipakai lewat VPN, dan dibangunkan dengan Wake-on-LAN saat NAS tidur.
+- **Menjelaskan kegagalan** — pemeriksaan koneksi empat langkah membedakan “NAS mati” dari “kata sandi salah” dan “huruf drive sudah dipakai”.
+- **Berjalan sesuai jadwal** — jadwal menyambungkan grup di pagi hari atau memutuskan semuanya di malam hari.
+- **Tidak mengganggu** — Helix tinggal di baki sistem (atau bar menu macOS), merespons pintasan global dan baris perintah, serta dapat mengunci diri saat Anda pergi.
+- **Menyimpan catatan** — setiap perubahan, koneksi hilang, dan penyambungan kembali otomatis masuk ke log audit, dalam bahasa Anda sendiri.
+
+## Bagaimana Helix dibangun
+
+| Bagian | Penjelasan |
+| --- | --- |
+| UI | .NET MAUI, satu set halaman yang dipakai bersama oleh kedua platform |
+| Pemasangan | API Win32 WNet di Windows, NetFS di macOS |
+| Penyimpanan | basis data SQLite lokal yang dienkripsi dengan SQLCipher |
+| Akun | beberapa akun lokal per komputer, masing-masing hanya melihat drive-nya sendiri |
+| Bahasa | Inggris, Prancis, Jerman, Belanda, Indonesia, dan Jepang |
+
+Helix bersifat open source dengan Lisensi MIT.
+
+## Langkah selanjutnya
+
+| Jika Anda ingin | Baca |
+| --- | --- |
+| Mengunduh dan menjalankannya | [Pemasangan](/docs/installation/) |
+| Menyambungkan drive pertama | [Mulai cepat](/docs/quick-start/) |
+| Mengenal layar utama | [Dasbor](/docs/dashboard/) |
+| Memperbaiki drive yang gagal tersambung | [Mendiagnosis drive](/docs/diagnosing/) dan [Pemecahan masalah](/docs/troubleshooting/) |
+| Memakai Helix di laptop | [Di luar rumah](/docs/away-from-home/) |
+| Membuat build sendiri atau berkontribusi | [Arsitektur](/docs/architecture/) dan [Pengembangan](/docs/development/) |

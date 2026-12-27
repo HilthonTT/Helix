@@ -1,0 +1,66 @@
+export const metadata = { title: "Zone de notification et raccourcis" };
+
+# Zone de notification et raccourcis
+
+Helix fait l’essentiel de son travail quand sa fenêtre est hors de vue. L’icône de la zone de notification, les notifications et les raccourcis globaux vous permettent alors de l’atteindre.
+
+## L’icône de la zone de notification
+
+Tant que vous êtes connecté, Helix place une icône dans la zone de notification de Windows — sur macOS, dans la barre des menus. Elle indique combien de lecteurs sont connectés, et son menu donne accès à chaque lecteur sans ouvrir la fenêtre.
+
+| Élément du menu | Action |
+| --- | --- |
+| **Ouvrir Helix** | ramène la fenêtre |
+| **Ouvrir le dossier** | un sous-menu des lecteurs montés ; choisissez-en un pour l’ouvrir |
+| **Connecter** / **Déconnecter** *Z: — nom* | une entrée par lecteur, qui bascule son état |
+| **Connecter tous les lecteurs** / **Déconnecter tous les lecteurs** | tous les lecteurs à la fois, sans demander confirmation |
+| **Connecter** *groupe* | une entrée par [groupe](/docs/groups/) |
+| **Quitter Helix** | quitte vraiment |
+
+Une action de ce menu qui échoue le signale dans une notification et dans le [journal de diagnostic](/docs/troubleshooting/), puisqu’il n’y a pas de fenêtre où afficher une bannière.
+
+## Notifications
+
+Helix affiche une notification système (sur macOS, dans le centre de notifications) quand :
+
+- un lecteur se coupe, et quand la reconnexion en arrière-plan le rétablit,
+- un volume du NAS manque d’espace (voir l’alerte d’espace faible dans les [Paramètres](/docs/settings/)),
+- une [planification](/docs/schedules/) s’exécute,
+- Helix se masque dans la zone de notification pour la première fois d’une session.
+
+Le résultat de ce que vous faites dans la fenêtre — connecter un lecteur, enregistrer un réglage — apparaît plutôt dans une bannière en haut de la page, qui disparaît d’elle-même.
+
+## Fermer la fenêtre
+
+Sous Windows, deux interrupteurs des paramètres déterminent ce que fait le bouton de fermeture.
+
+| Paramètre | Par défaut | Effet |
+| --- | --- | --- |
+| **Fermer dans la zone de notification** | activé | la fermeture masque Helix dans la zone de notification ; il continue de rétablir les connexions coupées, d’avertir du manque d’espace et d’exécuter les planifications. Désactivé, le bouton de fermeture quitte l’application |
+| **Prévenir lors du masquage dans la zone de notification** | activé | la première fois que Helix se masque à chaque session, une notification indique qu’il fonctionne toujours |
+
+<Callout>
+Helix ne fait son travail que lorsqu’il est lancé. Si vous désactivez **Fermer dans la zone de notification**, plus rien ne reconnecte vos lecteurs une fois la fenêtre fermée. Quand l’option est activée, c’est **Quitter Helix**, dans le menu de la zone de notification, qui ferme l’application.
+</Callout>
+
+**Réduire automatiquement l’application** (voir [Paramètres](/docs/settings/)) masque la fenêtre dans la zone de notification après un compte à rebours sur le tableau de bord. Aucun des deux interrupteurs de fermeture n’est proposé sur macOS, où la fenêtre reste dans le Dock.
+
+## Raccourcis globaux
+
+Activez **Raccourcis globaux** dans les paramètres pour contrôler vos lecteurs depuis n’importe quelle application :
+
+| Raccourci | Action |
+| --- | --- |
+| <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>Shift</Kbd>+<Kbd>C</Kbd> | connecte tous les lecteurs |
+| <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>Shift</Kbd>+<Kbd>D</Kbd> | déconnecte tous les lecteurs |
+
+- Désactivés par défaut.
+- Trois touches de modification, car <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd> correspond à AltGr sur de nombreux claviers européens, où AltGr+C et AltGr+D saisissent des caractères.
+- Ils ne demandent pas de confirmation, et le résultat s’affiche dans une notification.
+- Ils ne font rien quand vous êtes déconnecté du compte ou que le [verrouillage après inactivité](/docs/settings/) est actif.
+- Les touches ne sont pas interceptées : une autre application liée à la même combinaison la reçoit toujours.
+- Sur macOS, Helix a besoin de l’autorisation Accessibilité pour qu’ils fonctionnent.
+
+## Raccourcis dans la fenêtre
+
+Les raccourcis clavier de la liste des lecteurs et du menu **Lecteurs** sont répertoriés dans la page [Le tableau de bord](/docs/dashboard/).

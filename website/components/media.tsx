@@ -1,3 +1,4 @@
+import { imageSize } from "@/lib/image-size";
 import { asset } from "@/lib/site";
 
 type MediaProps = {
@@ -10,13 +11,15 @@ type MediaProps = {
 
 /** A screenshot or GIF of Helix, recorded with `website/scripts/record-media.py`. */
 export function Media({ src, alt, caption, className = "", priority }: MediaProps) {
+  const path = src.startsWith("/") ? src : `/media/${src}`;
   const img = (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={asset(src.startsWith("/") ? src : `/media/${src}`)}
+      src={asset(path)}
+      {...imageSize(path)}
       alt={alt}
       loading={priority ? "eager" : "lazy"}
-      className={`w-full rounded-lg border border-ink-600 shadow-2xl shadow-black/50 ${className}`}
+      className={`h-auto w-full rounded-lg border border-ink-600 bg-ink-950 shadow-2xl shadow-black/50 ${className}`}
     />
   );
   if (!caption) return img;

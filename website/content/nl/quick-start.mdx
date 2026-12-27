@@ -1,0 +1,49 @@
+export const metadata = { title: "Snel aan de slag" };
+
+# Snel aan de slag
+
+Van een verse installatie naar een gekoppelde share in vier stappen.
+
+## 1. Registreer een account
+
+Bij de eerste start opent de registratiepagina. Kies een gebruikersnaam en een wachtwoord en druk op **Registreren** (of <Kbd>Ctrl</Kbd>+<Kbd>Enter</Kbd>).
+
+Het account bestaat alleen op deze computer; er wordt niets verstuurd. Meerdere mensen kunnen op één computer elk een eigen account hebben, en iedereen ziet alleen de eigen schijven, instellingen en geschiedenis.
+
+<Media src="sign-in.png" alt="De aanmeldpagina van Helix met velden voor gebruikersnaam en wachtwoord" caption="De aanmeldpagina. Registreer je de eerste keer via de link eronder." />
+
+## 2. Bewaar je herstelsleutel
+
+Direct na het registreren toont Helix een **herstelsleutel**: 25 tekens in vijf groepen. Hij wordt één keer getoond en alleen de hash ervan wordt opgeslagen.
+
+<Callout type="warn">
+Schrijf hem op of bewaar hem in een wachtwoordbeheerder. Als je je wachtwoord vergeet, vraagt **Wachtwoord vergeten?** op de aanmeldpagina om je gebruikersnaam en deze sleutel, waarna je een nieuw wachtwoord kiest. Zonder de sleutel kom je niet meer in het account.
+</Callout>
+
+Bij het intypen kijkt Helix niet zo nauw: hoofdletters, spaties en ontbrekende streepjes maken niet uit, en `O`, `I` en `L` worden gelezen als `0`, `1` en `1`. Als je er je wachtwoord mee opnieuw instelt, krijg je een nieuwe sleutel, die op dezelfde manier wordt getoond.
+
+## 3. Voeg je eerste schijf toe
+
+Druk op het dashboard op **Schijf toevoegen** (of <Kbd>Ctrl</Kbd>+<Kbd>A</Kbd>) en vul in:
+
+| Veld | Voorbeeld |
+| --- | --- |
+| Letter | `Z` — alleen vrije letters worden aangeboden |
+| Naam van de schijf | `Photos` — de naam van de share op de NAS |
+| NAS-adres | `192.168.1.6`, `nas.local` of `MYNAS` |
+| NAS-gebruikersnaam / NAS-wachtwoord | het account op de NAS |
+
+De naam van de schijf is de share die Helix koppelt, dus `Photos` op `192.168.1.6` wordt `\\192.168.1.6\Photos`. Op Windows toont **Shares bekijken** wat de server aanbiedt en vult het de naam voor je in. **Verbinding testen** controleert het adres, de share en het wachtwoord zonder iets te koppelen, en **Opslaan** bewaart de schijf.
+
+[Schijven toevoegen](/docs/adding-drives/) behandelt elk veld en elke schakelaar.
+
+## 4. Maak verbinding
+
+De nieuwe rij heeft een grijs label **Losgekoppeld**. Klik erop, of selecteer de rij en druk op <Kbd>Enter</Kbd>. Het label wordt groen en de schijf is nu `Z:` in Verkenner (op macOS een map onder `~/Helix Drives`). Met de mapknop op de rij open je hem.
+
+Wordt het label rood of oranje, dan start de stethoscoopknop een [verbindingscontrole](/docs/diagnosing/) die vertelt waarom.
+
+## Volgende stappen
+
+- Zet **Schijven automatisch verbinden bij het opstarten** en **Starten bij aanmelden** aan in [Instellingen](/docs/settings/), zodat je schijven verbonden zijn zodra je je aanmeldt.
+- Leer de rest van [het dashboard](/docs/dashboard/) kennen.

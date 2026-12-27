@@ -1,0 +1,60 @@
+export const metadata = { title: "Grup & pilihan" };
+
+# Grup & pilihan
+
+Ada dua cara untuk menangani beberapa drive, bukan satu atau semuanya: **grup** yang Anda siapkan sekali lalu dipakai berulang, dan **pilihan** yang Anda centang untuk saat itu saja.
+
+## Grup drive
+
+Grup adalah kumpulan drive bernama — “Rumah”, “Kantor”, “Cadangan” — yang disambungkan atau diputuskan dengan satu tindakan.
+
+<Media src="groups.png" alt="Lembar pengelola grup yang menampilkan grup beserta drive anggotanya" caption="Pengelola grup, dibuka dengan Ctrl+G." />
+
+### Membuat grup
+
+Buka **Drive → Grup** (<Kbd>Ctrl</Kbd>+<Kbd>G</Kbd>) atau tombol **Grup** di atas daftar drive, tekan **Grup baru**, beri nama, lalu centang drive yang termasuk di dalamnya.
+
+- Satu drive bisa berada di beberapa grup.
+- Menghapus grup tidak pernah menyentuh drive di dalamnya.
+- Menghapus drive mengeluarkannya dari setiap grup yang memuatnya.
+- Menghapus grup juga menghapus setiap [jadwal](/docs/schedules/) yang menyebutnya.
+
+### Memakai grup
+
+| Dari | Caranya |
+| --- | --- |
+| Bagian **Grup** di dasbor | tombol sambungkan dan putuskan di setiap grup |
+| Bilah sisi | sama, dari halaman mana pun |
+| Pengelola grup | **Sambungkan grup** / **Putuskan grup** |
+| Menu baki sistem | **Sambungkan** diikuti nama grup |
+| Baris perintah | `--connect-group <name>` / `--disconnect-group <name>` |
+
+Grup menyambungkan **setiap** anggotanya, termasuk drive dengan **Sambungkan otomatis** nonaktif — sakelar itu hanya mengecualikan drive dari apa yang dilakukan Helix tanpa pengawasan, sedangkan menekan tombol grup adalah tindakan yang disengaja.
+
+## Pilihan
+
+Setiap baris memiliki kotak centang. Centang beberapa — atau fokuskan sebuah baris dan tekan <Kbd>Space</Kbd> — dan bilah di atas daftar berubah dari tombol untuk semua drive menjadi bilah pilihan.
+
+<Media src="selection.gif" alt="Mencentang baris drive sehingga bilah pilihan muncul dengan Sambungkan, Putuskan, dan Batal pilih" caption="Mencentang baris mengganti tombol untuk semua drive dengan bilah pilihan." />
+
+| Tombol | Tindakan |
+| --- | --- |
+| **Sambungkan** | sambungkan drive yang dicentang dan sedang terputus |
+| **Putuskan** | putuskan drive yang dicentang dan sedang tersambung |
+| **Batal pilih** | hapus semua centang |
+
+Kotak centang di baris judul memilih semua baris yang tampil. Bilah pilihan **menggantikan** **Sambungkan semua** dan **Putuskan semua** selama ditampilkan, jadi tidak pernah ada keraguan tombol mana yang berarti “semuanya”.
+
+Pilihan tetap ada setelah sebuah tindakan, jadi Anda bisa menyambungkan tiga drive lalu nanti memutuskan ketiganya lagi. Baris yang disembunyikan oleh pencarian dihapus centangnya, jadi tindakan hanya berlaku untuk baris yang Anda lihat.
+
+## Konfirmasi pemutusan
+
+Melepas share berarti mencabutnya dari apa pun yang sedang membuka file di dalamnya, jadi memutuskan beberapa drive akan bertanya dulu: “*N* drive akan dilepas. File yang sedang terbuka di dalamnya mungkin gagal disimpan.” Ini berlaku untuk **Putuskan semua**, pilihan, dan pemutusan grup.
+
+Di Windows, pertanyaannya juga menyebutkan drive yang masih memiliki **file atau folder yang terbuka** — jendela Explorer, dokumen, pencadangan yang sedang berjalan — dihitung seperti cara `net use` menghitungnya. Memutuskan satu baris hanya bertanya dalam kasus itu; baris yang tidak dipakai apa pun langsung diputuskan. Helix bisa mengatakan *bahwa* ada sesuatu yang terbuka, tetapi bukan *program mana* yang membukanya. macOS tidak melaporkannya, jadi di sana pertanyaannya adalah yang biasa.
+
+Pertanyaan dilewati jika sebenarnya tidak ada yang akan diputuskan. **Putuskan semua drive** di baki sistem, pintasan global, dan baris perintah juga tidak bertanya — semuanya dipakai ketika tidak ada jendela untuk bertanya. [Tautan](/docs/command-line/#tautan) yang memutuskan selalu bertanya.
+
+## Apa yang terjadi saat gagal
+
+Grup atau pilihan memasang drive-nya secara paralel dan melaporkan satu banner berisi setiap drive yang gagal, diawali dengan hurufnya. Drive yang berhasil tetap tersambung; tidak ada yang dibatalkan.

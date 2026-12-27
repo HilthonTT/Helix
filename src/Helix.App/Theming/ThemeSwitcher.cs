@@ -119,6 +119,10 @@ public static class ThemeSwitcher
         resources["DangerWashBrush"] = new SolidColorBrush(palette.Danger.WithAlpha(palette.StatusWashAlpha));
         resources["WarningWashBrush"] = new SolidColorBrush(palette.Warning.WithAlpha(palette.StatusWashAlpha));
 
+        resources["LogoImage"] = ImageSource.FromFile(palette.LogoFile);
+        resources["BrandBackgroundImage"] = ImageSource.FromFile(palette.BrandBackgroundFile);
+        resources["BrandHelixImage"] = ImageSource.FromFile(palette.BrandHelixFile);
+
         Changed?.Invoke(null, EventArgs.Empty);
     }
 }

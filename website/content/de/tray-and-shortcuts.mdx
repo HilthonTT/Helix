@@ -1,0 +1,66 @@
+export const metadata = { title: "Infobereich & Tastenkürzel" };
+
+# Infobereich & Tastenkürzel
+
+Das meiste erledigt Helix, während sein Fenster nicht zu sehen ist. Über das Symbol im Infobereich, Benachrichtigungen und globale Tastenkürzel erreichen Sie es dann.
+
+## Das Symbol im Infobereich
+
+Solange Sie angemeldet sind, zeigt Helix ein Symbol im Infobereich von Windows — unter macOS in der Menüleiste. Es zeigt, wie viele Laufwerke verbunden sind, und über sein Menü erreichen Sie jedes Laufwerk, ohne das Fenster zu öffnen.
+
+| Menüeintrag | Aktion |
+| --- | --- |
+| **Helix öffnen** | das Fenster zurückholen |
+| **Ordner öffnen** | ein Untermenü der eingebundenen Laufwerke; wählen Sie eines, um es zu öffnen |
+| *Z: — Name* **verbinden** / **trennen** | ein Eintrag pro Laufwerk, der es umschaltet |
+| **Alle Laufwerke verbinden** / **Alle Laufwerke trennen** | alle Laufwerke auf einmal, ohne Rückfrage |
+| *Gruppe* **verbinden** | ein Eintrag pro [Gruppe](/docs/groups/) |
+| **Helix beenden** | wirklich beenden |
+
+Schlägt eine Aktion aus dem Infobereich fehl, steht das in einer Benachrichtigung und im [Diagnoseprotokoll](/docs/troubleshooting/), da es kein Fenster für ein Banner gibt.
+
+## Benachrichtigungen
+
+Helix zeigt eine Systembenachrichtigung (unter macOS über die Mitteilungszentrale), wenn:
+
+- ein Laufwerk abbricht und wenn das Wiederverbinden im Hintergrund es zurückholt,
+- auf einem NAS-Volume der Speicher knapp wird (siehe die Warnung bei wenig Speicher in den [Einstellungen](/docs/settings/)),
+- ein [Zeitplan](/docs/schedules/) läuft,
+- Helix sich zum ersten Mal in einer Sitzung in den Infobereich ausblendet.
+
+Ergebnisse von Aktionen im Fenster — ein Laufwerk verbinden, eine Einstellung speichern — erscheinen stattdessen als Banner oben auf der Seite, das von selbst wieder verschwindet.
+
+## Das Fenster schließen
+
+Unter Windows bestimmen zwei Schalter in den Einstellungen, was die Schließen-Schaltfläche des Fensters macht.
+
+| Einstellung | Standard | Wirkung |
+| --- | --- | --- |
+| **In den Infobereich schließen** | ein | beim Schließen verschwindet Helix in den Infobereich, behebt weiter Abbrüche, warnt bei wenig Speicher und führt Zeitpläne aus. Ausgeschaltet beendet die Schließen-Schaltfläche Helix |
+| **Benachrichtigen, wenn im Infobereich ausgeblendet** | ein | wenn Helix sich in einer Sitzung zum ersten Mal ausblendet, sagt eine Benachrichtigung, dass es weiterläuft |
+
+<Callout>
+Helix arbeitet nur, solange es läuft. Wenn Sie **In den Infobereich schließen** ausschalten, verbindet nach dem Schließen des Fensters nichts mehr Ihre Laufwerke. Ist die Einstellung eingeschaltet, beenden Sie Helix über **Helix beenden** im Menü des Infobereichs.
+</Callout>
+
+**App automatisch minimieren** (siehe [Einstellungen](/docs/settings/)) blendet das Fenster nach einem Countdown im Dashboard in den Infobereich aus. Unter macOS gibt es keinen der beiden Schalter zum Schließen; dort bleibt das Fenster im Dock.
+
+## Globale Tastenkürzel
+
+Schalten Sie in den Einstellungen **Globale Tastenkürzel** ein, um Ihre Laufwerke aus jeder Anwendung zu steuern:
+
+| Tastenkürzel | Aktion |
+| --- | --- |
+| <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>Shift</Kbd>+<Kbd>C</Kbd> | alle Laufwerke verbinden |
+| <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>Shift</Kbd>+<Kbd>D</Kbd> | alle Laufwerke trennen |
+
+- Standardmäßig ausgeschaltet.
+- Drei Zusatztasten, weil <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd> auf vielen europäischen Tastaturen AltGr entspricht und AltGr+C und AltGr+D dort Zeichen schreiben.
+- Sie fragen nicht nach, und das Ergebnis erscheint als Benachrichtigung im Infobereich.
+- Sie bewirken nichts, solange Sie abgemeldet sind oder die [Sperre bei Inaktivität](/docs/settings/) aktiv ist.
+- Die Tasten werden nicht abgefangen; eine andere App mit derselben Kombination bekommt sie also weiterhin mit.
+- Unter macOS braucht Helix dafür Zugriff auf die Bedienungshilfen.
+
+## Tastenkürzel im Fenster
+
+Die Tastenkürzel für die Laufwerksliste und das Menü **Laufwerke** finden Sie auf der Seite [Das Dashboard](/docs/dashboard/).

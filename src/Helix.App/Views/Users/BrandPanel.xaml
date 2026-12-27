@@ -6,12 +6,12 @@
 
     <Grid BackgroundColor="{StaticResource BrandPanel}">
 
-        <Image Source="brand_background.png"
+        <Image Source="{DynamicResource BrandBackgroundImage}"
                Aspect="AspectFill"
                HorizontalOptions="Fill"
                VerticalOptions="Fill"/>
 
-        <Image Source="brand_helix.png"
+        <Image Source="{DynamicResource BrandHelixImage}"
                Aspect="AspectFit"
                HorizontalOptions="End"
                VerticalOptions="Fill"
@@ -22,7 +22,7 @@
                              Margin="48,0,48,48"
                              Spacing="0">
             <HorizontalStackLayout Spacing="14">
-                <Image Source="helix_logo.png"
+                <Image Source="{DynamicResource LogoImage}"
                        Aspect="AspectFit"
                        WidthRequest="44"
                        HeightRequest="44"

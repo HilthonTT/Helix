@@ -1,0 +1,60 @@
+export const metadata = { title: "Gruppen & Auswahl" };
+
+# Gruppen & Auswahl
+
+Es gibt zwei Wege, mit einigen Ihrer Laufwerke zu arbeiten statt mit einem oder allen: eine **Gruppe**, die Sie einmal anlegen und immer wieder verwenden, und eine **Auswahl**, die Sie für den Moment anhaken.
+
+## Laufwerksgruppen
+
+Eine Gruppe ist eine benannte Zusammenstellung von Laufwerken — „Zuhause“, „Büro“, „Backup-Lauf“ —, die sich mit einer Aktion verbinden oder trennen lässt.
+
+<Media src="groups.png" alt="Die Gruppenverwaltung mit den Gruppen und ihren Laufwerken" caption="Die Gruppenverwaltung, geöffnet mit Ctrl+G." />
+
+### Eine Gruppe anlegen
+
+Öffnen Sie **Laufwerke → Gruppen** (<Kbd>Ctrl</Kbd>+<Kbd>G</Kbd>) oder die Schaltfläche **Gruppen** über der Laufwerksliste, drücken Sie **Neue Gruppe**, geben Sie ihr einen Namen und haken Sie die Laufwerke an, die dazugehören.
+
+- Ein Laufwerk kann zu mehreren Gruppen gehören.
+- Das Löschen einer Gruppe lässt ihre Laufwerke immer unberührt.
+- Das Löschen eines Laufwerks entfernt es aus allen Gruppen, zu denen es gehörte.
+- Das Löschen einer Gruppe löscht auch jeden [Zeitplan](/docs/schedules/), der sie verwendet.
+
+### Eine Gruppe verwenden
+
+| Von wo | Wie |
+| --- | --- |
+| Der Bereich **Gruppen** im Dashboard | die Schaltflächen zum Verbinden und Trennen an jeder Gruppe |
+| Die Seitenleiste | genauso, von jeder Seite aus |
+| Die Gruppenverwaltung | **Gruppe verbinden** / **Gruppe trennen** |
+| Das Menü im Infobereich | der Name der Gruppe, gefolgt von **verbinden** |
+| Die Befehlszeile | `--connect-group <name>` / `--disconnect-group <name>` |
+
+Eine Gruppe verbindet **alle** ihre Laufwerke, auch solche, bei denen **Automatisch verbinden** ausgeschaltet ist — dieser Schalter nimmt ein Laufwerk nur von dem aus, was Helix unbeaufsichtigt tut, und ein Klick auf eine Gruppe ist Absicht.
+
+## Auswahl
+
+Jede Zeile hat ein Kontrollkästchen. Haken Sie einige an — oder fokussieren Sie eine Zeile und drücken Sie <Kbd>Space</Kbd> —, und die Leiste über der Liste wechselt von den Schaltflächen für alle Laufwerke zur Auswahlleiste.
+
+<Media src="selection.gif" alt="Anhaken von Laufwerkszeilen, sodass die Auswahlleiste mit „Verbinden“, „Trennen“ und „Aufheben“ erscheint" caption="Beim Anhaken von Zeilen ersetzt die Auswahlleiste die Schaltflächen für alle Laufwerke." />
+
+| Schaltfläche | Aktion |
+| --- | --- |
+| **Verbinden** | die angehakten Laufwerke verbinden, die getrennt sind |
+| **Trennen** | die angehakten Laufwerke trennen, die verbunden sind |
+| **Aufheben** | alle Häkchen entfernen |
+
+Das Kontrollkästchen in der Kopfzeile wählt alle angezeigten Zeilen aus. Solange die Auswahlleiste zu sehen ist, **ersetzt** sie **Alle verbinden** und **Alle trennen**; es ist also nie unklar, welche Schaltfläche „alles“ meint.
+
+Die Auswahl bleibt nach einer Aktion bestehen, sodass Sie drei Laufwerke verbinden und später dieselben drei wieder trennen können. Zeilen, die eine Suche ausblendet, verlieren ihr Häkchen; eine Aktion betrifft also immer nur Zeilen, die Sie sehen.
+
+## Die Rückfrage beim Trennen
+
+Beim Trennen wird jedem Programm, das dort eine Datei geöffnet hat, die Freigabe weggezogen. Deshalb fragt Helix nach, bevor es mehrere Laufwerke trennt: „*N* Laufwerke werden getrennt. Geöffnete Dateien darauf können möglicherweise nicht gespeichert werden.“ Das gilt für **Alle trennen**, für eine Auswahl und für das Trennen einer Gruppe.
+
+Unter Windows nennt die Rückfrage auch die Laufwerke, auf denen noch **Dateien oder Ordner geöffnet** sind — ein Explorer-Fenster, ein Dokument, eine laufende Sicherung —, gezählt wie bei `net use`. Beim Trennen einer einzelnen Zeile wird nur in diesem Fall gefragt; ein Laufwerk, das niemand verwendet, wird wie bisher sofort getrennt. Helix kann sagen, *dass* etwas geöffnet ist, aber nicht, *welches Programm* es geöffnet hat. macOS meldet das nicht, dort bleibt es bei der einfachen Rückfrage.
+
+Die Rückfrage entfällt, wenn gar nichts getrennt würde. **Alle Laufwerke trennen** im Infobereich, das globale Tastenkürzel und die Befehlszeile fragen ebenfalls nicht nach — sie werden benutzt, wenn es kein Fenster zum Nachfragen gibt. Ein [Link](/docs/command-line/#links), der etwas trennt, fragt immer nach.
+
+## Was bei einem Fehler passiert
+
+Eine Gruppe oder Auswahl bindet ihre Laufwerke parallel ein und zeigt ein einziges Banner, das jedes fehlgeschlagene Laufwerk mit vorangestelltem Buchstaben auflistet. Verbundene Laufwerke bleiben verbunden; nichts wird rückgängig gemacht.

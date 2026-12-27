@@ -1,0 +1,51 @@
+export const metadata = { title: "Beveiliging" };
+
+# Beveiliging
+
+Helix bewaart je NAS-wachtwoorden en je accountwachtwoord op de computer waarop het draait. Op deze pagina lees je hoe die worden beschermd en hoe je een probleem meldt.
+
+## Hoe je gegevens worden beschermd
+
+| Wat | Hoe |
+| --- | --- |
+| **De database** | een lokale SQLite-database, versleuteld met SQLCipher. De sleutel is willekeurig, gemaakt met een cryptografisch veilige generator, en wordt bewaard in de beveiligde opslag van het platform — de beveiligde opslag van Windows of de Sleutelhanger van macOS |
+| **Je accountwachtwoord** | gehasht met PBKDF2-SHA512 met 600.000 iteraties. Oudere, zwakkere hashes worden vernieuwd als je je de volgende keer aanmeldt |
+| **De herstelsleutel** | 125 willekeurige bits, net als het wachtwoord alleen als hash opgeslagen, en één keer aan je getoond |
+| **Kluisexports** | AES-256-GCM, met een sleutel die met PBKDF2-SHA512 van je wachtwoordzin is afgeleid |
+| **NAS-inloggegevens** | als aparte inloggegevens doorgegeven aan de koppel-API van het besturingssysteem, nooit op een opdrachtregel waar een ander proces ze zou kunnen lezen |
+| **Andere accounts** | elke query is beperkt tot het aangemelde account; het ene account kan de schijven, instellingen of geschiedenis van het andere niet lezen |
+| **De opdrachtregel** | een named pipe die alleen je eigen gebruikersaccount kan openen, en die weigert als je bent afgemeld of Helix vergrendeld is |
+
+Helix weigert een database te maken waarvan het de sleutel niet kon opslaan, en genereert nooit een nieuwe sleutel zolang er een database bestaat. Een tijdelijke storing kan je dus niet achterlaten met een database die niets meer kan openen.
+
+## Vergrendelen en herstellen
+
+- De [vergrendeling bij inactiviteit](/docs/settings/) vraagt na een ingestelde tijd zonder invoer om je wachtwoord, en de knop **Vergrendelen** in de zijbalk vergrendelt meteen. Globale sneltoetsen en opdrachten via de opdrachtregel worden tijdens de vergrendeling geweigerd.
+- **Wachtwoord vergeten?** op de aanmeldpagina vraagt om je gebruikersnaam en herstelsleutel. Een verkeerde sleutel en een onbekende gebruikersnaam krijgen hetzelfde antwoord, zodat het formulier niet verraadt welke accounts bestaan.
+
+## Updates
+
+De updatecontrole leest zonder aanmelding de openbare releases-API van GitHub. Kies je ervoor een update te installeren, dan wordt de download vergeleken met de SHA-256-digest die GitHub publiceert voordat er iets wordt uitgepakt, en wordt de installatiemap pas vervangen nadat de nieuwe build is gecontroleerd. Releases kunnen ook met een releasesleutel zijn ondertekend; zie [Releases uitbrengen](/docs/releasing/) voor wat dat wel en niet bewijst.
+
+<Callout type="warn">
+De releasearchieven hebben geen codehandtekening. Windows SmartScreen en macOS Gatekeeper kennen ze niet, en de macOS-app is niet genotariseerd. Download Helix alleen van de [releasepagina](https://github.com/HilthonTT/Helix/releases).
+</Callout>
+
+## Waartegen het niet beschermt
+
+Tegen iemand die al bij je computeraccount is aangemeld, of die beheerdersrechten of fysieke toegang heeft, kan Helix je niet beschermen. Een NAS-wachtwoord gaat bovendien naar de NAS met de bescherming die je SMB-configuratie biedt.
+
+## Een kwetsbaarheid melden
+
+**Open hiervoor geen openbare issue**. Meld het vertrouwelijk via de [beveiligingsadviezen van GitHub](https://github.com/HilthonTT/Helix/security/advisories/new), met een beschrijving van het probleem, de betrokken versie en hoe het te reproduceren is.
+
+Stuur nooit echte inloggegevens, echte NAS-adressen of een echt `.helixvault`-bestand mee — gebruik verzonnen waarden.
+
+| Wat je kunt verwachten | Binnen |
+| --- | --- |
+| Een ontvangstbevestiging | 7 dagen |
+| Een beoordeling en een planning voor de oplossing | 14 dagen |
+
+Oplossingen verschijnen alleen in de nieuwste release; oudere releases worden niet bijgewerkt. Je wordt in de releaseopmerkingen genoemd, tenzij je dat liever niet hebt.
+
+Binnen het bereik: de versleutelde database en de sleutel ervan, het hashen van wachtwoorden en het aanmelden, de versleuteling van kluizen, hoe NAS-inloggegevens bij het besturingssysteem komen, en de scheiding tussen accounts. Buiten het bereik: aanvallen waarvoor een al gehackt account of beheerderstoegang nodig is, en kwetsbaarheden in Windows, macOS, .NET of pakketten van derden, die je bij de makers daarvan meldt.

@@ -1,0 +1,52 @@
+export const metadata = { title: "Terminal" };
+
+# Terminal
+
+`helix-tui`, c’est Helix dans une fenêtre de terminal : le même compte, les mêmes lecteurs, le tout au clavier. Utilisez-le quand vous préférez ne pas quitter le shell.
+
+<Media src="tui.gif" alt="Connexion à helix-tui, vérification d’un lecteur et ouverture des groupes" caption="Se connecter, vérifier un lecteur et ouvrir les groupes." />
+
+<Callout>
+Pour l’instant, `helix-tui` est réservé à Windows. Il ne fait pas encore partie du téléchargement de Helix : compilez-le à partir des sources comme indiqué ci-dessous.
+</Callout>
+
+## Le compiler
+
+Il vous faut le [SDK .NET 11 et la charge de travail MAUI](/docs/development/).
+
+```powershell
+./scripts/publish.ps1 -Tui
+./publish/tui-win-x64/helix-tui.exe
+```
+
+Avant la première exécution, démarrez Helix une fois et créez un compte. `helix-tui` ouvre les données de l’application installée et n’en crée jamais lui-même.
+
+## Touches
+
+| Touche | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> ou <Kbd>Space</Kbd> | connecter ou déconnecter le lecteur sélectionné |
+| <Kbd>C</Kbd> / <Kbd>D</Kbd> | connecter / déconnecter |
+| <Kbd>Shift</Kbd>+<Kbd>C</Kbd> / <Kbd>Shift</Kbd>+<Kbd>D</Kbd> | connecter / déconnecter tous les lecteurs |
+| <Kbd>G</Kbd> | [groupes](/docs/groups/) |
+| <Kbd>N</Kbd> | ajouter un lecteur |
+| <Kbd>Del</Kbd> | supprimer le lecteur |
+| <Kbd>I</Kbd> | lancer la [vérification de la connexion](/docs/diagnosing/) |
+| <Kbd>W</Kbd> | réveiller son NAS |
+| <Kbd>O</Kbd> | ouvrir son dossier |
+| <Kbd>L</Kbd> | journal d’audit |
+| <Kbd>R</Kbd> | actualiser |
+| <Kbd>?</Kbd> | afficher ces touches |
+| <Kbd>X</Kbd> / <Kbd>Q</Kbd> | se déconnecter du compte / quitter |
+
+La déconnexion demande d’abord confirmation quand des fichiers sont encore ouverts sur le lecteur, et toujours pour un groupe ou pour tous les lecteurs.
+
+<Media src="tui-diagnose.png" alt="La vérification de la connexion dans helix-tui, qui montre que le serveur ne répond pas" caption="La vérification de la connexion." />
+
+## Avec l’application
+
+Quand Helix est ouvert, `helix-tui` lui confie les connexions et les déconnexions. Sinon, Helix verrait le lecteur disparaître et le rétablirait aussitôt. Les deux doivent être connectés au même compte, et Helix doit être déverrouillé.
+
+Quand Helix est fermé, `helix-tui` fait le travail lui-même. Il ne reconnecte pas les lecteurs coupés et n’exécute pas les [planifications](/docs/schedules/) ; pour cela, laissez Helix ouvert.
+
+Il suit votre langue et votre verrouillage après inactivité : après le délai défini dans les [Paramètres](/docs/settings/), il vous déconnecte du compte.

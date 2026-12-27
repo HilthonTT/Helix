@@ -1,0 +1,69 @@
+export const metadata = { title: "Mendiagnosis drive" };
+
+# Mendiagnosis drive
+
+Drive yang NAS-nya mati, drive yang share-nya berganti nama, drive dengan kata sandi salah, dan drive yang servernya ditahan sesi lain semuanya gagal tersambung. **Pemeriksaan koneksi** membedakannya.
+
+Jalankan dari tombol stetoskop di baris drive, **Diagnosis** di menu klik kanan, atau <Kbd>Ctrl</Kbd>+<Kbd>D</Kbd> pada baris yang difokuskan.
+
+<Media src="diagnose.gif" alt="Menjalankan pemeriksaan koneksi pada sebuah drive dan membaca keempat langkahnya" caption="Pemeriksaan menelusuri rangkaian yang sama dengan pemasangan, satu langkah demi satu." />
+
+## Keempat langkah
+
+Pemeriksaan mengikuti urutan yang benar-benar ditempuh sebuah pemasangan: nama server, menjangkaunya, share dan kredensial, lalu huruf drive. Setiap langkah ditandai berhasil, peringatan, gagal, atau dilewati.
+
+### 1. Nama server
+
+Helix mencari nama lain dari server — nama host untuk alamat IP, atau alamat untuk sebuah nama.
+
+| Hasil | Arti |
+| --- | --- |
+| Server juga menjawab sebagai ... | ditemukan; Helix mengetahui kedua penulisannya |
+| Tidak ada nama lain yang dapat ditemukan | **peringatan**, bukan kegagalan. Router rumah sering tidak memiliki pencarian balik untuk perangkatnya. Helix memakai alamat seperti yang Anda ketik |
+
+### 2. Menjangkau server
+
+Percobaan koneksi baru ke port SMB, 445 lalu 139.
+
+| Hasil | Arti |
+| --- | --- |
+| Menjawab pada port SMB 445 (atau 139) | server menyala dan dapat dijangkau |
+| Tidak menjawab di port 445 maupun 139 | server mati, tidur, atau berada di jaringan lain. Langkah share **dilewati**, karena tidak ada yang bisa ditanya |
+
+Jika drive memiliki [alamat saat di luar rumah](/docs/away-from-home/), dan alamat rumah diam tetapi alamat saat di luar rumah menjawab, sisa laporan membahas alamat saat di luar rumah — itulah yang akan dipakai untuk menyambung.
+
+### 3. Share dan kredensial
+
+Helix mencoba share dengan kredensial yang tersimpan, tanpa menyentuh huruf drive.
+
+| Hasil | Arti |
+| --- | --- |
+| Share ada dan kredensial diterima | semuanya beres di sisi server |
+| Diterima, dengan peringatan bahwa kata sandi tidak diperiksa | drive lain sudah masuk ke server ini, dan Windows memakai ulang sesi itu. Kata sandi yang tersimpan mungkin tetap salah. Putuskan drive lain di server itu dan periksa lagi untuk benar-benar mengujinya |
+| Sudah terpasang, jadi tidak diuji ulang | drive sudah tersambung; pengujian hanya akan menguji sesi yang ada |
+| Komputer sudah masuk ke server dengan kredensial lain | **konflik sesi**: ada hal lain di komputer ini yang menahan server dengan akun lain. Putuskan semua drive dan tutup semua jendela Explorer yang memakainya, lalu coba lagi |
+| Pesan kesalahan dari server sendiri | untuk hal lainnya — kata sandi salah, share yang tidak ada — pesan sistem operasi ditampilkan apa adanya |
+
+### 4. Huruf drive
+
+Langkah ini selalu dijalankan, bahkan saat server mati — huruf yang dipakai stik USB tetap perlu diketahui.
+
+| Hasil | Arti |
+| --- | --- |
+| Huruf masih kosong | tidak ada yang menghalangi |
+| Sudah terpasang dari share ini | itu drive ini sendiri, sudah tersambung |
+| Sedang dipakai hal lain | perangkat atau pemetaan lain menahan huruf itu. Ubah drive dan pilih huruf yang kosong |
+
+## Membaca hasilnya
+
+Judulnya berbunyi **Tidak ada yang menghalangi drive ini** atau **Ini yang membuat drive gagal tersambung**, dan **Periksa lagi** menjalankannya sekali lagi. Laporan ditampilkan dalam bahasa Anda, kecuali penolakan kredensial, yang menampilkan kata-kata sistem operasi sendiri.
+
+<Media src="diagnose.png" alt="Lembar pemeriksaan koneksi dengan server yang tidak menjawab dan langkah share yang dilewati" />
+
+## 30 hari terakhir
+
+Di bawah langkah-langkah itu, laporan membaca riwayat drive dari [log audit](/docs/settings/): seberapa sering koneksinya hilang, berapa di antaranya dalam seminggu terakhir, serta berapa kali drive tersambung kembali sendiri dan seberapa cepat. Drive yang kehilangan koneksi tiga kali atau lebih dalam seminggu ditandai dengan peringatan — share yang hilang timbul biasanya disebabkan NAS yang masuk mode tidur, Wi-Fi yang tidak stabil, atau adaptor jaringan yang menghemat daya, bukan sesuatu yang bisa dilihat pemeriksaan di atas.
+
+Koneksi yang hilang hanya terdeteksi saat Helix berjalan, dan riwayatnya hanya sejauh masa simpan log audit.
+
+Di macOS setiap drive masuk sendiri-sendiri, jadi peringatan “kata sandi tidak diperiksa” tidak pernah muncul di sana. Jika pemeriksaan tidak menjelaskan masalahnya, lihat [Pemecahan masalah](/docs/troubleshooting/).

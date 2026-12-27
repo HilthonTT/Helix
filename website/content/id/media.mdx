@@ -1,0 +1,42 @@
+export const metadata = { title: "Merekam media" };
+
+# Merekam media
+
+Setiap GIF dan tangkapan layar di situs ini direkam dari aplikasi sebenarnya, bukan tiruan.
+
+## Akun demo
+
+Perekaman memakai akun sekali pakai dengan drive rekaan. Alamatnya adalah alamat dokumentasi [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737), yaitu rentang yang dicadangkan untuk contoh dan tidak mengarah ke apa pun di jaringan mana pun, jadi tidak ada NAS, share, atau kredensial asli yang pernah tampil di layar. Itu pula sebabnya drive berstatus terputus dan angka penyimpanannya nol.
+
+## Perekam
+
+`website/scripts/record-media.py` menjalankan seluruh prosesnya:
+
+1. menerbitkan salinan bersih dari sumber dengan `-p:Company=HelixMedia -p:AssemblyTitle=HelixMedia`, yang memindahkan folder datanya ke `%LOCALAPPDATA%\HelixMedia` sehingga akun dan drive dari pemasangan asli tidak pernah tersentuh,
+2. menjalankannya, langsung berhenti jika folder itu bukan yang sedang dipakai, mendaftarkan akun demo, serta menambahkan drive dan grup demo,
+3. mengendalikan jendela lewat Windows UI Automation dan menangkapnya dengan `PrintWindow`, sehingga jendela lain di desktop tidak pernah ikut terekam,
+4. menyusun bingkai menjadi GIF dengan Pillow dan menyimpan gambar diam sebagai PNG di `website/public/media`,
+5. menutup aplikasi dan merekam `helix-tui` dengan data demo yang sama, di pseudo-terminal yang digambar oleh `terminal.py`,
+6. menghapus folder data demo dan mengembalikan penangan tautan `helix://`.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install pywinauto pillow pywinpty pyte
+.venv\Scripts\python website\scripts\record-media.py
+```
+
+<Callout type="warn">
+Keluar dulu dari Helix yang sedang berjalan: pemeriksaan instans tunggal akan meneruskan peluncuran ke sana. Beberapa langkah mengklik dengan mouse sungguhan, jadi jangan sentuh komputer selama proses berjalan.
+</Callout>
+
+Tambahkan `--no-publish` untuk memakai ulang build yang terakhir diterbitkan.
+
+## Memperbarui rekaman
+
+Ubah adegan di dalam skrip, jalankan, lalu commit apa yang berubah di bawah `website/public/media`. Halaman merujuk media dengan nama file:
+
+```mdx
+<Media src="dashboard.png" alt="The Helix dashboard" caption="Optional caption." />
+```
+
+`alt` wajib diisi; `caption` opsional.

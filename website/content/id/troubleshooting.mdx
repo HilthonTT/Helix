@@ -1,0 +1,91 @@
+export const metadata = { title: "Pemecahan masalah" };
+
+# Pemecahan masalah
+
+Mulailah dengan [pemeriksaan koneksi](/docs/diagnosing/) pada drive yang bermasalah — pemeriksaan itu sendiri sudah menjawab sebagian besar pertanyaan “mengapa ini gagal tersambung”. Halaman ini membahas yang tidak dapat dijawabnya.
+
+## “Beberapa koneksi ke satu server” — konflik kredensial
+
+Windows mengizinkan **satu set kredensial per server untuk seluruh sesi masuk Anda**. Jika sudah ada yang tersambung ke NAS dengan satu akun — share yang Anda petakan di Explorer, alat pencadangan, jendela Explorer pada jalur `\\NAS\share` — pemasangan dengan akun lain akan ditolak.
+
+Helix mengatasi sebagian besar hal ini sendiri:
+
+- Helix memasang share dari satu NAS satu per satu, jadi “sambungkan semua” tidak saling bertabrakan.
+- Jika masih ada yang menahan server, drive bergabung dengan sesi itu dan tersambung dengan akun apa pun yang dipakainya.
+- Jika sesi itu hanya sisa yang tidak dipakai siapa pun, Helix menghapusnya dan mencoba kredensial drive itu sendiri.
+- Sebagai upaya terakhir, Helix memasang lewat nama lain server (alamat IP atau nama host), yang dianggap Windows sebagai server berbeda.
+
+Jika pemeriksaan tetap melaporkan **konflik sesi**, tutup semua jendela Explorer dan putuskan semua pemetaan yang memakai NAS itu, lalu coba lagi. Mengaktifkan **Sambungkan melalui nama server** untuk drive itu mencegah bentrokan sejak awal jika Anda menyebut NAS dengan alamat IP. macOS tidak mengalami semua ini: macOS masuk per pemasangan.
+
+## Kata sandi baru “berhasil” apa pun yang Anda ketik
+
+Karena aturan di atas, selama **share lain dari NAS yang sama terpasang**, drive dipasang dengan sesi yang sudah ada dan kata sandi yang tersimpan untuknya tidak pernah diperiksa. Mengubah kata sandi lalu menyambungkan kembali satu drive itu tampak berhasil meskipun kata sandinya salah.
+
+Untuk benar-benar menguji kata sandi, putuskan dulu semua drive di NAS itu, lalu sambungkan atau jalankan pemeriksaan koneksi. Pemeriksaan memperingatkan Anda jika kata sandi belum diuji.
+
+## Drive WebDAV atau NFS gagal tersambung
+
+Di Windows, WebDAV dan NFS masing-masing memakai klien yang tidak selalu dijalankan atau dipasang oleh Windows.
+
+**“Klien WebDAV Windows tidak berjalan”**: mulai layanan **WebClient**. Buka *Layanan* (`services.msc`), cari **WebClient**, atur **Jenis startup** ke *Otomatis* agar tetap aktif setelah komputer dimulai ulang, lalu tekan **Mulai**. Atau, dari prompt dengan hak administrator:
+
+```powershell
+Set-Service WebClient -StartupType Automatic
+Start-Service WebClient
+```
+
+**“Client for NFS milik Windows belum terpasang”**: buka *Aktifkan atau nonaktifkan fitur Windows*, centang **Services for NFS → Client for NFS**, lalu mulai ulang komputer. Edisi Windows Home tidak menyertakannya; gunakan SMB untuk komputer tersebut.
+
+Jika kliennya berjalan dan drive tetap gagal:
+
+- **WebDAV** hanya menyambung lewat HTTPS. Pastikan HTTPS diaktifkan di server, dan **Port** sesuai dengannya. Synology memakai 5006 untuk WebDAV lewat HTTPS; kosongkan kolomnya hanya jika server menjawab di 443. Sertifikat yang tidak dipercaya Windows, misalnya sertifikat yang ditandatangani sendiri oleh NAS, akan ditolak: pasang sertifikat tepercaya di NAS, atau tambahkan sertifikatnya ke penyimpanan root tepercaya Windows.
+- **NFS** ditentukan oleh server. Izinkan alamat IP komputer ini dalam izin NFS ekspor tersebut, dan pastikan jalur di **Nama drive** adalah jalur ekspor persis seperti yang ditampilkan server, misalnya `/volume1/media`.
+
+Pemeriksaan koneksi menguji setiap protokol pada port-nya sendiri, jadi Anda tahu apakah server menjawab di 2049 untuk NFS atau di port WebDAV sebelum mulai memeriksa izin.
+
+## Waktu koneksi habis
+
+Pemasangan menunggu hingga tiga puluh detik sebelum menyerah. NAS yang disebut dengan nama bisa memerlukan beberapa detik hanya untuk ditemukan, terutama tepat setelah masuk.
+
+- Jika drive melaporkan **Waktu koneksi habis** lalu ternyata tetap tersambung, Helix menyadarinya, menghapus pesan kesalahannya, dan menandai drive sebagai tersambung.
+- Jika sering terjadi, coba gunakan alamat IP NAS sebagai ganti namanya, atau sebaliknya.
+- NAS yang tidak ada terdeteksi dalam sekitar dua detik dan ditampilkan sebagai **Tidak terjangkau**, bukan sebagai waktu habis.
+
+## Drive menampilkan Tidak terjangkau atau Di jaringan lain
+
+**Tidak terjangkau** berarti NAS sama sekali tidak menjawab: mati, tidur, atau berada di jaringan lain. Helix mencoba lagi setiap 30 detik. Beri drive itu [alamat Wake-on-LAN](/docs/away-from-home/) jika NAS suka tidur, atau alamat saat di luar rumah jika Anda menjangkaunya lewat VPN.
+
+**Di jaringan lain** berarti drive disematkan ke jaringan asalnya dan Anda berada di tempat lain. Itu bukan kesalahan; mengeklik labelnya tetap menyambungkannya.
+
+## Drive yang saya putuskan tersambung lagi
+
+Drive yang Anda putuskan sendiri tidak pernah disambungkan kembali oleh Helix. Namun, drive dengan **Sambungkan kembali saat masuk Windows** aktif dipulihkan oleh Windows sendiri saat Anda masuk berikutnya; nonaktifkan jika Anda tidak menginginkannya.
+
+## Log dan zip diagnostik
+
+Helix menyimpan log tentang apa yang dilakukannya — termasuk penyambungan kembali tanpa pengawasan — selama 14 hari, dan beralih ke file baru setiap 2 MB.
+
+| Platform | Folder log (build rilis) |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\Helix.App\Helix.App\Data\logs` |
+| macOS | `logs` di folder data aplikasi di bawah Perpustakaan pengguna Anda |
+
+**Pengaturan → Log diagnostik → Ekspor** menyimpan semuanya sebagai satu zip. Lampirkan ke [issue GitHub](https://github.com/HilthonTT/Helix/issues). Log tidak memuat kata sandi, host, dan nama share selain huruf drive, tetapi bacalah sebelum mengirim jika Anda ragu. Pembaru menulis `helix-updates.log` sendiri di folder yang sama.
+
+<Media src="audit-log.png" alt="Halaman log audit yang menampilkan koneksi hilang dan penyambungan kembali, dari yang terbaru" caption="Log audit juga mencatat setiap koneksi hilang dan penyambungan kembali otomatis." />
+
+## Basis data kosong setelah pembaruan
+
+Jika Helix tiba-tiba menampilkan halaman pendaftaran tanpa drive setelah pembaruan, hampir pasti Helix membaca folder data yang berbeda, bukan folder yang terhapus. Build rilis menyimpan datanya di `%LOCALAPPDATA%\Helix.App\Helix.App\Data`. Salinan Helix yang dibuat dari sumber dengan nama paket berbeda menyimpan datanya di tempat lain di bawah `%LOCALAPPDATA%`.
+
+1. Jangan mendaftarkan akun baru dulu.
+2. Cari folder lain yang berisi `helix.db` di bawah `%LOCALAPPDATA%`.
+3. Buka issue dengan zip diagnostik; log menyebutkan folder yang dipakai setiap kali Helix dijalankan.
+
+## Helix tidak mau berjalan
+
+Jika basis data tidak dapat dibuka atau kuncinya tidak dapat dibaca, Helix menampilkan satu pesan yang menyebutkan alasan dan folder log, lalu berhenti, daripada membuat basis data baru yang menimpa data Anda. Sebelum basis data diperbarui, salinannya disimpan di sampingnya sebagai `helix.db.bak`. Helix juga menyimpan satu salinan untuk masing-masing dari tujuh hari terakhir saat Helix dijalankan, di folder `Backups` di samping `helix.db`. Untuk kembali ke salah satunya, keluar dari Helix, hapus `helix.db-wal` dan `helix.db-shm` jika ada, lalu letakkan salinan itu sebagai pengganti `helix.db`. Salinan itu hanya dapat dibuka di komputer yang membuatnya.
+
+## Masih bermasalah?
+
+Buka [issue](https://github.com/HilthonTT/Helix/issues) atau [diskusi](https://github.com/HilthonTT/Helix/discussions) dengan menyertakan versi Helix, OS Anda, dan zip diagnostik.

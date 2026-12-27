@@ -1,0 +1,77 @@
+export const metadata = { title: "Installation" };
+
+# Installation
+
+Helix wird mit jedem [GitHub-Release](https://github.com/HilthonTT/Helix/releases) als Zip-Datei bereitgestellt. Ein Installationsprogramm gibt es nicht: entpacken und starten.
+
+Die Schaltfläche unten wählt das passende Archiv für Ihren Computer und startet den Download sofort. Sie ermittelt das neueste Release über die öffentliche API von GitHub; ist GitHub nicht erreichbar, führt sie stattdessen zur Release-Seite.
+
+<div className="not-prose my-6 flex justify-start"><DownloadButton align="start" /></div>
+
+## Voraussetzungen
+
+| | Windows | macOS |
+| --- | --- | --- |
+| Mindestversion | Windows 10 Build 19041 | macOS 15 |
+| Architekturen | x64 und Arm64 | Intel und Apple Silicon (ein universelles Bundle) |
+| Was sonst noch zu installieren ist | nichts | nichts |
+
+## Windows
+
+Laden Sie das Archiv für Ihren Rechner aus dem neuesten Release herunter:
+
+| Datei | Für |
+| --- | --- |
+| `Helix-<tag>-win-x64.zip` | die meisten PCs |
+| `Helix-<tag>-win-arm64.zip` | Windows on Arm |
+
+Entpacken Sie es in einen eigenen Ordner, zum Beispiel `C:\Helix`, und starten Sie `Helix.App.exe`. Der Build bringt alles mit: Die .NET-Laufzeit, das Windows App SDK und die native SQLCipher-Bibliothek liegen im Ordner.
+
+<Callout type="warn">
+Geben Sie Helix einen eigenen Ordner. Die Zip-Datei enthält keinen übergeordneten Ordner, und der Updater ersetzt den gesamten Ordner, aus dem die App läuft. Deshalb verweigert er das Update, wenn Helix direkt in „Downloads“, auf dem Desktop oder im Stammverzeichnis eines Laufwerks liegt.
+</Callout>
+
+Die Archive sind nicht codesigniert, daher kann SmartScreen beim ersten Start warnen. Wählen Sie **Weitere Informationen** und **Trotzdem ausführen**, wenn Sie den Build von der Release-Seite heruntergeladen haben.
+
+## macOS
+
+<Callout>
+Für die Releases 2.4.0 bis 2.5.0 gibt es keinen macOS-Download; 2.5.1 ist das erste .NET-11-Release mit einem. [Unterstützte Plattformen](/docs/platforms/) erklärt die Lücke.
+</Callout>
+
+Laden Sie `Helix-<tag>-macos.zip` herunter, entpacken Sie die Datei und ziehen Sie `Helix.app` nach `/Applications`.
+
+Das Bundle ist **weder signiert noch notarisiert**, daher verweigert Gatekeeper den ersten Start. Klicken Sie entweder mit der rechten Maustaste auf die App, wählen Sie **Öffnen** und bestätigen Sie, oder entfernen Sie das Quarantäne-Attribut:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Helix.app
+```
+
+Tun Sie das nur bei einem Build, den Sie von der Release-Seite von Helix heruntergeladen haben.
+
+macOS verlangt den Zugriff auf die **Bedienungshilfen**, bevor eine App auf globale Tasten reagieren darf. Ohne ihn läuft Helix normal, aber die globalen Tastenkürzel und das Tastenkürzel Ctrl+Enter auf der Anmeldeseite bewirken nichts. Erteilen Sie ihn unter Systemeinstellungen, Datenschutz & Sicherheit, Bedienungshilfen.
+
+## Wo Ihre Daten liegen
+
+Ihre Daten liegen nie neben der App. Wenn Sie den App-Ordner ersetzen oder verschieben, bleiben Laufwerke, Einstellungen und Verlauf also unberührt.
+
+| Was | Wo (Windows-Release-Builds) |
+| --- | --- |
+| Verschlüsselte Datenbank | `%LOCALAPPDATA%\Helix.App\Helix.App\Data\helix.db` |
+| Datenbankschlüssel | `Settings\securestorage.dat` im selben Ordner, von Windows geschützt |
+| Protokolle | `logs\` im selben Ordner, 14 Tage lang aufbewahrt |
+
+Unter macOS liegen dieselben Dateien im Datenverzeichnis der App in Ihrer Benutzer-Library, und der Datenbankschlüssel wird im Schlüsselbund aufbewahrt.
+
+## Aktualisieren
+
+In den Einstellungen gibt es die Schaltfläche **Nach Updates suchen**, und Helix prüft einmal bei jeder Anmeldung; gibt es ein neueres Release, erscheint ein Hinweis in der Seitenleiste.
+
+**Herunterladen und installieren** lädt das Archiv für Ihren Rechner herunter, prüft es gegen den SHA-256-Hash, den GitHub veröffentlicht, entpackt es und vergewissert sich, dass es Helix enthält — alles, während die App weiterläuft. Ein Build, der den Release-Signaturschlüssel des Projekts enthält, prüft außerdem die Signatur des Archivs und verweigert ein Update, das nicht oder von jemand anderem signiert ist. [Releases veröffentlichen](/docs/releasing/) beschreibt, wie Releases signiert werden. **Installieren und neu starten** beendet dann Helix, tauscht die neue Version ein und startet sie. Geht beim Austausch etwas schief, wird die vorherige Version wiederhergestellt.
+
+- Vorabversionen werden nie angeboten.
+- Ihre Laufwerke, Einstellungen und das Prüfprotokoll bleiben erhalten.
+- Ein Rechner mit Windows on Arm weicht auf den x64-Build aus, wenn ein Release keinen für Arm64 enthält.
+- Was der Updater getan hat, steht in `helix-updates.log` im Protokollordner.
+
+Sie können jederzeit auch von Hand aktualisieren: Beenden Sie Helix, ersetzen Sie den Ordner (oder die `.app`) durch den neuen und starten Sie Helix wieder.

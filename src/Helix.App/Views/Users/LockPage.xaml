@@ -10,12 +10,12 @@
              Shell.NavBarIsVisible="False">
 
     <Grid BackgroundColor="{StaticResource BrandPanel}">
-        <Image Source="brand_background.png"
+        <Image Source="{DynamicResource BrandBackgroundImage}"
                Aspect="AspectFill"
                HorizontalOptions="Fill"
                VerticalOptions="Fill"/>
 
-        <Image Source="brand_helix.png"
+        <Image Source="{DynamicResource BrandHelixImage}"
                Aspect="AspectFit"
                HorizontalOptions="End"
                VerticalOptions="Fill"

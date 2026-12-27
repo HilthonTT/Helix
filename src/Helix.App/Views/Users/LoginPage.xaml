@@ -42,7 +42,7 @@
                                      WidthRequest="360"
                                      Spacing="0">
 
-                    <Image Source="helix_logo.png"
+                    <Image Source="{DynamicResource LogoImage}"
                            Aspect="AspectFit"
                            WidthRequest="52"
                            HeightRequest="52"
@@ -204,7 +204,7 @@
         <Grid IsVisible="{Binding IsLoading}"
               Background="{DynamicResource CanvasBrush}">
             <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="16">
-                <Image Source="helix_logo.png" Aspect="AspectFit" WidthRequest="44" HeightRequest="44"/>
+                <Image Source="{DynamicResource LogoImage}" Aspect="AspectFit" WidthRequest="44" HeightRequest="44"/>
                 <ActivityIndicator IsRunning="{Binding IsLoading}" WidthRequest="28" HeightRequest="28"/>
             </VerticalStackLayout>
         </Grid>

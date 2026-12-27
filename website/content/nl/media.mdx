@@ -1,0 +1,42 @@
+export const metadata = { title: "Media opnemen" };
+
+# Media opnemen
+
+Elke gif en schermafbeelding op deze site is opgenomen in de echte app en niet nagemaakt.
+
+## Het demoaccount
+
+De opnamen gebruiken een wegwerpaccount met verzonnen schijven. De adressen daarvan zijn documentatieadressen uit [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737), reeksen die voor voorbeelden zijn gereserveerd en op geen enkel netwerk iets bereiken. Er komen dus nooit een echte NAS, een echte share of echte inloggegevens in beeld. Daarom staan de schijven ook als losgekoppeld in beeld en zijn de opslagcijfers nul.
+
+## Het opnamescript
+
+`website/scripts/record-media.py` doet alles:
+
+1. het publiceert een schone kopie van de broncode met `-p:Company=HelixMedia -p:AssemblyTitle=HelixMedia`, waardoor de gegevensmap naar `%LOCALAPPDATA%\HelixMedia` verhuist en het account en de schijven van een echte installatie nooit worden aangeraakt,
+2. het start de app, stopt meteen als die map niet in gebruik is, registreert het demoaccount en voegt de demoschijven en -groepen toe,
+3. het bedient het venster via Windows UI Automation en legt het vast met `PrintWindow`, zodat andere vensters op het bureaublad nooit in beeld komen,
+4. het maakt met Pillow gifs van de beelden en slaat de stilstaande beelden als png op in `website/public/media`,
+5. het sluit de app en neemt `helix-tui` op met dezelfde demogegevens, in een pseudoterminal die door `terminal.py` wordt getekend,
+6. het verwijdert de map met demogegevens en zet de afhandeling van `helix://`-links terug.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install pywinauto pillow pywinpty pyte
+.venv\Scripts\python website\scripts\record-media.py
+```
+
+<Callout type="warn">
+Sluit eerst elke Helix af die nog draait: de controle op één actieve app zou de start anders daaraan doorgeven. Een paar stappen klikken met de echte muis, dus kom niet aan de computer terwijl het script draait.
+</Callout>
+
+Geef `--no-publish` mee om de laatst gepubliceerde build opnieuw te gebruiken.
+
+## Een opname bijwerken
+
+Pas de scène in het script aan, voer het uit en commit wat er onder `website/public/media` is gewijzigd. Pagina’s verwijzen met de bestandsnaam naar media:
+
+```mdx
+<Media src="dashboard.png" alt="The Helix dashboard" caption="Optional caption." />
+```
+
+`alt` is verplicht; `caption` is optioneel.

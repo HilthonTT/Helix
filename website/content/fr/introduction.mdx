@@ -1,0 +1,40 @@
+export const metadata = { title: "Introduction" };
+
+# Introduction
+
+Helix est une application de bureau qui gère les connexions à vos lecteurs NAS, sous Windows et macOS. Elle associe des partages réseau à des lettres de lecteur, montre d’un coup d’œil lesquels sont connectés, les rétablit quand ils se coupent et garde chiffrés les identifiants qu’ils utilisent.
+
+<Media src="overview.gif" alt="Connexion à Helix, puis visite du tableau de bord, du journal d’audit et de la page des paramètres" caption="La connexion, puis le tableau de bord, le journal d’audit et les paramètres." />
+
+## Ce que fait Helix
+
+- **Connecte et déconnecte les partages** — un par un, par groupe enregistré, par sélection cochée, ou tous à la fois. En cas d’échec, Helix nomme le lecteur et dit pourquoi, au lieu de vous interrompre avec une boîte de dialogue.
+- **Les surveille pendant que vous travaillez** — un lecteur qui se coupe est reconnecté en arrière-plan, et une notification vous en informe.
+- **Sait où vous êtes** — un lecteur peut être limité à son réseau d’origine, recevoir une seconde adresse à utiliser par un VPN, et son NAS être réveillé par Wake-on-LAN quand il est en veille.
+- **Explique un échec** — une vérification de la connexion en quatre étapes distingue « le NAS est éteint » de « le mot de passe est faux » et de « la lettre de lecteur est prise ».
+- **Suit un horaire** — les planifications connectent un groupe le matin ou déconnectent tout le soir.
+- **Reste discret** — il se loge dans la zone de notification (ou la barre des menus de macOS), répond à des raccourcis globaux et à une ligne de commande, et peut se verrouiller quand vous vous absentez.
+- **Garde une trace** — chaque modification, coupure et reconnexion automatique est inscrite dans un journal d’audit, dans votre langue.
+
+## Comment il est construit
+
+| Élément | Description |
+| --- | --- |
+| Interface | .NET MAUI, un seul jeu de pages pour les deux plateformes |
+| Montage | l’API Win32 WNet sous Windows, NetFS sur macOS |
+| Stockage | une base SQLite locale chiffrée avec SQLCipher |
+| Comptes | plusieurs comptes locaux par machine, chacun ne voyant que ses propres lecteurs |
+| Langues | anglais, français, allemand, néerlandais, indonésien et japonais |
+
+Helix est un logiciel open source sous licence MIT.
+
+## Pour continuer
+
+| Si vous voulez | Lisez |
+| --- | --- |
+| Le télécharger et le lancer | [Installation](/docs/installation/) |
+| Connecter un premier lecteur | [Démarrage rapide](/docs/quick-start/) |
+| Vous repérer dans l’écran principal | [Le tableau de bord](/docs/dashboard/) |
+| Réparer un lecteur qui ne se connecte pas | [Diagnostiquer un lecteur](/docs/diagnosing/) et [Dépannage](/docs/troubleshooting/) |
+| Utiliser Helix sur un ordinateur portable | [Hors du domicile](/docs/away-from-home/) |
+| Le compiler ou contribuer | [Architecture](/docs/architecture/) et [Développement](/docs/development/) |

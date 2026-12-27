@@ -1,0 +1,40 @@
+export const metadata = { title: "Einführung" };
+
+# Einführung
+
+Helix ist eine Desktop-App, mit der Sie die Verbindungen zu Ihren NAS-Laufwerken verwalten, unter Windows und macOS. Sie ordnet Netzwerkfreigaben Laufwerksbuchstaben zu, zeigt auf einen Blick, welche verbunden sind, stellt sie nach einem Abbruch wieder her und bewahrt die verwendeten Anmeldedaten verschlüsselt auf.
+
+<Media src="overview.gif" alt="Anmeldung bei Helix, danach ein Rundgang durch das Dashboard, das Prüfprotokoll und die Einstellungen" caption="Die Anmeldung, danach das Dashboard, das Prüfprotokoll und die Einstellungen." />
+
+## Was Helix macht
+
+- **Verbindet und trennt Freigaben** — einzeln, als gespeicherte Gruppe, als angehakte Auswahl oder alle auf einmal. Schlägt etwas fehl, nennt Helix das Laufwerk und den Grund, statt Sie mit einem Dialog zu unterbrechen.
+- **Behält sie im Auge, während Sie arbeiten** — bricht ein Laufwerk ab, wird es im Hintergrund wieder verbunden, und eine Benachrichtigung im Infobereich sagt Ihnen, dass es passiert ist.
+- **Weiß, wo Sie sind** — ein Laufwerk lässt sich an sein Heimnetz binden, bekommt eine zweite Adresse für den Zugriff über ein VPN und wird per Wake-on-LAN geweckt, wenn das NAS schläft.
+- **Erklärt einen Fehler** — eine Verbindungsprüfung in vier Schritten unterscheidet „das NAS ist aus“ von „das Passwort ist falsch“ und „der Laufwerksbuchstabe ist belegt“.
+- **Arbeitet nach Plan** — Zeitpläne verbinden morgens eine Gruppe oder trennen nachts alles.
+- **Drängt sich nicht auf** — Helix sitzt im Infobereich (oder in der Menüleiste von macOS), reagiert auf globale Tastenkürzel und eine Befehlszeile und kann sich selbst sperren, wenn Sie weggehen.
+- **Führt Protokoll** — jede Änderung, jeder Abbruch und jede automatische Wiederverbindung landet in einem Prüfprotokoll, in Ihrer Sprache.
+
+## Wie es gebaut ist
+
+| Teil | Was es ist |
+| --- | --- |
+| Oberfläche | .NET MAUI, ein gemeinsamer Satz Seiten für beide Plattformen |
+| Einbinden | die Win32-WNet-API unter Windows, NetFS unter macOS |
+| Speicherung | eine lokale SQLite-Datenbank, mit SQLCipher verschlüsselt |
+| Konten | mehrere lokale Konten pro Rechner, von denen jedes nur die eigenen Laufwerke sieht |
+| Sprachen | Englisch, Französisch, Deutsch, Niederländisch, Indonesisch und Japanisch |
+
+Helix ist Open Source unter der MIT-Lizenz.
+
+## Wie es weitergeht
+
+| Wenn Sie | Lesen Sie |
+| --- | --- |
+| Helix herunterladen und starten möchten | [Installation](/docs/installation/) |
+| ein erstes Laufwerk verbinden möchten | [Schnellstart](/docs/quick-start/) |
+| sich auf dem Hauptbildschirm zurechtfinden möchten | [Das Dashboard](/docs/dashboard/) |
+| ein Laufwerk reparieren möchten, das sich nicht verbindet | [Diagnose eines Laufwerks](/docs/diagnosing/) und [Fehlerbehebung](/docs/troubleshooting/) |
+| Helix auf einem Laptop nutzen | [Unterwegs](/docs/away-from-home/) |
+| Helix selbst bauen oder mitarbeiten möchten | [Architektur](/docs/architecture/) und [Entwicklung](/docs/development/) |

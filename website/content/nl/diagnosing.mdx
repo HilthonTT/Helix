@@ -1,0 +1,69 @@
+export const metadata = { title: "Een schijf diagnosticeren" };
+
+# Een schijf diagnosticeren
+
+Een schijf die uit staat, een schijf waarvan de share een andere naam kreeg, een schijf met het verkeerde wachtwoord en een schijf waarvan de server door de sessie van iemand anders bezet is: ze maken allemaal geen verbinding. De **verbindingscontrole** houdt ze uit elkaar.
+
+Start de controle met de stethoscoopknop op een rij, met **Diagnose** in het snelmenu of met <Kbd>Ctrl</Kbd>+<Kbd>D</Kbd> op een rij die de focus heeft.
+
+<Media src="diagnose.gif" alt="De verbindingscontrole op een schijf uitvoeren en de vier stappen lezen" caption="De controle doorloopt dezelfde keten als een koppeling, stap voor stap." />
+
+## De vier stappen
+
+De controle volgt de volgorde van een echte koppeling: de naam van de server, het bereiken ervan, de share en inloggegevens, en de stationsletter. Bij elke stap staat of hij is geslaagd, een waarschuwing geeft, is mislukt of is overgeslagen.
+
+### 1. Servernaam
+
+Helix zoekt de andere naam van de server op — de hostnaam bij een IP-adres, of het adres bij een naam.
+
+| Resultaat | Betekenis |
+| --- | --- |
+| De server reageert ook op ... | gevonden; Helix kent beide schrijfwijzen |
+| Er kon geen andere naam worden gevonden | een **waarschuwing**, geen fout. Thuisrouters kunnen vaak geen naam bij het adres van hun apparaten opzoeken. Helix gebruikt het adres zoals je het hebt getypt |
+
+### 2. De server bereiken
+
+Een nieuwe verbindingspoging met de SMB-poorten, eerst 445 en dan 139.
+
+| Resultaat | Betekenis |
+| --- | --- |
+| Antwoordde op SMB-poort 445 (of 139) | de server staat aan en is bereikbaar |
+| Antwoordde niet op poort 445 of 139 | de server staat uit, slaapt of zit op een ander netwerk. De stap voor de share wordt **overgeslagen**, omdat er niets te vragen valt |
+
+Heeft de schijf een [adres voor onderweg](/docs/away-from-home/) en zwijgt het thuisadres terwijl het adres voor onderweg antwoordt, dan gaat de rest van het rapport over het adres voor onderweg — dat zou een verbinding immers ook gebruiken.
+
+### 3. Share en inloggegevens
+
+Helix probeert de share met de opgeslagen inloggegevens, zonder aan de letter van de schijf te komen.
+
+| Resultaat | Betekenis |
+| --- | --- |
+| De share bestaat en de inloggegevens zijn geaccepteerd | aan de kant van de server is alles in orde |
+| Geaccepteerd, met een waarschuwing dat het wachtwoord niet is gecontroleerd | een andere schijf is al bij deze server aangemeld, en Windows heeft die sessie hergebruikt. Het opgeslagen wachtwoord kan nog steeds verkeerd zijn. Koppel de andere schijven van de server los en controleer opnieuw om het echt te testen |
+| Al gekoppeld en dus niet opnieuw getest | de schijf is verbonden; testen zou alleen de bestaande sessie testen |
+| Bij de server is al met andere gegevens aangemeld | een **sessieconflict**: iets anders op deze computer houdt de server onder een ander account bezet. Koppel elke schijf los en sluit elk Verkenner-venster dat de server gebruikt, en probeer het opnieuw |
+| De eigen fout van de server | bij al het andere — een verkeerd wachtwoord, een share die niet bestaat — wordt de melding van het besturingssysteem letterlijk getoond |
+
+### 4. Stationsletter
+
+Deze stap wordt altijd uitgevoerd, ook als de server uit staat — het is hoe dan ook handig om te weten dat een USB-stick de letter bezet.
+
+| Resultaat | Betekenis |
+| --- | --- |
+| De letter is vrij | er staat niets in de weg |
+| Al gekoppeld vanaf deze share | het is deze schijf zelf, al verbonden |
+| In gebruik door iets anders | een ander apparaat of een andere koppeling heeft de letter. Bewerk de schijf en kies een vrije letter |
+
+## Het resultaat lezen
+
+De kop luidt **Niets staat deze schijf in de weg** of **Dit weerhoudt de schijf ervan verbinding te maken**, en **Opnieuw controleren** voert de controle nog een keer uit. Het rapport is in je eigen taal, behalve als inloggegevens zijn geweigerd: dan zie je de tekst van het besturingssysteem zelf.
+
+<Media src="diagnose.png" alt="Het venster van de verbindingscontrole, waarin de server niet antwoordt en de stap voor de share is overgeslagen" />
+
+## De laatste 30 dagen
+
+Onder de stappen leest het rapport de geschiedenis van de schijf uit het [auditlogboek](/docs/settings/): hoe vaak hij de verbinding verloor, hoe vaak dat in de afgelopen week was, hoe vaak hij vanzelf terugkwam en hoe snel. Een schijf die in een week drie keer of vaker wegviel, krijgt een waarschuwing — een share die komt en gaat, wijst meestal op een NAS die in slaapstand gaat, een haperende wifiverbinding of een netwerkadapter in energiebesparende stand, en niet op iets wat de controle hierboven kan zien.
+
+Onderbrekingen worden alleen opgemerkt terwijl Helix draait, en de geschiedenis gaat niet verder terug dan de bewaartermijn van het auditlogboek.
+
+Op macOS meldt elke schijf zich afzonderlijk aan, dus de waarschuwing “wachtwoord niet gecontroleerd” verschijnt daar nooit. Verklaart de controle het probleem niet, zie dan [Problemen oplossen](/docs/troubleshooting/).

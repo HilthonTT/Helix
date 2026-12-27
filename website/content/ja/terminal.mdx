@@ -1,0 +1,52 @@
+export const metadata = { title: "ターミナル" };
+
+# ターミナル
+
+`helix-tui` は、ターミナル ウィンドウで動く Helix です。同じアカウントと同じドライブを、すべてキーボードで操作できます。シェルから離れたくないときに使ってください。
+
+<Media src="tui.gif" alt="helix-tui にサインインし、ドライブを確認してグループを開く様子" caption="サインインし、ドライブを確認して、グループを開きます。" />
+
+<Callout>
+`helix-tui` は、現在のところ Windows 専用です。まだ Helix のダウンロードには含まれていないため、下記の手順でソースからビルドしてください。
+</Callout>
+
+## ビルドする
+
+[.NET 11 SDK と MAUI ワークロード](/docs/development/)が必要です。
+
+```powershell
+./scripts/publish.ps1 -Tui
+./publish/tui-win-x64/helix-tui.exe
+```
+
+初めて実行する前に、一度 Helix を起動してアカウントを作成してください。`helix-tui` は、インストールされているアプリと同じデータを開き、独自のデータは作成しません。
+
+## キー
+
+| キー | 操作 |
+| --- | --- |
+| <Kbd>Enter</Kbd> または <Kbd>Space</Kbd> | 選択したドライブを接続または切断 |
+| <Kbd>C</Kbd> / <Kbd>D</Kbd> | 接続 / 切断 |
+| <Kbd>Shift</Kbd>+<Kbd>C</Kbd> / <Kbd>Shift</Kbd>+<Kbd>D</Kbd> | すべてのドライブを接続 / 切断 |
+| <Kbd>G</Kbd> | [グループ](/docs/groups/) |
+| <Kbd>N</Kbd> | ドライブを追加 |
+| <Kbd>Del</Kbd> | ドライブを削除 |
+| <Kbd>I</Kbd> | [接続の確認](/docs/diagnosing/)を実行 |
+| <Kbd>W</Kbd> | NAS を起動 |
+| <Kbd>O</Kbd> | フォルダーを開く |
+| <Kbd>L</Kbd> | 監査ログ |
+| <Kbd>R</Kbd> | 更新 |
+| <Kbd>?</Kbd> | キーの一覧を表示 |
+| <Kbd>X</Kbd> / <Kbd>Q</Kbd> | サインアウト / 終了 |
+
+ドライブでファイルが開かれているときは、切断の前に確認します。グループまたはすべてのドライブを切断するときは、必ず確認します。
+
+<Media src="tui-diagnose.png" alt="helix-tui の接続の確認。サーバーが応答しないことを示している" caption="接続の確認。" />
+
+## アプリとの連携
+
+Helix が起動している間、`helix-tui` は接続と切断を Helix に任せます。そうしないと、Helix がドライブの切断を検出して、すぐに再接続してしまうためです。両方で同じアカウントにサインインし、Helix のロックを解除しておく必要があります。
+
+Helix が終了しているときは、`helix-tui` が自分で処理します。接続が切れたドライブの再接続や[スケジュール](/docs/schedules/)の実行は行いません。それらが必要な場合は、Helix を起動したままにしてください。
+
+言語とアイドル ロックの設定にも従います。[設定](/docs/settings/)で指定した時間が過ぎると、サインアウトします。

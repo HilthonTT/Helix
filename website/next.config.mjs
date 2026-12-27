@@ -9,7 +9,7 @@ const nextConfig = {
   basePath,
   trailingSlash: true,
   images: { unoptimized: true },
-  pageExtensions: ["ts", "tsx", "md", "mdx"],
+  experimental: { globalNotFound: true },
 };
 
 const withMDX = createMDX({
@@ -17,7 +17,7 @@ const withMDX = createMDX({
     remarkPlugins: ["remark-gfm"],
     rehypePlugins: [
       "rehype-slug",
-      ["rehype-pretty-code", { theme: "min-dark", keepBackground: false }],
+      ["rehype-pretty-code", { theme: "tokyo-night", keepBackground: false }],
     ],
   },
 });

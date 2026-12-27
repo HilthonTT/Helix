@@ -1,0 +1,60 @@
+export const metadata = { title: "Jadwal" };
+
+# Jadwal
+
+Jadwal menyambungkan atau memutuskan sebuah grup, atau semua drive, atau menjalankan [tugas sinkronisasi](/docs/files/), pada jam tertentu di hari yang dipilih: “sambungkan *Kantor* pukul 07.00 pada hari kerja”, “putuskan semuanya pukul 23.00”, “jalankan *Cadangan foto* pukul 02.00 setiap hari”.
+
+## Membuat jadwal
+
+Buka **Drive → Jadwal** (<Kbd>Ctrl</Kbd>+<Kbd>T</Kbd>) dan tekan **Jadwal baru**.
+
+| Kolom | Pilihan |
+| --- | --- |
+| **Tindakan** | Sambungkan, Putuskan, atau Jalankan tugas sinkronisasi |
+| **Drive** / **Tugas sinkronisasi** | **Semua drive** atau salah satu [grup](/docs/groups/) Anda; untuk **Jalankan tugas sinkronisasi**, salah satu [tugas sinkronisasi](/docs/files/) Anda |
+| **Waktu** | jam dalam sehari |
+| **Hari** | centang hari-hari saat jadwal berjalan |
+
+Daftar menampilkan setiap jadwal dalam kata-kata — apa yang dilakukan dan kapan, misalnya “Hari kerja pukul 07.00”. Sakelar di setiap baris (**Jalankan jadwal ini**) menonaktifkan jadwal tanpa menghapusnya; tombol pensil dan tempat sampah mengubah dan menghapusnya.
+
+## Kapan jadwal berjalan
+
+Jadwal berjalan selama Anda masuk ke Helix — **termasuk saat layar terkunci**, karena jadwal adalah instruksi tetap seperti penyambungan kembali di latar belakang. Jadwal berhenti saat Anda keluar dari akun atau menutup Helix.
+
+Waktunya adalah waktu setempat komputer Anda. Jika Anda bepergian dan zona waktunya berubah, 07.00 berarti 07.00 di tempat Anda berada sekarang.
+
+### Tenggang sepuluh menit
+
+Jadwal dijalankan jika waktunya lewat **tidak lebih dari sepuluh menit yang lalu**. Jadwal yang terlewat lebih dari itu — komputer dalam mode tidur, Helix tidak berjalan, tidak ada yang masuk — **dilewati, bukan dijalankan terlambat**:
+
+- Membuka laptop pukul 08.00 setelah tidur melewati pukul 23.00 tidak memutuskan semua drive begitu laptop bangun.
+- Jadwal “sambungkan pukul 07.00” yang terlewat sampai pukul 10.00 dilewati; untuk itulah ada penyambungan otomatis saat Helix dibuka.
+- Sepuluh menit tetap mencakup komputer yang bangun beberapa menit setelah waktunya, atau Anda yang masuk tepat pada waktunya.
+
+Jadwal yang Anda buat atau ubah **setelah** waktunya hari ini menunggu giliran berikutnya, bukan langsung berjalan.
+
+Setiap giliran berjalan satu kali. Jika gagal, kegagalannya dilaporkan dan tidak dicoba lagi; selanjutnya ditangani oleh penyambungan kembali di latar belakang dan Anda sendiri.
+
+## Apa yang dilakukannya
+
+Jadwal yang berjalan sama dengan menekan tombol grup: setiap drive dalam targetnya disambungkan atau diputuskan, baik **Sambungkan otomatis** aktif maupun tidak.
+
+Satu-satunya pengecualian adalah penyematan jaringan asal. Saat **menyambungkan**, drive yang [disematkan ke jaringan asalnya](/docs/away-from-home/) dan tidak memiliki alamat saat di luar rumah dilewati jika komputer ini berada di tempat lain, jadi “sambungkan Kantor” pukul 07.00 pada hari Sabtu di rumah tidak mencoba menjangkau — atau membangunkan — NAS di seberang kota. Saat **memutuskan**, penyematan diabaikan: drive yang dipasang lewat VPN tetap diputuskan pukul 23.00.
+
+## Menjalankan tugas sinkronisasi
+
+Jadwal yang menjalankan tugas sinkronisasi memulainya di latar belakang lalu melanjutkan; jadwal drive pada waktu yang sama tidak menunggunya. Pastikan drive yang dibaca dan ditulis tugas itu sudah tersambung saat itu: jadwal yang menyambungkannya beberapa menit lebih awal sudah cukup. Jika sumber atau tujuannya tidak ada, tugas dilaporkan gagal dan tidak ada yang dibuat di disk lokal.
+
+<Callout type="warn">
+Tugas **pencerminan** yang dijalankan jadwal **menyalin tetapi tidak pernah menghapus**. Helix bertanya sebelum setiap pencerminan yang menghapus, dan tidak ada yang bisa menjawab pukul 02.00, jadi file yang akan dihapus dibiarkan di tujuan dan notifikasi menyebutkan jumlahnya. Jalankan tugas dari halaman **File** untuk menghapusnya.
+</Callout>
+
+Tugas yang sudah berjalan, dari halaman File atau jadwal sebelumnya, tidak dimulai untuk kedua kalinya; permintaan itu dilaporkan gagal.
+
+## Pemberitahuan
+
+Setiap jadwal yang berjalan memberi tahu apa yang dilakukannya — “Kantor telah disambungkan sesuai jadwal” — lewat notifikasi baki sistem jika ikon bakinya aktif, atau lewat banner di jendela jika tidak. Jika ada drive yang tidak dapat dijangkau, itu juga disebutkan.
+
+<Callout>
+Jadwal dan grup ikut dalam [ekspor drive](/docs/import-export/), jadi memulihkan vault di komputer lain mengembalikannya bersama drive. Jadwal yang menjalankan tugas sinkronisasi tidak ikut, sama seperti tugas sinkronisasi itu sendiri. Menghapus tugas sinkronisasi juga menghapus jadwal yang menjalankannya.
+</Callout>

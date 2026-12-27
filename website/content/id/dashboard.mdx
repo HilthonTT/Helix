@@ -1,0 +1,103 @@
+export const metadata = { title: "Dasbor" };
+
+# Dasbor
+
+Dasbor adalah tempat Helix terbuka setelah Anda masuk. Isinya ringkasan drive dan NAS Anda dalam bentuk grafik. Daftar semua drive ada satu langkah di bawahnya di bilah sisi, di **Drive**. Helix membuka kembali halaman yang terakhir Anda tinggalkan.
+
+<Media src="dashboard.png" alt="Ikhtisar dasbor Helix dengan kartu status, peristiwa terbaru, petak keandalan dan penyimpanan, diagram donat, dan grafik aktivitas koneksi" caption="Dasbor." />
+
+## Ikhtisar
+
+| Bagian | Yang ditampilkan |
+| --- | --- |
+| **Drive** | berapa drive yang tersambung, perlu perhatian, atau sekadar terputus, serta koneksi hilang, pemulihan, dan kegagalan tersambung kembali selama 30 hari terakhir |
+| **Penyimpanan per volume** | seberapa penuh setiap volume, serta ruang terpakai, kosong, dan total dari volume NAS tempat drive Anda yang tersambung berada |
+| **Peristiwa terbaru** | penyambungan, koneksi hilang, dan perubahan terbaru dari [log audit](/docs/settings/) |
+| **Kesehatan NAS** | berapa sistem NAS Anda yang kritis, berstatus peringatan, sehat, atau tidak terjangkau |
+| **Koneksi hilang per drive** | drive mana yang paling sering kehilangan koneksi dalam 30 hari terakhir |
+| **Aktivitas koneksi** | satu batang per hari selama 14 hari terakhir: koneksi hilang, tersambung kembali, gagal tersambung kembali, dan perubahan drive |
+| **Kartu kesehatan NAS** | satu kartu per [NAS](/docs/nas-monitor/), dengan pengukur CPU dan memori, kecepatan jaringan, dan pemakaian penyimpanan |
+
+Merah berarti ada yang salah. Drive yang koneksinya hilang, ditolak, atau tidak dapat dijangkau **perlu perhatian**; drive yang Anda putuskan sendiri, atau belum pernah Anda sambungkan, berwarna abu-abu. Di jendela yang sempit, kartu berpindah menjadi dua kolom atau satu.
+
+Arahkan kursor ke irisan atau batang untuk melihat angkanya. Legenda memuat angka yang sama, jadi tidak ada yang bergantung pada kemampuan membedakan warna.
+
+## Halaman Drive
+
+<Media src="drives.png" alt="Halaman Drive dengan daftar drive, kotak pencarian, dan tombol untuk semua drive" />
+
+| Bagian | Yang ditampilkan |
+| --- | --- |
+| **Grup** | [grup drive](/docs/groups/) Anda, masing-masing dengan tombol sambungkan dan putuskan |
+| **Drive Anda** | daftar drive, dengan kotak pencarian dan tombol untuk semua drive |
+
+Total penyimpanan menghitung setiap volume NAS **sekali**, berapa pun share-nya yang Anda petakan, jadi tiga belas share dari satu kumpulan terbaca sebagai satu kumpulan. Drive yang tidak tersambung tidak diukur.
+
+Helix juga menyimpan pembacaan ruang kosong setiap volume sekali sehari, selama sekitar tiga belas bulan. Setelah terkumpul pembacaan selama seminggu atau lebih, dan ada volume yang mulai penuh, kartu Penyimpanan per volume menambahkan baris seperti **Penuh dalam sekitar 4 bulan dengan laju saat ini**, untuk volume yang akan habis lebih dulu; arahkan kursor ke sana untuk melihat drive mana saja dan seberapa cepat terisi. Volume yang stabil, menyusut, atau masih lebih dari setahun sebelum penuh tidak menampilkan baris ini. Perkiraan ini berupa garis lurus dari 30 hari terakhir, jadi penyalinan folder besar yang hanya sekali akan menggesernya, lalu kembali stabil seiring berjalannya hari.
+
+Bilah sisi memuat informasi pokok yang sama di setiap halaman: grup Anda, jumlah drive tersambung dan total penyimpanan, lampu peringatan ruang menipis, lencana pembaruan saat ada rilis baru, serta tombol **Kunci** dan **Keluar**.
+
+## Daftar drive
+
+Setiap baris menampilkan huruf, nama drive, host-nya dan kapan terakhir tersambung, berapa ruang kosong yang tersisa, label status, dan tombol tindakan: buka folder, diagnosis, ubah, dan hapus.
+
+### Label status
+
+| Label | Arti | Klik untuk |
+| --- | --- | --- |
+| **Tersambung** | terpasang dan aktif | memutuskan |
+| **Terputus** | tidak terpasang, dan tidak ada yang salah | menyambungkan |
+| **Koneksi hilang** | koneksinya hilang tanpa Anda putuskan | menyambungkan kembali |
+| **Tidak terjangkau** | pada percobaan terakhir NAS tidak menjawab — mati, tidur, atau di jaringan lain. Helix terus mencoba | menyambungkan sekarang |
+| **Gagal** | NAS menjawab tetapi menolak pemasangan, misalnya karena kata sandi salah atau share tidak ada. Arahkan kursor untuk melihat alasannya | mencoba lagi |
+| **Di jaringan lain** | drive disematkan ke jaringan asal dan komputer ini berada di tempat lain, jadi tidak disambungkan kembali otomatis | tetap menyambungkan |
+
+Drive yang belum pernah dicoba tetap berstatus **Terputus**, bukan ditebak-tebak, dan penyambungan yang berhasil menghapus status Koneksi hilang, Tidak terjangkau, atau Gagal yang lama. Lihat [Di luar rumah](/docs/away-from-home/) tentang penyematan.
+
+### Mencari dan mengurutkan
+
+Kotak pencarian menyaring daftar selagi Anda mengetik, berdasarkan huruf, nama, atau host. <Kbd>Ctrl</Kbd>+<Kbd>F</Kbd> melompat ke sana, juga dari dasbor. Pencarian yang tidak menemukan apa pun menawarkan untuk menghapus pencariannya.
+
+Klik judul kolom **Huruf**, **Nama**, atau **Status** untuk mengurutkan menurut kolom itu; klik lagi untuk membaliknya. Kolom penggunaan penyimpanan tidak dapat diurutkan.
+
+<Media src="search.gif" alt="Mengetik di kotak pencarian drive, lalu mengurutkan daftar menurut nama dan status" caption="Menyaring selagi mengetik, lalu mengurutkan menurut kolom." />
+
+Ikhtisar selalu menggambarkan semua drive, bukan hanya yang tersisa di layar setelah pencarian.
+
+## Keyboard
+
+Di Windows, <Kbd>Tab</Kbd> masuk ke daftar dan <Kbd>Up</Kbd> / <Kbd>Down</Kbd> berpindah antarbaris. Setiap baris adalah satu perhentian, dan tombol berikut berlaku untuk baris itu:
+
+| Tombol | Tindakan |
+| --- | --- |
+| <Kbd>Enter</Kbd> | sambungkan atau putuskan |
+| <Kbd>Space</Kbd> | centang baris untuk [pilihan](/docs/groups/) |
+| <Kbd>Delete</Kbd> | hapus drive |
+| <Kbd>F2</Kbd> | ubah drive |
+| <Kbd>Ctrl</Kbd>+<Kbd>D</Kbd> | jalankan [pemeriksaan koneksi](/docs/diagnosing/) |
+| <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>D</Kbd> | duplikatkan drive |
+| <Kbd>Ctrl</Kbd>+<Kbd>O</Kbd> | buka foldernya (hanya saat tersambung) |
+| <Kbd>Ctrl</Kbd>+<Kbd>W</Kbd> | kirim paket Wake-on-LAN ke NAS-nya (hanya jika alamat perangkat keras diisi) |
+
+Menu **Drive** memiliki pintasannya sendiri:
+
+| Pintasan | Tindakan |
+| --- | --- |
+| <Kbd>Ctrl</Kbd>+<Kbd>A</Kbd> | tambahkan drive |
+| <Kbd>Ctrl</Kbd>+<Kbd>G</Kbd> | kelola grup |
+| <Kbd>Ctrl</Kbd>+<Kbd>T</Kbd> | kelola jadwal |
+| <Kbd>Ctrl</Kbd>+<Kbd>F</Kbd> | cari |
+| <Kbd>Ctrl</Kbd>+<Kbd>E</Kbd> | ekspor drive |
+| <Kbd>Ctrl</Kbd>+<Kbd>I</Kbd> | impor drive |
+
+## Menu klik kanan
+
+Klik kanan sebuah baris untuk tindakan yang sama: sambungkan atau putuskan, **Buka di pengelola file**, **Diagnosis**, **Bangunkan NAS**, **Perbarui Drive**, **Duplikatkan**, dan **Hapus Drive**.
+
+## Tata letak ringkas
+
+Saat jendela sempit, daftar drive beralih sendiri ke tata letak ringkas: tombol di atas daftar tidak lagi menampilkan labelnya (arahkan kursor untuk melihat tooltip) dan kolom penggunaan penyimpanan disembunyikan, sehingga nama drive tetap mendapat ruang.
+
+## Log audit
+
+Halaman **Log audit** di bilah sisi memuat setiap drive yang Anda tambahkan, ubah, atau hapus, serta setiap koneksi hilang dan penyambungan kembali otomatis, dari yang terbaru. Entri lain dimuat saat Anda menggulir, kotak pencarian menyaringnya seperti di daftar drive, dan entri ditampilkan dalam bahasa yang sedang Anda pakai. Lama riwayat disimpan diatur di [Pengaturan](/docs/settings/).

@@ -1,0 +1,51 @@
+export const metadata = { title: "Sicherheit" };
+
+# Sicherheit
+
+Helix bewahrt Ihre NAS-Passwörter und Ihr Kontopasswort auf dem Rechner auf, auf dem es läuft. Diese Seite beschreibt, was sie schützt und wie Sie ein Problem melden.
+
+## Wie Ihre Daten geschützt sind
+
+| Was | Wie |
+| --- | --- |
+| **Die Datenbank** | eine lokale SQLite-Datenbank, mit SQLCipher verschlüsselt. Der Schlüssel ist zufällig, stammt aus einem kryptografisch sicheren Generator und liegt im sicheren Speicher der Plattform — dem sicheren Speicher von Windows oder dem Schlüsselbund von macOS |
+| **Ihr Kontopasswort** | mit PBKDF2-SHA512 und 600.000 Iterationen gehasht. Ältere, schwächere Hashes werden bei der nächsten Anmeldung erneuert |
+| **Der Wiederherstellungsschlüssel** | 125 zufällige Bits, wie das Passwort nur als Hash gespeichert und Ihnen einmal angezeigt |
+| **Tresor-Exporte** | AES-256-GCM, mit einem Schlüssel, der per PBKDF2-SHA512 aus Ihrer Passphrase abgeleitet wird |
+| **NAS-Anmeldedaten** | werden der Einbinde-API des Betriebssystems als eigene Anmeldeinformation übergeben, nie in einer Befehlszeile, wo ein anderer Prozess sie lesen könnte |
+| **Andere Konten** | jede Abfrage ist auf das angemeldete Konto beschränkt; ein Konto kann Laufwerke, Einstellungen und Verlauf eines anderen nicht lesen |
+| **Die Befehlszeile** | eine Named Pipe, die nur Ihr eigenes Benutzerkonto öffnen kann und die ablehnt, solange Helix abgemeldet oder gesperrt ist |
+
+Helix weigert sich, eine Datenbank anzulegen, deren Schlüssel es nicht speichern konnte, und erzeugt nie einen neuen Schlüssel, solange eine Datenbank existiert. Ein vorübergehender Fehler kann Ihnen also keine Datenbank hinterlassen, die sich nicht mehr öffnen lässt.
+
+## Sperren und wiederherstellen
+
+- Die [Sperre bei Inaktivität](/docs/settings/) fragt nach einer festgelegten Zeit ohne Eingabe nach Ihrem Passwort, und die Schaltfläche **Sperren** in der Seitenleiste sperrt sofort. Globale Tastenkürzel und Anfragen über die Befehlszeile werden im gesperrten Zustand abgelehnt.
+- **Passwort vergessen?** auf der Anmeldeseite verlangt Ihren Benutzernamen und Ihren Wiederherstellungsschlüssel. Ein falscher Schlüssel und ein unbekannter Benutzername führen zur selben Antwort, sodass das Formular nicht verrät, welche Konten es gibt.
+
+## Updates
+
+Die Suche nach Updates liest ohne Anmeldung die öffentliche Release-API von GitHub. Wenn Sie ein Update installieren, wird der Download vor dem Entpacken gegen den SHA-256-Hash geprüft, den GitHub veröffentlicht, und der Installationsordner wird erst ersetzt, nachdem der neue Build überprüft wurde. Releases können außerdem mit einem Release-Schlüssel signiert sein; was das beweist und was nicht, steht unter [Releases veröffentlichen](/docs/releasing/).
+
+<Callout type="warn">
+Die Release-Archive sind nicht codesigniert. Windows SmartScreen und macOS Gatekeeper wissen nichts über sie, und die macOS-App ist nicht notarisiert. Laden Sie Helix nur von der [Release-Seite](https://github.com/HilthonTT/Helix/releases) herunter.
+</Callout>
+
+## Wovor es nicht schützt
+
+Gegen jemanden, der bereits an Ihrem Computerkonto angemeldet ist oder Administratorrechte oder physischen Zugang hat, kann Helix nichts ausrichten. Außerdem wird ein NAS-Passwort mit genau dem Schutz an das NAS übertragen, den Ihre SMB-Konfiguration bietet.
+
+## Eine Schwachstelle melden
+
+Bitte **öffnen Sie kein öffentliches Issue**. Melden Sie sie vertraulich über die [Sicherheitshinweise von GitHub](https://github.com/HilthonTT/Helix/security/advisories/new) und beschreiben Sie das Problem, die betroffene Version und wie es sich reproduzieren lässt.
+
+Fügen Sie nie echte Anmeldedaten, echte NAS-Adressen oder eine echte `.helixvault`-Datei bei — verwenden Sie Platzhalterwerte.
+
+| Was Sie erwarten können | Innerhalb von |
+| --- | --- |
+| Eine Eingangsbestätigung | 7 Tagen |
+| Eine Einschätzung und ein geplanter Zeitrahmen für die Behebung | 14 Tagen |
+
+Korrekturen erscheinen nur im neuesten Release; ältere Releases werden nicht nachgebessert. Sie werden in den Versionshinweisen genannt, sofern Sie das nicht anders wünschen.
+
+Dazu gehören: die verschlüsselte Datenbank und ihr Schlüssel, Passwort-Hashing und Anmeldung, die Verschlüsselung des Tresors, der Weg der NAS-Anmeldedaten zum Betriebssystem und die Trennung zwischen Konten. Nicht dazu gehören: Angriffe, die ein bereits kompromittiertes Konto oder Administratorzugriff voraussetzen, und Schwachstellen in Windows, macOS, .NET oder Paketen von Drittanbietern, die beim jeweiligen Hersteller zu melden sind.

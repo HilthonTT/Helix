@@ -1,0 +1,42 @@
+export const metadata = { title: "Enregistrer les médias" };
+
+# Enregistrer les médias
+
+Chaque GIF et chaque capture d’écran de ce site est enregistré à partir de la vraie application, et non reconstitué.
+
+## Le compte de démonstration
+
+Les enregistrements utilisent un compte jetable avec des lecteurs inventés. Leurs adresses sont celles que la [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737) réserve à la documentation, des plages prévues pour les exemples et qui ne mènent à rien sur aucun réseau : aucun NAS, partage ou identifiant réel n’apparaît donc à l’écran. C’est aussi pourquoi les lecteurs s’affichent comme déconnectés et que les chiffres de stockage sont à zéro.
+
+## L’outil d’enregistrement
+
+`website/scripts/record-media.py` se charge de tout :
+
+1. publie une copie propre des sources avec `-p:Company=HelixMedia -p:AssemblyTitle=HelixMedia`, ce qui déplace son dossier de données vers `%LOCALAPPDATA%\HelixMedia`, pour ne jamais toucher au compte ni aux lecteurs d’une vraie installation,
+2. la démarre, s’arrête aussitôt si ce dossier n’est pas celui qui est utilisé, crée le compte de démonstration et ajoute les lecteurs et groupes de démonstration,
+3. pilote la fenêtre avec Windows UI Automation et la capture avec `PrintWindow`, pour que les autres fenêtres du bureau n’apparaissent jamais dans une image,
+4. assemble les images en GIF avec Pillow et enregistre les images fixes en PNG dans `website/public/media`,
+5. ferme l’application et enregistre `helix-tui` avec les mêmes données de démonstration, dans un pseudo-terminal dessiné par `terminal.py`,
+6. supprime le dossier de données de démonstration et rétablit le gestionnaire des liens `helix://`.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install pywinauto pillow pywinpty pyte
+.venv\Scripts\python website\scripts\record-media.py
+```
+
+<Callout type="warn">
+Quittez d’abord toute instance de Helix : le contrôle d’instance unique lui transmettrait le lancement. Quelques étapes cliquent avec la vraie souris ; ne touchez donc pas à la machine pendant l’exécution.
+</Callout>
+
+Ajoutez `--no-publish` pour réutiliser la dernière version publiée.
+
+## Mettre à jour un enregistrement
+
+Modifiez la scène dans le script, exécutez-le et validez dans Git ce qui a changé sous `website/public/media`. Les pages désignent les médias par leur nom de fichier :
+
+```mdx
+<Media src="dashboard.png" alt="Le tableau de bord de Helix" caption="Légende facultative." />
+```
+
+`alt` est obligatoire ; `caption` est facultatif.

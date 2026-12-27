@@ -44,8 +44,14 @@ chrome — the title bar, text selection, picker drop-downs — matches, and und
 it re-applies on `RequestedThemeChanged`.
 
 The logo is an **"H" that is one rung of a helix**: two strands bowing towards each other, the back one paler,
-joined by a bar, on a cobalt tile. The tile carries its own background, so one `helix_logo.svg` serves light and
-dark themes and there is no theme-dependent logo resource. The website's `components/logo.tsx` shows
+joined by a bar, on a tile. The tile carries its own background, so light and dark need no separate variants, but
+**inside the app its color follows the theme's accent**: a cobalt tile beside violet or terracotta controls looked
+like a leftover. Light and Dark use the cobalt files (`helix_logo.svg`, `brand_background.svg`, `brand_helix.svg`);
+Midnight, Amethyst, Sand, Glacier and Crimson each have their own set with the theme's name as a suffix, named by
+`ThemePalette.Art`. `ThemeSwitcher` writes them as `LogoImage`, `BrandBackgroundImage` and `BrandHelixImage`, and
+views use those as a `DynamicResource`, never a file name. **A new theme with its own accent needs an entry in
+`ACCENTS` in `generate.py`**; `ThemeArtTests` fails without the files. Outside the window (app icon, taskbar, tray,
+splash, website, README) the logo stays cobalt, because there it identifies Helix rather than decorating a theme. The website's `components/logo.tsx` shows
 `public/logo.svg` rather than repeating the shapes. The wordmark is "Helix" set as text, not drawn. The line-art
 helix it replaces needed two color variants, and its thin strands got lost on a taskbar.
 
@@ -64,9 +70,9 @@ The sign-in and register pages' right half is `Views/Users/BrandPanel`. A field
 radial glow. The tall helix (`brand_helix.svg`, transparent, `AspectFit`) sits right-aligned
 above it. The caption at the lower left holds the logo, the "Helix" wordmark, the translated
 tagline and the version. The lock page uses the
-same field and helix behind its sheet. These use fixed colors (`BrandPanel`, `BrandLabel` in
-`Colors.xaml`, and the colors baked into the art), not theme tokens, on purpose: it is the
-brand, and looks the same whatever the theme. **Keep the field and the helix as two images.**
+same field and helix behind its sheet. The panel is dark in every theme, light ones included, and
+tinted with the theme's accent through the images above. `BrandLabel` is translucent white so that it
+suits every tint; `BrandPanel` only shows until the field has loaded. **Keep the field and the helix as two images.**
 A single 1200×1500 picture with the helix baked in drew stray white horizontal bands on WinUI
 even though the PNG itself had no white pixels, and the two-image version never did. Text
 stays in XAML, since the resizetizer cannot be relied on to have the banner's fonts.

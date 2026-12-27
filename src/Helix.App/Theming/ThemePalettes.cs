@@ -60,7 +60,8 @@ public static class ThemePalettes
         AccentHover: Color.FromArgb("#0F809E"),
         AccentPressed: Color.FromArgb("#0B5E75"),
         AccentText: Color.FromArgb("#58C7E3"),
-        AccentSoft: Color.FromArgb("#58C7E3"));
+        AccentSoft: Color.FromArgb("#58C7E3"),
+        Art: "midnight");
 
     public static readonly ThemePalette Amethyst = new(
         IsDark: true,
@@ -80,7 +81,8 @@ public static class ThemePalettes
         AccentHover: Color.FromArgb("#875CEB"),
         AccentPressed: Color.FromArgb("#673DC9"),
         AccentText: Color.FromArgb("#BFA6FF"),
-        AccentSoft: Color.FromArgb("#BFA6FF"));
+        AccentSoft: Color.FromArgb("#BFA6FF"),
+        Art: "amethyst");
 
     public static readonly ThemePalette Sand = new(
         IsDark: false,
@@ -100,7 +102,8 @@ public static class ThemePalettes
         AccentHover: Color.FromArgb("#B4532A"),
         AccentPressed: Color.FromArgb("#8A3B1A"),
         AccentText: Color.FromArgb("#96401D"),
-        AccentSoft: Color.FromArgb("#C98A3A"));
+        AccentSoft: Color.FromArgb("#C98A3A"),
+        Art: "sand");
 
     public static readonly ThemePalette Glacier = new(
         IsDark: false,
@@ -120,7 +123,8 @@ public static class ThemePalettes
         AccentHover: Color.FromArgb("#11809E"),
         AccentPressed: Color.FromArgb("#0B5E75"),
         AccentText: Color.FromArgb("#0C647C"),
-        AccentSoft: Color.FromArgb("#37A3BE"));
+        AccentSoft: Color.FromArgb("#37A3BE"),
+        Art: "glacier");
 
     public static readonly ThemePalette Crimson = new(
         IsDark: true,
@@ -140,7 +144,8 @@ public static class ThemePalettes
         AccentHover: Color.FromArgb("#E02648"),
         AccentPressed: Color.FromArgb("#AE1230"),
         AccentText: Color.FromArgb("#FF7F92"),
-        AccentSoft: Color.FromArgb("#FF7F92"));
+        AccentSoft: Color.FromArgb("#FF7F92"),
+        Art: "crimson");
 
     public static ThemePalette For(ThemeChoice choice, bool systemIsDark) => choice switch
     {

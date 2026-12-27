@@ -1,0 +1,77 @@
+export const metadata = { title: "Instellingen en thema’s" };
+
+# Instellingen en thema’s
+
+Instellingen staat in de zijbalk, en vanaf het dashboard open je het ook met **Bestand → Voorkeuren**. Het bestaat uit twee delen: je **account** en je **voorkeuren**. Voorkeuren gelden per account, behalve het thema.
+
+<Media src="settings.png" alt="De pagina met voorkeuren, met schakelaars en getalvelden" caption="Voorkeuren: schakelaars boven, getallen onder." />
+
+## Schakelaars
+
+| Instelling | Wat hij doet |
+| --- | --- |
+| **Schijven automatisch verbinden bij het opstarten** | verbind je schijven zodra je je aanmeldt. Schijven waarbij **Automatisch verbinden** uit staat, en vastgezette schijven die niet op hun thuisnetwerk zijn, worden overgeslagen |
+| **App automatisch minimaliseren** | verberg Helix in het systeemvak nadat op het dashboard een timer is afgelopen |
+| **Sluiten naar het systeemvak** | standaard aan: de sluitknop verbergt de app in het systeemvak in plaats van hem af te sluiten. Alleen op Windows |
+| **Melden bij verbergen naar het systeemvak** | standaard aan: meld het de eerste keer dat Helix zich in een sessie verbergt. Alleen op Windows |
+| **Globale sneltoetsen** | standaard uit: <Kbd>Ctrl</Kbd>+<Kbd>Alt</Kbd>+<Kbd>Shift</Kbd>+<Kbd>C</Kbd> / <Kbd>D</Kbd> vanuit elke app — zie [Systeemvak en sneltoetsen](/docs/tray-and-shortcuts/) |
+| **Starten bij aanmelden** | start Helix als je je bij je computer aanmeldt (een snelkoppeling in de map Opstarten op Windows, een LaunchAgent op macOS) |
+| **Snelkoppeling op het bureaublad plaatsen** | houd een snelkoppeling naar Helix op je bureaublad |
+
+Een schakelaar werkt zodra je hem omzet.
+
+## Getallen
+
+Elk getal heeft knoppen voor hoger en lager en een eenheid; een getypte waarde wordt opgeslagen als je op <Kbd>Enter</Kbd> drukt of het veld verlaat. Bij een aantal heeft nul een eigen betekenis.
+
+| Instelling | Standaard | Nul betekent |
+| --- | --- | --- |
+| **Timer in seconden** — de timer voor automatisch minimaliseren | 15 seconden | — |
+| **Bewaartermijn auditlogboek** — aantal dagen geschiedenis om te bewaren | 90 dagen | alles bewaren |
+| **Waarschuwing weinig ruimte** — waarschuw als een volume minder vrije ruimte heeft dan dit | 10% | uit |
+| **Vergrendelen bij inactiviteit** — vraag om het wachtwoord na dit aantal minuten zonder invoer | 0 | nooit vergrendelen |
+
+### De timer voor automatisch minimaliseren
+
+Staat **App automatisch minimaliseren** aan, dan toont de kop van het dashboard een kleine aftelklok (`m:ss`). Bij nul wordt het venster in het systeemvak verborgen. Je annuleert het aftellen op de klok zelf; hij loopt alleen zolang het dashboard op het scherm staat.
+
+### De waarschuwing voor weinig ruimte
+
+Elke 15 minuten meet Helix de vrije ruimte op de volumes waarop je verbonden schijven staan. Komt een volume onder de grens, dan krijg je een melding met de schijven die erop staan en gaat het waarschuwingslampje in de zijbalk aan. Een volume wordt één keer gemeld, niet elk kwartier, en kan opnieuw waarschuwen nadat het zich heeft hersteld.
+
+### De vergrendeling bij inactiviteit
+
+Na het ingestelde aantal minuten zonder toetsenbord- of muisinvoer **waar dan ook op de computer** schuift Helix een vergrendelscherm over zichzelf en vraagt het om je wachtwoord. Het is een vergrendeling, geen afmelding: je schijven blijven gekoppeld, en herverbindingen en planningen gaan erachter gewoon door. De knop **Vergrendelen** in de zijbalk vergrendelt meteen, wat hier ook is ingesteld. Wachtwoord vergeten? Meld je af vanaf het vergrendelscherm en gebruik **Wachtwoord vergeten?**.
+
+## Thema’s
+
+| Thema | Uiterlijk |
+| --- | --- |
+| **Donker** | de standaard: leigrijs met een kobaltblauw accent |
+| **Systeem** | Licht of Donker, afhankelijk van je besturingssysteem |
+| **Licht** | licht |
+| **Middernacht**, **Amethist**, **Zand**, **Gletsjer**, **Karmijn** | eigen kleurenpaletten |
+
+Het thema geldt meteen, ook op de aanmeld- en vergrendelpagina, en het logo en de illustraties in het venster nemen de kleur ervan over. Het wordt per gebruiker van de computer onthouden en niet per Helix-account.
+
+<Media src="themes.gif" alt="Wisselen tussen de thema’s van Helix in Instellingen" caption="Van thema wisselen." />
+
+## Taal
+
+Engels, Frans, Duits, Nederlands, Indonesisch en Japans. Het auditlogboek wordt getoond in de taal die je kiest, ook de items van voordat je van taal wisselde.
+
+## Diagnostische logboeken
+
+**Exporteren** slaat de logbestanden van Helix op — 14 dagen van wat het heeft gedaan, inclusief herverbindingen zonder jouw tussenkomst — als zipbestand in een map die je kiest, om bij een bugmelding te voegen. Zie [Problemen oplossen](/docs/troubleshooting/).
+
+## Updates
+
+**Controleren op updates** vergelijkt je versie met de nieuwste release op GitHub en biedt, als er een nieuwere is, aan die te downloaden en te installeren. Zie [Installatie](/docs/installation/).
+
+## Account
+
+| Onderdeel | Wat het doet |
+| --- | --- |
+| **Gebruikersnaam** | wijzig je gebruikersnaam |
+| **Wachtwoord** | wijzig je wachtwoord; je huidige wachtwoord wordt gevraagd |
+| **Herstelsleutel** | **Nieuwe herstelsleutel maken** nadat je je wachtwoord hebt ingevoerd. De oude sleutel werkt daarna niet meer. Voor accounts van voordat er herstelsleutels bestonden, kun je er het best een maken — Helix herinnert je er bij elke aanmelding aan tot je dat doet |

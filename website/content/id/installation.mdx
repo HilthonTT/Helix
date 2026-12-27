@@ -1,0 +1,77 @@
+export const metadata = { title: "Pemasangan" };
+
+# Pemasangan
+
+Helix didistribusikan sebagai file zip di setiap [rilis GitHub](https://github.com/HilthonTT/Helix/releases). Tidak ada penginstal: ekstrak lalu jalankan.
+
+Tombol di bawah memilih arsip untuk komputer Anda dan langsung memulai unduhan. Tombol ini mencari rilis terbaru lewat API publik GitHub, jadi jika GitHub tidak dapat dijangkau, Anda diarahkan ke halaman rilis.
+
+<div className="not-prose my-6 flex justify-start"><DownloadButton align="start" /></div>
+
+## Persyaratan
+
+| | Windows | macOS |
+| --- | --- | --- |
+| Versi minimum | Windows 10 build 19041 | macOS 15 |
+| Arsitektur | x64 dan Arm64 | Intel dan Apple Silicon (satu bundel universal) |
+| Hal lain yang perlu dipasang | tidak ada | tidak ada |
+
+## Windows
+
+Unduh arsip untuk komputer Anda dari rilis terbaru:
+
+| File | Untuk |
+| --- | --- |
+| `Helix-<tag>-win-x64.zip` | sebagian besar PC |
+| `Helix-<tag>-win-arm64.zip` | Windows di Arm |
+
+Ekstrak ke foldernya sendiri, misalnya `C:\Helix`, lalu jalankan `Helix.App.exe`. Build ini sudah lengkap: runtime .NET, Windows App SDK, dan pustaka native SQLCipher semuanya ada di dalam folder.
+
+<Callout type="warn">
+Beri Helix folder tersendiri. Zip rilis tidak memiliki folder pembungkus, dan pembaru mengganti seluruh folder tempat aplikasi berjalan, jadi Helix menolak memperbarui pemasangan yang berada langsung di Unduhan, di Desktop, atau di root drive.
+</Callout>
+
+Arsip tidak ditandatangani dengan sertifikat kode, jadi SmartScreen mungkin memberi peringatan saat pertama kali dijalankan. Pilih **Info selengkapnya** dan **Tetap jalankan** untuk build yang Anda unduh dari halaman rilis.
+
+## macOS
+
+<Callout>
+Rilis 2.4.0 sampai 2.5.0 tidak memiliki unduhan macOS; 2.5.1 adalah rilis .NET 11 pertama yang memilikinya. [Dukungan platform](/docs/platforms/) menjelaskan kekosongan itu.
+</Callout>
+
+Unduh `Helix-<tag>-macos.zip`, ekstrak, lalu seret `Helix.app` ke `/Applications`.
+
+Bundel ini **tidak ditandatangani dan tidak dinotarisasi**, jadi Gatekeeper menolaknya saat pertama kali dijalankan. Klik kanan aplikasi, pilih **Buka**, lalu konfirmasikan, atau hapus tanda karantinanya:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Helix.app
+```
+
+Lakukan ini hanya untuk build yang Anda unduh dari halaman rilis Helix.
+
+macOS meminta akses **Aksesibilitas** sebelum sebuah aplikasi boleh mendengarkan tombol global. Tanpa akses itu Helix berjalan normal, tetapi pintasan global dan pintasan Ctrl+Enter di halaman masuk tidak berfungsi. Berikan aksesnya di Pengaturan Sistem, Privasi & Keamanan, Aksesibilitas.
+
+## Lokasi data Anda
+
+Data Anda tidak pernah disimpan di samping aplikasi, jadi mengganti atau memindahkan folder aplikasi tidak memengaruhi drive, pengaturan, atau riwayat Anda.
+
+| Apa | Di mana (build rilis Windows) |
+| --- | --- |
+| Basis data terenkripsi | `%LOCALAPPDATA%\Helix.App\Helix.App\Data\helix.db` |
+| Kunci basis data | `Settings\securestorage.dat` di folder yang sama, dilindungi oleh Windows |
+| Log | `logs\` di folder yang sama, disimpan selama 14 hari |
+
+Di macOS, file yang sama berada di direktori data aplikasi di bawah Perpustakaan pengguna Anda, dan kunci basis data disimpan di Rantai Kunci.
+
+## Memperbarui
+
+Pengaturan memiliki tombol **Periksa pembaruan**, dan Helix memeriksa sekali setiap kali Anda masuk; jika ada rilis yang lebih baru, sebuah lencana muncul di bilah sisi.
+
+Memilih **Unduh dan pasang** akan mengunduh arsip untuk komputer Anda, mencocokkannya dengan digest SHA-256 yang diterbitkan GitHub, mengekstraknya, dan memastikan isinya memang Helix — semuanya selagi aplikasi tetap berjalan. Build yang membawa kunci penandatanganan rilis proyek juga memeriksa tanda tangan arsip, dan menolak pembaruan yang tidak ditandatangani atau ditandatangani pihak lain. [Merilis](/docs/releasing/) menjelaskan cara rilis ditandatangani. **Pasang dan mulai ulang** kemudian menutup Helix, menukarnya dengan versi baru, dan menjalankannya lagi. Jika ada yang gagal di tengah penukaran, versi sebelumnya dikembalikan.
+
+- Prarilis tidak pernah ditawarkan.
+- Drive, pengaturan, dan log audit Anda tetap tersimpan.
+- Komputer Windows di Arm memakai build x64 jika sebuah rilis tidak menyertakan build Arm64.
+- Apa yang dilakukan pembaru ditulis ke `helix-updates.log` di folder log.
+
+Anda juga selalu bisa memperbarui secara manual: keluar dari Helix, ganti foldernya (atau `.app`-nya) dengan yang baru, lalu jalankan lagi.

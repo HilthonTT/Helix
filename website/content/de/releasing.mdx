@@ -1,0 +1,85 @@
+export const metadata = { title: "Releases veröffentlichen" };
+
+# Releases veröffentlichen
+
+Ein Release ist ein gepushter `v*`-Tag. Der Release-Workflow baut alle Archive, signiert sie auf Wunsch und hängt sie an ein GitHub-Release an, und genau dort sucht der Updater der App.
+
+## 1. Version erhöhen
+
+Die Version steht in `src/Helix.App/Helix.App.csproj`:
+
+```xml
+<ApplicationDisplayVersion>2.2.8</ApplicationDisplayVersion>
+<ApplicationVersion>3</ApplicationVersion>
+```
+
+`ApplicationDisplayVersion` ist dreiteilig, passend zum Tag (`v2.2.8`). Erhöhen Sie nur die `.csproj`.
+
+<Callout type="warn">
+Lassen Sie `Platforms/Windows/Package.appxmanifest` auf dem Platzhalter `0.0.0.0`. Unter Windows wird die laufende Version aus diesem Manifest gelesen, und MAUI trägt `ApplicationDisplayVersion` nur dann ein, wenn dort der Platzhalter steht; eine echte Nummer hat Vorrang, und die App kündigt sich selbst ein Update an. Ein Build-Target in der `.csproj` erneuert außerdem das veraltete generierte Manifest unter `obj`, wenn sich die Version ändert — zeigt die Seitenleiste trotzdem noch die alte Version, führen Sie `./scripts/clean.ps1` aus und bauen Sie neu.
+</Callout>
+
+## 2. Changelog schreiben
+
+Verschieben Sie die Einträge unter `## [Unreleased]` in `CHANGELOG.md` unter eine neue Überschrift `## [x.y.z] - YYYY-MM-DD`, lassen Sie darüber ein leeres `## [Unreleased]` stehen und fügen Sie unten den Vergleichslink hinzu:
+
+```md
+[x.y.z]: https://github.com/HilthonTT/Helix/compare/v<previous>...vx.y.z
+```
+
+Der Release-Workflow verwendet diesen Abschnitt, gefolgt vom Vergleichslink, als Versionshinweise des GitHub-Releases. Für einen Tag ohne Abschnitt werden mit einer Warnung die von GitHub erzeugten Hinweise verwendet.
+
+## 3. Publish lokal ausprobieren
+
+`publish.ps1` führt dasselbe Windows-Publish aus wie der Workflow:
+
+```powershell
+./scripts/publish.ps1                                        # publish/win-x64
+./scripts/publish.ps1 -Runtime win-x64, win-arm64 -Zip -Tag v2.2.8
+```
+
+Jede Runtime wird eigenständig nach `publish/<rid>` veröffentlicht, das vorher geleert wird, und mit `-Zip` als `artifacts/Helix-<tag>-<rid>.zip` archiviert. Ohne `-Tag` wird der neueste von `HEAD` aus erreichbare Tag verwendet. Lokale Archive werden nie signiert. Das macOS-Archiv lässt sich nur auf einem Mac erzeugen und stammt normalerweise aus dem Workflow.
+
+## 4. Taggen und pushen
+
+```sh
+git tag v2.2.8
+git push origin v2.2.8
+```
+
+`.github/workflows/release.yml` lässt sich auch von Hand starten, mit einem Tag als Eingabe.
+
+| Job | Runner | Erzeugt |
+| --- | --- | --- |
+| **Publish win-x64** / **win-arm64** | `windows-latest` | `Helix-<tag>-win-x64.zip`, `Helix-<tag>-win-arm64.zip` |
+| **Publish maccatalyst** | `xcode-27` | `Helix-<tag>-macos.zip`, eine universelle, unsignierte `.app`, mit `ditto` archiviert. Das Release wird nur erstellt, wenn dieser Job und beide Windows-Jobs erfolgreich sind |
+| **Create GitHub release** | `ubuntu-latest` | signiert die Archive, wenn ein Schlüssel hinterlegt ist, und erstellt dann das Release mit dem Abschnitt der Version aus `CHANGELOG.md` als Hinweisen, oder lädt in ein bereits vorhandenes hoch (und erneuert die Hinweise) |
+
+## Die Dateinamen sind wichtig
+
+Der Updater wählt seinen Download anhand der Kennung im Dateinamen — `-win-x64.`, `-win-arm64.` oder `-macos.` — und berücksichtigt nur `.zip`-Dateien. Halten Sie sich genau an das Muster `Helix-<tag>-<moniker>.zip`, und veröffentlichen Sie nie eine andere Datei, deren Name eine Kennung enthält.
+
+## Signieren
+
+Releases können eine separate **ECDSA-P-256**-Signatur über den SHA-256 jedes Archivs enthalten, die die App gegen einen einkompilierten öffentlichen Schlüssel prüft. Der Hash von GitHub beweist nur, dass die Bytes unversehrt angekommen sind; die Signatur beweist, wer sie gebaut hat.
+
+1. Erzeugen Sie einmalig ein Schlüsselpaar, an einem vertrauenswürdigen Ort außerhalb des Repositorys:
+
+   ```sh
+   openssl ecparam -name prime256v1 -genkey -noout -out helix-release.pem
+   openssl ec -in helix-release.pem -pubout -outform DER | base64 -w0
+   ```
+
+2. Hinterlegen Sie die gesamte private `.pem` in den Actions-Secrets des Repositorys als `RELEASE_SIGNING_KEY`. Ohne sie wird das Release mit einer Warnung unsigniert veröffentlicht.
+3. Tragen Sie den öffentlichen Schlüssel in Base64 in `UpdateConfiguration.SigningPublicKey` ein.
+4. Sichern Sie den privaten Schlüssel offline. Geht er verloren, nehmen Installationen mit fest eingetragenem Schlüssel keine Updates mehr an, bis sie von Hand ersetzt werden.
+
+<Callout type="warn">
+Liefern Sie die Schritte 2 und 3 **mit einem Release Abstand** aus: zuerst ein signiertes Release, dann den Build, der den Schlüssel fest einträgt. Solange der Schlüssel leer ist, wird nichts geprüft; sobald er gesetzt ist, führt eine fehlende oder falsche Signatur zur Ablehnung des Updates.
+</Callout>
+
+Ein signiertes Release bekommt eine zusätzliche Datei, `Helix-<tag>-signatures.txt`, mit einer Zeile `<asset name> <base64 signature>` pro Archiv. Es ist ein einziges Manifest statt einer `.sig` neben jedem Archiv, weil ältere Builds ihren Download anhand der Kennung ohne Filter auf die Dateiendung auswählen und `Helix-<tag>-win-x64.zip.sig` passen würde. **Benennen Sie es nicht in etwas um, das eine Kennung enthält.**
+
+Es gibt keine Sperrliste. Um den Schlüssel zu wechseln, veröffentlichen Sie ein Release, das mit beiden Schlüsseln signiert ist, oder nehmen Sie in Kauf, dass ältere Installationen einmal von Hand aktualisiert werden.
+
+Durch die Signatur sind die Archive nicht codesigniert: SmartScreen und Gatekeeper wissen weiterhin nichts über sie, und wer zum ersten Mal von der Release-Seite herunterlädt, vertraut GitHub und dem Konto. Alle Einzelheiten stehen in `docs/release-signing.md` im Repository.

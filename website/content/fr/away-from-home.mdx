@@ -1,0 +1,56 @@
+export const metadata = { title: "Hors du domicile" };
+
+# Hors du domicile
+
+Helix est conçu autant pour les ordinateurs portables que pour les postes fixes. Un NAS hors de portée n’est pas une panne, un NAS en veille peut être réveillé, et les lecteurs reviennent d’eux-mêmes quand vous rouvrez l’écran.
+
+## La reconnexion en arrière-plan
+
+Tant que vous êtes connecté à Helix, il surveille chaque lecteur monté. Quand un lecteur se coupe, il est reconnecté en arrière-plan, avec une notification à la coupure et une autre au retour, ainsi qu’une entrée dans le journal d’audit. Seuls les lecteurs dont la **Connexion automatique** est activée sont reconnectés.
+
+| La coupure | Ce que fait Helix |
+| --- | --- |
+| Le NAS a refusé le montage | réessaie avec un délai croissant |
+| Le NAS ne répond pas (**Injoignable**) | réessaie toutes les 30 secondes, sans compter cela comme un échec : la reconnexion a donc lieu quelques secondes après le retour du NAS |
+| Le lecteur est limité à un réseau et vous êtes ailleurs (**Autre réseau**) | attend ; rien n’est tenté |
+| Vous l’avez déconnecté vous-même | rien — une déconnexion volontaire n’est jamais « réparée » |
+
+Avant de tenter un montage, Helix vérifie si le NAS répond : un NAS absent coûte donc une vérification de deux secondes plutôt que trente secondes d’attente.
+
+### Après une mise en veille ou un changement de réseau
+
+Quand l’ordinateur sort de veille, ou quand le réseau revient après une interruption, Helix revérifie immédiatement tous les lecteurs et connecte ceux qui sont en connexion automatique et déconnectés, sans attendre la fin du délai accumulé entre deux tentatives.
+
+## Le réseau d’origine d’un lecteur
+
+Modifiez un lecteur et activez **Reconnecter automatiquement uniquement sur** *votre réseau*. Le lecteur est alors limité au réseau sur lequel vous vous trouvez à ce moment.
+
+- **Sur ce réseau**, rien ne change.
+- **Partout ailleurs**, la reconnexion en arrière-plan et la connexion au lancement laissent le lecteur tranquille. Sa ligne affiche une pastille **Autre réseau** d’un gris neutre au lieu d’une pastille Injoignable ambre.
+- **De retour** sur le réseau d’origine, les lecteurs limités à ce réseau, en connexion automatique et déconnectés, sont reconnectés.
+- Tout ce sur quoi vous cliquez — la ligne, un groupe, une sélection, **Tout connecter** — établit quand même la connexion.
+
+Un réseau est reconnu à l’adresse matérielle de son routeur, et non au nom de son Wi-Fi : cela fonctionne donc avec une station d’accueil filaire, et deux cafés dont le réseau s’appelle « Guest » ne sont pas confondus. Si le réseau ne peut pas être identifié, Helix suppose que vous êtes chez vous plutôt que de retenir des lecteurs à tort.
+
+## Une adresse pour les déplacements
+
+Si vous pouvez joindre le NAS depuis l’extérieur — par un VPN ou Tailscale — donnez au lecteur une **Adresse hors du domicile**, par exemple `nas.example.ts.net` ou `100.64.0.5`.
+
+| Situation | Adresse utilisée |
+| --- | --- |
+| Lecteur limité à un réseau, et hors de ce réseau d’origine | l’adresse hors du domicile, directement |
+| Sur le réseau d’origine, lecteur non limité, ou réseau inconnu | l’adresse du domicile, puis l’adresse hors du domicile si la première ne répond pas |
+| Aucune des deux ne répond | le lecteur affiche **Injoignable** et Helix continue d’essayer |
+
+Un lecteur qui a une adresse hors du domicile n’est jamais « Autre réseau » : il a toujours un endroit où se connecter. Un montage fait par le VPN reste sur le VPN jusqu’à ce qu’il se coupe ; Helix ne le ramène pas à l’adresse du domicile à votre retour, car il faudrait démonter un partage sur lequel vous avez peut-être un fichier ouvert.
+
+## Réveiller un NAS en veille
+
+Donnez à un lecteur l’**Adresse matérielle pour Wake-on-LAN** de son NAS (adresse MAC, par exemple `1a-2b-3c-4d-5e-6f`) : quand le NAS ne répond pas, Helix lui envoie un paquet de réveil et se connecte une fois qu’il a démarré.
+
+- Sous Windows, **Rechercher**, à côté du champ, trouve l’adresse pour vous. Cela fonctionne quand vous êtes sur le réseau du NAS et que le NAS est allumé — ce qui est généralement le cas quand vous l’ajoutez. macOS n’a pas cette recherche ; saisissez l’adresse.
+- Les paquets sont envoyés au plus une fois toutes les cinq minutes par NAS : treize partages d’un même NAS n’envoient donc qu’un paquet.
+- Aucun paquet n’est envoyé quand l’ordinateur est hors du réseau d’origine d’un lecteur qui y est limité — il ne pourrait de toute façon pas atteindre le NAS.
+- **Réveiller le NAS** dans le menu contextuel, <Kbd>Ctrl</Kbd>+<Kbd>W</Kbd> sur une ligne, ou `--wake` en [ligne de commande](/docs/command-line/) en envoie un immédiatement.
+
+Wake-on-LAN doit être activé sur le NAS lui-même, et le paquet ne quitte pas le réseau local.

@@ -16,6 +16,6 @@
     <Color x:Key="ScrimColor">#B3000000</Color>
 
     <Color x:Key="BrandPanel">#0F141C</Color>
-    <Color x:Key="BrandLabel">#A7B1BF</Color>
+    <Color x:Key="BrandLabel">#A6FFFFFF</Color>
 
 </ResourceDictionary>

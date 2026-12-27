@@ -1,0 +1,109 @@
+export const metadata = { title: "Pengembangan" };
+
+# Pengembangan
+
+Membuat build Helix dari sumber, menjalankan pengujiannya, dan apa yang diperiksa CI.
+
+## Prasyarat
+
+| | Windows | macOS |
+| --- | --- | --- |
+| SDK | [.NET 11 SDK](https://dotnet.microsoft.com/download) | .NET 11 SDK |
+| Workload | .NET MAUI (penginstal Visual Studio, atau `dotnet workload install maui`) | `dotnet workload install maui` |
+| IDE / toolchain | Visual Studio 2026 | Xcode |
+
+Versi Mac Catalyst hanya dapat dikompilasi di Mac.
+
+## Build
+
+```sh
+git clone https://github.com/HilthonTT/Helix.git
+cd Helix
+dotnet build Helix.slnx
+```
+
+`Helix.App` dan `Helix.Infrastructure` memilih target framework dari OS host — `net11.0-windows10.0.19041.0` di Windows, `net11.0-maccatalyst` di Mac — jadi opsi `-f` tidak diperlukan. Di Mac, buat build proyek aplikasinya saja, karena solusinya juga berisi proyek pengujian khusus Windows:
+
+```sh
+dotnet build src/Helix.App/Helix.App.csproj
+```
+
+## Menjalankan
+
+Di Windows, buka `Helix.slnx` di Visual Studio 2026, jadikan `Helix.App` proyek startup, lalu tekan <Kbd>F5</Kbd>. Aplikasi dijalankan dari IDE, bukan dengan `dotnet run`, karena konfigurasi pengemasan Windows-nya.
+
+## Pengujian
+
+```sh
+dotnet test Helix.slnx
+dotnet test tests/Application.UnitTests/Application.UnitTests.csproj
+dotnet test tests/Infrastructure.UnitTests/Infrastructure.UnitTests.csproj
+dotnet test tests/ArchitectureTests/ArchitectureTests.csproj
+
+# satu pengujian saja
+dotnet test tests/Application.UnitTests/Application.UnitTests.csproj --filter "FullyQualifiedName~CreateDriveTests"
+```
+
+| Rangkaian | Target | Berjalan di |
+| --- | --- | --- |
+| `Application.UnitTests` | `net11.0` | mana saja |
+| `Infrastructure.UnitTests` | versi Windows | Windows |
+| `ArchitectureTests` | versi Windows | Windows |
+
+## Skrip
+
+`scripts/` membungkus perintah-perintah umum untuk Windows PowerShell 5.1 dan PowerShell 7. Masing-masing memiliki dokumentasi `Get-Help` dan memilih proyek yang tepat untuk OS host.
+
+```powershell
+./scripts/build.ps1 [-Configuration Release] [-Clean]
+./scripts/test.ps1 [-Suite Application,Architecture] [-Filter CreateDriveTests] [-NoBuild] [-Trx]
+./scripts/clean.ps1
+./scripts/publish.ps1 [-Runtime win-x64,win-arm64] [-Zip] [-Tag v2.2.8]
+./scripts/migration.ps1 add <Name> | remove | list
+```
+
+| Skrip | Fungsi |
+| --- | --- |
+| `build.ps1` | membuat build solusi (Windows) atau proyek aplikasi (macOS); `-Clean` menjalankan `clean.ps1` terlebih dahulu |
+| `test.ps1` | menjalankan semua rangkaian pengujian, tetap lanjut meski ada yang gagal; di Mac hanya Application yang berjalan |
+| `clean.ps1` | menghapus setiap `bin` dan `obj` di bawah `src` dan `tests` — solusi untuk build yang terus melaporkan versi lama |
+| `publish.ps1` | publikasi Windows yang dilakukan workflow rilis — lihat [Merilis](/docs/releasing/) |
+| `migration.ps1` | migrasi EF Core dengan proyek dan framework yang tepat |
+
+## Migrasi basis data
+
+Migrasi berada di `Helix.Infrastructure`, tetapi peralatan EF direferensikan dari `Helix.App`, jadi aplikasilah yang menjadi proyek startup, dan `--framework` wajib karena proyeknya memiliki beberapa target:
+
+```sh
+dotnet ef migrations add <Name> --project src/Helix.Infrastructure --startup-project src/Helix.App --framework net11.0-windows10.0.19041.0
+```
+
+`./scripts/migration.ps1 add <Name>` melakukan hal yang sama dan terlebih dahulu memulihkan `dotnet-ef` dari manifes alat lokal.
+
+## Konvensi
+
+- Central Package Management: semua versi NuGet ada di `Directory.Packages.props`, dan file proyek mereferensikan paket tanpa `Version`.
+- `.editorconfig` menentukan gaya kode; jalankan `dotnet format Helix.slnx`.
+- Namespace berlingkup file, primary constructor, `sealed` secara bawaan, nullable aktif dan bebas peringatan.
+- Catat log lewat `ILogger<T>`, jangan pernah `Debug.WriteLine`.
+- Setiap teks yang dilihat pengguna ditulis di `Resources/Languages/AppResources.resx`; menambahkan teks bahasa Inggris sudah cukup, terjemahan bisa menyusul.
+- Situs web tersedia dalam enam bahasa yang sama. Halamannya ada di `website/content/<language>/` dan teksnya sendiri di `website/messages/<language>.ts`.
+
+## Continuous integration
+
+Setiap push dan pull request ke `main` menjalankan `.github/workflows/ci.yml`:
+
+| Job | Runner | Fungsi |
+| --- | --- | --- |
+| **Build & Test (Windows)** | `windows-latest` | membuat build `Helix.slnx` dalam mode Release dan menjalankan ketiga rangkaian pengujian |
+| **Build (macOS)** | `xcode-27` | membuat build versi Mac Catalyst dan menjalankan rangkaian Application |
+
+<Callout>
+Mac Catalyst SDK untuk .NET 11 memerlukan Xcode 27.2, yang tidak ada di `macos-latest`. Kedua job macOS, di sini dan di [Merilis](/docs/releasing/), berjalan di image `xcode-27` milik GitHub dan memilih Xcode terbarunya.
+</Callout>
+
+CodeQL memindai sumber C# dan workflow pada setiap push, setiap pull request, dan setiap minggu, dan Dependabot membuka pembaruan mingguan yang dikelompokkan untuk paket NuGet dan GitHub Actions.
+
+## Pull request
+
+Jalankan build dan ketiga rangkaian pengujian sebelum membuka pull request; persis itulah yang dijalankan CI. Batasi setiap PR pada satu perubahan logis, tambahkan pengujian untuk perubahan perilaku, dan sertakan tangkapan layar sebelum dan sesudah untuk perubahan UI. Jangan pernah melakukan commit kredensial, alamat NAS asli, atau file `.helixvault`.

@@ -1,0 +1,56 @@
+export const metadata = { title: "Di luar rumah" };
+
+# Di luar rumah
+
+Helix dibuat untuk laptop sekaligus desktop. NAS yang di luar jangkauan bukanlah kegagalan, NAS yang tidur dapat dibangunkan, dan drive kembali dengan sendirinya setelah laptop dibuka.
+
+## Penyambungan kembali di latar belakang
+
+Selama Anda masuk, Helix memantau setiap drive yang terpasang. Saat koneksinya hilang, drive disambungkan kembali di latar belakang, dengan notifikasi baki sistem saat terputus dan saat kembali, serta satu entri di log audit. Hanya drive dengan **Sambungkan otomatis** aktif yang disambungkan kembali.
+
+| Penyebab terputus | Yang dilakukan Helix |
+| --- | --- |
+| NAS menolak pemasangan | mencoba lagi dengan jeda yang makin panjang |
+| NAS tidak menjawab (**Tidak terjangkau**) | mencoba lagi setiap 30 detik, tanpa menghitungnya sebagai kegagalan, sehingga drive tersambung kembali dalam hitungan detik setelah NAS kembali |
+| Drive disematkan dan Anda berada di tempat lain (**Di jaringan lain**) | menunggu; tidak ada yang dicoba |
+| Anda memutuskannya sendiri | tidak ada — pemutusan yang disengaja tidak pernah “diperbaiki” |
+
+Sebelum mencoba memasang, Helix memeriksa apakah NAS menjawab sama sekali, jadi NAS yang tidak ada hanya memakan pemeriksaan dua detik, bukan waktu tunggu tiga puluh detik.
+
+### Setelah mode tidur dan perubahan jaringan
+
+Saat komputer bangun dari mode tidur, atau jaringan kembali setelah sempat mati, Helix langsung memeriksa ulang setiap drive dan menyambungkan drive otomatis yang terputus, tanpa menunggu jeda percobaan yang sudah menumpuk.
+
+## Jaringan asal drive
+
+Ubah sebuah drive dan aktifkan **Sambungkan kembali otomatis hanya di** *jaringan Anda*. Drive itu lalu disematkan ke jaringan tempat Anda berada sekarang.
+
+- **Di jaringan itu**, tidak ada yang berubah.
+- **Di tempat lain**, penyambungan kembali di latar belakang dan penyambungan saat Helix dibuka membiarkan drive itu. Barisnya menampilkan label abu-abu netral **Di jaringan lain**, bukan label kuning Tidak terjangkau.
+- **Saat kembali** ke jaringan asal, drive otomatis yang disematkan dan sedang terputus akan disambungkan.
+- Apa pun yang Anda tekan — baris, grup, pilihan, **Sambungkan semua** — tetap menyambungkan.
+
+Jaringan dikenali dari alamat perangkat keras router-nya, bukan nama Wi-Fi-nya, jadi ini juga berfungsi lewat dock berkabel, dan dua kafe yang sama-sama bernama “Guest” tidak tertukar. Jika jaringan tidak dapat dikenali, Helix menganggap Anda di rumah daripada keliru menahan drive.
+
+## Alamat saat di luar rumah
+
+Jika Anda dapat menjangkau NAS dari tempat lain — lewat VPN atau Tailscale — beri drive itu **Alamat saat di luar rumah**, misalnya `nas.example.ts.net` atau `100.64.0.5`.
+
+| Situasi | Alamat yang dipakai |
+| --- | --- |
+| Disematkan, dan berada di luar jaringan asal | langsung alamat saat di luar rumah |
+| Di jaringan asal, tidak disematkan, atau jaringan tidak dikenal | alamat rumah, lalu beralih ke alamat saat di luar rumah jika alamat rumah tidak menjawab |
+| Keduanya tidak menjawab | drive menampilkan **Tidak terjangkau** dan Helix terus mencoba |
+
+Drive yang memiliki alamat saat di luar rumah tidak pernah berstatus “Di jaringan lain” — selalu ada alamat yang bisa dihubungi. Pemasangan yang dibuat lewat VPN tetap memakai VPN sampai koneksinya hilang; Helix tidak memindahkannya kembali ke alamat rumah saat Anda tiba di rumah, karena itu berarti melepas share yang mungkin sedang Anda pakai untuk membuka file.
+
+## Membangunkan NAS yang tidur
+
+Beri drive **Alamat perangkat keras Wake-on-LAN** milik NAS-nya (alamat MAC, misalnya `1a-2b-3c-4d-5e-6f`). Saat NAS tidak menjawab, Helix mengirim paket Wake-on-LAN dan menyambung setelah NAS selesai menyala.
+
+- Di Windows, **Cari** di samping kolom itu menemukan alamatnya untuk Anda. Ini berfungsi selama Anda berada di jaringan NAS dan NAS menyala — biasanya memang begitu saat Anda menambahkannya. macOS tidak memiliki pencarian ini; ketik alamatnya.
+- Paket dikirim paling banyak sekali setiap lima menit per NAS, jadi tiga belas share dari satu NAS mengirim satu paket.
+- Tidak ada paket yang dikirim saat komputer berada di luar jaringan asal drive yang disematkan — paket itu toh tidak akan sampai ke NAS.
+- **Bangunkan NAS** di menu klik kanan, <Kbd>Ctrl</Kbd>+<Kbd>W</Kbd> pada sebuah baris, atau `--wake` di [baris perintah](/docs/command-line/) langsung mengirim satu paket.
+
+Wake-on-LAN harus diaktifkan di NAS itu sendiri, dan paketnya tidak keluar dari jaringan lokal.

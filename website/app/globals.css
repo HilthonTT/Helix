@@ -2,7 +2,7 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-open-sans), "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   /* Cobalt on slate, like the app's default Dark theme. */
@@ -32,11 +32,30 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-panel);
 }
 
 body {
   background: var(--color-panel);
   color: var(--color-mist-100);
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+/* German and Dutch compounds can be wider than a phone. */
+@media (max-width: 40rem) {
+  :is(h1, h2, h3):is(:lang(de), :lang(nl)) {
+    hyphens: auto;
+  }
+}
+
+/* Japanese has no spaces: break headings between phrases, not inside words. */
+:is(h1, h2, h3):lang(ja) {
+  word-break: auto-phrase;
 }
 
 ::selection {
@@ -73,12 +92,20 @@ body {
   line-height: 1.65;
 }
 
+/* The code theme draws comments too dark to read on this background. */
+.prose pre span[style*="#51597D" i] {
+  color: var(--color-mist-400) !important;
+}
+
 .prose :not(pre) > code {
   background: var(--color-ink-800);
   border: 1px solid var(--color-ink-700);
   border-radius: 0.25rem;
   padding: 0.1rem 0.35rem;
   font-weight: 500;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .prose :not(pre) > code::before,
@@ -87,7 +114,22 @@ body {
 }
 
 .prose table {
+  margin: 0;
   font-size: 0.875rem;
+}
+
+/* A table scrolls sideways when it does not fit, so its code stays in one piece. */
+.prose td code {
+  overflow-wrap: normal;
+}
+
+/* Japanese may break after any character, so a narrow column would shrink to one per line. */
+.prose :is(th, td):lang(ja) {
+  min-width: 7em;
+}
+
+.prose kbd {
+  box-shadow: none;
 }
 
 .prose h2,
@@ -110,29 +152,30 @@ body {
   color: var(--color-label);
 }
 
-.scroll-thin {
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
-  scrollbar-gutter: stable;
+/* Scrollbars: a rounded slate thumb with no track or arrows. Firefox has only the standard properties. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
 }
 
-.scroll-thin:hover,
-.scroll-thin:focus-within {
-  scrollbar-color: var(--color-ink-600) transparent;
-}
-
-.scroll-thin::-webkit-scrollbar {
-  width: 6px;
-}
-
-.scroll-thin::-webkit-scrollbar-track {
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
   background: transparent;
 }
 
-.scroll-thin::-webkit-scrollbar-thumb {
-  background: transparent;
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600) content-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
 }
 
-.scroll-thin:hover::-webkit-scrollbar-thumb {
-  background: var(--color-ink-600);
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-mist-400);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-600) transparent;
+  }
 }

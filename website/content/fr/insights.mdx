@@ -1,0 +1,42 @@
+export const metadata = { title: "Analyses" };
+
+# Analyses
+
+**Analyses**, dans la barre latérale, montre deux choses que Helix enregistre en arrière-plan : le remplissage de chaque volume du NAS au fil du temps, et les lecteurs qui perdent leur connexion.
+
+<Media src="insights.png" alt="La page Analyses avant tout relevé de stockage" />
+
+## Évolution du stockage
+
+Helix mesure chaque volume connecté jusqu’à quatre fois par jour tant qu’il tourne et conserve un relevé par volume et par jour, pendant environ treize mois. La page Analyses trace ces relevés, avec un graphique par volume.
+
+| Commande | Ce qu’elle fait |
+| --- | --- |
+| **30 jours** / **90 jours** / **1 an** | la période d’historique affichée par les graphiques. 90 jours par défaut |
+
+Chaque volume affiche :
+
+- **son remplissage actuel**, en pourcentage et en espace utilisé sur l’espace total,
+- **une ligne de tendance** : *L’espace libre baisse de 3,2 Go par jour*, *L’espace libre est stable ou en hausse*, ou *Pas encore assez d’historique pour une tendance*,
+- **le graphique**, qui trace le pourcentage utilisé, pour qu’un volume de 2 To et un pool de 40 To partagent la même échelle,
+- **la période** couverte par les relevés affichés, et leur nombre.
+
+Les volumes qui seront pleins le plus tôt viennent en premier.
+
+La tendance repose toujours sur les **30 derniers jours**, quelle que soit la période affichée. C’est le même chiffre que celui de la ligne *Plein dans environ … au rythme actuel* du [tableau de bord](/docs/dashboard/) : les deux ne se contredisent donc jamais. L’année d’historique est là pour être consultée, pas pour servir de base aux prévisions.
+
+Un volume est reconnu à sa taille totale, de la même façon que le tableau de bord compte les volumes. Si vous agrandissez un volume, il commence un nouvel historique, et l’ancien finit par expirer.
+
+Si la page indique **Rien n’a encore été enregistré**, c’est que Helix n’a pas encore mesuré de lecteur connecté. Laissez-le tourner avec vos lecteurs connectés, et les graphiques se remplissent dès le premier jour.
+
+## Fiabilité des lecteurs
+
+La seconde moitié répertorie chaque lecteur qui a **perdu sa connexion** au cours des 30 derniers jours, avec :
+
+- le nombre de coupures, et combien datent de la dernière semaine,
+- la date de la dernière coupure,
+- s’il est revenu de lui-même, et en combien de temps en général.
+
+Un lecteur qui s’est coupé au moins trois fois au cours de la dernière semaine est marqué d’un avertissement. Les lecteurs sans coupure ne sont pas listés, pour que celui qui se déconnecte sans cesse ne soit pas noyé parmi treize autres sans problème. S’il n’y a eu aucune coupure, la page le dit.
+
+Les chiffres viennent du [journal d’audit](/docs/settings/) et sont comptés de la même façon que les lignes de fiabilité de [Diagnostiquer un lecteur](/docs/diagnosing/). Les coupures ne sont détectées que pendant l’exécution de Helix : un lecteur coupé pendant que l’application était fermée n’est pas compté.

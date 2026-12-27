@@ -1,0 +1,51 @@
+export const metadata = { title: "Keamanan" };
+
+# Keamanan
+
+Helix menyimpan kata sandi NAS dan kata sandi akun Anda di komputer tempatnya berjalan. Halaman ini menjelaskan apa yang melindunginya, dan cara melaporkan masalah.
+
+## Bagaimana data Anda dilindungi
+
+| Apa | Caranya |
+| --- | --- |
+| **Basis data** | basis data SQLite lokal yang dienkripsi dengan SQLCipher. Kuncinya acak, dibuat dengan generator yang aman secara kriptografis, dan disimpan di penyimpanan aman milik platform — penyimpanan aman Windows, atau Rantai Kunci macOS |
+| **Kata sandi akun Anda** | di-hash dengan PBKDF2-SHA512 sebanyak 600.000 iterasi. Hash lama yang lebih lemah ditingkatkan saat Anda masuk berikutnya |
+| **Kunci pemulihan** | 125 bit acak, hanya disimpan sebagai hash seperti kata sandi, dan ditampilkan kepada Anda satu kali |
+| **Ekspor vault** | AES-256-GCM, dengan kunci yang diturunkan dari frasa sandi Anda dengan PBKDF2-SHA512 |
+| **Kredensial NAS** | diteruskan ke API pemasangan sistem operasi sebagai kredensial terpisah, tidak pernah di baris perintah tempat proses lain dapat membacanya |
+| **Akun lain** | setiap kueri dibatasi pada akun yang sedang masuk; satu akun tidak dapat membaca drive, pengaturan, atau riwayat akun lain |
+| **Baris perintah** | named pipe yang hanya dapat dibuka oleh akun pengguna Anda sendiri, dan menolak selama belum ada yang masuk atau Helix terkunci |
+
+Helix menolak membuat basis data yang kuncinya tidak dapat disimpan, dan tidak pernah membuat kunci baru selama basis data masih ada, jadi kegagalan sementara tidak akan meninggalkan basis data yang tidak dapat dibuka siapa pun.
+
+## Mengunci dan memulihkan
+
+- [Kunci otomatis](/docs/settings/) meminta kata sandi Anda setelah waktu tertentu tanpa aktivitas, dan tombol **Kunci** di bilah sisi langsung mengunci. Pintasan global dan permintaan dari baris perintah ditolak selama terkunci.
+- **Lupa kata sandi?** di halaman masuk memerlukan nama pengguna dan kunci pemulihan Anda. Kunci yang salah dan nama pengguna yang tidak dikenal mendapat jawaban yang sama, jadi formulir itu tidak mengungkapkan akun mana yang ada.
+
+## Pembaruan
+
+Pemeriksaan pembaruan adalah pembacaan API rilis publik GitHub tanpa autentikasi. Saat Anda memilih memasang pembaruan, unduhannya dicocokkan dengan digest SHA-256 yang diterbitkan GitHub sebelum ada yang diekstrak, dan folder pemasangan hanya diganti setelah build baru diverifikasi. Rilis juga dapat ditandatangani dengan kunci rilis; lihat [Merilis](/docs/releasing/) tentang apa yang dibuktikan dan tidak dibuktikan olehnya.
+
+<Callout type="warn">
+Arsip rilis tidak memiliki tanda tangan kode. Windows SmartScreen dan macOS Gatekeeper tidak mengenalnya, dan aplikasi macOS tidak dinotarisasi. Unduh Helix hanya dari [halaman rilis](https://github.com/HilthonTT/Helix/releases).
+</Callout>
+
+## Yang tidak dilindunginya
+
+Seseorang yang sudah masuk ke akun komputer Anda, atau yang memiliki akses administrator atau akses fisik, berada di luar jangkauan perlindungan Helix. Kata sandi NAS juga dikirim ke NAS dengan perlindungan apa pun yang diberikan konfigurasi SMB Anda.
+
+## Melaporkan kerentanan
+
+Mohon **jangan membuka issue publik**. Laporkan secara privat lewat [security advisory GitHub](https://github.com/HilthonTT/Helix/security/advisories/new), dengan menjelaskan masalahnya, versi yang terdampak, dan cara mereproduksinya.
+
+Jangan pernah menyertakan kredensial asli, alamat NAS asli, atau file `.helixvault` asli — gunakan nilai contoh.
+
+| Yang dapat Anda harapkan | Dalam waktu |
+| --- | --- |
+| Konfirmasi penerimaan | 7 hari |
+| Penilaian dan rencana waktu perbaikan | 14 hari |
+
+Perbaikan hanya dirilis dalam versi terbaru; rilis lama tidak ditambal. Nama Anda dicantumkan dalam catatan rilis kecuali Anda tidak menginginkannya.
+
+Dalam cakupan: basis data terenkripsi dan kuncinya, hashing kata sandi dan proses masuk, enkripsi vault, cara kredensial NAS sampai ke sistem operasi, dan isolasi antarakun. Di luar cakupan: serangan yang memerlukan akun yang sudah dibobol atau akses administrator, serta kerentanan di Windows, macOS, .NET, atau paket pihak ketiga, yang seharusnya dilaporkan ke pembuatnya.

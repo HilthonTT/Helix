@@ -1,0 +1,94 @@
+export const metadata = { title: "アーキテクチャ" };
+
+# アーキテクチャ
+
+Helix は Clean Architecture を採用しています。4 つのレイヤーと共有カーネルで構成され、依存関係は内側にのみ向かいます。このルールはテストで強制しているため、違反する変更はビルドに失敗します。
+
+```
+Helix.App               MAUI のページ、ビューモデル、通知領域、ローカライズ、DI の構成
+   │
+Helix.Infrastructure    EF Core + SQLCipher、プラットフォーム サービス、更新の確認
+   │
+Helix.Application       ユースケース（ハンドラー）と、それに必要なインターフェイス
+   │
+Helix.Domain            エンティティ、ドメイン エラー、リポジトリのインターフェイス
+   │
+SharedKernel            Result、Error、Entity、Enumeration（フレームワーク非依存）
+```
+
+## レイヤー
+
+| プロジェクト | 内容 | 参照してはならないもの |
+| --- | --- | --- |
+| `SharedKernel` | `Result`、`Result<T>`、`Error`、`Entity`、`Enumeration`、`Ensure` | MAUI、EF Core、リポジトリ内のほかのすべて |
+| `Helix.Domain` | エンティティとリポジトリのインターフェイス。集約ごとに 1 フォルダー（`Drives/`、`DriveGroups/`、`Schedules/`、`Settings/`、`Users/`、`Auditlogs/`） | MAUI、EF Core、Application、Infrastructure |
+| `Helix.Application` | `Features/`（機能ごとに 1 フォルダー、`Commands` と `Queries` に分割）、`Abstractions/`（インターフェイスのみ）、`Core/`（機能をまたぐヘルパー） | Infrastructure、MAUI |
+| `Helix.Infrastructure` | データベース、リポジトリ、暗号処理、すべてのプラットフォーム サービス | プレゼンテーション層 |
+| `Helix.App` | XAML ページ、ビューモデル、バックグラウンド サービス、通知領域、ローカライズ | — |
+| `Helix.Tui` | [ターミナル インターフェイス](/docs/terminal/)。Windows のみ。アプリの翻訳を共有し、同じハンドラーを呼び出します | `Helix.App` |
+
+ファイルやフォルダーの選択、パスフレーズの入力など、人の応答が必要なものは `Application/Abstractions/Desktop` のインターフェイスとして定義し、プレゼンテーション層で実装しています。これにより、すべてのハンドラーをどの OS でも単体テストできます。
+
+**名前空間はフォルダーと完全に一致させます。** ファイルを移動したら、名前空間も移動してください。
+
+## ハンドラー
+
+すべてのユースケースは、マーカー インターフェイス `IHandler` を実装する sealed クラスで、`Helix.Application/Features/` の下に置きます。
+
+```csharp
+public sealed class CreateDrive(IDriveRepository repo, IUnitOfWork uow, ...) : IHandler
+{
+    public sealed record Request(/* 入力 */);
+
+    public async Task<Result<Drive>> Handle(Request request, CancellationToken ct = default)
+    {
+        // 1. 要求を検証する
+        // 2. ILoggedInUser で認可する
+        // 3. リポジトリを通じてドメイン ルールを確認する
+        // 4. リポジトリを通じて変更する
+        // 5. await uow.SaveChangesAsync(ct)
+        // 6. Result / Result<T> を返す
+    }
+}
+```
+
+ハンドラーは **想定内の失敗で例外をスローしません**。`DriveErrors` などの静的エラー クラスの `Error` を持つ `Result` を返します。新しいハンドラーは `Helix.Application/DependencyInjection.cs` に登録します。
+
+ハンドラーのライフタイムはスコープ単位です。プレゼンテーション層は操作ごとに新しい DI スコープで呼び出すため、それぞれが専用の `AppDbContext` を持ちます。
+
+```csharp
+Result result = await ScopedHandler.HandleAsync(
+    (ConnectDrive h) => h.Handle(new ConnectDrive.Request(driveId)));
+```
+
+ハンドラーをビューモデルやページのフィールドに保持しないでください。`App.ServiceProvider` から解決して保持してよいのは、`ILoggedInUser`、`INasConnector`、`IDriveMonitor` など、ごく一部のシングルトンだけです。
+
+## プラットフォームの境界
+
+7 つの抽象化は OS ごとに実装が本質的に異なり、`AddPlatformServices()` 内の `#if WINDOWS` / `#elif MACCATALYST` で切り替えて登録しています。
+
+| 抽象化 | Windows | macOS |
+| --- | --- | --- |
+| `INasConnector` | WNet（`mpr.dll`）、`Z:` にマウント | `NetFSMountURLSync`、`~/Helix Drives/Z` にマウント |
+| `IStartupService` | スタートアップ フォルダーの `.lnk` | LaunchAgent の plist |
+| `IDesktopService` | デスクトップの `.lnk` | `.app` へのシンボリックリンク |
+| `ITrayIcon` | `Shell_NotifyIcon` | Objective-C ランタイム経由の `NSStatusItem` |
+| `IStorageProbe` | `Z:\` を測定 | `~/Helix Drives/Z` を測定 |
+| `IIdleTimeProvider` | `GetLastInputInfo` | `CGEventSourceSecondsSinceLastEventType` |
+| `INetworkLocation` | `SendARP` によるデフォルト ゲートウェイの MAC アドレス | `route get default` と `arp` |
+
+ホストへの到達確認、Wake-on-LAN、アドレスの選択、ドライブの診断、フォルダーを開く処理など、OS に関わるそれ以外のものは、両方のヘッドで 1 つの実装を共有しています。
+
+## 永続化
+
+`AppDbContext` は `IDbContext` と `IUnitOfWork` の両方を実装します。SQLite データベースは、プラットフォームの安全なストアにあるキーを使って SQLCipher で暗号化されます。エンティティの構成は `Database/Configurations/` にあり、保存時に EF のインターセプターが監査エントリを書き込みます。
+
+## アーキテクチャ テスト
+
+`tests/ArchitectureTests` は NetArchTest を使って設計を維持します。
+
+- `Layers/LayerTests.cs` — レイヤー間の依存の向きと、Application が MAUI に依存しないこと。
+- `Infrastructure/InfrastructureTests.cs` — Infrastructure の名前空間がフォルダーと一致すること。
+- `Application/ApplicationTests.cs` — ハンドラーの規約と名前空間。
+
+テストが失敗した場合、直すべきはテストではなく設計です。特に注意が必要な部分の理由は、リポジトリの `CLAUDE.md` に詳しく記録されています。

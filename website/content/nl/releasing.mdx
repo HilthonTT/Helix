@@ -1,0 +1,85 @@
+export const metadata = { title: "Releases uitbrengen" };
+
+# Releases uitbrengen
+
+Een release is een gepushte `v*`-tag. De releaseworkflow bouwt elk archief, ondertekent ze eventueel en voegt ze toe aan een GitHub-release, waar het updateprogramma in de app zoekt.
+
+## 1. Verhoog de versie
+
+De versie staat in `src/Helix.App/Helix.App.csproj`:
+
+```xml
+<ApplicationDisplayVersion>2.2.8</ApplicationDisplayVersion>
+<ApplicationVersion>3</ApplicationVersion>
+```
+
+`ApplicationDisplayVersion` bestaat uit drie delen, zodat hij met de tag overeenkomt (`v2.2.8`). Verhoog alleen de versie in de `.csproj`.
+
+<Callout type="warn">
+Laat `Platforms/Windows/Package.appxmanifest` op de tijdelijke waarde `0.0.0.0` staan. Op Windows wordt de actieve versie uit dat manifest gelezen, en MAUI schrijft `ApplicationDisplayVersion` er alleen in als die tijdelijke waarde er staat; een echt nummer krijgt voorrang, en dan biedt de app zichzelf een update aan. Een build-target in de `.csproj` vernieuwt ook het verouderde gegenereerde manifest onder `obj` als de versie verandert — toont de zijbalk nog de oude versie, voer dan `./scripts/clean.ps1` uit en bouw opnieuw.
+</Callout>
+
+## 2. Schrijf de changelog
+
+Verplaats de items onder `## [Unreleased]` in `CHANGELOG.md` naar een nieuwe kop `## [x.y.z] - YYYY-MM-DD`, laat er een lege `## [Unreleased]` boven staan en voeg onderaan de vergelijkingslink toe:
+
+```md
+[x.y.z]: https://github.com/HilthonTT/Helix/compare/v<previous>...vx.y.z
+```
+
+De releaseworkflow gebruikt die sectie, gevolgd door de vergelijkingslink, als opmerkingen bij de GitHub-release. Een tag zonder sectie krijgt de automatisch gemaakte opmerkingen van GitHub, met een waarschuwing.
+
+## 3. Probeer het publiceren lokaal
+
+`publish.ps1` voert dezelfde Windows-publicatie uit als de workflow:
+
+```powershell
+./scripts/publish.ps1                                        # publish/win-x64
+./scripts/publish.ps1 -Runtime win-x64, win-arm64 -Zip -Tag v2.2.8
+```
+
+Elke runtime wordt inclusief alle benodigdheden gepubliceerd naar `publish/<rid>`, die eerst wordt leeggemaakt, en met `-Zip` ingepakt als `artifacts/Helix-<tag>-<rid>.zip`. Zonder `-Tag` wordt de nieuwste tag gebruikt die vanaf `HEAD` bereikbaar is. Lokale archieven worden nooit ondertekend. Het macOS-archief kan alleen op een Mac worden gemaakt en komt normaal gesproken uit de workflow.
+
+## 4. Tag en push
+
+```sh
+git tag v2.2.8
+git push origin v2.2.8
+```
+
+`.github/workflows/release.yml` kun je ook handmatig starten, met een tag als invoer.
+
+| Job | Runner | Levert op |
+| --- | --- | --- |
+| **Publish win-x64** / **win-arm64** | `windows-latest` | `Helix-<tag>-win-x64.zip`, `Helix-<tag>-win-arm64.zip` |
+| **Publish maccatalyst** | `xcode-27` | `Helix-<tag>-macos.zip`, een universele niet-ondertekende `.app`, ingepakt met `ditto`. De release wordt alleen gemaakt als deze en beide Windows-jobs slagen |
+| **Create GitHub release** | `ubuntu-latest` | ondertekent de archieven als er een sleutel is ingesteld, en maakt daarna de release met de sectie van die versie uit `CHANGELOG.md` als opmerkingen; bestaat de release al, dan worden de archieven eraan toegevoegd (en de opmerkingen vernieuwd) |
+
+## Bestandsnamen zijn belangrijk
+
+Het updateprogramma kiest zijn download op de aanduiding in de bestandsnaam — `-win-x64.`, `-win-arm64.` of `-macos.` — en kijkt alleen naar `.zip`-bestanden. Houd je exact aan het patroon `Helix-<tag>-<moniker>.zip`, en publiceer nooit een ander bestand met zo’n aanduiding in de naam.
+
+## Ondertekenen
+
+Releases kunnen een losse **ECDSA P-256**-handtekening over de SHA-256 van elk archief bevatten, die de app controleert met een ingebouwde publieke sleutel. De digest van GitHub zelf bewijst alleen dat de bytes ongeschonden zijn aangekomen; de handtekening bewijst wie ze heeft gebouwd.
+
+1. Genereer één keer een sleutelpaar, op een plek die je vertrouwt en buiten de repository:
+
+   ```sh
+   openssl ecparam -name prime256v1 -genkey -noout -out helix-release.pem
+   openssl ec -in helix-release.pem -pubout -outform DER | base64 -w0
+   ```
+
+2. Zet de volledige privésleutel (`.pem`) als `RELEASE_SIGNING_KEY` in de Actions-geheimen van de repository. Zonder die sleutel wordt de release niet-ondertekend gepubliceerd, met een waarschuwing.
+3. Zet de publieke sleutel in base64 in `UpdateConfiguration.SigningPublicKey`.
+4. Maak een offline back-up van de privésleutel. Raak je hem kwijt, dan accepteren installaties met de ingebouwde sleutel geen updates meer tot ze handmatig worden vervangen.
+
+<Callout type="warn">
+Breng stap 2 en 3 **één release na elkaar** uit: publiceer eerst een ondertekende release, en daarna de build waarin de sleutel is ingebouwd. Zolang de sleutel leeg is, wordt er niets gecontroleerd; is hij eenmaal ingesteld, dan wordt de update bij een ontbrekende of verkeerde handtekening geweigerd.
+</Callout>
+
+Een ondertekende release krijgt één extra bestand, `Helix-<tag>-signatures.txt`, met per archief een regel `<asset name> <base64 signature>`. Het is één manifest en geen `.sig` naast elk archief, omdat oudere builds hun download op aanduiding kiezen zonder op de extensie te letten, en `Helix-<tag>-win-x64.zip.sig` zou dan ook passen. **Geef het geen naam waarin een aanduiding voorkomt.**
+
+Er is geen intrekkingslijst. Wil je van sleutel wisselen, publiceer dan één release die met beide sleutels is ondertekend, of accepteer dat oudere installaties één keer handmatig moeten worden bijgewerkt.
+
+De handtekening is geen codehandtekening voor de archieven: SmartScreen en Gatekeeper kennen ze nog steeds niet, en wie voor het eerst van de releasepagina downloadt, vertrouwt op GitHub en het account. Alle details staan in `docs/release-signing.md` in de repository.

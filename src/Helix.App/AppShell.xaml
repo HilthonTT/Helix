@@ -37,7 +37,7 @@
                       RadioButtonGroup.SelectedValue="{Binding SelectedRoute}">
 
                     <HorizontalStackLayout Grid.Row="0" Spacing="12" Margin="20,24,20,22">
-                        <Image Source="helix_logo.png"
+                        <Image Source="{DynamicResource LogoImage}"
                                Aspect="AspectFit"
                                WidthRequest="34"
                                HeightRequest="34"

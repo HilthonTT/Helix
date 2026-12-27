@@ -1,0 +1,49 @@
+export const metadata = { title: "Mulai cepat" };
+
+# Mulai cepat
+
+Dari pemasangan baru hingga share terpasang dalam empat langkah.
+
+## 1. Daftarkan akun
+
+Saat pertama kali dijalankan, Helix membuka halaman pendaftaran. Pilih nama pengguna dan kata sandi, lalu tekan **Daftar** (atau <Kbd>Ctrl</Kbd>+<Kbd>Enter</Kbd>).
+
+Akun ini hanya ada di komputer ini; tidak ada yang dikirim ke mana pun. Beberapa orang dapat memiliki akun masing-masing di satu komputer, dan setiap orang hanya melihat drive, pengaturan, dan riwayatnya sendiri.
+
+<Media src="sign-in.png" alt="Halaman masuk Helix dengan kolom nama pengguna dan kata sandi" caption="Halaman masuk. Untuk pertama kali, daftar lewat tautan di bawahnya." />
+
+## 2. Simpan kunci pemulihan Anda
+
+Tepat setelah pendaftaran, Helix menampilkan **kunci pemulihan**: 25 karakter dalam lima kelompok. Kunci ini ditampilkan sekali dan hanya hash-nya yang disimpan.
+
+<Callout type="warn">
+Catat atau simpan di pengelola kata sandi. Jika Anda lupa kata sandi, **Lupa kata sandi?** di halaman masuk meminta nama pengguna dan kunci ini, lalu memungkinkan Anda memilih kata sandi baru. Tanpanya, tidak ada jalan untuk masuk kembali ke akun.
+</Callout>
+
+Pengetikannya tidak harus persis — huruf besar-kecil, spasi, dan tanda hubung yang terlewat tidak berpengaruh, dan `O`, `I`, serta `L` dibaca sebagai `0`, `1`, dan `1`. Memakainya untuk mengatur ulang kata sandi akan menghasilkan kunci baru, yang ditampilkan dengan cara yang sama.
+
+## 3. Tambahkan drive pertama Anda
+
+Di dasbor, tekan **Tambahkan Drive** (atau <Kbd>Ctrl</Kbd>+<Kbd>A</Kbd>) lalu isi:
+
+| Kolom | Contoh |
+| --- | --- |
+| Huruf | `Z` — hanya huruf yang kosong yang ditawarkan |
+| Nama drive | `Photos` — nama share di NAS |
+| Alamat NAS | `192.168.1.6`, `nas.local`, atau `MYNAS` |
+| Nama pengguna / kata sandi NAS | akun di NAS |
+
+Nama drive adalah share yang dipasang Helix, jadi `Photos` di `192.168.1.6` menjadi `\\192.168.1.6\Photos`. Di Windows, **Telusuri share** menampilkan apa yang ditawarkan server dan mengisikannya untuk Anda. **Uji koneksi** memeriksa alamat, share, dan kata sandi tanpa memasang apa pun, dan **Simpan** menyimpan drive.
+
+[Menambahkan drive](/docs/adding-drives/) membahas setiap kolom dan sakelar.
+
+## 4. Sambungkan
+
+Baris baru menampilkan label abu-abu **Terputus**. Klik label itu, atau pilih barisnya dan tekan <Kbd>Enter</Kbd>. Label berubah hijau, dan drive kini menjadi `Z:` di Explorer (di macOS, sebuah folder di bawah `~/Helix Drives`). Tombol folder di baris itu membukanya.
+
+Jika label berubah merah atau kuning, tombol stetoskop menjalankan [pemeriksaan koneksi](/docs/diagnosing/) yang menjelaskan alasannya.
+
+## Selanjutnya
+
+- Aktifkan **Sambungkan drive otomatis saat Helix dibuka** dan **Jalankan saat startup** di [Pengaturan](/docs/settings/) agar drive Anda siap setiap kali Anda masuk.
+- Pelajari bagian lain dari [dasbor](/docs/dashboard/).

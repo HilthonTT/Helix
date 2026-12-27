@@ -4,18 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import { allDocs, docs } from "@/lib/docs";
+import type { DocSection } from "@/lib/docs";
 
 function useCurrent() {
   const path = usePathname();
   return path.endsWith("/") ? path : `${path}/`;
 }
 
-export function DocsSidebar() {
+export function DocsSidebar({ sections }: { sections: DocSection[] }) {
   const current = useCurrent();
   return (
     <nav className="space-y-8 text-sm">
-      {docs.map((section) => (
+      {sections.map((section) => (
         <div key={section.title}>
           <p className="label mb-3 flex items-center gap-2">
             <span className="size-1.5 rounded-full bg-signal" />
@@ -46,7 +46,16 @@ export function DocsSidebar() {
   );
 }
 
-export function DocsPager() {
+export function DocsPager({
+  sections,
+  previousLabel,
+  nextLabel,
+}: {
+  sections: DocSection[];
+  previousLabel: string;
+  nextLabel: string;
+}) {
+  const allDocs = sections.flatMap((s) => s.links);
   const current = useCurrent();
   const index = allDocs.findIndex((d) => d.href === current);
   const prev = index > 0 ? allDocs[index - 1] : undefined;
@@ -60,7 +69,7 @@ export function DocsPager() {
           className="group bg-panel p-5 transition hover:bg-ink-850"
         >
           <span className="label flex items-center gap-1">
-            <ArrowLeft className="size-3" /> Previous
+            <ArrowLeft className="size-3" /> {previousLabel}
           </span>
           <span className="mt-1 block font-semibold text-paper group-hover:text-signal-soft">
             {prev.title}
@@ -75,7 +84,7 @@ export function DocsPager() {
           className="group bg-panel p-5 text-right transition hover:bg-ink-850"
         >
           <span className="label flex items-center justify-end gap-1">
-            Next <ArrowRight className="size-3" />
+            {nextLabel} <ArrowRight className="size-3" />
           </span>
           <span className="mt-1 block font-semibold text-paper group-hover:text-signal-soft">
             {next.title}

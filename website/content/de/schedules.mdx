@@ -1,0 +1,60 @@
+export const metadata = { title: "Zeitpläne" };
+
+# Zeitpläne
+
+Ein Zeitplan verbindet oder trennt eine Gruppe oder alle Laufwerke oder führt einen [Sync-Auftrag](/docs/files/) aus, zu einer Uhrzeit an ausgewählten Tagen: „*Büro* werktags um 07:00 verbinden“, „alles um 23:00 trennen“, „*Fotos-Backup* täglich um 02:00 ausführen“.
+
+## Einen Zeitplan anlegen
+
+Öffnen Sie **Laufwerke → Zeitpläne** (<Kbd>Ctrl</Kbd>+<Kbd>T</Kbd>) und drücken Sie **Neuer Zeitplan**.
+
+| Feld | Möglichkeiten |
+| --- | --- |
+| **Aktion** | Verbinden, Trennen oder Sync-Auftrag ausführen |
+| **Laufwerke** / **Sync-Auftrag** | **Alle Laufwerke** oder eine Ihrer [Gruppen](/docs/groups/); bei **Sync-Auftrag ausführen** einer Ihrer [Sync-Aufträge](/docs/files/) |
+| **Uhrzeit** | eine Uhrzeit |
+| **Tage** | haken Sie die Wochentage an, an denen er läuft |
+
+Die Liste beschreibt jeden Zeitplan in Worten — was er macht und wann, etwa „Werktags um 07:00“. Der Schalter in jeder Zeile (**Diesen Zeitplan ausführen**) schaltet einen Zeitplan aus, ohne ihn zu löschen; mit Stift und Papierkorb bearbeiten und löschen Sie ihn.
+
+## Wann er läuft
+
+Zeitpläne laufen, solange Sie bei Helix angemeldet sind — **auch hinter dem Sperrbildschirm**, denn ein Zeitplan ist ein Dauerauftrag wie das Wiederverbinden im Hintergrund. Sie enden, wenn Sie sich abmelden oder Helix beenden.
+
+Es gilt die Ortszeit Ihres Computers. Wenn Sie reisen und die Zeitzone wechselt, bedeutet 07:00 eben 07:00 an Ihrem jetzigen Ort.
+
+### Die zehn Minuten Kulanz
+
+Ein Zeitplan läuft, wenn sein Zeitpunkt **höchstens zehn Minuten zurückliegt**. Wurde er um mehr verpasst — der Computer schlief, Helix lief nicht, niemand war angemeldet —, wird er **übersprungen, nicht verspätet ausgeführt**:
+
+- Klappen Sie um 08:00 einen Laptop auf, der um 23:00 schlief, werden nicht im Moment des Aufwachens alle Laufwerke getrennt.
+- Ein „um 07:00 verbinden“, das bis 10:00 verpasst wurde, wird übersprungen; dafür gibt es das automatische Verbinden beim Start.
+- Zehn Minuten reichen trotzdem, wenn der Computer ein paar Minuten nach der vollen Stunde aufwacht oder Sie sich genau zur geplanten Zeit anmelden.
+
+Ein Zeitplan, den Sie heute erst **nach** seiner Uhrzeit anlegen oder bearbeiten, wartet auf den nächsten Termin, statt sofort loszulaufen.
+
+Jeder Termin läuft einmal. Ein fehlgeschlagener Lauf wird gemeldet und nicht wiederholt; den Rest übernehmen das Wiederverbinden im Hintergrund und Sie.
+
+## Was er macht
+
+Ein geplanter Lauf entspricht dem Klick auf eine Gruppe: Jedes Laufwerk im Ziel wird verbunden oder getrennt, egal ob **Automatisch verbinden** eingeschaltet ist.
+
+Die einzige Ausnahme ist die Bindung an das Heimnetz. Beim **Verbinden** wird ein Laufwerk, das [an sein Heimnetz gebunden](/docs/away-from-home/) ist und keine Adresse für unterwegs hat, ausgelassen, wenn dieser Computer woanders ist. Ein „Büro verbinden“ um 07:00 versucht also am Samstag zu Hause nicht, ein NAS am anderen Ende der Stadt zu erreichen — oder zu wecken. Beim **Trennen** spielt die Bindung keine Rolle: Ein über ein VPN eingebundenes Laufwerk wird um 23:00 trotzdem getrennt.
+
+## Einen Sync-Auftrag ausführen
+
+Ein Zeitplan mit Sync-Auftrag startet diesen im Hintergrund und macht weiter; gleichzeitig fällige Zeitpläne für Laufwerke warten nicht darauf. Sorgen Sie dafür, dass die Laufwerke, von denen der Auftrag liest und auf die er schreibt, bis dahin verbunden sind: Ein Zeitplan, der sie ein paar Minuten früher verbindet, erledigt das. Fehlt die Quelle oder das Ziel, wird der Lauf als fehlgeschlagen gemeldet, und auf der lokalen Festplatte wird nichts angelegt.
+
+<Callout type="warn">
+Ein **Spiegel-Auftrag** aus einem Zeitplan **kopiert, löscht aber nie**. Helix fragt vor jeder Spiegelung nach, die etwas löscht, und um 02:00 ist niemand da, der antwortet. Deshalb bleiben die Dateien, die eine Spiegelung entfernen würde, im Ziel, und die Benachrichtigung nennt ihre Anzahl. Führen Sie den Auftrag auf der Seite **Dateien** aus, um sie zu löschen.
+</Callout>
+
+Ein Auftrag, der bereits läuft, ob von der Seite „Dateien“ oder aus einem früheren Zeitplan, wird kein zweites Mal gestartet; dieser Lauf wird als fehlgeschlagen gemeldet.
+
+## Wie Sie davon erfahren
+
+Jeder Lauf sagt, was er getan hat — „Büro wurde planmäßig verbunden“ —, als Benachrichtigung im Infobereich, wenn das Symbol dort angezeigt wird, sonst als Banner im Fenster. Waren einige Laufwerke nicht erreichbar, steht auch das dabei.
+
+<Callout>
+Zeitpläne und Gruppen sind in einem [Laufwerks-Export](/docs/import-export/) enthalten; wenn Sie einen Tresor auf einem anderen Rechner wiederherstellen, kommen sie also mit den Laufwerken zurück. Zeitpläne, die einen Sync-Auftrag ausführen, bleiben zurück, wie die Sync-Aufträge selbst. Löschen Sie einen Sync-Auftrag, werden auch die Zeitpläne gelöscht, die ihn ausführen.
+</Callout>

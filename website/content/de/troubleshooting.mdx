@@ -1,0 +1,91 @@
+export const metadata = { title: "Fehlerbehebung" };
+
+# Fehlerbehebung
+
+Beginnen Sie mit der [Verbindungsprüfung](/docs/diagnosing/) für das betroffene Laufwerk — sie beantwortet die meisten Fragen nach dem Muster „Warum verbindet sich das nicht?“ von selbst. Diese Seite behandelt, was sie nicht beantworten kann.
+
+## „Mehrfache Verbindungen zu einem Server“ — Anmeldekonflikte
+
+Windows erlaubt **für die gesamte Anmeldesitzung nur einen Satz Anmeldedaten pro Server**. Ist etwas bereits unter einem Konto mit dem NAS verbunden — eine im Explorer zugeordnete Freigabe, ein Backup-Programm, ein Explorer-Fenster mit einem Pfad wie `\\NAS\share` —, wird das Einbinden mit einem anderen Konto abgelehnt.
+
+Das meiste davon umgeht Helix von selbst:
+
+- Es bindet die Freigaben eines NAS nacheinander ein, damit „alle verbinden“ sich nicht selbst in die Quere kommt.
+- Hält noch etwas anderes den Server, schließt sich das Laufwerk dieser Sitzung an und verbindet sich mit dem Konto, das sie verwendet.
+- Ist die Sitzung ein Überbleibsel, das niemand mehr nutzt, hebt Helix sie auf und versucht es mit den eigenen Anmeldedaten des Laufwerks.
+- Als letzten Ausweg bindet es unter dem anderen Namen des Servers ein (IP-Adresse statt Hostname), den Windows als anderen Server behandelt.
+
+Meldet die Prüfung trotzdem einen **Sitzungskonflikt**, schließen Sie alle Explorer-Fenster und trennen Sie alle Zuordnungen, die das NAS verwenden, und versuchen Sie es dann erneut. Wenn Sie das NAS per IP ansprechen, vermeidet **Über den Servernamen verbinden** beim Laufwerk den Konflikt von vornherein. Unter macOS gibt es das alles nicht: Dort erfolgt die Anmeldung für jede Einbindung einzeln.
+
+## Ein neues Passwort „funktioniert“, egal was Sie eingeben
+
+Wegen der oben genannten Regel wird ein Laufwerk, solange **andere Freigaben desselben NAS eingebunden sind**, über deren bestehende Sitzung eingebunden, und sein eigenes gespeichertes Passwort wird nie geprüft. Wenn Sie ein Passwort ändern und nur dieses eine Laufwerk neu verbinden, scheint es zu funktionieren, selbst wenn das Passwort falsch ist.
+
+Um ein Passwort wirklich zu testen, trennen Sie zuerst alle Laufwerke auf diesem NAS und verbinden dann oder starten die Verbindungsprüfung. Die Prüfung warnt Sie, wenn das Passwort ungeprüft blieb.
+
+## WebDAV- oder NFS-Laufwerke lassen sich nicht verbinden
+
+Unter Windows laufen WebDAV und NFS jeweils über einen Client, den Windows nicht immer startet oder installiert.
+
+**„Der WebDAV-Client von Windows läuft nicht“**: Starten Sie den Dienst **WebClient**. Öffnen Sie *Dienste* (`services.msc`), suchen Sie **WebClient**, stellen Sie den **Starttyp** auf *Automatisch*, damit er auch nach einem Neustart läuft, und drücken Sie **Starten**. Oder in einer Eingabeaufforderung mit Administratorrechten:
+
+```powershell
+Set-Service WebClient -StartupType Automatic
+Start-Service WebClient
+```
+
+**„Der Client für NFS von Windows ist nicht installiert“**: Öffnen Sie *Windows-Features aktivieren oder deaktivieren*, haken Sie **Dienste für NFS → Client für NFS** an und starten Sie neu. In den Home-Editionen von Windows ist er nicht enthalten; verwenden Sie auf diesen Rechnern SMB.
+
+Läuft der Client und das Laufwerk scheitert trotzdem:
+
+- **WebDAV** verbindet nur über HTTPS. Prüfen Sie, ob HTTPS auf dem Server eingeschaltet ist und ob **Port** dazu passt. Synology verwendet 5006 für WebDAV über HTTPS; lassen Sie das Feld nur leer, wenn der Server auf 443 antwortet. Ein Zertifikat, dem Windows nicht vertraut, etwa das selbstsignierte des NAS, wird abgelehnt: Installieren Sie auf dem NAS ein vertrauenswürdiges Zertifikat, oder fügen Sie sein Zertifikat den vertrauenswürdigen Stammzertifizierungsstellen von Windows hinzu.
+- Bei **NFS** entscheidet der Server. Lassen Sie die IP-Adresse dieses Computers in den NFS-Berechtigungen des Exports zu, und prüfen Sie, ob der Pfad in **Name des Laufwerks** genau der Exportpfad ist, den der Server aufführt, etwa `/volume1/media`.
+
+Die Verbindungsprüfung testet jedes Protokoll auf seinem eigenen Port. Sie erfahren also, ob der Server auf 2049 für NFS oder auf dem WebDAV-Port antwortet, bevor Sie sich mit Berechtigungen befassen.
+
+## Verbindungen laufen in ein Zeitlimit
+
+Das Einbinden wartet bis zu dreißig Sekunden, bevor es aufgibt. Ein per Name angesprochenes NAS überhaupt zu finden, kann mehrere Sekunden dauern, besonders direkt nach der Anmeldung.
+
+- Meldete ein Laufwerk **Zeitüberschreitung bei der Verbindung** und kam dann doch noch, bemerkt Helix das, entfernt den Fehler und markiert das Laufwerk als verbunden.
+- Treten Zeitüberschreitungen häufig auf, versuchen Sie es mit der IP-Adresse des NAS statt mit seinem Namen oder umgekehrt.
+- Ein abwesendes NAS wird in etwa zwei Sekunden erkannt und als **Nicht erreichbar** angezeigt, nicht als Zeitüberschreitung.
+
+## Laufwerke zeigen „Nicht erreichbar“ oder „Unterwegs“
+
+**Nicht erreichbar** bedeutet, dass das NAS gar nicht geantwortet hat: ausgeschaltet, im Ruhezustand oder in einem anderen Netzwerk. Helix versucht es alle 30 Sekunden erneut. Geben Sie dem Laufwerk eine [Wake-on-LAN-Adresse](/docs/away-from-home/), wenn das NAS schläft, oder eine Adresse für unterwegs, wenn Sie es über ein VPN erreichen.
+
+**Unterwegs** bedeutet, dass das Laufwerk an sein Heimnetz gebunden ist und Sie woanders sind. Das ist kein Fehler; ein Klick auf die Statusanzeige verbindet es trotzdem.
+
+## Ein von mir getrenntes Laufwerk ist wieder da
+
+Laufwerke, die Sie selbst trennen, verbindet Helix nie wieder. Ist bei einem Laufwerk aber **Bei der Windows-Anmeldung wiederherstellen** eingeschaltet, stellt Windows selbst es bei der nächsten Anmeldung wieder her; schalten Sie das aus, wenn Sie es nicht möchten.
+
+## Protokolle und die Diagnose-Zip-Datei
+
+Helix führt 14 Tage lang Protokoll darüber, was es getan hat — einschließlich unbeaufsichtigter Wiederverbindungen —, und beginnt alle 2 MB eine neue Datei.
+
+| Plattform | Protokollordner (Release-Builds) |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\Helix.App\Helix.App\Data\logs` |
+| macOS | `logs` im Datenordner der App in Ihrer Benutzer-Library |
+
+**Einstellungen → Diagnoseprotokolle → Exportieren** speichert alle in einer Zip-Datei. Hängen Sie sie an ein [GitHub-Issue](https://github.com/HilthonTT/Helix/issues) an. Passwörter, Hosts und Freigabenamen stehen, vom Laufwerksbuchstaben abgesehen, nicht in den Protokollen; lesen Sie sie aber vor dem Senden durch, wenn Sie unsicher sind. Der Updater schreibt im selben Ordner sein eigenes `helix-updates.log`.
+
+<Media src="audit-log.png" alt="Die Seite „Prüfprotokoll“ mit Abbrüchen und Wiederverbindungen, die neuesten zuerst" caption="Auch das Prüfprotokoll hält jeden Abbruch und jede automatische Wiederverbindung fest." />
+
+## Leere Datenbank nach einem Update
+
+Zeigt Helix nach einem Update plötzlich die Registrierungsseite und keine Laufwerke, liest es mit ziemlicher Sicherheit einen anderen Datenordner, und nichts wurde gelöscht. Release-Builds bewahren ihre Daten in `%LOCALAPPDATA%\Helix.App\Helix.App\Data` auf. Ein aus dem Quellcode gebautes Helix mit anderem Paketnamen legt seine Daten an anderer Stelle unter `%LOCALAPPDATA%` ab.
+
+1. Registrieren Sie noch kein neues Konto.
+2. Suchen Sie unter `%LOCALAPPDATA%` nach einem anderen Ordner, der `helix.db` enthält.
+3. Öffnen Sie ein Issue mit der Diagnose-Zip-Datei; das Protokoll nennt den Ordner, den jeder Start verwendet hat.
+
+## Helix startet nicht
+
+Lässt sich die Datenbank nicht öffnen oder ihr Schlüssel nicht lesen, zeigt Helix eine einzige Meldung mit dem Grund und dem Protokollordner und beendet sich dann, statt eine neue Datenbank über Ihre Daten zu legen. Vor einer Aktualisierung der Datenbank bleibt daneben eine Kopie als `helix.db.bak` liegen. Helix behält außerdem eine Kopie für jeden der letzten sieben Tage, an denen es gestartet wurde, im Ordner `Backups` neben `helix.db`. Um zu einer davon zurückzukehren, beenden Sie Helix, löschen Sie `helix.db-wal` und `helix.db-shm`, falls vorhanden, und legen Sie die Kopie an die Stelle von `helix.db`. Die Kopien lassen sich nur auf dem Computer öffnen, der sie erstellt hat.
+
+## Kommen Sie nicht weiter?
+
+Öffnen Sie ein [Issue](https://github.com/HilthonTT/Helix/issues) oder eine [Diskussion](https://github.com/HilthonTT/Helix/discussions) mit Ihrer Helix-Version, Ihrem Betriebssystem und der Diagnose-Zip-Datei.

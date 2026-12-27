@@ -1,0 +1,118 @@
+export const metadata = { title: "Ajouter des lecteurs" };
+
+# Ajouter des lecteurs
+
+Dans Helix, un lecteur correspond à un partage sur un serveur, monté sur une lettre. Vous pouvez les ajouter un par un, en ajouter plusieurs d’un même serveur à la fois, ou reprendre des lecteurs réseau qui existent déjà sur l’ordinateur.
+
+<Media src="add-drive.gif" alt="Remplissage du formulaire d’ajout de lecteur, puis enregistrement" caption="Remplir le formulaire d’ajout de lecteur et enregistrer." />
+
+## Le formulaire d’ajout
+
+Cliquez sur **Ajouter un lecteur** dans le tableau de bord, ou appuyez sur <Kbd>Ctrl</Kbd>+<Kbd>A</Kbd>.
+
+| Champ | Ce qu’il faut y mettre |
+| --- | --- |
+| **Lettre** | la lettre de lecteur sur laquelle monter le partage. Seules les lettres libres sur cet ordinateur sont proposées : celle qu’occupe une clé USB n’apparaît donc jamais |
+| **Nom du lecteur** | le nom du **partage** sur le serveur, par exemple `Photos` |
+| **Adresse du NAS** | le serveur — voir plus bas |
+| **Nom d’utilisateur du NAS** / **Mot de passe du NAS** | le compte sur le NAS. **Afficher les identifiants** révèle ce que vous avez saisi |
+| **Adresse hors du domicile** | facultatif — une seconde adresse, pour un VPN ou Tailscale. Voir [Hors du domicile](/docs/away-from-home/) |
+| **Adresse matérielle pour Wake-on-LAN** | facultatif — l’adresse MAC du NAS, pour que Helix puisse le réveiller |
+
+macOS n’a pas de lettres de lecteur : la lettre donne son nom à un dossier sous `~/Helix Drives`. Ainsi, `Z` est monté dans `~/Helix Drives/Z`.
+
+### Formats d’adresse
+
+| Forme | Exemple |
+| --- | --- |
+| Adresse IPv4 | `192.168.1.6` |
+| Adresse IPv6 | `fd00::5` |
+| Nom d’hôte | `nas.local`, `nas.example.com` |
+| Nom NetBIOS | `MYNAS` |
+
+Un nom continue de fonctionner quand le bail DHCP du NAS change ; une adresse est plus rapide à joindre quand la résolution de noms est lente.
+
+## Protocoles : SMB, WebDAV et NFS
+
+Le sélecteur **Protocole**, en haut du formulaire, détermine comment le partage est monté. SMB est le choix par défaut, et celui que proposent presque tous les NAS.
+
+| Protocole | À utiliser pour | Contenu de **Nom du lecteur** | Identifiants |
+| --- | --- | --- | --- |
+| **SMB (partage de fichiers Windows)** | Synology, QNAP, TrueNAS, partage de fichiers Windows et Mac | le nom du partage, par exemple `Photos` | le compte du NAS |
+| **WebDAV (HTTPS)** | Nextcloud, ownCloud, le serveur WebDAV d’un NAS | le chemin du dossier, par exemple `home` ou `remote.php/dav/files/me` | le compte sur ce serveur |
+| **NFS** | un serveur Linux ou un export de NAS | le chemin d’export, par exemple `/volume1/media` | aucun : le serveur décide selon l’adresse et l’ID utilisateur |
+
+**WebDAV** passe toujours par HTTPS. Windows refuse d’envoyer un mot de passe en HTTP simple, et le mot de passe d’un NAS ne devrait de toute façon pas circuler en clair. Laissez **Port** vide pour le port standard 443, ou saisissez celui de votre serveur, par exemple 5006 sur Synology. Un chemin vide monte la racine WebDAV du serveur.
+
+**NFS** n’a pas de champs pour le nom d’utilisateur ni le mot de passe. L’accès est accordé sur le serveur, en général selon l’adresse IP du client : autorisez donc cet ordinateur dans les permissions NFS du partage.
+
+Sous Windows, chaque protocole a besoin de son client :
+
+| Protocole | Ce qu’il faut à Windows | S’il manque |
+| --- | --- | --- |
+| WebDAV | le service **WebClient** en cours d’exécution. Il fait partie de Windows, mais son démarrage est souvent réglé sur manuel | Helix indique que le client WebDAV n’est pas en cours d’exécution. Voir [Dépannage](/docs/troubleshooting/) |
+| NFS | **Services pour NFS → Client pour NFS**, sous *Activer ou désactiver des fonctionnalités Windows*. Les éditions Famille de Windows ne l’incluent pas | Helix indique que le client pour NFS n’est pas installé |
+
+macOS inclut les deux clients : il n’y a rien à installer.
+
+Certaines fonctions ne sont disponibles qu’avec SMB, car elles dépendent de la façon dont Windows gère la connexion SMB : **Parcourir les partages**, **Ajouter les lecteurs existants**, **Se connecter via le nom du serveur** et la gestion des conflits d’identifiants décrite dans [Dépannage](/docs/troubleshooting/). La vérification de la connexion, Wake-on-LAN, l’adresse hors du domicile et la limitation au réseau d’origine fonctionnent avec tous les protocoles. Chaque protocole est vérifié sur son propre port : 445 (ou 139) pour SMB, 2049 pour NFS, et le port WebDAV (443 sauf indication contraire).
+
+## Options
+
+| Option | Effet | Plateforme |
+| --- | --- | --- |
+| **Connexion automatique** | inclut ce lecteur quand Helix connecte les lecteurs au lancement et quand il rétablit les connexions coupées en arrière-plan. Désactivée, le lecteur reste déconnecté jusqu’à ce que vous le demandiez | les deux |
+| **Reconnecter à l’ouverture de session Windows** | un lecteur réseau persistant : Windows le rétablit à l’ouverture de session, même si Helix n’est pas lancé | Windows |
+| **Se connecter via le nom du serveur** | monte le partage sous le nom du serveur plutôt que sous l’adresse IP saisie, ce qui évite les [conflits d’identifiants](/docs/troubleshooting/) avec d’autres lecteurs réseau du même NAS. N’a d’effet que si l’adresse est une adresse IP | Windows |
+
+Cliquer sur un lecteur, un groupe, une sélection ou **Tout connecter** établit toujours la connexion, quel que soit le réglage de **Connexion automatique**.
+
+## Tester avant d’enregistrer
+
+**Tester la connexion** vérifie l’adresse, le partage et les identifiants auprès du serveur. Rien n’est monté et aucune lettre n’est réservée : vous pouvez l’utiliser sans risque sur un formulaire à moitié rempli.
+
+## Trouver le NAS sur le réseau
+
+Vous n’êtes pas sûr de l’adresse ? **Rechercher sur le réseau**, à côté du champ d’adresse, cherche sur le réseau de cet ordinateur tout ce qui partage des fichiers. Cela comprend les appareils qui s’annoncent (la plupart des Synology, QNAP, TrueNAS et Mac le font) et tout ce qui répond sur le port de partage de fichiers Windows. La recherche prend quelques secondes. Chaque résultat affiche son nom, son adresse et, si le NAS le communique, son modèle. Un serveur sur lequel vous avez déjà des lecteurs est signalé par leurs lettres. Cliquez sur un résultat pour remplir l’adresse.
+
+C’est l’adresse qui est inscrite, pas le nom. Si l’adresse du NAS change de temps en temps, saisissez plutôt le nom affiché dans la liste, ou activez **Se connecter via le nom du serveur**.
+
+Seul votre propre réseau est exploré. Un NAS que vous joignez par un VPN ou Tailscale doit être saisi à la main.
+
+## Parcourir les partages d’un serveur
+
+Sous Windows, une fois l’adresse et les identifiants remplis, **Parcourir les partages** affiche ce que le serveur partage. Cochez un partage pour remplir le nom. Cochez-en plusieurs, et **Enregistrer** crée un lecteur par partage : le premier sur la lettre que vous avez choisie, les autres sur les lettres libres suivantes en ordre décroissant. Les partages que vous avez déjà comme lecteurs sont affichés avec leur lettre et ne peuvent pas être cochés.
+
+## Dupliquer un lecteur
+
+Le deuxième lecteur d’un NAS reprend tout du premier, sauf le partage. Faites un clic droit sur une ligne et choisissez **Dupliquer** (ou <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>D</Kbd>) : le formulaire d’ajout s’ouvre avec le serveur, les identifiants, les options, le réseau d’origine et l’adresse hors du domicile déjà remplis, et le partage laissé vide.
+
+## Reprendre des lecteurs réseau existants
+
+Vos partages sont déjà connectés dans l’Explorateur ? **Lecteurs → Ajouter les lecteurs existants** (également proposé sur un tableau de bord vide) affiche les lettres réseau de cet ordinateur que Helix ne gère pas encore. Cochez celles à reprendre, saisissez les identifiants qu’elles utilisent et cliquez sur **Ajouter la sélection**. Elles deviennent des lecteurs persistants, et rien n’a besoin d’être déconnecté au préalable. Windows uniquement.
+
+## Modifier un lecteur
+
+Modifiez un lecteur avec le bouton crayon, <Kbd>F2</Kbd> ou **Modifier le lecteur** dans le menu contextuel. Le formulaire de modification contient tout ce que contient celui d’ajout, plus la **limitation au réseau d’origine** décrite dans [Hors du domicile](/docs/away-from-home/).
+
+Si vous changez le partage ou l’adresse d’un lecteur monté, Helix le démonte d’abord, pour que la lettre ne pointe pas vers un emplacement qu’aucun lecteur ne décrit.
+
+### Un serveur, un seul jeu d’identifiants
+
+Quand vous changez le nom d’utilisateur ou le mot de passe d’un lecteur dont le serveur a d’autres lecteurs dans Helix, le formulaire de modification propose **Utiliser ces identifiants pour les autres lecteurs de ce serveur**. L’option est désactivée par défaut, car un NAS a souvent un partage d’administration et un partage invité sous des comptes différents. « Le même serveur » signifie la même adresse, telle qu’elle est écrite : un NAS ajouté une fois par IP et une fois par nom compte donc pour deux.
+
+### Vous avez changé votre mot de passe sur le NAS ?
+
+Faites un clic droit sur n’importe quel lecteur de ce serveur et choisissez **Changer le mot de passe du serveur…**. Saisissez le nouveau mot de passe, et Helix met à jour tous les lecteurs de ce serveur qui se connectent avec **le même compte**. Les lecteurs qui utilisent un autre compte, comme un partage invité, ne changent pas. Le formulaire indique les lettres qui seront modifiées.
+
+Helix vérifie le nouveau mot de passe auprès du serveur avant d’enregistrer quoi que ce soit : une faute de frappe est donc repérée immédiatement. Tant que des lecteurs de ce serveur sont connectés, Windows répond avec la session déjà ouverte, et le mot de passe ne peut pas être vérifié. Helix l’enregistre quand même, précise qu’il n’a pas été vérifié et l’utilise à la prochaine connexion. Si le serveur est totalement injoignable, **Enregistrer sans vérifier** le conserve malgré tout.
+
+Si le [moniteur NAS](/docs/nas-monitor/) a ses propres identifiants pour ce serveur, avec le même ancien compte et le même ancien mot de passe, ils sont également mis à jour.
+
+<Callout>
+Tant que d’autres partages d’un NAS sont montés, Windows réutilise leur session pour un nouveau montage et le mot de passe enregistré n’est pas réellement vérifié. Modifier un mot de passe puis reconnecter un seul lecteur peut sembler fonctionner quoi que vous saisissiez. Voir [Dépannage](/docs/troubleshooting/).
+</Callout>
+
+## Supprimer un lecteur
+
+Supprimer un lecteur monté commence par le démonter ; si le démontage échoue, le lecteur est conservé. Supprimer un lecteur le retire de tous les groupes dont il faisait partie.

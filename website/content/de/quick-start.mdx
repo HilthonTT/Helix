@@ -1,0 +1,49 @@
+export const metadata = { title: "Schnellstart" };
+
+# Schnellstart
+
+In vier Schritten von der frischen Installation zur eingebundenen Freigabe.
+
+## 1. Konto registrieren
+
+Beim ersten Start öffnet sich die Registrierungsseite. Wählen Sie einen Benutzernamen und ein Passwort und drücken Sie **Registrieren** (oder <Kbd>Ctrl</Kbd>+<Kbd>Enter</Kbd>).
+
+Das Konto existiert nur auf diesem Rechner; es wird nichts irgendwohin gesendet. Mehrere Personen können auf einem Computer jeweils ein eigenes Konto haben, und jede sieht nur die eigenen Laufwerke, Einstellungen und den eigenen Verlauf.
+
+<Media src="sign-in.png" alt="Die Anmeldeseite von Helix mit Feldern für Benutzername und Passwort" caption="Die Anmeldeseite. Beim ersten Mal registrieren Sie sich über den Link darunter." />
+
+## 2. Wiederherstellungsschlüssel speichern
+
+Direkt nach der Registrierung zeigt Helix einen **Wiederherstellungsschlüssel**: 25 Zeichen in fünf Gruppen. Er wird nur einmal angezeigt, und gespeichert wird nur sein Hash.
+
+<Callout type="warn">
+Schreiben Sie ihn auf oder bewahren Sie ihn in einem Passwortmanager auf. Wenn Sie Ihr Passwort vergessen, geben Sie unter **Passwort vergessen?** auf der Anmeldeseite Ihren Benutzernamen und diesen Schlüssel ein und wählen ein neues Passwort. Ohne ihn führt kein Weg zurück in das Konto.
+</Callout>
+
+Bei der Eingabe ist Helix nachsichtig — Groß- und Kleinschreibung, Leerzeichen und fehlende Bindestriche spielen keine Rolle, und `O`, `I` und `L` werden als `0`, `1` und `1` gelesen. Wenn Sie damit Ihr Passwort zurücksetzen, wird ein neuer Schlüssel ausgestellt und auf dieselbe Weise angezeigt.
+
+## 3. Erstes Laufwerk hinzufügen
+
+Drücken Sie im Dashboard **Laufwerk hinzufügen** (oder <Kbd>Ctrl</Kbd>+<Kbd>A</Kbd>) und füllen Sie Folgendes aus:
+
+| Feld | Beispiel |
+| --- | --- |
+| Buchstabe | `Z` — nur freie Buchstaben werden angeboten |
+| Name des Laufwerks | `Photos` — der Name der Freigabe auf dem NAS |
+| NAS-Adresse | `192.168.1.6`, `nas.local` oder `MYNAS` |
+| NAS-Benutzername / -Passwort | das Konto auf dem NAS |
+
+Der Name des Laufwerks ist die Freigabe, die Helix einbindet: Aus `Photos` auf `192.168.1.6` wird `\\192.168.1.6\Photos`. Unter Windows listet **Freigaben durchsuchen** auf, was der Server anbietet, und trägt den Namen für Sie ein. **Verbindung testen** prüft Adresse, Freigabe und Passwort, ohne etwas einzubinden, und **Speichern** legt das Laufwerk an.
+
+[Laufwerke hinzufügen](/docs/adding-drives/) beschreibt jedes Feld und jeden Schalter.
+
+## 4. Verbinden
+
+Die neue Zeile zeigt eine graue Statusanzeige **Getrennt**. Klicken Sie darauf, oder wählen Sie die Zeile aus und drücken Sie <Kbd>Enter</Kbd>. Die Anzeige wird grün, und das Laufwerk ist jetzt als `Z:` im Explorer zu finden (unter macOS als Ordner unter `~/Helix Drives`). Die Ordner-Schaltfläche in der Zeile öffnet es.
+
+Wird sie stattdessen rot oder gelb, startet die Stethoskop-Schaltfläche eine [Verbindungsprüfung](/docs/diagnosing/), die den Grund nennt.
+
+## Weiter
+
+- Schalten Sie in den [Einstellungen](/docs/settings/) **Laufwerke beim Start automatisch verbinden** und **Automatisch starten** ein, damit Ihre Laufwerke nach jeder Anmeldung bereitstehen.
+- Lernen Sie den Rest des [Dashboards](/docs/dashboard/) kennen.

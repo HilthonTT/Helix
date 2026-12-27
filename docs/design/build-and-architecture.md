@@ -111,7 +111,7 @@ is dropped.
 ## Documentation website
 
 `website/` is the documentation site, a Next.js static export with MDX pages under
-`app/docs/<page>/page.mdx` and the sidebar order in `lib/docs.ts`. `.github/workflows/website.yml`
+`content/<language>/<page>.mdx` and the sidebar order in `lib/docs.ts`. `.github/workflows/website.yml`
 builds it on every change under `website/` and deploys `main` to GitHub Pages with
 `NEXT_PUBLIC_BASE_PATH=/Helix`; the repository's Pages source has to be **GitHub Actions** for
 the deploy job to succeed.
@@ -119,6 +119,16 @@ the deploy job to succeed.
 ```bash
 cd website && npm ci && npm run dev
 ```
+
+It has the app's six languages. English keeps the addresses it always had (`/docs/…`), so old links work; the
+others live under `/de/`, `/fr/`, `/id/`, `/ja/` and `/nl/`. `app/(en)` and `app/[lang]` are two root layouts
+because each sets `<html lang>`, and both are thin: the pages are in `components/`. The site's own texts are
+`messages/<language>.ts`, typed after `en.ts`, so a missing one fails the build, and so does a missing page.
+Links in MDX are written without a language (`/docs/files/`); `mdxParts` adds the reader's. Names of buttons and
+pages in a translation are the ones in that language's `AppResources`, or the reader cannot find them in the app.
+**Change a page in every language at once.** Nothing detects a translation that has fallen behind. The screenshots
+are English in all of them, and the reader's language is chosen in the header, never guessed: a redirect on a
+static site would flash the wrong page first.
 
 The GIFs and screenshots in `website/public/media` are recorded from the real app by
 `website/scripts/record-media.py`. It publishes Helix with `-p:Company=HelixMedia

@@ -1,0 +1,57 @@
+export const metadata = { title: "Unterstützte Plattformen" };
+
+# Unterstützte Plattformen
+
+Helix läuft mit einer gemeinsamen Codebasis unter Windows und macOS. Die Seiten, die verschlüsselte Datenbank, das Prüfprotokoll sowie Import und Export des Tresors verhalten sich auf beiden gleich; unterschiedlich ist, wie eine Freigabe eingebunden wird und welche Desktop-Integrationen es gibt.
+
+## Auf einen Blick
+
+| | Windows | macOS |
+| --- | --- | --- |
+| Mindestversion | Windows 10 Build 19041 | macOS 15 |
+| Architekturen | x64, Arm64 | universell (Intel und Apple Silicon) |
+| Ausgeliefert als | eigenständige Zip-Datei | unsignierte `.app` in einer Zip-Datei |
+| Ziel der Einbindung | ein Laufwerksbuchstabe, `Z:\` | ein Ordner, `~/Helix Drives/Z` |
+| Einbinde-API | Win32 WNet (`mpr.dll`) | NetFS |
+| Protokolle | SMB, WebDAV (braucht den Dienst WebClient), NFS (braucht den Client für NFS; nicht in Home-Editionen) | SMB, WebDAV, NFS |
+| Start bei der Anmeldung | Verknüpfung im Autostart-Ordner | LaunchAgent |
+| Desktop-Verknüpfung | `.lnk` auf dem Desktop | Link zur `.app` |
+| Symbol für Helix | Infobereich | Menüleiste |
+| Benachrichtigungen | Sprechblasen im Infobereich | Mitteilungszentrale |
+| Bindung an das Heimnetz | ja | ja |
+| Wake-on-LAN | ja | ja |
+| Hardwareadresse **Ermitteln** | ja | nein — von Hand eingeben |
+| Freigaben eines Servers durchsuchen | ja | nein |
+| Vorhandene Zuordnungen hinzufügen | ja | nein |
+| Dauerhafte Zuordnung (bei der Anmeldung wiederherstellen) | ja | nein |
+| Über den Servernamen verbinden | ja | nein |
+| Zahl der geöffneten Dateien vor dem Trennen | ja | nein — die Rückfrage kann nicht sagen, wie viele Dateien geöffnet sind |
+| In den Infobereich schließen, automatisch dorthin minimieren | ja | nein — das Fenster bleibt im Dock |
+| Globale Tastenkürzel | ja | ja, mit Zugriff auf die Bedienungshilfen |
+| Tastaturnavigation in den Laufwerkszeilen | ja | nein — nur mit der Maus |
+| Befehlszeile | ja | nein |
+| Updates in der App | ja | ja, wenn das Release einen macOS-Build enthält. Siehe unten |
+
+Schalter, die unter macOS keine Bedeutung haben, werden ausgeblendet, statt angezeigt und ignoriert zu werden.
+
+## Laufwerksbuchstaben unter macOS
+
+macOS kennt keine Laufwerksbuchstaben, deshalb benennt der Buchstabe eines Laufwerks einen Ordner unter `~/Helix Drives`: Laufwerk `Z` wird unter `~/Helix Drives/Z` eingebunden. Die Daten werden auf beiden Plattformen gleich gespeichert, und deshalb lässt sich ein Tresor unverändert zwischen ihnen austauschen.
+
+## Anmeldedaten pro Server
+
+Windows erlaubt für die gesamte Anmeldesitzung nur einen Satz Anmeldedaten pro Server. Das steckt hinter den meisten Verbindungsproblemen bei mehreren Freigaben auf einem NAS — siehe [Fehlerbehebung](/docs/troubleshooting/). macOS meldet sich für jede Einbindung einzeln an; dort trifft nichts davon zu, und die Verbindungsprüfung warnt nie, dass ein Passwort ungeprüft blieb.
+
+## Die macOS-Lücke in 2.4.0 – 2.5.0
+
+Für die Releases **2.4.0** bis **2.5.0** gibt es keinen macOS-Download. Helix wechselte zu .NET 11, dessen Mac-Werkzeuge Xcode 27.2 brauchen, und die macOS-Build-Rechner von GitHub hatten es damals nicht. Bei diesen Releases wurde geprüft, dass sie sich für den Mac kompilieren lassen, aber es wurde kein App-Bundle gebaut oder veröffentlicht.
+
+**2.5.1** wird auf den Xcode-27-Rechnern von GitHub gebaut und bietet wieder einen macOS-Download. Ein Mac, der noch auf 2.3.6 steht, findet es und lässt sich wie gewohnt in der App über **Herunterladen und installieren** aktualisieren.
+
+## Warum der macOS-Build nicht signiert ist
+
+Um eine Mac-App zu signieren und zu notarisieren, braucht man eine kostenpflichtige Apple-Developer-Identität, und die kann nicht in einem öffentlichen Repository liegen. Außerdem läuft die App ohne App Sandbox, weil eine App in der Sandbox kein Netzwerkdateisystem einbinden, keinen LaunchAgent schreiben und nicht auf Ihren echten Schreibtisch zugreifen kann. Deshalb gibt es sie als direkten Download und nicht im Mac App Store. Wie Sie an Gatekeeper vorbeikommen, steht unter [Installation](/docs/installation/).
+
+## Nicht unterstützt
+
+Es gibt keine Version für Linux, iOS oder Android.

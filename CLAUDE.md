@@ -53,8 +53,9 @@ projects for the host OS:
 
 ## Documentation website
 
-`website/` is a Next.js static export: MDX under `app/docs/<page>/page.mdx`, sidebar order in
-`lib/docs.ts`. `.github/workflows/website.yml` deploys `main` to GitHub Pages
+`website/` is a Next.js static export: MDX under `content/<language>/<page>.mdx`, own texts in
+`messages/<language>.ts`, sidebar order in `lib/docs.ts`. Six languages, the app's: **change a page in all of them**, with
+button names as in that language's `AppResources`; links stay without a language (`/docs/files/`). `.github/workflows/website.yml` deploys `main` to GitHub Pages
 (`NEXT_PUBLIC_BASE_PATH=/Helix`; Pages source must be GitHub Actions). `cd website && npm ci && npm run dev`.
 
 Media in `website/public/media` is recorded from the real app by `website/scripts/record-media.py`,
@@ -225,7 +226,7 @@ Each block is the short form; the linked doc has the why.
   `ColumnDefinition` widths with a static `Source` (`DriveListLayout`), never `RelativeSource`.
 - A `Picker` needs its `ItemsSource` before its `SelectedItem`.
 - Theme colors are `{DynamicResource Token}` from `ThemePalette` (add new colors to every palette);
-  never `AppThemeBinding` or `StaticResource`. The theme choice lives in MAUI `Preferences`.
+  never `AppThemeBinding` or `StaticResource`. The logo and sign-in art are tokens too (`LogoImage`, `BrandBackgroundImage`, `BrandHelixImage`). The theme choice lives in MAUI `Preferences`.
 - Logo, icons and banners come from `docs/brand/generate.py`, for the app and the website — regenerate, never hand-edit.
 - Platform `#if`s in the presentation layer are listed in `presentation.md`; any new one needs a working macOS path or a deliberate no-op.
 

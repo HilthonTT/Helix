@@ -1,0 +1,69 @@
+export const metadata = { title: "Diagnose eines Laufwerks" };
+
+# Diagnose eines Laufwerks
+
+Ein Laufwerk, dessen NAS aus ist, eines, dessen Freigabe umbenannt wurde, eines mit falschem Passwort und eines, dessen Server von einer fremden Sitzung belegt ist: Alle lassen sich nicht verbinden. Die **Verbindungsprüfung** hält sie auseinander.
+
+Starten Sie sie über die Stethoskop-Schaltfläche in der Zeile des Laufwerks, über **Diagnose** im Kontextmenü oder mit <Kbd>Ctrl</Kbd>+<Kbd>D</Kbd> auf einer fokussierten Zeile.
+
+<Media src="diagnose.gif" alt="Start der Verbindungsprüfung für ein Laufwerk und Ablesen ihrer vier Schritte" caption="Die Prüfung geht dieselbe Kette durch wie das Einbinden, Schritt für Schritt." />
+
+## Die vier Schritte
+
+Die Prüfung folgt der Reihenfolge, die auch das Einbinden nimmt: der Name des Servers, seine Erreichbarkeit, Freigabe und Anmeldedaten und der Laufwerksbuchstabe. Jeder Schritt wird als bestanden, Warnung, fehlgeschlagen oder übersprungen markiert.
+
+### 1. Servername
+
+Helix ermittelt den anderen Namen des Servers — den Hostnamen zu einer IP-Adresse oder die Adresse zu einem Namen.
+
+| Ergebnis | Bedeutung |
+| --- | --- |
+| Der Server antwortet auch auf ... | gefunden; Helix kennt beide Schreibweisen |
+| Es konnte kein anderer Name ermittelt werden | eine **Warnung**, kein Fehler. Heimrouter bieten für ihre Geräte oft keine umgekehrte Namensauflösung. Helix verwendet die Adresse wie eingegeben |
+
+### 2. Server erreichen
+
+Ein neuer Verbindungsversuch zu den SMB-Ports, erst 445, dann 139.
+
+| Ergebnis | Bedeutung |
+| --- | --- |
+| Hat auf SMB-Port 445 (oder 139) geantwortet | der Server läuft und ist erreichbar |
+| Hat auf Port 445 und 139 nicht geantwortet | er ist ausgeschaltet, im Ruhezustand oder in einem anderen Netzwerk. Der Schritt zur Freigabe wird **übersprungen**, weil es niemanden zu fragen gibt |
+
+Hat das Laufwerk eine [Adresse für unterwegs](/docs/away-from-home/) und schweigt die Heimadresse, während diese antwortet, geht es im restlichen Bericht um die Adresse für unterwegs — sie würde auch beim Verbinden verwendet.
+
+### 3. Freigabe und Anmeldedaten
+
+Helix probiert die Freigabe mit den gespeicherten Anmeldedaten aus, ohne den Buchstaben des Laufwerks anzurühren.
+
+| Ergebnis | Bedeutung |
+| --- | --- |
+| Die Freigabe existiert und die Anmeldedaten wurden akzeptiert | auf der Serverseite ist alles in Ordnung |
+| Akzeptiert, mit der Warnung, dass das Passwort nicht geprüft wurde | ein anderes Laufwerk ist bereits bei diesem Server angemeldet, und Windows hat diese Sitzung wiederverwendet. Das gespeicherte Passwort kann trotzdem falsch sein. Trennen Sie die anderen Laufwerke des Servers und prüfen Sie erneut, um es wirklich zu testen |
+| Bereits eingebunden, daher nicht erneut geprüft | das Laufwerk ist verbunden; ein Test würde nur die bestehende Sitzung prüfen |
+| Beim Server ist eine Anmeldung mit anderen Anmeldedaten aktiv | ein **Sitzungskonflikt**: Etwas anderes auf diesem Computer hält den Server unter einem anderen Konto. Trennen Sie alle Laufwerke und schließen Sie alle Explorer-Fenster, die ihn verwenden, und versuchen Sie es erneut |
+| Der Fehler des Servers selbst | bei allem anderen — falsches Passwort, nicht vorhandene Freigabe — wird die Meldung des Betriebssystems unverändert angezeigt |
+
+### 4. Laufwerksbuchstabe
+
+Dieser Schritt läuft immer, auch wenn der Server aus ist — ein von einem USB-Stick belegter Buchstabe ist in jedem Fall wissenswert.
+
+| Ergebnis | Bedeutung |
+| --- | --- |
+| Der Buchstabe ist frei | nichts steht im Weg |
+| Bereits von dieser Freigabe eingebunden | es ist dieses Laufwerk, schon verbunden |
+| Von etwas anderem verwendet | ein anderes Gerät oder eine andere Zuordnung belegt den Buchstaben. Bearbeiten Sie das Laufwerk und wählen Sie einen freien |
+
+## Das Ergebnis lesen
+
+Die Überschrift lautet entweder **Diesem Laufwerk steht nichts im Weg** oder **Das hindert das Laufwerk an der Verbindung**, und **Erneut prüfen** startet die Prüfung noch einmal. Der Bericht ist in Ihrer Sprache, außer bei abgelehnten Anmeldedaten: Dort steht der Wortlaut des Betriebssystems.
+
+<Media src="diagnose.png" alt="Die Verbindungsprüfung mit einem Server, der nicht antwortet, und dem übersprungenen Schritt zur Freigabe" />
+
+## Die letzten 30 Tage
+
+Unter den Schritten wertet der Bericht den Verlauf des Laufwerks aus dem [Prüfprotokoll](/docs/settings/) aus: wie oft es die Verbindung verlor, wie viele dieser Abbrüche in die letzte Woche fielen und wie oft und wie schnell es von selbst zurückkam. Ein Laufwerk, das in einer Woche dreimal oder öfter abgebrochen ist, wird mit einer Warnung markiert — hinter einer Freigabe, die kommt und geht, steckt meist ein NAS, das einschläft, eine wacklige WLAN-Verbindung oder ein Netzwerkadapter im Energiesparmodus, und nichts, was die Prüfung oben sehen kann.
+
+Abbrüche werden nur bemerkt, während Helix läuft, und der Verlauf reicht nur so weit zurück, wie das Prüfprotokoll aufbewahrt wird.
+
+Unter macOS meldet sich jedes Laufwerk einzeln an, deshalb erscheint dort nie die Warnung „Passwort wurde nicht geprüft“. Erklärt die Prüfung das Problem nicht, siehe [Fehlerbehebung](/docs/troubleshooting/).

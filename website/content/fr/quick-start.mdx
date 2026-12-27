@@ -1,0 +1,49 @@
+export const metadata = { title: "Démarrage rapide" };
+
+# Démarrage rapide
+
+D’une installation neuve à un partage monté, en quatre étapes.
+
+## 1. Créer un compte
+
+Le premier lancement ouvre la page d’inscription. Choisissez un nom d’utilisateur et un mot de passe, puis cliquez sur **S’inscrire** (ou appuyez sur <Kbd>Ctrl</Kbd>+<Kbd>Enter</Kbd>).
+
+Le compte est local à cette machine ; rien n’est envoyé où que ce soit. Plusieurs personnes peuvent avoir chacune un compte sur le même ordinateur, et chacune ne voit que ses propres lecteurs, paramètres et historique.
+
+<Media src="sign-in.png" alt="La page de connexion de Helix avec les champs du nom d’utilisateur et du mot de passe" caption="La page de connexion. La première fois, inscrivez-vous avec le lien situé en dessous." />
+
+## 2. Conserver votre clé de récupération
+
+Juste après l’inscription, Helix affiche une **clé de récupération** : 25 caractères en cinq groupes. Elle n’est affichée qu’une fois, et seul son hachage est enregistré.
+
+<Callout type="warn">
+Notez-la ou conservez-la dans un gestionnaire de mots de passe. Si vous oubliez votre mot de passe, **Mot de passe oublié ?** sur la page de connexion demande votre nom d’utilisateur et cette clé, puis vous laisse choisir un nouveau mot de passe. Sans elle, il n’y a aucun moyen de revenir dans le compte.
+</Callout>
+
+La saisie est tolérante — les majuscules, les espaces et les tirets manquants n’ont pas d’importance, et `O`, `I` et `L` sont lus comme `0`, `1` et `1`. L’utiliser pour réinitialiser votre mot de passe génère une nouvelle clé, affichée de la même façon.
+
+## 3. Ajouter votre premier lecteur
+
+Dans le tableau de bord, cliquez sur **Ajouter un lecteur** (ou appuyez sur <Kbd>Ctrl</Kbd>+<Kbd>A</Kbd>) et remplissez :
+
+| Champ | Exemple |
+| --- | --- |
+| Lettre | `Z` — seules les lettres libres sont proposées |
+| Nom du lecteur | `Photos` — le nom du partage sur le NAS |
+| Adresse du NAS | `192.168.1.6`, `nas.local` ou `MYNAS` |
+| Nom d’utilisateur / mot de passe du NAS | le compte sur le NAS |
+
+Le nom du lecteur est le partage que Helix monte : `Photos` sur `192.168.1.6` devient donc `\\192.168.1.6\Photos`. Sous Windows, **Parcourir les partages** affiche ce que propose le serveur et remplit le champ pour vous. **Tester la connexion** vérifie l’adresse, le partage et le mot de passe sans rien monter, et **Enregistrer** conserve le lecteur.
+
+[Ajouter des lecteurs](/docs/adding-drives/) décrit chaque champ et chaque option.
+
+## 4. Le connecter
+
+La nouvelle ligne affiche une pastille grise **Déconnecté**. Cliquez dessus, ou sélectionnez la ligne et appuyez sur <Kbd>Enter</Kbd>. La pastille devient verte, et le lecteur est maintenant `Z:` dans l’Explorateur (sur macOS, un dossier sous `~/Helix Drives`). Le bouton dossier de la ligne l’ouvre.
+
+Si elle devient rouge ou ambre, le bouton stéthoscope lance une [vérification de la connexion](/docs/diagnosing/) qui vous dit pourquoi.
+
+## Ensuite
+
+- Activez **Connexion automatique des lecteurs au lancement** et **Lancer au démarrage** dans les [Paramètres](/docs/settings/) pour que vos lecteurs soient connectés dès que vous ouvrez votre session.
+- Découvrez le reste du [tableau de bord](/docs/dashboard/).

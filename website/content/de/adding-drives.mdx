@@ -1,0 +1,118 @@
+export const metadata = { title: "Laufwerke hinzufügen" };
+
+# Laufwerke hinzufügen
+
+Ein Laufwerk ist in Helix eine Freigabe auf einem Server, eingebunden unter einem Buchstaben. Sie können Laufwerke einzeln hinzufügen, mehrere von einem Server auf einmal oder indem Sie Zuordnungen übernehmen, die es auf dem Rechner schon gibt.
+
+<Media src="add-drive.gif" alt="Ausfüllen und Speichern des Formulars zum Hinzufügen eines Laufwerks" caption="Das Formular zum Hinzufügen eines Laufwerks ausfüllen und speichern." />
+
+## Das Formular zum Hinzufügen
+
+Drücken Sie im Dashboard **Laufwerk hinzufügen** oder <Kbd>Ctrl</Kbd>+<Kbd>A</Kbd>.
+
+| Feld | Was hineingehört |
+| --- | --- |
+| **Buchstabe** | der Laufwerksbuchstabe, unter dem eingebunden wird. Es werden nur Buchstaben angeboten, die auf diesem Computer frei sind; einer, den ein USB-Stick belegt, erscheint also nie |
+| **Name des Laufwerks** | der Name der **Freigabe** auf dem Server, etwa `Photos` |
+| **NAS-Adresse** | der Server — siehe unten |
+| **NAS-Benutzername** / **NAS-Passwort** | das Konto auf dem NAS. **Anmeldedaten anzeigen** macht Ihre Eingabe sichtbar |
+| **Adresse für unterwegs** | optional — eine zweite Adresse, für ein VPN oder Tailscale. Siehe [Unterwegs](/docs/away-from-home/) |
+| **Hardwareadresse für Wake-on-LAN** | optional — die MAC-Adresse des NAS, damit Helix es wecken kann |
+
+Unter macOS gibt es keine Laufwerksbuchstaben: Der Buchstabe benennt stattdessen einen Ordner unter `~/Helix Drives`, `Z` wird also unter `~/Helix Drives/Z` eingebunden.
+
+### Formate für den Host
+
+| Form | Beispiel |
+| --- | --- |
+| IPv4-Adresse | `192.168.1.6` |
+| IPv6-Adresse | `fd00::5` |
+| Hostname | `nas.local`, `nas.example.com` |
+| NetBIOS-Name | `MYNAS` |
+
+Ein Name funktioniert auch dann noch, wenn das NAS per DHCP eine andere Adresse bekommt; eine Adresse ist schneller erreicht, wenn die Namensauflösung langsam ist.
+
+## Protokolle: SMB, WebDAV und NFS
+
+Die Auswahl **Protokoll** oben im Formular legt fest, wie die Freigabe eingebunden wird. SMB ist der Standard und wird von fast jedem NAS angeboten.
+
+| Protokoll | Verwenden für | Was in **Name des Laufwerks** gehört | Anmeldedaten |
+| --- | --- | --- | --- |
+| **SMB (Windows-Dateifreigabe)** | Synology, QNAP, TrueNAS, Dateifreigabe von Windows und Mac | der Name der Freigabe, etwa `Photos` | das NAS-Konto |
+| **WebDAV (HTTPS)** | Nextcloud, ownCloud, den WebDAV-Server eines NAS | der Ordnerpfad, etwa `home` oder `remote.php/dav/files/me` | das Konto auf diesem Server |
+| **NFS** | einen Linux-Server oder einen NAS-Export | der Exportpfad, etwa `/volume1/media` | keine: Der Server entscheidet nach Adresse und Benutzer-ID |
+
+**WebDAV** verwendet immer HTTPS. Windows weigert sich, ein Passwort über einfaches HTTP zu senden, und ein NAS-Passwort sollte ohnehin nicht unverschlüsselt übertragen werden. Lassen Sie **Port** für den Standard 443 leer, oder geben Sie den Port Ihres Servers ein, etwa 5006 bei Synology. Ein leerer Pfad bindet das WebDAV-Stammverzeichnis des Servers ein.
+
+**NFS** hat keine Felder für Benutzername und Passwort. Der Zugriff wird auf dem Server gewährt, meist anhand der IP-Adresse des Clients. Lassen Sie diesen Computer also in den NFS-Berechtigungen der Freigabe zu.
+
+Jedes Protokoll braucht unter Windows seinen Client:
+
+| Protokoll | Was Windows braucht | Wenn es fehlt |
+| --- | --- | --- |
+| WebDAV | den laufenden Dienst **WebClient**. Er gehört zu Windows, ist aber oft auf manuellen Start gestellt | Helix meldet, dass der WebDAV-Client nicht läuft. Siehe [Fehlerbehebung](/docs/troubleshooting/) |
+| NFS | **Dienste für NFS → Client für NFS**, unter *Windows-Features aktivieren oder deaktivieren*. In den Home-Editionen von Windows ist er nicht enthalten | Helix meldet, dass der Client für NFS nicht installiert ist |
+
+macOS enthält beide Clients, dort ist nichts zu installieren.
+
+Einige Funktionen arbeiten nur mit SMB, weil sie davon abhängen, wie Windows die SMB-Anmeldung handhabt: **Freigaben durchsuchen**, **Vorhandene Zuordnungen hinzufügen**, **Über den Servernamen verbinden** und der Umgang mit Anmeldekonflikten unter [Fehlerbehebung](/docs/troubleshooting/). Die Verbindungsprüfung, Wake-on-LAN, die Adresse für unterwegs und die Bindung an das Heimnetz funktionieren mit jedem Protokoll. Jedes Protokoll wird auf seinem eigenen Port geprüft: 445 (oder 139) für SMB, 2049 für NFS und der WebDAV-Port (443, wenn nichts anderes eingetragen ist).
+
+## Schalter
+
+| Schalter | Wirkung | Plattform |
+| --- | --- | --- |
+| **Automatisch verbinden** | bezieht dieses Laufwerk ein, wenn Helix beim Start Laufwerke verbindet und wenn es Abbrüche im Hintergrund behebt. Ausgeschaltet bleibt es getrennt, bis Sie es verbinden | beide |
+| **Bei der Windows-Anmeldung wiederherstellen** | eine dauerhafte Zuordnung: Windows stellt das Laufwerk bei der Anmeldung wieder her, auch wenn Helix nicht läuft | Windows |
+| **Über den Servernamen verbinden** | bindet unter dem Namen des Servers statt unter der eingegebenen IP-Adresse ein; das vermeidet [Anmeldekonflikte](/docs/troubleshooting/) mit anderen Zuordnungen desselben NAS. Nur von Bedeutung, wenn die Adresse eine IP ist | Windows |
+
+Ein Klick auf ein Laufwerk, eine Gruppe, eine Auswahl oder **Alle verbinden** verbindet immer, egal wie **Automatisch verbinden** eingestellt ist.
+
+## Vor dem Speichern testen
+
+**Verbindung testen** prüft Adresse, Freigabe und Anmeldedaten beim Server. Es wird nichts eingebunden und kein Buchstabe belegt, der Test ist also auch bei einem halb ausgefüllten Formular unbedenklich.
+
+## Das NAS im Netzwerk finden
+
+Sie sind sich bei der Adresse nicht sicher? **Im Netzwerk suchen** neben dem Adressfeld durchsucht das Netzwerk dieses Computers nach allem, was Dateien freigibt. Dazu gehören Geräte, die sich selbst bekannt machen (die meisten Geräte von Synology und QNAP, TrueNAS und Macs tun das), und alles, was auf dem Port der Windows-Dateifreigabe antwortet. Das dauert ein paar Sekunden. Jeder Treffer zeigt Namen, Adresse und, wenn das NAS es meldet, das Modell. Ein Server, auf dem Sie schon Laufwerke haben, ist mit deren Buchstaben gekennzeichnet. Klicken Sie auf einen Treffer, um seine Adresse einzutragen.
+
+Eingetragen wird die Adresse, nicht der Name. Ändert sich die Adresse des NAS von Zeit zu Zeit, geben Sie stattdessen den in der Liste angezeigten Namen ein, oder schalten Sie **Über den Servernamen verbinden** ein.
+
+Durchsucht wird nur Ihr eigenes Netzwerk. Ein NAS, das Sie über ein VPN oder Tailscale erreichen, müssen Sie von Hand eingeben.
+
+## Freigaben eines Servers durchsuchen
+
+Unter Windows listet **Freigaben durchsuchen** auf, was der Server freigibt, sobald Adresse und Anmeldedaten ausgefüllt sind. Haken Sie eine Freigabe an, um den Namen einzutragen. Haken Sie mehrere an, legt **Speichern** pro Freigabe ein Laufwerk an: das erste unter dem gewählten Buchstaben, die übrigen unter den nächsten freien Buchstaben in absteigender Reihenfolge. Freigaben, die Sie schon als Laufwerk haben, werden mit ihrem Buchstaben angezeigt und lassen sich nicht anhaken.
+
+## Ein Laufwerk duplizieren
+
+Beim zweiten Laufwerk auf einem NAS ist alles wie beim ersten, nur die Freigabe nicht. Klicken Sie mit der rechten Maustaste auf eine Zeile und wählen Sie **Duplizieren** (oder <Kbd>Ctrl</Kbd>+<Kbd>Shift</Kbd>+<Kbd>D</Kbd>): Das Formular öffnet sich mit ausgefülltem Server, Anmeldedaten, Schaltern, Heimnetz und Adresse für unterwegs, nur die Freigabe bleibt leer.
+
+## Vorhandene Zuordnungen übernehmen
+
+Haben Sie Ihre Freigaben schon im Explorer zugeordnet? **Laufwerke → Vorhandene Zuordnungen hinzufügen** (auch auf einem leeren Dashboard angeboten) listet die Netzwerkbuchstaben dieses Computers auf, die Helix noch nicht verwaltet. Haken Sie an, was Sie übernehmen möchten, geben Sie die verwendeten Anmeldedaten ein und drücken Sie **Auswahl hinzufügen**. Daraus werden dauerhafte Laufwerke, und Sie müssen vorher keine Zuordnung aufheben. Nur unter Windows.
+
+## Ein Laufwerk bearbeiten
+
+Bearbeiten Sie ein Laufwerk über die Stift-Schaltfläche, mit <Kbd>F2</Kbd> oder über **Laufwerk bearbeiten** im Kontextmenü. Das Formular enthält alles, was es auch beim Hinzufügen gibt, dazu die **Bindung an das Heimnetz**, beschrieben unter [Unterwegs](/docs/away-from-home/).
+
+Ändern Sie die Freigabe oder die Adresse eines Laufwerks, das darüber eingebunden ist, trennt Helix es zuerst, damit der Buchstabe nicht auf etwas zeigt, das kein Laufwerk beschreibt.
+
+### Ein Server, ein Satz Anmeldedaten
+
+Ändern Sie Benutzername oder Passwort eines Laufwerks, auf dessen Server noch andere Laufwerke in Helix liegen, bietet das Formular **Diese Anmeldedaten auch für die anderen Laufwerke auf diesem Server verwenden** an. Das ist standardmäßig ausgeschaltet, denn ein NAS hat oft eine Admin-Freigabe und eine Gastfreigabe mit verschiedenen Konten. „Derselbe Server“ heißt: dieselbe Adresse, Zeichen für Zeichen. Ein NAS, das einmal per IP und einmal per Name hinzugefügt wurde, zählt also als zwei.
+
+### Passwort auf dem NAS geändert?
+
+Klicken Sie mit der rechten Maustaste auf ein beliebiges Laufwerk dieses Servers und wählen Sie **Server-Passwort ändern…**. Geben Sie das neue Passwort ein, und Helix aktualisiert jedes Laufwerk auf diesem Server, das sich mit **demselben Konto** anmeldet. Laufwerke mit einem anderen Konto, etwa eine Gastfreigabe, bleiben unverändert. Das Formular listet die Buchstaben auf, die geändert werden.
+
+Helix prüft das neue Passwort beim Server, bevor es etwas speichert; ein Tippfehler fällt also sofort auf. Solange Laufwerke auf diesem Server verbunden sind, antwortet Windows mit der bestehenden Sitzung, und das Passwort lässt sich nicht prüfen. Helix speichert es trotzdem, weist darauf hin, dass es nicht geprüft wurde, und verwendet es beim nächsten Verbinden. Ist der Server gar nicht erreichbar, speichert **Ohne Prüfung speichern** es dennoch.
+
+Hat der [NAS-Monitor](/docs/nas-monitor/) für diesen Server eine eigene Anmeldung mit demselben alten Konto und Passwort, wird auch sie aktualisiert.
+
+<Callout>
+Solange andere Freigaben eines NAS eingebunden sind, verwendet Windows deren Sitzung für jede neue Einbindung, und das gespeicherte Passwort wird gar nicht geprüft. Wenn Sie ein Passwort ändern und ein einzelnes Laufwerk neu verbinden, scheint es deshalb zu funktionieren, egal was Sie eingeben. Siehe [Fehlerbehebung](/docs/troubleshooting/).
+</Callout>
+
+## Ein Laufwerk löschen
+
+Löschen Sie ein eingebundenes Laufwerk, wird es zuerst getrennt; schlägt das Trennen fehl, bleibt das Laufwerk erhalten. Mit dem Löschen verschwindet ein Laufwerk auch aus allen Gruppen, zu denen es gehörte.

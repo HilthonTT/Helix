@@ -6,10 +6,7 @@ from PIL import Image, ImageDraw
 
 REPO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
 
-TILE_TOP = "#3B7BF6"
-TILE_BOTTOM = "#1D4ED0"
 STEM = "#FFFFFF"
-STEM_FAR = "#BBD2FF"
 SANS = "'Open Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 TAGLINE = "Your NAS drives, connected and kept that way."
 
@@ -23,6 +20,23 @@ SCENE = {
                   track="#E6EBF2", tile="#E8EFFD", letter="#1F52C9", ok="#12805C", ok_wash="#E0F2EA", idle="#66717F",
                   idle_wash="#EDF0F4"),
 }
+
+ACCENTS = {
+    "midnight": dict(tile=("#1B9DBE", "#0B5E75"), stem_far="#BDEBF7", top="#101A2C", bottom="#0A1020",
+                     glow="#1591B3", near="#3DB4D3", far="#1F5A72", rung="#1B4256"),
+    "amethyst": dict(tile=("#9166F5", "#5F35C4"), stem_far="#DDD0FF", top="#1B1628", bottom="#100D18",
+                     glow="#7A4EE0", near="#A385F5", far="#4E3D85", rung="#3A2E60"),
+    "sand": dict(tile=("#C8693D", "#8A3B1A"), stem_far="#FFDCC8", top="#241A13", bottom="#15100C",
+                 glow="#C2673A", near="#E0935F", far="#75452C", rung="#533322"),
+    "glacier": dict(tile=("#1B9DBE", "#0B5E75"), stem_far="#BDEBF7", top="#12232B", bottom="#0B161C",
+                    glow="#1591B3", near="#3DB4D3", far="#1F5A72", rung="#1B4256"),
+    "crimson": dict(tile=("#EA3A5A", "#A8112E"), stem_far="#FFC9D1", top="#1A1113", bottom="#0A0A0B",
+                    glow="#D3173A", near="#F2607A", far="#7A2536", rung="#571F2B"),
+}
+COBALT = dict(tile=("#3B7BF6", "#1D4ED0"), stem_far="#BBD2FF")
+BANNERS = tuple(SCENE)
+for accent, colors in ACCENTS.items():
+    SCENE[accent] = {"glow_opacity": 0.22, **colors}
 
 
 def num(v):
@@ -52,35 +66,36 @@ def curve_d(points):
     return f"M{num(x0)} {num(y0)} Q{num(cx)} {num(cy)} {num(x1)} {num(y1)}"
 
 
-def glyph_elements():
+def glyph_elements(brand=COBALT):
     (ax, ay), (bx, by) = GLYPH["cross"]
     stroke = 'fill="none" stroke-linecap="round"'
     return [
-        f'<path d="{curve_d(GLYPH["far"])}" {stroke} stroke="{STEM_FAR}" stroke-width="{GLYPH["stem"]}"/>',
+        f'<path d="{curve_d(GLYPH["far"])}" {stroke} stroke="{brand["stem_far"]}" stroke-width="{GLYPH["stem"]}"/>',
         f'<path d="M{num(ax)} {num(ay)} L{num(bx)} {num(by)}" {stroke} stroke="{STEM}" stroke-width="{GLYPH["bar"]}"/>',
         f'<path d="{curve_d(GLYPH["near"])}" {stroke} stroke="{STEM}" stroke-width="{GLYPH["stem"]}"/>',
     ]
 
 
-def tile_gradient(key):
+def tile_gradient(key, brand=COBALT):
+    top, bottom = brand["tile"]
     return (f'<defs><linearGradient id="{key}" x1="0" y1="0" x2="1" y2="1">'
-            f'<stop offset="0" stop-color="{TILE_TOP}"/><stop offset="1" stop-color="{TILE_BOTTOM}"/></linearGradient></defs>')
+            f'<stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient></defs>')
 
 
-def mark_elements(key="tile"):
-    return [tile_gradient(key), f'<rect width="32" height="32" rx="7.5" fill="url(#{key})"/>', *glyph_elements()]
+def mark_elements(key="tile", brand=COBALT):
+    return [tile_gradient(key, brand), f'<rect width="32" height="32" rx="7.5" fill="url(#{key})"/>', *glyph_elements(brand)]
 
 
-def mark_svg(size=128):
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="{size}" height="{size}">', *mark_elements(), "</svg>"]
+def mark_svg(size=128, brand=COBALT):
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="{size}" height="{size}">', *mark_elements(brand=brand), "</svg>"]
     return "\n".join(out) + "\n"
 
 
-def mark_png(px):
+def mark_png(px, brand=COBALT):
     k = 8
     side = px * k
     s = side / 32
-    top, bottom = rgb(TILE_TOP), rgb(TILE_BOTTOM)
+    top, bottom = (rgb(color) for color in brand["tile"])
     ramp = Image.linear_gradient("L").resize((side, side))
     ramp = Image.blend(ramp, ramp.transpose(Image.Transpose.ROTATE_90).transpose(Image.Transpose.FLIP_LEFT_RIGHT), 0.5)
     fill = Image.composite(Image.new("RGB", (side, side), bottom), Image.new("RGB", (side, side), top), ramp)
@@ -102,15 +117,15 @@ def mark_png(px):
                  (1 - t) ** 2 * y0 + 2 * t * (1 - t) * cy + t * t * y1) for t in lin(0, 1, side)]
 
     (ax, ay), (bx, by) = GLYPH["cross"]
-    dots(curve(GLYPH["far"]), GLYPH["stem"], STEM_FAR)
+    dots(curve(GLYPH["far"]), GLYPH["stem"], brand["stem_far"])
     dots([(ax + (bx - ax) * t, ay + (by - ay) * t) for t in lin(0, 1, side)], GLYPH["bar"], STEM)
     dots(curve(GLYPH["near"]), GLYPH["stem"], STEM)
     return im.resize((px, px), Image.LANCZOS)
 
 
-def write_ico(path):
+def write_ico(path, brand=COBALT):
     sizes = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256]
-    images = [mark_png(s) for s in sizes]
+    images = [mark_png(s, brand) for s in sizes]
     images[-1].save(path, format="ICO", sizes=[(s, s) for s in sizes], append_images=images[:-1])
 
 
@@ -212,18 +227,18 @@ def banner(theme):
     return "\n".join(out) + "\n"
 
 
-def sign_in_field():
+def sign_in_field(theme="dark"):
     size = 1600
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">']
-    out += backdrop("dark", size, size, "bg", glow=(0.62, 0.4))
+    out += backdrop(theme, size, size, "bg", glow=(0.62, 0.4))
     out.append("</svg>")
     return "\n".join(out) + "\n"
 
 
-def tall_helix(length=1500, amp=150, turns=1.9, pad=16):
+def tall_helix(length=1500, amp=150, turns=1.9, pad=16, theme="dark"):
     w = 2 * amp + 2 * pad
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {length}" width="{w}" height="{length}">']
-    out += big_helix("dark", length, amp, turns, lambda x, y: (w / 2 + x, y), ((0, 0), (0, length)), "hx")
+    out += big_helix(theme, length, amp, turns, lambda x, y: (w / 2 + x, y), ((0, 0), (0, length)), "hx")
     out.append("</svg>")
     return "\n".join(out) + "\n"
 
@@ -234,13 +249,17 @@ def write(path, text):
 
 brand = REPO / "docs" / "brand"
 brand.mkdir(parents=True, exist_ok=True)
-for theme in SCENE:
+for theme in BANNERS:
     write(brand / f"banner-{theme}.svg", banner(theme))
 
 app = REPO / "src" / "Helix.App" / "Resources"
 write(app / "Images" / "brand_background.svg", sign_in_field())
 write(app / "Images" / "brand_helix.svg", tall_helix())
 write(app / "Images" / "helix_logo.svg", mark_svg())
+for accent, colors in ACCENTS.items():
+    write(app / "Images" / f"brand_background_{accent}.svg", sign_in_field(accent))
+    write(app / "Images" / f"brand_helix_{accent}.svg", tall_helix(theme=accent))
+    write(app / "Images" / f"helix_logo_{accent}.svg", mark_svg(brand=colors))
 write(app / "AppIcon" / "appicon.svg", mark_svg())
 write(app / "Splash" / "splash.svg", mark_svg())
 

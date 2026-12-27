@@ -1,0 +1,60 @@
+export const metadata = { title: "Planifications" };
+
+# Planifications
+
+Une planification connecte ou déconnecte un groupe ou tous les lecteurs, ou exécute une [tâche de synchronisation](/docs/files/), à une heure donnée et les jours choisis : « connecter *Bureau* à 07:00 en semaine », « tout déconnecter à 23:00 », « exécuter *Sauvegarde des photos* à 02:00 tous les jours ».
+
+## Créer une planification
+
+Ouvrez **Lecteurs → Planifications** (<Kbd>Ctrl</Kbd>+<Kbd>T</Kbd>) et cliquez sur **Nouvelle planification**.
+
+| Champ | Choix |
+| --- | --- |
+| **Action** | Connecter, Déconnecter ou Exécuter une tâche de synchronisation |
+| **Lecteurs** / **Tâche de synchronisation** | **Tous les lecteurs** ou l’un de vos [groupes](/docs/groups/) ; pour **Exécuter une tâche de synchronisation**, l’une de vos [tâches de synchronisation](/docs/files/) |
+| **Heure** | une heure de la journée |
+| **Jours** | cochez les jours de la semaine où elle s’exécute |
+
+La liste décrit chaque planification en toutes lettres — ce qu’elle fait et quand, par exemple « En semaine à 07:00 ». L’interrupteur de chaque ligne (**Exécuter cette planification**) en désactive une sans la supprimer ; les boutons crayon et corbeille la modifient et la suppriment.
+
+## Quand elle s’exécute
+
+Les planifications s’exécutent tant que vous êtes connecté à Helix — **y compris derrière l’écran de verrouillage**, car une planification est une consigne permanente, comme les reconnexions en arrière-plan. Elles s’arrêtent quand vous vous déconnectez ou quittez l’application.
+
+L’heure est l’heure locale de votre ordinateur. Si vous voyagez et changez de fuseau horaire, 07:00 signifie 07:00 là où vous êtes.
+
+### Les dix minutes de tolérance
+
+Une planification s’exécute si son heure est passée **depuis dix minutes au plus**. Une échéance manquée de plus que cela — ordinateur en veille, Helix fermé, personne de connecté — est **ignorée, et non exécutée en retard** :
+
+- Ouvrir à 08:00 un ordinateur portable qui était en veille à 23:00 ne déconnecte pas tous les lecteurs au réveil.
+- Un « connecter à 07:00 » manqué jusqu’à 10:00 est ignoré ; la connexion automatique au lancement est là pour ça.
+- Dix minutes suffisent pour couvrir une sortie de veille quelques minutes après l’heure, ou une connexion juste au bon moment.
+
+Une planification créée ou modifiée **après** son heure du jour attend la prochaine échéance au lieu de se déclencher sur-le-champ.
+
+Chaque échéance s’exécute une seule fois. Une exécution qui échoue est signalée et n’est pas retentée ; la reconnexion en arrière-plan et vous-même prenez le relais.
+
+## Ce qu’elle fait
+
+Une exécution planifiée équivaut à cliquer sur le bouton d’un groupe : chaque lecteur visé est connecté ou déconnecté, que sa **Connexion automatique** soit activée ou non.
+
+La seule exception est la limitation au réseau d’origine. Lors d’une **connexion**, un lecteur [limité à son réseau d’origine](/docs/away-from-home/) et sans adresse hors du domicile est laissé de côté quand cet ordinateur est ailleurs : un « connecter Bureau » à 07:00, un samedi à la maison, n’essaie donc pas de joindre — ni de réveiller — un NAS à l’autre bout de la ville. Une **déconnexion** ignore cette limitation : un lecteur monté par un VPN est bien déconnecté à 23:00.
+
+## Exécuter une tâche de synchronisation
+
+Une planification qui exécute une tâche de synchronisation la lance en arrière-plan et continue ; les planifications de lecteurs prévues à la même heure ne l’attendent pas. Assurez-vous que les lecteurs lus et écrits par la tâche sont connectés à ce moment-là : une planification qui les connecte quelques minutes plus tôt s’en charge. Si la source ou la destination est absente, l’exécution est signalée en échec et rien n’est créé sur le disque local.
+
+<Callout type="warn">
+Une tâche **miroir** exécutée par une planification **copie mais ne supprime jamais**. Helix demande confirmation avant chaque exécution d’un miroir qui supprime, et personne n’est là pour répondre à 02:00 : les fichiers qu’un miroir retirerait restent donc dans la destination, et la notification indique combien. Exécutez la tâche depuis la page **Fichiers** pour les supprimer.
+</Callout>
+
+Une tâche déjà en cours, lancée depuis la page Fichiers ou par une planification précédente, n’est pas démarrée une seconde fois ; cette exécution est signalée en échec.
+
+## Être informé
+
+Chaque exécution dit ce qu’elle a fait — « Bureau a été connecté comme prévu » — par une notification quand l’icône est présente dans la zone de notification, ou sinon par une bannière dans la fenêtre. Si certains lecteurs n’ont pas pu être atteints, elle l’indique.
+
+<Callout>
+Les planifications et les groupes sont inclus dans un [export de lecteurs](/docs/import-export/) : restaurer un coffre sur une autre machine les ramène donc avec les lecteurs. Les planifications qui exécutent une tâche de synchronisation ne sont pas incluses, comme les tâches elles-mêmes. Supprimer une tâche de synchronisation supprime les planifications qui l’exécutent.
+</Callout>

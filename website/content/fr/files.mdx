@@ -1,0 +1,46 @@
+export const metadata = { title: "Fichiers" };
+
+# Fichiers
+
+La page **Fichiers** de la barre latérale travaille sur les dossiers de vos lecteurs : garder la copie d’un dossier dans un autre, voir ce qui occupe l’espace, comparer deux dossiers et éliminer les copies en double. Chaque outil accepte n’importe quel chemin de dossier : il fonctionne donc aussi bien sur un lecteur connecté que sur un dossier local. Le bouton de lecteur à côté de chaque champ de chemin affiche les lecteurs actuellement connectés.
+
+Les opérations longues affichent leur progression et peuvent être annulées. Rien ne s’exécute en arrière-plan pendant que vous êtes sur une autre page.
+
+## Tâches de synchronisation
+
+Une tâche de synchronisation copie un dossier **source** vers un dossier de **destination**. Enregistrez-la une fois, puis exécutez-la quand vous le souhaitez.
+
+| Mode | Ce qu’il fait |
+| --- | --- |
+| **Copie** | Ajoute les fichiers nouveaux et modifiés à la destination. Ne supprime jamais rien. |
+| **Miroir** | Rend la destination identique à la source, y compris en supprimant les fichiers que la source ne contient plus. |
+
+Par défaut, les fichiers sont comparés selon **la taille et la date de modification**, avec une tolérance de deux secondes, car certains systèmes de fichiers de NAS arrondissent les heures. Choisissez **Somme de contrôle** pour comparer plutôt le contenu des fichiers de même taille. C’est exact, mais tous les fichiers sont lus des deux côtés.
+
+**Aperçu** montre ce qu’une exécution copierait et supprimerait, sans rien modifier. Utilisez-le avant la première exécution d’un miroir.
+
+<Callout type="warn">
+Le miroir supprime des fichiers. Avant chaque exécution d’un miroir, Helix indique combien de fichiers il supprimerait et demande confirmation. Il ne supprime que ces fichiers-là. Il se retient aussi dans deux situations : quand une partie de la source n’a pas pu être lue ou qu’un fichier n’a pas pu être copié, il copie ce qu’il peut mais ne supprime rien ; quand la source est vide mais pas la destination, il ne fait rien du tout. Une source vide signifie généralement qu’un partage n’a pas été monté, et non que vous vouliez vider un dossier.
+</Callout>
+
+Les copies sont écrites sous un nom temporaire puis renommées une fois terminées : une exécution interrompue ne laisse donc jamais de fichier à moitié écrit. Chaque tâche indique sa dernière exécution et le nombre de fichiers copiés, supprimés ou en échec.
+
+Les tâches de synchronisation s’exécutent quand vous cliquez sur **Exécuter**, ou à une heure fixée par une [planification](/docs/schedules/). Un miroir lancé par une planification copie, mais vous laisse confirmer les suppressions avec **Exécuter**. Les tâches de synchronisation ne sont pas incluses dans l’export d’un coffre.
+
+## Taille des dossiers
+
+Analysez un dossier pour voir quels sous-dossiers occupent l’espace. En haut, une carte représente chaque sous-dossier par un bloc proportionnel à sa part, pour que les plus gros sautent aux yeux ; survolez un bloc pour voir son nom et sa taille. En dessous, les mêmes dossiers sont classés du plus gros au plus petit, avec une barre pour la part de chacun. Touchez un dossier, dans la carte ou dans la liste, pour l’ouvrir, utilisez la flèche pour remonter, et **Ouvrir dans l’explorateur** pour y accéder dans l’Explorateur ou le Finder. L’analyse n’est lue qu’une fois : parcourir les résultats est donc instantané. [Analyses](/docs/insights/) montre le remplissage de chaque volume au fil du temps ; cette page montre ce qui le remplit.
+
+## Comparer
+
+Choisissez deux dossiers, et Helix liste les fichiers présents uniquement dans la source, uniquement dans la destination, ou différents des deux côtés, avec leur taille et le côté le plus récent. La comparaison se fait de la même façon que pour une tâche de synchronisation : si elle ne trouve aucune différence, une tâche de copie n’aurait rien à faire. Le bouton d’inversion échange les deux dossiers.
+
+## Doublons
+
+Analysez un dossier pour y trouver les fichiers au contenu identique. Les fichiers sont d’abord regroupés par taille, puis comparés par somme de contrôle : des fichiers qui n’ont en commun que le nom ou la taille ne sont donc jamais listés. Chaque groupe indique l’espace gaspillé par les copies en trop.
+
+Dans chaque groupe, le fichier marqué **Garder** reste et les autres sont supprimés. Touchez un autre fichier pour garder celui-là à la place. Supprimez un groupe à la fois, ou toutes les copies en trop d’un coup.
+
+<Callout type="warn">
+Supprimer les doublons efface les fichiers définitivement. Les fichiers d’un partage réseau ne passent pas par la Corbeille. Avant de supprimer, Helix vérifie encore une fois chaque copie par rapport au fichier que vous gardez, et ignore celles qui ont changé depuis l’analyse.
+</Callout>

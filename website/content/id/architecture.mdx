@@ -1,0 +1,94 @@
+export const metadata = { title: "Arsitektur" };
+
+# Arsitektur
+
+Helix menerapkan Clean Architecture: empat lapisan ditambah shared kernel, dengan dependensi yang hanya mengarah ke dalam. Aturan ini ditegakkan oleh pengujian, jadi perubahan yang melanggarnya menggagalkan build.
+
+```
+Helix.App               halaman MAUI, viewmodel, baki sistem, lokalisasi, komposisi DI
+   │
+Helix.Infrastructure    EF Core + SQLCipher, layanan platform, pemeriksaan pembaruan
+   │
+Helix.Application       use case (handler) dan antarmuka yang diperlukannya
+   │
+Helix.Domain            entitas, error domain, antarmuka repositori
+   │
+SharedKernel            Result, Error, Entity, Enumeration — tanpa framework
+```
+
+## Lapisan
+
+| Proyek | Berisi | Tidak boleh mereferensikan |
+| --- | --- | --- |
+| `SharedKernel` | `Result`, `Result<T>`, `Error`, `Entity`, `Enumeration`, `Ensure` | MAUI, EF Core, apa pun yang lain di repo |
+| `Helix.Domain` | entitas dan antarmuka repositori, satu folder per agregat (`Drives/`, `DriveGroups/`, `Schedules/`, `Settings/`, `Users/`, `Auditlogs/`) | MAUI, EF Core, Application, Infrastructure |
+| `Helix.Application` | `Features/` (satu folder per fitur, dibagi menjadi `Commands` dan `Queries`), `Abstractions/` (hanya antarmuka), `Core/` (pembantu lintas fitur) | Infrastructure, MAUI |
+| `Helix.Infrastructure` | basis data, repositori, kriptografi, dan semua layanan platform | lapisan presentasi |
+| `Helix.App` | halaman XAML, viewmodel, layanan latar belakang, baki sistem, lokalisasi | — |
+| `Helix.Tui` | [antarmuka terminal](/docs/terminal/), hanya Windows; berbagi terjemahan aplikasi dan memanggil handler yang sama | `Helix.App` |
+
+Hal-hal yang memerlukan jawaban dari seseorang — pemilih file dan folder, permintaan frasa sandi — adalah antarmuka di `Application/Abstractions/Desktop` yang diimplementasikan di lapisan presentasi, sehingga setiap handler dapat diuji unit di OS apa pun.
+
+**Namespace mencerminkan folder secara persis.** Pindahkan file, pindahkan juga namespace-nya.
+
+## Handler
+
+Setiap use case adalah kelas sealed yang mengimplementasikan antarmuka penanda `IHandler`, di bawah `Helix.Application/Features/`:
+
+```csharp
+public sealed class CreateDrive(IDriveRepository repo, IUnitOfWork uow, ...) : IHandler
+{
+    public sealed record Request(/* masukan */);
+
+    public async Task<Result<Drive>> Handle(Request request, CancellationToken ct = default)
+    {
+        // 1. validasi permintaan
+        // 2. otorisasi lewat ILoggedInUser
+        // 3. periksa aturan domain lewat repositori
+        // 4. ubah lewat repositori
+        // 5. await uow.SaveChangesAsync(ct)
+        // 6. kembalikan Result / Result<T>
+    }
+}
+```
+
+Handler **tidak pernah melempar exception untuk kegagalan yang sudah diperkirakan**; handler mengembalikan `Result` yang membawa `Error` dari kelas error statis seperti `DriveErrors`. Handler baru didaftarkan di `Helix.Application/DependencyInjection.cs`.
+
+Handler bersifat scoped. Lapisan presentasi memanggilnya lewat scope DI baru per operasi, sehingga masing-masing mendapat `AppDbContext` sendiri:
+
+```csharp
+Result result = await ScopedHandler.HandleAsync(
+    (ConnectDrive h) => h.Handle(new ConnectDrive.Request(driveId)));
+```
+
+Jangan pernah menyimpan handler di field viewmodel atau halaman. Hanya segelintir singleton — `ILoggedInUser`, `INasConnector`, `IDriveMonitor`, dan sejenisnya — yang boleh diambil dari `App.ServiceProvider` dan disimpan.
+
+## Titik perbedaan platform
+
+Tujuh abstraksi memiliki implementasi yang benar-benar berbeda per OS, diikat di `AddPlatformServices()` di balik `#if WINDOWS` / `#elif MACCATALYST`:
+
+| Abstraksi | Windows | macOS |
+| --- | --- | --- |
+| `INasConnector` | WNet (`mpr.dll`), memasang ke `Z:` | `NetFSMountURLSync`, memasang ke `~/Helix Drives/Z` |
+| `IStartupService` | `.lnk` di folder Startup | plist LaunchAgent |
+| `IDesktopService` | `.lnk` di Desktop | symlink ke `.app` |
+| `ITrayIcon` | `Shell_NotifyIcon` | `NSStatusItem` lewat runtime Objective-C |
+| `IStorageProbe` | mengukur `Z:\` | mengukur `~/Helix Drives/Z` |
+| `IIdleTimeProvider` | `GetLastInputInfo` | `CGEventSourceSecondsSinceLastEventType` |
+| `INetworkLocation` | MAC gateway bawaan lewat `SendARP` | `route get default` dan `arp` |
+
+Semua hal lain yang menyentuh OS — keterjangkauan host, Wake-on-LAN, pemilihan alamat, diagnosis drive, membuka folder — memiliki satu implementasi untuk kedua platform.
+
+## Persistensi
+
+`AppDbContext` mengimplementasikan `IDbContext` sekaligus `IUnitOfWork`. Basis data SQLite dienkripsi dengan SQLCipher memakai kunci dari penyimpanan aman milik platform, konfigurasi entitas berada di `Database/Configurations/`, dan sebuah interceptor EF menulis entri audit saat penyimpanan.
+
+## Pengujian arsitektur
+
+`tests/ArchitectureTests` memakai NetArchTest untuk menjaga rancangan ini:
+
+- `Layers/LayerTests.cs` — arah dependensi antarlapisan, dan bahwa Application tidak bergantung pada MAUI.
+- `Infrastructure/InfrastructureTests.cs` — namespace mencerminkan folder di Infrastructure.
+- `Application/ApplicationTests.cs` — konvensi dan namespace handler.
+
+Jika salah satunya gagal, yang perlu diperbaiki adalah rancangannya, bukan pengujiannya. `CLAUDE.md` di repositori mencatat secara rinci alasan di balik bagian-bagian yang lebih rumit.

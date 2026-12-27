@@ -1,0 +1,46 @@
+export const metadata = { title: "Dateien" };
+
+# Dateien
+
+Die Seite **Dateien** in der Seitenleiste arbeitet mit den Ordnern hinter Ihren Laufwerken: einen Ordner laufend in einen anderen kopieren, sehen, was den Platz belegt, zwei Ordner gegeneinander prüfen und doppelte Kopien aufräumen. Jedes Werkzeug nimmt einen beliebigen Ordnerpfad an und funktioniert deshalb mit einem verbundenen Laufwerk genauso wie mit einem lokalen Ordner. Die Laufwerks-Schaltfläche neben jedem Pfadfeld listet die gerade verbundenen Laufwerke auf.
+
+Längere Vorgänge zeigen ihren Fortschritt und lassen sich abbrechen. Während Sie auf einer anderen Seite sind, läuft nichts im Hintergrund.
+
+## Sync-Aufträge
+
+Ein Sync-Auftrag kopiert einen **Quellordner** in einen **Zielordner**. Speichern Sie ihn einmal und führen Sie ihn aus, wann immer Sie möchten.
+
+| Modus | Was er macht |
+| --- | --- |
+| **Kopieren** | Fügt dem Ziel neue und geänderte Dateien hinzu. Löscht nie etwas. |
+| **Spiegeln** | Macht das Ziel identisch mit der Quelle und löscht dabei auch Dateien, die es in der Quelle nicht mehr gibt. |
+
+Dateien werden standardmäßig nach **Größe und Änderungszeit** verglichen, mit zwei Sekunden Toleranz, weil manche NAS-Dateisysteme Zeiten runden. Wählen Sie **Prüfsumme**, um stattdessen den Inhalt gleich großer Dateien zu vergleichen. Das ist exakt, liest aber jede Datei auf beiden Seiten.
+
+**Vorschau** zeigt, was ein Lauf kopieren und löschen würde, ohne etwas zu ändern. Verwenden Sie sie vor der ersten Spiegelung.
+
+<Callout type="warn">
+Spiegeln löscht Dateien. Vor jeder Spiegelung zeigt Helix, wie viele Dateien gelöscht würden, und fragt nach. Gelöscht werden nur diese Dateien. In zwei Fällen hält sich Helix außerdem zurück: Konnte ein Teil der Quelle nicht gelesen oder eine Datei nicht kopiert werden, kopiert es, was geht, löscht aber nichts; ist die Quelle leer, das Ziel aber nicht, tut es gar nichts. Eine leere Quelle bedeutet meist eine Freigabe, die nicht eingebunden wurde, und keinen Ordner, den Sie leeren wollten.
+</Callout>
+
+Kopien werden unter einem temporären Namen geschrieben und erst umbenannt, wenn sie vollständig sind; ein unterbrochener Lauf hinterlässt also nie eine halb geschriebene Datei. Jeder Auftrag zeigt, wann er zuletzt lief und wie viele Dateien kopiert, gelöscht oder fehlgeschlagen sind.
+
+Sync-Aufträge laufen, wenn Sie **Ausführen** drücken, oder zu einer festen Zeit aus einem [Zeitplan](/docs/schedules/). Eine vom Zeitplan gestartete Spiegelung kopiert, überlässt das Löschen aber Ihrer Bestätigung über **Ausführen**. Sync-Aufträge sind in einem Tresor-Export nicht enthalten.
+
+## Ordnergrößen
+
+Durchsuchen Sie einen Ordner, um zu sehen, welche Unterordner den Platz belegen. Eine Karte oben zeichnet jeden Unterordner als Block, dessen Größe seinem Anteil entspricht, sodass die großen sofort auffallen; fahren Sie mit der Maus über einen Block, um Namen und Größe zu sehen. Darunter stehen dieselben Ordner, die größten zuerst, mit einem Balken für den jeweiligen Anteil. Tippen Sie auf einen Ordner, in der Karte oder in der Liste, um ihn zu öffnen, gehen Sie mit dem Pfeil wieder nach oben, und springen Sie mit **Im Dateibrowser öffnen** im Explorer oder Finder dorthin. Die Ordner werden nur einmal gelesen, daher bewegen Sie sich ohne Wartezeit durch die Ergebnisse. [Einblicke](/docs/insights/) zeigt, wie voll jedes Volume im Zeitverlauf ist; hier sehen Sie, womit es gefüllt ist.
+
+## Vergleichen
+
+Wählen Sie zwei Ordner, und Helix listet die Dateien auf, die nur in der Quelle, nur im Ziel oder auf beiden Seiten unterschiedlich vorhanden sind, mit Größen und der Angabe, welche Seite neuer ist. Verglichen wird genauso wie bei einem Sync-Auftrag; ein Vergleich ohne Unterschiede bedeutet also, dass ein Kopierauftrag nichts zu tun hätte. Die Tauschen-Schaltfläche vertauscht die beiden Ordner.
+
+## Duplikate
+
+Durchsuchen Sie einen Ordner nach Dateien mit identischem Inhalt. Dateien werden erst nach Größe gruppiert und dann per Prüfsumme verglichen; Dateien, die nur Namen oder Größe gemeinsam haben, werden also nie aufgeführt. Jede Gruppe zeigt, wie viel Platz die überzähligen Kopien verschwenden.
+
+In jeder Gruppe bleibt die mit **Behalten** markierte Datei, die anderen werden entfernt. Tippen Sie auf eine andere Datei, um stattdessen diese zu behalten. Entfernen Sie eine Gruppe nach der anderen oder alle überzähligen Kopien auf einmal.
+
+<Callout type="warn">
+Beim Entfernen von Duplikaten werden Dateien endgültig gelöscht. Dateien auf einer Netzwerkfreigabe landen nicht im Papierkorb. Vor dem Löschen gleicht Helix jede Kopie noch einmal mit der behaltenen Datei ab und überspringt alle, die sich seit dem Durchsuchen geändert haben.
+</Callout>
