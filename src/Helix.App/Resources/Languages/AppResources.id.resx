@@ -2444,4 +2444,25 @@
   <data name="DropPatternPeak" xml:space="preserve">
     <value>Paling sering pada hari {0} sekitar pukul {1}. Periksa apa yang berjalan saat itu, misalnya pencadangan atau router yang dimulai ulang.</value>
   </data>
+  <data name="TuiNoData" xml:space="preserve">
+    <value>Helix tidak memiliki data di {0}. Buka Helix dan buat akun terlebih dahulu, lalu jalankan helix-tui lagi.</value>
+  </data>
+  <data name="TuiCloseHelix" xml:space="preserve">
+    <value>Basis data Helix harus diperbarui terlebih dahulu. Tutup Helix, lalu jalankan helix-tui lagi.</value>
+  </data>
+  <data name="TuiNoAnswer" xml:space="preserve">
+    <value>Helix sedang berjalan tetapi tidak menjawab. Periksa drive sebelum mencoba lagi.</value>
+  </data>
+  <data name="TuiNoGroups" xml:space="preserve">
+    <value>Belum ada grup. Buat satu di Helix.</value>
+  </data>
+  <data name="TuiKeys" xml:space="preserve">
+    <value>Tombol</value>
+  </data>
+  <data name="TuiRefresh" xml:space="preserve">
+    <value>Segarkan</value>
+  </data>
+  <data name="TuiQuit" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
 </root>

@@ -1,3 +1,4 @@
+using Helix.Application.Core.CommandLine;
 using Microsoft.Extensions.Logging;
 #if WINDOWS
 using Microsoft.Win32;

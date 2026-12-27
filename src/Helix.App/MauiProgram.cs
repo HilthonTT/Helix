@@ -1,4 +1,6 @@
-﻿using CommunityToolkit.Maui;
+﻿using Helix.Infrastructure.CommandLine;
+using Helix.Application.Core.CommandLine;
+using CommunityToolkit.Maui;
 using Helix.App.Extensions;
 using Helix.Application;
 using Helix.Infrastructure;
@@ -16,8 +18,6 @@ using Microsoft.Maui.LifecycleEvents;
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using System.Diagnostics;
-using System.IO.Pipes;
-using System.Text;
 using Windows.Graphics;
 #elif MACCATALYST
 using Foundation;
@@ -32,10 +32,6 @@ public static class MauiProgram
 {
 #if WINDOWS
     private static Mutex? _singleInstance;
-
-    private const string SingleInstanceMutexName = @"Local\Helix.App.SingleInstance";
-
-    private const int CommandConnectTimeoutMilliseconds = 3_000;
 #endif
 
     public static MauiApp CreateMauiApp()
@@ -165,21 +161,21 @@ public static class MauiProgram
 
         if (request.Verb == CommandVerb.Help && !request.FromLink)
         {
-            ExitWith(CommandListener.Success + CommandRequest.Usage);
+            ExitWith(CommandPipe.Success + CommandRequest.Usage);
         }
 
         if (request.Verb == CommandVerb.Unknown && !request.FromLink)
         {
-            ExitWith($"{CommandListener.Failure}'{request.Target}' is not something Helix understands.{CommandRequest.LineBreak}{CommandRequest.LineBreak}{CommandRequest.Usage}");
+            ExitWith($"{CommandPipe.Failure}'{request.Target}' is not something Helix understands.{CommandRequest.LineBreak}{CommandRequest.LineBreak}{CommandRequest.Usage}");
         }
 
-        _singleInstance = new Mutex(initiallyOwned: true, SingleInstanceMutexName, out bool createdNew);
+        _singleInstance = new Mutex(initiallyOwned: true, CommandPipe.SingleInstanceMutexName, out bool createdNew);
 
         if (createdNew)
         {
             if (request.Verb != CommandVerb.None && !request.FromLink)
             {
-                ExitWith(CommandListener.Failure + "Helix is not running. Start it and sign in, then try again.");
+                ExitWith(CommandPipe.Failure + "Helix is not running. Start it and sign in, then try again.");
             }
 
             return;
@@ -190,14 +186,14 @@ public static class MauiProgram
             BringOtherInstanceForward();
         }
 
-        string? reply = Send(request);
+        string? reply = CommandPipe.Send(request);
 
         if (request.Verb == CommandVerb.None || request.FromLink)
         {
             Environment.Exit(0);
         }
 
-        ExitWith(reply ?? CommandListener.Failure + "Helix is running but did not answer.");
+        ExitWith(reply ?? CommandPipe.Failure + "Helix is running but did not answer.");
     }
 
     private static void BringOtherInstanceForward()
@@ -227,34 +223,9 @@ public static class MauiProgram
         }
     }
 
-    private static string? Send(CommandRequest request)
-    {
-        try
-        {
-            using var client = new NamedPipeClientStream(
-                ".",
-                CommandListener.PipeName,
-                PipeDirection.InOut,
-                PipeOptions.CurrentUserOnly);
-
-            client.Connect(CommandConnectTimeoutMilliseconds);
-
-            using var writer = new StreamWriter(client, new UTF8Encoding(false), leaveOpen: true) { AutoFlush = true };
-            using var reader = new StreamReader(client, Encoding.UTF8, leaveOpen: true);
-
-            writer.WriteLine(request.Encode());
-
-            return reader.ReadLine();
-        }
-        catch (Exception)
-        {
-            return null;
-        }
-    }
-
     private static void ExitWith(string reply)
     {
-        bool ok = reply.StartsWith(CommandListener.Success, StringComparison.Ordinal);
+        bool ok = reply.StartsWith(CommandPipe.Success, StringComparison.Ordinal);
         string message = reply.Length > 0 ? reply[1..] : string.Empty;
 
         if (message.Length > 0)

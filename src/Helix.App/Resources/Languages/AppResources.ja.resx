@@ -2444,4 +2444,25 @@
   <data name="DropPatternPeak" xml:space="preserve">
     <value>最も多いのは{0}の{1}頃です。バックアップやルーターの再起動など、その時間に動いているものを確認してください。</value>
   </data>
+  <data name="TuiNoData" xml:space="preserve">
+    <value>{0} に Helix のデータがありません。先に Helix を起動してアカウントを作成し、helix-tui をもう一度実行してください。</value>
+  </data>
+  <data name="TuiCloseHelix" xml:space="preserve">
+    <value>先に Helix のデータベースを更新する必要があります。Helix を終了してから、helix-tui をもう一度実行してください。</value>
+  </data>
+  <data name="TuiNoAnswer" xml:space="preserve">
+    <value>Helix は起動していますが、応答がありませんでした。もう一度試す前にドライブを確認してください。</value>
+  </data>
+  <data name="TuiNoGroups" xml:space="preserve">
+    <value>グループはまだありません。Helix で作成してください。</value>
+  </data>
+  <data name="TuiKeys" xml:space="preserve">
+    <value>キー</value>
+  </data>
+  <data name="TuiRefresh" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="TuiQuit" xml:space="preserve">
+    <value>終了</value>
+  </data>
 </root>

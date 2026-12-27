@@ -2444,4 +2444,25 @@
   <data name="DropPatternPeak" xml:space="preserve">
     <value>Le plus souvent le {0} vers {1}. Cherchez ce qui s’exécute à ce moment-là, par exemple une sauvegarde ou un redémarrage du routeur.</value>
   </data>
+  <data name="TuiNoData" xml:space="preserve">
+    <value>Helix n’a aucune donnée dans {0}. Démarrez d’abord Helix et créez un compte, puis relancez helix-tui.</value>
+  </data>
+  <data name="TuiCloseHelix" xml:space="preserve">
+    <value>La base de données de Helix doit d’abord être mise à jour. Fermez Helix, puis relancez helix-tui.</value>
+  </data>
+  <data name="TuiNoAnswer" xml:space="preserve">
+    <value>Helix est en cours d’exécution mais n’a pas répondu. Vérifiez le lecteur avant de réessayer.</value>
+  </data>
+  <data name="TuiNoGroups" xml:space="preserve">
+    <value>Aucun groupe pour l’instant. Créez-en un dans Helix.</value>
+  </data>
+  <data name="TuiKeys" xml:space="preserve">
+    <value>Touches</value>
+  </data>
+  <data name="TuiRefresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="TuiQuit" xml:space="preserve">
+    <value>Quitter</value>
+  </data>
 </root>

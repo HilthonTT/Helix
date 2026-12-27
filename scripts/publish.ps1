@@ -11,6 +11,8 @@
     ./scripts/publish.ps1
 .EXAMPLE
     ./scripts/publish.ps1 -Runtime win-x64, win-arm64 -Zip -Tag v2.2.6
+.EXAMPLE
+    ./scripts/publish.ps1 -Tui
 #>
 [CmdletBinding()]
 param(
@@ -20,7 +22,10 @@ param(
     [switch]$Zip,
 
     # Used in the archive name. Defaults to the latest tag reachable from HEAD.
-    [string]$Tag
+    [string]$Tag,
+
+    # Publishes the terminal interface to publish/tui-<rid> instead of the app.
+    [switch]$Tui
 )
 
 . (Join-Path $PSScriptRoot '_common.ps1')
@@ -32,6 +37,23 @@ if (-not (Test-IsWindowsHost)) {
 if ($Zip -and -not $Tag) {
     $Tag = (& git -C $RepoRoot describe --tags --abbrev=0 2>$null)
     if (-not $Tag) { $Tag = 'local' }
+}
+
+if ($Tui -and $Zip) {
+    throw 'The terminal interface is not released, so -Tui cannot be combined with -Zip.'
+}
+
+if ($Tui) {
+    foreach ($rid in $Runtime) {
+        $output = Join-Path $RepoRoot "publish/tui-$rid"
+
+        Write-Step "Publishing helix-tui for $rid"
+        if (Test-Path $output) { Remove-Item -LiteralPath $output -Recurse -Force }
+
+        Invoke-Dotnet @('publish', $TuiProject, '-c', 'Release', '-r', $rid, '--self-contained', '-o', $output)
+    }
+
+    return
 }
 
 foreach ($rid in $Runtime) {

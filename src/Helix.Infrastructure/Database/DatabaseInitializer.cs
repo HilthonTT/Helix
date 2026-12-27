@@ -7,6 +7,13 @@ public static class DatabaseInitializer
 {
     private const string BackupSuffix = ".bak";
 
+    public static string Directory => DatabaseLocation.Directory;
+
+    public static bool Exists() => File.Exists(DatabaseLocation.Path);
+
+    public static bool HasPendingMigrations(AppDbContext context) =>
+        context.Database.GetPendingMigrations().Any();
+
     public static void Initialize(AppDbContext context, ILogger logger)
     {
         string path = DatabaseLocation.Path;

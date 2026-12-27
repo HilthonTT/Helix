@@ -424,6 +424,15 @@ box with an underline in the system's accent, inside ours. `Platforms/Windows/Ap
 resources (setting them on the control from `ModifyEntry` throws, since it is already live), and
 `Behaviors/FieldFocus`, set by the `Entry` style, paints the border around it in `Accent` instead, on both heads.
 
+## The command protocol is shared
+
+`CommandRequest` and `CommandVerb` (`Helix.Application/Core/CommandLine`) are what a command is, and
+`CommandPipe` (`Helix.Infrastructure/CommandLine`) is how it travels: the pipe and mutex names, the
+success and failure prefixes and the client. They used to be one class in the app. The terminal
+interface (`tui.md`) is a second client, and two copies of a protocol drift apart. `CommandListener`, the server, stays
+in the app. A request can carry the **user id** of the account it was made for; the listener refuses it when somebody else is
+signed in, because a drive letter names a different drive in each account. The flags and links send none.
+
 ## A sheet that is busy cannot be dismissed
 
 `ModalHost.CanDismiss` lets a sheet refuse Escape and a click outside. The recovery-key sheet uses it while

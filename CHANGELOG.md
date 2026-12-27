@@ -9,6 +9,13 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+A new look, a terminal interface, and fixes for the idle lock and schedules.
+
+### Added
+
+- **Helix in the terminal.** `helix-tui` shows and controls your drives from the keyboard. Windows only,
+  and built from source for now.
+
 ### Changed
 
 - **A new look.** Helix has a new logo, a calmer blue and slate color scheme, and the same shapes, fonts and

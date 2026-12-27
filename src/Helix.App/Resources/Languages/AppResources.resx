@@ -2444,4 +2444,25 @@
   <data name="DropPatternPeak" xml:space="preserve">
     <value>Most often on {0} around {1}. Look for something that runs then, such as a backup or a router restart.</value>
   </data>
+  <data name="TuiNoData" xml:space="preserve">
+    <value>Helix has no data in {0}. Start Helix and create an account first, then run helix-tui again.</value>
+  </data>
+  <data name="TuiCloseHelix" xml:space="preserve">
+    <value>The Helix database has to be updated first. Close Helix, then run helix-tui again.</value>
+  </data>
+  <data name="TuiNoAnswer" xml:space="preserve">
+    <value>Helix is running but did not answer. Check the drive before you try again.</value>
+  </data>
+  <data name="TuiNoGroups" xml:space="preserve">
+    <value>No groups yet. Create one in Helix.</value>
+  </data>
+  <data name="TuiKeys" xml:space="preserve">
+    <value>Keys</value>
+  </data>
+  <data name="TuiRefresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="TuiQuit" xml:space="preserve">
+    <value>Quit</value>
+  </data>
 </root>

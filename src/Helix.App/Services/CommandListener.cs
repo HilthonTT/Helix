@@ -1,4 +1,6 @@
-﻿using CommunityToolkit.Mvvm.Messaging;
+﻿using Helix.Infrastructure.CommandLine;
+using Helix.Application.Core.CommandLine;
+using CommunityToolkit.Mvvm.Messaging;
 using Helix.App.Messaging.Drives;
 using Helix.App.Resources.Languages;
 using Helix.Application.Abstractions.Authentication;
@@ -18,9 +20,6 @@ namespace Helix.App.Services;
 
 internal sealed class CommandListener
 {
-    public const string Success = "+";
-    public const string Failure = "-";
-
     private readonly ILoggedInUser _loggedInUser;
     private readonly INasConnector _nasConnector;
     private readonly IDriveMonitor _monitor;
@@ -39,8 +38,6 @@ internal sealed class CommandListener
         _monitor = monitor;
         _logger = logger;
     }
-
-    public static string PipeName => $"Helix.App.Command.{Process.GetCurrentProcess().SessionId}";
 
     public void Start()
     {
@@ -65,7 +62,7 @@ internal sealed class CommandListener
             try
             {
                 server = new NamedPipeServerStream(
-                    PipeName,
+                    CommandPipe.Name,
                     PipeDirection.InOut,
                     NamedPipeServerStream.MaxAllowedServerInstances,
                     PipeTransmissionMode.Byte,
@@ -167,7 +164,7 @@ internal sealed class CommandListener
                     TellLinkOutcome(ok, message);
                 }
 
-                await writer.WriteLineAsync((ok ? Success : Failure) + message);
+                await writer.WriteLineAsync((ok ? CommandPipe.Success : CommandPipe.Failure) + message);
             }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -258,6 +255,11 @@ internal sealed class CommandListener
         if (!_loggedInUser.IsLoggedIn)
         {
             return (false, Say(link, "Helix is not signed in. Sign in, then try again.", AppResources.LinkNotSignedIn));
+        }
+
+        if (request.UserId is Guid userId && userId != _loggedInUser.UserId)
+        {
+            return (false, "Helix is signed in to another account. Sign in to the same account in both.");
         }
 
         if (App.ServiceProvider.GetRequiredService<IdleLockService>().IsLocked)

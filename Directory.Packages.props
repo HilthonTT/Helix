@@ -21,6 +21,7 @@
   <ItemGroup Label="Platform">
     <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
     <PackageVersion Include="SharpHook" Version="8.0.3" />
+    <PackageVersion Include="Terminal.Gui" Version="2.6.0" />
   </ItemGroup>
   <ItemGroup Label="Testing">
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />

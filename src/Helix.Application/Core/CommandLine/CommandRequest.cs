@@ -1,23 +1,10 @@
-﻿namespace Helix.App.Common;
+namespace Helix.Application.Core.CommandLine;
 
-internal enum CommandVerb
-{
-    None,
-    Unknown,
-    Help,
-    Show,
-    Quit,
-    Status,
-    ConnectAll,
-    DisconnectAll,
-    Connect,
-    Disconnect,
-    ConnectGroup,
-    DisconnectGroup,
-    Wake,
-}
-
-internal sealed record CommandRequest(CommandVerb Verb, string Target = "", bool FromLink = false)
+public sealed record CommandRequest(
+    CommandVerb Verb,
+    string Target = "",
+    bool FromLink = false,
+    Guid? UserId = null)
 {
     public const char Separator = '\u001f';
 
@@ -101,7 +88,12 @@ internal sealed record CommandRequest(CommandVerb Verb, string Target = "", bool
         CommandVerb.DisconnectGroup or
         CommandVerb.Wake;
 
-    public string Encode() => string.Join(Separator, Verb.ToString(), Target, FromLink ? "link" : string.Empty);
+    public string Encode() => string.Join(
+        Separator,
+        Verb.ToString(),
+        Target,
+        FromLink ? "link" : string.Empty,
+        UserId?.ToString() ?? string.Empty);
 
     public static CommandRequest Decode(string payload)
     {
@@ -110,7 +102,8 @@ internal sealed record CommandRequest(CommandVerb Verb, string Target = "", bool
         return new CommandRequest(
             Enum.TryParse(parts[0], out CommandVerb verb) ? verb : CommandVerb.Unknown,
             parts.Length > 1 ? parts[1] : string.Empty,
-            parts.Length > 2 && parts[2] == "link");
+            parts.Length > 2 && parts[2] == "link",
+            parts.Length > 3 && Guid.TryParse(parts[3], out Guid userId) ? userId : null);
     }
 
     public static string Usage => string.Join(

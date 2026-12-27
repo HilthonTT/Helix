@@ -2444,4 +2444,25 @@
   <data name="DropPatternPeak" xml:space="preserve">
     <value>Meestal op {0} rond {1}. Kijk wat er dan draait, zoals een back-up of een herstart van de router.</value>
   </data>
+  <data name="TuiNoData" xml:space="preserve">
+    <value>Helix heeft geen gegevens in {0}. Start eerst Helix en maak een account aan, en voer helix-tui daarna opnieuw uit.</value>
+  </data>
+  <data name="TuiCloseHelix" xml:space="preserve">
+    <value>De Helix-database moet eerst worden bijgewerkt. Sluit Helix en voer helix-tui daarna opnieuw uit.</value>
+  </data>
+  <data name="TuiNoAnswer" xml:space="preserve">
+    <value>Helix is actief maar heeft niet geantwoord. Controleer de schijf voordat u het opnieuw probeert.</value>
+  </data>
+  <data name="TuiNoGroups" xml:space="preserve">
+    <value>Nog geen groepen. Maak er een in Helix.</value>
+  </data>
+  <data name="TuiKeys" xml:space="preserve">
+    <value>Toetsen</value>
+  </data>
+  <data name="TuiRefresh" xml:space="preserve">
+    <value>Vernieuwen</value>
+  </data>
+  <data name="TuiQuit" xml:space="preserve">
+    <value>Afsluiten</value>
+  </data>
 </root>

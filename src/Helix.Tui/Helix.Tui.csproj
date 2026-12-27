@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Helix.Tui</RootNamespace>
+    <AssemblyName>helix-tui</AssemblyName>
+    <Company Condition="'$(Company)' == ''">Helix.App</Company>
+    <AssemblyTitle Condition="'$(AssemblyTitle)' == ''">Helix.App</AssemblyTitle>
+    <ApplicationIcon>..\Helix.Infrastructure\Desktop\Icons\helix-dark-taskbar.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en;de;fr;id;ja;nl</SatelliteResourceLanguages>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSdkBootstrapInitialize>false</WindowsAppSdkBootstrapInitialize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="Microsoft.Maui" />
+    <Using Remove="Microsoft.Maui.Controls" />
+    <Using Remove="Microsoft.Maui.Graphics" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Terminal.Gui" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Helix.Application\Helix.Application.csproj" />
+    <ProjectReference Include="..\Helix.Infrastructure\Helix.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Helix.App\Common\StorageUsageHelper.cs" Link="Shared\StorageUsageHelper.cs" />
+    <Compile Include="..\Helix.App\Icons\IconFont.cs" Link="Shared\IconFont.cs" />
+    <Compile Include="..\Helix.App\Localization\CultureSwitcher.cs" Link="Shared\CultureSwitcher.cs" />
+    <Compile Include="..\Helix.App\Models\DriveProtocolText.cs" Link="Shared\DriveProtocolText.cs" />
+    <Compile Include="..\Helix.App\Localization\ErrorText.cs" Link="Shared\ErrorText.cs" />
+    <Compile Include="..\Helix.App\Localization\LocalizationResourceManager.cs" Link="Shared\LocalizationResourceManager.cs" />
+    <Compile Include="..\Helix.App\Models\AuditlogDisplay.cs" Link="Shared\AuditlogDisplay.cs" />
+    <Compile Include="..\Helix.App\Models\DiagnosticStepDisplay.cs" Link="Shared\DiagnosticStepDisplay.cs" />
+    <Compile Include="..\Helix.App\Resources\Languages\AppResources.Designer.cs" Link="Shared\AppResources.Designer.cs" />
+    <EmbeddedResource Include="..\Helix.App\Resources\Languages\AppResources*.resx"
+                      Link="Shared\%(Filename)%(Extension)"
+                      LogicalName="Helix.App.Resources.Languages.%(Filename).resources" />
+  </ItemGroup>
+
+</Project>

@@ -7212,5 +7212,68 @@ namespace Helix.App.Resources.Languages {
                 return ResourceManager.GetString("DropPatternPeak", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Helix has no data in {0}. Start Helix and create an account first, then run helix-tui again..
+        /// </summary>
+        internal static string TuiNoData {
+            get {
+                return ResourceManager.GetString("TuiNoData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The Helix database has to be updated first. Close Helix, then run helix-tui again..
+        /// </summary>
+        internal static string TuiCloseHelix {
+            get {
+                return ResourceManager.GetString("TuiCloseHelix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Helix is running but did not answer. Check the drive before you try again..
+        /// </summary>
+        internal static string TuiNoAnswer {
+            get {
+                return ResourceManager.GetString("TuiNoAnswer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No groups yet. Create one in Helix..
+        /// </summary>
+        internal static string TuiNoGroups {
+            get {
+                return ResourceManager.GetString("TuiNoGroups", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keys.
+        /// </summary>
+        internal static string TuiKeys {
+            get {
+                return ResourceManager.GetString("TuiKeys", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh.
+        /// </summary>
+        internal static string TuiRefresh {
+            get {
+                return ResourceManager.GetString("TuiRefresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quit.
+        /// </summary>
+        internal static string TuiQuit {
+            get {
+                return ResourceManager.GetString("TuiQuit", resourceCulture);
+            }
+        }
     }
 }

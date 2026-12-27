@@ -14,6 +14,7 @@
     <Project Path="src/Helix.Application/Helix.Application.csproj" />
     <Project Path="src/Helix.Domain/Helix.Domain.csproj" />
     <Project Path="src/Helix.Infrastructure/Helix.Infrastructure.csproj" />
+    <Project Path="src/Helix.Tui/Helix.Tui.csproj" />
     <Project Path="src/SharedKernel/SharedKernel.csproj" />
   </Folder>
   <Folder Name="/tests/">

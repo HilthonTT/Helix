@@ -12,6 +12,8 @@ Helix is a .NET MAUI desktop app for managing connections to NAS drives. Two hea
 - **Windows** — `net11.0-windows10.0.19041.0`. Open `Helix.slnx` in Visual Studio 2026; run `Helix.App` from there, not `dotnet run`.
 - **macOS** — `net11.0-maccatalyst`. Build on a Mac with Xcode; Catalyst cannot be compiled from Windows.
 
+`src/Helix.Tui` (`helix-tui`) is a terminal interface over the same handlers and data, Windows only.
+
 `Helix.App` and `Helix.Infrastructure` gate their target frameworks on the host OS, so
 `dotnet build` picks the right head without `-f`. Adding a target framework to one means adding
 it to both.
@@ -33,6 +35,7 @@ projects for the host OS:
 ./scripts/test.ps1 [-Suite Application,Architecture] [-Filter CreateDriveTests] [-NoBuild] [-Trx]
 ./scripts/clean.ps1
 ./scripts/publish.ps1 [-Runtime win-x64,win-arm64] [-Zip] [-Tag v2.2.6]
+./scripts/publish.ps1 -Tui
 ./scripts/migration.ps1 add <Name> | remove | list
 ```
 
@@ -113,6 +116,8 @@ enforces it. Each layer has an `XxxAssembly.cs` marker (`DomainAssembly`, `Appli
 - **Helix.App** — MAUI presentation. A view and its viewmodel share a feature folder
   (`Views/Drives/HomePage.xaml` ↔ `ViewModels/Drives/HomeViewModel.cs`). `GlobalUsings.cs` also
   imports `Helix.App.Common` and `Helix.App.Localization`.
+- **Helix.Tui** — Terminal.Gui presentation. Links the app's resources and display helpers instead of
+  copying them; must not reference `Helix.App`.
 
 ### Handler pattern
 
@@ -224,6 +229,11 @@ Each block is the short form; the linked doc has the why.
 - Logo, icons and banners come from `docs/brand/generate.py`, for the app and the website — regenerate, never hand-edit.
 - Platform `#if`s in the presentation layer are listed in `presentation.md`; any new one needs a working macOS path or a deliberate no-op.
 
+**Terminal interface** (`tui.md`)
+- Its `Company`/`AssemblyTitle` stay `Helix.App`, or it opens an empty data folder. It never creates a database.
+- While Helix runs, mounts and unmounts go through `CommandPipe` with the user id, never directly.
+- No watchdog, schedules or alerts in it. Never publish it under a name containing a runtime moniker.
+
 **Files** (`files.md`)
 - Only `IFileStore` touches the file system; diffing, planning and duplicate grouping stay in the
   Application layer. It is a single implementation, not a platform seam.
@@ -276,6 +286,7 @@ macOS types are wrapped in `#if MACCATALYST`. The Catalyst head has the App Sand
 | `docs/design/security.md` | recovery key, idle lock, audit log, CSV export |
 | `docs/design/platform.md` | Infrastructure layout, platform seams, storage probe, Windows SMB credential handling, macOS tray |
 | `docs/design/presentation.md` | close-to-tray, sidebar, countdown, settings numbers, hotkeys, command line / `helix://`, platform `#if`s |
+| `docs/design/tui.md` | `Helix.Tui`, forwarding to a running Helix |
 | `docs/design/persistence.md` | DI, threading, database cipher, data location |
 | `docs/design/themes.md` | themes, logo, tray/taskbar icons |
 | `docs/design/build-and-architecture.md` | build props, culture pruning, xunit/CI setup, layer rules, pickers |
