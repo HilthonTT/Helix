@@ -9,6 +9,8 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-27
+
 A new look, a terminal interface, and fixes for the idle lock and schedules.
 
 ### Added
@@ -20,6 +22,8 @@ A new look, a terminal interface, and fixes for the idle lock and schedules.
 
 - **A new look.** Helix has a new logo, a calmer blue and slate color scheme, and the same shapes, fonts and
   spacing on every page. Dark is the new default theme; if you picked a theme, you keep it, and Crimson is still there.
+- **The logo and sign-in artwork follow your theme.** Midnight, Amethyst, Sand, Glacier and Crimson each have
+  their own.
 - **Drives has its own place in the sidebar**, below Dashboard, instead of a tab.
 
 ### Fixed
@@ -409,7 +413,8 @@ Helix now watches the NAS itself, not only the drives mounted from it.
   and 9999 for UGREEN) is not found.
 - macOS builds are not attached to this release.
 
-[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.6.1...HEAD
+[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.7.0...HEAD
+[2.7.0]: https://github.com/HilthonTT/Helix/compare/v2.6.1...v2.7.0
 [2.6.1]: https://github.com/HilthonTT/Helix/compare/v2.6.0...v2.6.1
 [2.6.0]: https://github.com/HilthonTT/Helix/compare/v2.5.6...v2.6.0
 [2.5.6]: https://github.com/HilthonTT/Helix/compare/v2.5.5...v2.5.6
