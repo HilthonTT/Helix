@@ -6,7 +6,7 @@
                     x:Class="Helix.App.Resources.Styles.ControlTemplates">
 
     <ControlTemplate x:Key="NavItemTemplate" x:DataType="controls:NavItem">
-        <Grid Padding="10,3" WidthRequest="235" behaviors:Hover.Cursor="True">
+        <Grid Padding="10,1" WidthRequest="235" behaviors:Hover.Cursor="True">
             <VisualStateManager.VisualStateGroups>
                 <VisualStateGroupList>
                     <VisualStateGroup x:Name="CheckedStates">
@@ -16,8 +16,8 @@
                                         Property="Border.Background"
                                         Value="{DynamicResource AccentWashBrush}"/>
                                 <Setter TargetName="Indicator" Property="Border.Opacity" Value="1"/>
-                                <Setter TargetName="NavIcon" Property="Label.TextColor" Value="{DynamicResource Accent}"/>
-                                <Setter TargetName="NavLabel" Property="Label.TextColor" Value="{DynamicResource Accent}"/>
+                                <Setter TargetName="NavIcon" Property="Label.TextColor" Value="{DynamicResource AccentText}"/>
+                                <Setter TargetName="NavLabel" Property="Label.TextColor" Value="{DynamicResource AccentText}"/>
                                 <Setter TargetName="NavLabel" Property="Label.FontFamily" Value="{StaticResource FontSemibold}"/>
                             </VisualState.Setters>
                         </VisualState>
@@ -43,17 +43,17 @@
                     Background="Transparent"
                     Stroke="Transparent"
                     StrokeThickness="0"
-                    StrokeShape="{RoundRectangle CornerRadius=2}"
-                    HeightRequest="44"
+                    StrokeShape="{RoundRectangle CornerRadius=6}"
+                    HeightRequest="38"
                     behaviors:Hover.Background="{DynamicResource SurfaceHover}"/>
 
             <Border x:Name="Indicator"
                     Background="{DynamicResource AccentBrush}"
                     Stroke="Transparent"
                     StrokeThickness="0"
-                    StrokeShape="{RoundRectangle CornerRadius=2}"
+                    StrokeShape="{RoundRectangle CornerRadius=6}"
                     WidthRequest="3"
-                    HeightRequest="20"
+                    HeightRequest="18"
                     Opacity="0"
                     HorizontalOptions="Start"
                     VerticalOptions="Center"/>
@@ -74,10 +74,10 @@
 
     <ControlTemplate x:Key="SegmentTemplate" x:DataType="RadioButton">
         <Border x:Name="Segment"
-                Stroke="{DynamicResource BorderBrush}"
+                Stroke="Transparent"
                 StrokeThickness="1"
-                StrokeShape="{RoundRectangle CornerRadius=2}"
-                Background="{DynamicResource SurfaceRaisedBrush}"
+                StrokeShape="{RoundRectangle CornerRadius=6}"
+                Background="Transparent"
                 MinimumHeightRequest="32"
                 behaviors:Hover.Cursor="True">
             <VisualStateManager.VisualStateGroups>
@@ -86,15 +86,13 @@
                         <VisualState x:Name="Checked">
                             <VisualState.Setters>
                                 <Setter Property="Background" Value="{DynamicResource AccentWashBrush}"/>
-                                <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
-                                <Setter TargetName="SegmentLabel" Property="Label.TextColor" Value="{DynamicResource Accent}"/>
+                                <Setter TargetName="SegmentLabel" Property="Label.TextColor" Value="{DynamicResource AccentText}"/>
                             </VisualState.Setters>
                         </VisualState>
 
                         <VisualState x:Name="Unchecked">
                             <VisualState.Setters>
-                                <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
-                                <Setter Property="Stroke" Value="{DynamicResource BorderBrush}"/>
+                                <Setter Property="Background" Value="Transparent"/>
                                 <Setter TargetName="SegmentLabel"
                                         Property="Label.TextColor"
                                         Value="{DynamicResource TextMuted}"/>
@@ -118,7 +116,7 @@
         <Border x:Name="Segment"
                 Stroke="{DynamicResource BorderControl}"
                 StrokeThickness="1"
-                StrokeShape="{RoundRectangle CornerRadius=2}"
+                StrokeShape="{RoundRectangle CornerRadius=6}"
                 Background="Transparent"
                 behaviors:Hover.Cursor="True">
             <VisualStateManager.VisualStateGroups>
@@ -151,7 +149,7 @@
         <Border Background="{DynamicResource SurfaceAltBrush}"
                 Stroke="{DynamicResource BorderBrush}"
                 StrokeThickness="1"
-                StrokeShape="{RoundRectangle CornerRadius=2}">
+                StrokeShape="{RoundRectangle CornerRadius=6}">
             <VisualStateManager.VisualStateGroups>
                 <VisualStateGroupList>
                     <VisualStateGroup x:Name="CheckedStates">

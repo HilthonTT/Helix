@@ -9,6 +9,12 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+### Changed
+
+- **A new look.** Helix has a new logo, a calmer blue and slate color scheme, and the same shapes, fonts and
+  spacing on every page. Dark is the new default theme; if you picked a theme, you keep it, and Crimson is still there.
+- **Drives has its own place in the sidebar**, below Dashboard, instead of a tab.
+
 ### Fixed
 
 - **Windows: Helix could lock itself while you were using it** after the computer had been asleep.

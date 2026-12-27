@@ -20,7 +20,7 @@
             <Border Style="{StaticResource PillNeutral}" Padding="7,2" VerticalOptions="Center">
                 <Label Text="{Binding MemberCount}"
                        Style="{StaticResource Caption}"
-                       FontFamily="{StaticResource FontMonoBold}"
+                       FontFamily="{StaticResource FontSemibold}"
                        FontSize="11"/>
             </Border>
 
@@ -45,7 +45,7 @@
                 <Label Text="{x:Static icons:IconFont.Unlink}"
                        Style="{StaticResource IconSm}"
                        InputTransparent="True"
-                       TextColor="{DynamicResource Danger}"/>
+                       TextColor="{DynamicResource TextMuted}"/>
             </Border>
         </HorizontalStackLayout>
     </Border>

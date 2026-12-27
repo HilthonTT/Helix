@@ -36,25 +36,17 @@
                       RadioButtonGroup.GroupName="Menu"
                       RadioButtonGroup.SelectedValue="{Binding SelectedRoute}">
 
-                    <HorizontalStackLayout Grid.Row="0" Spacing="12" Margin="26,28,20,26">
-                        <Image Source="{DynamicResource LogoImage}"
+                    <HorizontalStackLayout Grid.Row="0" Spacing="12" Margin="20,24,20,22">
+                        <Image Source="helix_logo.png"
                                Aspect="AspectFit"
-                               WidthRequest="28"
-                               HeightRequest="28"
+                               WidthRequest="34"
+                               HeightRequest="34"
                                VerticalOptions="Center"/>
                         <VerticalStackLayout Spacing="0" VerticalOptions="Center">
-                            <HorizontalStackLayout Spacing="4">
-                                <Label Text="Helix"
-                                       FontFamily="{StaticResource FontSemibold}"
-                                       FontSize="17"
-                                       CharacterSpacing="0.4"/>
-                                <BoxView Color="{StaticResource Brand}"
-                                         WidthRequest="5"
-                                         HeightRequest="5"
-                                         VerticalOptions="End"
-                                         Margin="0,0,0,6"/>
-                            </HorizontalStackLayout>
-                            <Label Text="{l10n:Translate NasManager}" Style="{StaticResource Overline}"/>
+                            <Label Text="Helix"
+                                   FontFamily="{StaticResource FontSemibold}"
+                                   FontSize="17"/>
+                            <Label Text="{l10n:Translate NasManager}" Style="{StaticResource Faint}"/>
                         </VerticalStackLayout>
                     </HorizontalStackLayout>
 
@@ -70,14 +62,19 @@
                                           Content="{l10n:Translate Dashboard}"
                                           CheckedChanged="OnMenuItemChanged"/>
 
+                        <controls:NavItem Value="drives"
+                                          Glyph="{x:Static icons:IconFont.Hdd}"
+                                          Content="{l10n:Translate Drives}"
+                                          CheckedChanged="OnMenuItemChanged"/>
+
                         <controls:NavItem Value="nas"
                                           Glyph="{x:Static icons:IconFont.Server}"
                                           Content="{l10n:Translate NasNav}"
                                           CheckedChanged="OnMenuItemChanged"/>
 
-                        <controls:NavItem Value="auditlogs"
-                                          Glyph="{x:Static icons:IconFont.History}"
-                                          Content="{l10n:Translate Auditlogs}"
+                        <controls:NavItem Value="files"
+                                          Glyph="{x:Static icons:IconFont.FolderOpen}"
+                                          Content="{l10n:Translate Files}"
                                           CheckedChanged="OnMenuItemChanged"/>
 
                         <controls:NavItem Value="insights"
@@ -85,9 +82,9 @@
                                           Content="{l10n:Translate Insights}"
                                           CheckedChanged="OnMenuItemChanged"/>
 
-                        <controls:NavItem Value="files"
-                                          Glyph="{x:Static icons:IconFont.FolderOpen}"
-                                          Content="{l10n:Translate Files}"
+                        <controls:NavItem Value="auditlogs"
+                                          Glyph="{x:Static icons:IconFont.History}"
+                                          Content="{l10n:Translate Auditlogs}"
                                           CheckedChanged="OnMenuItemChanged"/>
 
                         <controls:NavItem Value="settings"
@@ -138,7 +135,7 @@
                                        VerticalOptions="Center"/>
                                 <Label Grid.Column="2"
                                        Text="{Binding Estate.ConnectedSummary}"
-                                       Style="{StaticResource Mono}"
+                                       Style="{StaticResource Figure}"
                                        FontSize="12"
                                        VerticalOptions="Center"/>
                             </Grid>
@@ -158,7 +155,7 @@
                                        VerticalOptions="Center"/>
                                 <Label Grid.Column="2"
                                        Text="{Binding Estate.StorageSummary}"
-                                       Style="{StaticResource Mono}"
+                                       Style="{StaticResource Figure}"
                                        FontSize="12"
                                        VerticalOptions="Center"/>
                             </Grid>
@@ -166,7 +163,7 @@
                             <Border Margin="16,4,16,0"
                                     Padding="12,9"
                                     Style="{StaticResource Pill}"
-                                    StrokeShape="{RoundRectangle CornerRadius=2}"
+                                    StrokeShape="{RoundRectangle CornerRadius=6}"
                                     Background="{DynamicResource WarningWashBrush}"
                                     IsVisible="{Binding Estate.HasLowSpace}">
                                 <HorizontalStackLayout Spacing="10">
@@ -186,7 +183,7 @@
                             <Border Margin="16,4,16,0"
                                     Padding="12,9"
                                     Style="{StaticResource Pill}"
-                                    StrokeShape="{RoundRectangle CornerRadius=2}"
+                                    StrokeShape="{RoundRectangle CornerRadius=6}"
                                     Background="{DynamicResource AccentWashBrush}"
                                     behaviors:Hover.Cursor="True"
                                     ToolTipProperties.Text="{l10n:Translate CheckForUpdates}"
@@ -199,7 +196,7 @@
                                            Style="{StaticResource IconSm}"
                                            FontSize="12"
                                            VerticalOptions="Center"
-                                           TextColor="{DynamicResource Accent}"/>
+                                           TextColor="{DynamicResource AccentText}"/>
                                     <Label Grid.Column="1"
                                            Text="{l10n:Translate UpdateAvailableShort}"
                                            Style="{StaticResource BrandText}"
@@ -219,10 +216,10 @@
                                            IsVisible="{Binding IsUpdating}"/>
                                     <Label Grid.Column="2"
                                            Text="{Binding UpdateVersion}"
-                                           Style="{StaticResource Mono}"
+                                           Style="{StaticResource Figure}"
                                            FontSize="11"
                                            VerticalOptions="Center"
-                                           TextColor="{DynamicResource Accent}"
+                                           TextColor="{DynamicResource AccentText}"
                                            IsVisible="{Binding IsNotUpdating}"/>
                                     <ProgressBar Grid.Row="1"
                                                  Grid.ColumnSpan="3"
@@ -247,14 +244,14 @@
                                     Background="{DynamicResource AccentWashBrush}"
                                     Stroke="Transparent"
                                     StrokeThickness="0"
-                                    StrokeShape="{RoundRectangle CornerRadius=2}"
+                                    StrokeShape="{RoundRectangle CornerRadius=6}"
                                     VerticalOptions="Center">
                                 <Label Text="{Binding UserInitial}"
                                        FontFamily="{StaticResource FontSemibold}"
                                        FontSize="14"
                                        HorizontalTextAlignment="Center"
                                        VerticalTextAlignment="Center"
-                                       TextColor="{DynamicResource Accent}"/>
+                                       TextColor="{DynamicResource AccentText}"/>
                             </Border>
 
                             <VerticalStackLayout Grid.Column="1" Spacing="0" Margin="6,0,0,0" VerticalOptions="Center">

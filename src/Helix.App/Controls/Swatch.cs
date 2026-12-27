@@ -17,7 +17,7 @@ internal sealed class Swatch : Border
         HeightRequest = 8;
         StrokeThickness = 0;
         Stroke = Colors.Transparent;
-        StrokeShape = new RoundRectangle { CornerRadius = 2 };
+        StrokeShape = new RoundRectangle { CornerRadius = 4 };
         VerticalOptions = LayoutOptions.Center;
         HorizontalOptions = LayoutOptions.Center;
 

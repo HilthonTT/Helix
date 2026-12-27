@@ -4,12 +4,11 @@ Design rationale moved out of CLAUDE.md. Read before changing this area; update 
 
 ## Themes
 
-Settings → Preferences offers **Crimson**, **System**, **Light**, **Dark** and four custom
-palettes (Midnight, Amethyst, Sand, Glacier). **Crimson is the default** — a near-black canvas
-with the brand's crimson accent, the same look as the documentation site — and is what an
-install with no saved choice, or an unreadable one, gets. A user who had picked **System**
-keeps it. Light and Dark carry the crimson accent too, so the logo never sits beside an
-accent from the old orange brand. Every color that differs between themes is a
+Settings → Preferences offers **System**, **Light**, **Dark** and five more palettes (Midnight,
+Amethyst, Sand, Glacier, Crimson). **Dark is the default** — cobalt on slate, the same look as the
+documentation site — and is what an install with no saved choice, or an unreadable one, gets. Any
+saved choice is kept. Crimson was the default before; its accent is close to `Danger`, so on a
+status dashboard the brand color and a fault looked alike. That is why the brand is cobalt now. Every color that differs between themes is a
 **`{DynamicResource}` token**, never an `AppThemeBinding` and never a `StaticResource`:
 `AppThemeBinding` only knows two themes, and a `StaticResource` is resolved once, so a theme
 picked at runtime would have repainted nothing. The tokens are written into
@@ -25,13 +24,17 @@ animation through each run of watchdog reconnects.
 The tokens: `Canvas`, `Surface`, `SurfaceAlt`, `SurfaceHover`, `SurfaceRaised` (a field or
 chip: `Surface` on a light theme, `SurfaceAlt` on a dark one), `Border`, `BorderControl`
 (an input's outline, likewise), `BorderStrong`, `Text`, `TextMuted`, `TextFaint`, `Success`,
-`Danger`, `Warning`, `Accent`, `AccentHover`, `AccentPressed`, `AccentSoft`, plus the
+`Danger`, `Warning`, `Accent`, `AccentHover`, `AccentPressed`, `AccentText`, `AccentSoft`, plus the
 brushes `CanvasBrush`, `SurfaceBrush`, `SurfaceAltBrush`, `SurfaceRaisedBrush`,
 `BorderBrush`, `AccentBrush` and the translucent `AccentWashBrush`, `SuccessWashBrush`,
 `DangerWashBrush`, `WarningWashBrush`, which are derived from the palette rather than
 listed in it. `Colors.xaml` keeps only what does not change with the theme: the brand
 colors, the brand gradient behind the sign-in artwork, `DangerSolid` for the destructive
 button, `OnAccent`, and the scrim.
+
+**`Accent` is a fill, `AccentText` is ink.** White text has to be readable on the accent, which makes
+it too dark for a link or an icon on a dark surface, so text and icons in the accent color use
+`AccentText`.
 
 The choice is stored in MAUI `Preferences`, **not** in the `Settings` table, because it has
 to apply to the sign-in and lock pages, which are drawn before any account's settings can
@@ -40,23 +43,11 @@ be read. It is per Windows user rather than per Helix account for the same reaso
 chrome — the title bar, text selection, picker drop-downs — matches, and under **System**
 it re-applies on `RequestedThemeChanged`.
 
-The brand is **line art**, like a technical drawing: thin strokes, round caps and node dots in
-the brand crimson `#F0193D` over a fine crimson grid. It matches the rest of the app's sharp
-2 px corners and Space Mono labels. Two earlier directions were dropped. A bubbly sticker
-style (white die-cut outlines, gloss, shadows, bouncing letters, after the Wotaku banner) read
-as a toy next to a security tool, and its gloss marks looked like accents ("§hëlíx"). A flat
-geometric helix read as an "S" below 32 px. Of the three, the line-art helix was the only one
-still recognisable as a helix at 16 px.
-
-The logo is a **line-art double helix**: two strands, one full turn, crossing twice, with a
-node dot at each of the four ends and thin rungs between the strands. The front strand is
-crimson; the back strand and the rungs are a deep wine on dark backgrounds and a pale pink on
-light ones. The `LogoImage` resource is `helix_logo.png` on light palettes and
-`helix_logo_on_dark.png` on dark ones; the `Image`s bind it dynamically. The app icon and splash
-are the dark variant. The taskbar `.ico` sizes below 24 px drop the rungs, which would only
-blur. The website's `components/logo.tsx` shows `public/logo.svg` rather than repeating the
-shapes. The wordmark is "HELIX" in capitals with wide letter spacing, set as text rather than
-drawn.
+The logo is an **"H" that is one rung of a helix**: two strands bowing towards each other, the back one paler,
+joined by a bar, on a cobalt tile. The tile carries its own background, so one `helix_logo.svg` serves light and
+dark themes and there is no theme-dependent logo resource. The website's `components/logo.tsx` shows
+`public/logo.svg` rather than repeating the shapes. The wordmark is "Helix" set as text, not drawn. The line-art
+helix it replaces needed two color variants, and its thin strands got lost on a taskbar.
 
 **Every brand asset is generated by `docs/brand/generate.py`** (`python docs/brand/generate.py`;
 it needs Pillow): the README banners (`docs/brand/banner-*.svg`), the app's logo, app icon,
@@ -64,19 +55,15 @@ splash and sign-in artwork, both taskbar `.ico` files, the website's logo, favic
 helix (`public/helix-hero.svg`), and `docs/logo.png`. Regenerate rather than hand-edit any
 of them.
 
-The large helix (the sign-in panel, the lock page, the README banner, the website hero) has
-two-tone base-pair rungs with a gap in the middle, hollow nodes on both strands and a filled
-node every fourth pair. **It fades out at both ends** through `userSpaceOnUse` gradients on
-every stroke, rather than stopping. A helix cut off mid-turn ends one strand at the centre
-line and the other at the edge, and looks broken. The fade also hides how many turns fit,
-whatever the panel's height. The README banner lays it horizontally, clear of the tagline,
-with dotted leaders from three nodes to SMB, WEBDAV and NFS labels.
+The large helix (the sign-in panel, the lock page, the README banner, the website hero) **fades out at
+both ends** rather than stopping. A helix cut off mid-turn ends one strand at the centre line and the
+other at the edge, and looks broken. The fade also hides how many turns fit, whatever the panel's height.
 
 The sign-in and register pages' right half is `Views/Users/BrandPanel`. A field
-(`brand_background.svg`, square, `AspectFill`) carries the dark gradient, the grid and a soft
+(`brand_background.svg`, square, `AspectFill`) carries the dark gradient and a soft
 radial glow. The tall helix (`brand_helix.svg`, transparent, `AspectFit`) sits right-aligned
-above it. The caption at the lower left holds the logo, the "HELIX" wordmark, the translated
-tagline in uppercase Space Mono, a short crimson rule and the version. The lock page uses the
+above it. The caption at the lower left holds the logo, the "Helix" wordmark, the translated
+tagline and the version. The lock page uses the
 same field and helix behind its sheet. These use fixed colors (`BrandPanel`, `BrandLabel` in
 `Colors.xaml`, and the colors baked into the art), not theme tokens, on purpose: it is the
 brand, and looks the same whatever the theme. **Keep the field and the helix as two images.**
@@ -84,10 +71,11 @@ A single 1200×1500 picture with the helix baked in drew stray white horizontal 
 even though the PNG itself had no white pixels, and the two-image version never did. Text
 stays in XAML, since the resizetizer cannot be relied on to have the banner's fonts.
 
-The rest of the app borrows the website's lines: corners are 2 px (1 px for the tiny theme
-swatch parts and the tick box), sheets carry a lighter shadow, and `Overline` (table headers,
-sidebar sections, the sidebar's tagline) is uppercase Space Mono with wide spacing,
-truncating rather than wrapping in a narrow column. **No SVG under
+Shapes and type are the same everywhere, and the website follows them: cards have an 8 px radius,
+controls 6, pills 10 and sheets 12. All text is Open Sans, in sentence case; Space Mono is only for
+recovery keys, where telling `0` from `O` matters. Table headers and sidebar sections used to be
+uppercase Space Mono with wide spacing, which made labels louder than the values under them.
+**No SVG under
 `Resources/` may use a `<filter>`** (`feGaussianBlur` and friends): on the Mac head the
 resizetizer's Svg.Skia calls an `SKImageFilter` overload its SkiaSharp does not have and the
 build fails with `MAUIR0001 … MissingMethodException`, while Windows builds the same file
@@ -132,7 +120,7 @@ keeps the color, since a Mac app icon is expected to be a full tile. A stale ico
 an incremental build; delete the app's `obj/.../resizetizer` folder if the tile persists.
 
 `Helix.Infrastructure/Desktop/Icons` carries two `.ico` files —
-`helix-light-taskbar` (the deeper crimson) and `helix-dark-taskbar` (the brighter one), 16 to
+`helix-light-taskbar` (the deeper cobalt) and `helix-dark-taskbar` (the brighter one), 16 to
 256 px, each size rendered by `generate.py` at eight times its size and scaled down, rather
 than scaled from one large image — and
 `ShellIcons.CurrentPath()` picks by `SystemUsesLightTheme`, which is the **taskbar's**

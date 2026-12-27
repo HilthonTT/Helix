@@ -33,7 +33,7 @@
                         HorizontalOptions="Start">
                     <Label Text="{x:Static icons:IconFont.Lock}"
                            Style="{StaticResource IconLg}"
-                           TextColor="{DynamicResource Accent}"/>
+                           TextColor="{DynamicResource AccentText}"/>
                 </Border>
 
                 <Label Text="{l10n:Translate LockTitle}"

@@ -56,7 +56,7 @@
                                                        Text="{Binding When}"/>
                                                 <Label Style="{StaticResource Caption}"
                                                        FontSize="11"
-                                                       TextColor="{DynamicResource Accent}"
+                                                       TextColor="{DynamicResource AccentText}"
                                                        Text="{Binding Status}"/>
                                                 <Label Style="{StaticResource Caption}"
                                                        FontSize="11"

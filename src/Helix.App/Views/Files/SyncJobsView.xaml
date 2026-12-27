@@ -36,7 +36,7 @@
                                             <Label Text="{Binding Mode}"
                                                    Style="{StaticResource Caption}"
                                                    FontSize="11"
-                                                   TextColor="{DynamicResource Accent}"
+                                                   TextColor="{DynamicResource AccentText}"
                                                    VerticalOptions="Center"/>
                                         </HorizontalStackLayout>
                                         <Label Text="{Binding Route}"
@@ -169,7 +169,7 @@
                                         <Label Grid.Column="1"
                                                Text="{Binding Path}"
                                                Style="{StaticResource Caption}"
-                                               FontFamily="{StaticResource FontMono}"
+
                                                LineBreakMode="MiddleTruncation"
                                                MaxLines="1"/>
                                     </Grid>

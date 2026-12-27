@@ -51,7 +51,7 @@
                    InputTransparent="True"
                    HorizontalOptions="Center"
                    VerticalOptions="Center"
-                   TextColor="{DynamicResource Danger}"/>
+                   TextColor="{DynamicResource TextMuted}"/>
         </Border>
 
     </Grid>

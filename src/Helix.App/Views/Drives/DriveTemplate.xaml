@@ -70,13 +70,15 @@
 
             <Border Grid.Column="1"
                     Style="{StaticResource CardInset}"
-                    Padding="10,6"
+                    WidthRequest="32"
+                    HeightRequest="32"
                     HorizontalOptions="Start"
                     VerticalOptions="Center">
                 <Label Text="{Binding Letter}"
-                       Style="{StaticResource Mono}"
+                       Style="{StaticResource Figure}"
                        FontSize="13"
-                       HorizontalTextAlignment="Center"/>
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center"/>
             </Border>
 
             <VerticalStackLayout Grid.Column="2" Spacing="1" VerticalOptions="Center">

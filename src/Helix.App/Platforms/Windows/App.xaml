@@ -5,4 +5,10 @@
     xmlns:maui="using:Microsoft.Maui"
     xmlns:local="using:Helix.App.WinUI">
 
+    <maui:MauiWinUIApplication.Resources>
+        <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent"/>
+        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent"/>
+    </maui:MauiWinUIApplication.Resources>
+
 </maui:MauiWinUIApplication>

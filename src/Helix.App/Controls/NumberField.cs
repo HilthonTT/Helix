@@ -105,7 +105,7 @@ internal sealed class NumberField : ContentView
         }
         else
         {
-            border.StrokeShape = new RoundRectangle { CornerRadius = 2 };
+            border.StrokeShape = new RoundRectangle { CornerRadius = 6 };
         }
 
         Content = border;

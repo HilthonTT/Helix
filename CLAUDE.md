@@ -221,7 +221,7 @@ Each block is the short form; the linked doc has the why.
 - A `Picker` needs its `ItemsSource` before its `SelectedItem`.
 - Theme colors are `{DynamicResource Token}` from `ThemePalette` (add new colors to every palette);
   never `AppThemeBinding` or `StaticResource`. The theme choice lives in MAUI `Preferences`.
-- Logo paths are shared with `website/components/logo.tsx` and `public/logo.svg` — change both.
+- Logo, icons and banners come from `docs/brand/generate.py`, for the app and the website — regenerate, never hand-edit.
 - Platform `#if`s in the presentation layer are listed in `presentation.md`; any new one needs a working macOS path or a deliberate no-op.
 
 **Files** (`files.md`)

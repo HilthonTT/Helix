@@ -17,7 +17,7 @@
             <Border Grid.Column="1" Style="{StaticResource PillNeutral}" Padding="9,3" VerticalOptions="Center">
                 <Label Text="{Binding Rows.Count}"
                        Style="{StaticResource Caption}"
-                       FontFamily="{StaticResource FontMonoBold}"/>
+                       FontFamily="{StaticResource FontSemibold}"/>
             </Border>
             <Border Grid.Column="3"
                     Style="{StaticResource Chip}"
@@ -116,13 +116,13 @@
                                 <VerticalStackLayout Grid.Row="1" Spacing="4">
                                     <Label Text="{l10n:Translate NasReceive}" Style="{StaticResource Overline}"/>
                                     <Label Text="{Binding DownloadText}" Style="{StaticResource BodyStrong}"
-                                           FontFamily="{StaticResource FontMonoBold}" FontSize="15"/>
+                                           FontFamily="{StaticResource FontSemibold}" FontSize="15"/>
                                 </VerticalStackLayout>
 
                                 <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="4">
                                     <Label Text="{l10n:Translate NasTransmit}" Style="{StaticResource Overline}"/>
                                     <Label Text="{Binding UploadText}" Style="{StaticResource BodyStrong}"
-                                           FontFamily="{StaticResource FontMonoBold}" FontSize="15"/>
+                                           FontFamily="{StaticResource FontSemibold}" FontSize="15"/>
                                 </VerticalStackLayout>
                             </Grid>
 
@@ -131,12 +131,12 @@
                                 <controls:Meter FillKey="{Binding StorageMeterKey}" Progress="{Binding StorageFraction}"/>
                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="4">
                                     <Label Text="{Binding StorageUsed}" Style="{StaticResource Caption}"
-                                           FontFamily="{StaticResource FontMonoBold}"
+                                           FontFamily="{StaticResource FontSemibold}"
                                            TextColor="{DynamicResource Text}"/>
                                     <Label Grid.Column="1" Text="{Binding StorageTotal}" Style="{StaticResource Caption}"
-                                           FontFamily="{StaticResource FontMono}"/>
+/>
                                     <Label Grid.Column="2" Text="{Binding StorageShare}" Style="{StaticResource Caption}"
-                                           FontFamily="{StaticResource FontMono}"/>
+/>
                                 </Grid>
                             </VerticalStackLayout>
 

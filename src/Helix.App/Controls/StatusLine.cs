@@ -56,7 +56,7 @@ internal sealed class StatusLine : Grid
 
         _count = new Label
         {
-            FontFamily = "SpaceMonoBold",
+            FontFamily = "OpenSansSemibold",
             FontSize = 14,
             VerticalOptions = LayoutOptions.Center,
         };

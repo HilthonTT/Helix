@@ -8,16 +8,7 @@
     <x:String x:Key="FontRegular">OpenSansRegular</x:String>
     <x:String x:Key="FontSemibold">OpenSansSemibold</x:String>
     <x:String x:Key="FontMono">SpaceMonoRegular</x:String>
-    <x:String x:Key="FontMonoBold">SpaceMonoBold</x:String>
     <x:String x:Key="FontIcon">FontAwesome</x:String>
-
-    <x:String x:Key="SpaceMonoRegular">SpaceMonoRegular</x:String>
-    <x:String x:Key="SpaceMonoBold">SpaceMonoBold</x:String>
-
-    <x:Double x:Key="RadiusSm">2</x:Double>
-    <x:Double x:Key="RadiusMd">2</x:Double>
-    <x:Double x:Key="RadiusLg">2</x:Double>
-    <x:Double x:Key="RadiusPill">999</x:Double>
 
     <Style x:Key="BaseStyle" TargetType="Element">
         <Setter Property="Shell.BackgroundColor"
@@ -50,19 +41,19 @@
 
     <Style x:Key="Display" TargetType="Label" BasedOn="{StaticResource LabelBase}">
         <Setter Property="FontFamily" Value="{StaticResource FontSemibold}"/>
-        <Setter Property="FontSize" Value="30"/>
+        <Setter Property="FontSize" Value="26"/>
         <Setter Property="LineHeight" Value="1.2"/>
     </Style>
 
     <Style x:Key="Title1" TargetType="Label" BasedOn="{StaticResource LabelBase}">
         <Setter Property="FontFamily" Value="{StaticResource FontSemibold}"/>
-        <Setter Property="FontSize" Value="19"/>
+        <Setter Property="FontSize" Value="17"/>
         <Setter Property="LineHeight" Value="1.25"/>
     </Style>
 
     <Style x:Key="Title2" TargetType="Label" BasedOn="{StaticResource LabelBase}">
         <Setter Property="FontFamily" Value="{StaticResource FontSemibold}"/>
-        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontSize" Value="15"/>
     </Style>
 
     <Style x:Key="Title3" TargetType="Label" BasedOn="{StaticResource LabelBase}">
@@ -92,10 +83,8 @@
     </Style>
 
     <Style x:Key="Overline" TargetType="Label" BasedOn="{StaticResource LabelBase}">
-        <Setter Property="FontFamily" Value="{StaticResource FontMono}"/>
-        <Setter Property="FontSize" Value="10.5"/>
-        <Setter Property="CharacterSpacing" Value="1.5"/>
-        <Setter Property="TextTransform" Value="Uppercase"/>
+        <Setter Property="FontFamily" Value="{StaticResource FontSemibold}"/>
+        <Setter Property="FontSize" Value="12"/>
         <Setter Property="LineBreakMode" Value="TailTruncation"/>
         <Setter Property="TextColor"
                 Value="{DynamicResource TextFaint}"/>
@@ -112,9 +101,13 @@
         <Setter Property="FontFamily" Value="{StaticResource FontMono}"/>
     </Style>
 
+    <Style x:Key="Figure" TargetType="Label" BasedOn="{StaticResource LabelBase}">
+        <Setter Property="FontFamily" Value="{StaticResource FontSemibold}"/>
+    </Style>
+
     <Style x:Key="Metric" TargetType="Label" BasedOn="{StaticResource LabelBase}">
-        <Setter Property="FontFamily" Value="{StaticResource FontMonoBold}"/>
-        <Setter Property="FontSize" Value="26"/>
+        <Setter Property="FontFamily" Value="{StaticResource FontSemibold}"/>
+        <Setter Property="FontSize" Value="24"/>
         <Setter Property="LineHeight" Value="1.1"/>
     </Style>
 
@@ -134,7 +127,7 @@
     </Style>
 
     <Style x:Key="BrandText" TargetType="Label" BasedOn="{StaticResource LabelBase}">
-        <Setter Property="TextColor" Value="{DynamicResource Accent}"/>
+        <Setter Property="TextColor" Value="{DynamicResource AccentText}"/>
     </Style>
 
     <Style x:Key="Icon" TargetType="Label" BasedOn="{StaticResource LabelBase}">
@@ -159,7 +152,7 @@
         <Setter Property="Stroke"
                 Value="{DynamicResource BorderBrush}"/>
         <Setter Property="StrokeThickness" Value="1"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=8}"/>
         <Setter Property="Padding" Value="0"/>
     </Style>
 
@@ -174,21 +167,21 @@
                 Value="{DynamicResource SurfaceAltBrush}"/>
         <Setter Property="Stroke" Value="Transparent"/>
         <Setter Property="StrokeThickness" Value="0"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=6}"/>
     </Style>
 
     <Style x:Key="IconTile" TargetType="Border" BasedOn="{StaticResource CardInset}">
         <Setter Property="WidthRequest" Value="40"/>
         <Setter Property="HeightRequest" Value="40"/>
         <Setter Property="VerticalOptions" Value="Center"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=8}"/>
     </Style>
 
     <Style x:Key="Row" TargetType="Border">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Stroke" Value="Transparent"/>
         <Setter Property="StrokeThickness" Value="2"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=6}"/>
         <Setter Property="Padding" Value="10,8"/>
         <Setter Property="behaviors:Hover.Background"
                 Value="{DynamicResource SurfaceAlt}"/>
@@ -213,7 +206,7 @@
     <Style x:Key="Pill" TargetType="Border">
         <Setter Property="Stroke" Value="Transparent"/>
         <Setter Property="StrokeThickness" Value="0"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=10}"/>
         <Setter Property="Padding" Value="10,5"/>
         <Setter Property="HorizontalOptions" Value="Start"/>
         <Setter Property="VerticalOptions" Value="Center"/>
@@ -242,9 +235,9 @@
     <Style x:Key="Tick" TargetType="Border">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Stroke"
-                Value="{DynamicResource BorderControl}"/>
+                Value="{DynamicResource BorderStrong}"/>
         <Setter Property="StrokeThickness" Value="1"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=1}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=4}"/>
         <Setter Property="WidthRequest" Value="18"/>
         <Setter Property="HeightRequest" Value="18"/>
         <Setter Property="Padding" Value="0"/>
@@ -261,7 +254,7 @@
         <Setter Property="Stroke"
                 Value="{DynamicResource BorderBrush}"/>
         <Setter Property="StrokeThickness" Value="1"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=6}"/>
         <Setter Property="Padding" Value="14,9"/>
         <Setter Property="behaviors:Hover.Background"
                 Value="{DynamicResource SurfaceHover}"/>
@@ -270,13 +263,15 @@
 
     <Style x:Key="Segment" TargetType="Border">
         <Setter Property="Background"
-                Value="{DynamicResource SurfaceRaisedBrush}"/>
+                Value="Transparent"/>
         <Setter Property="Stroke"
-                Value="{DynamicResource BorderBrush}"/>
+                Value="Transparent"/>
         <Setter Property="StrokeThickness" Value="1"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=6}"/>
         <Setter Property="Padding" Value="14,6"/>
         <Setter Property="MinimumHeightRequest" Value="32"/>
+        <Setter Property="behaviors:Hover.Background"
+                Value="{DynamicResource SurfaceHover}"/>
         <Setter Property="behaviors:Hover.Cursor" Value="True"/>
     </Style>
 
@@ -293,7 +288,7 @@
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Stroke" Value="Transparent"/>
         <Setter Property="StrokeThickness" Value="0"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=6}"/>
         <Setter Property="Padding" Value="0"/>
         <Setter Property="behaviors:Hover.Cursor" Value="True"/>
     </Style>
@@ -302,7 +297,7 @@
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Stroke" Value="Transparent"/>
         <Setter Property="StrokeThickness" Value="0"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=6}"/>
         <Setter Property="Padding" Value="0"/>
         <Setter Property="WidthRequest" Value="26"/>
         <Setter Property="HeightRequest" Value="26"/>
@@ -317,7 +312,7 @@
         <Setter Property="Stroke"
                 Value="{DynamicResource BorderBrush}"/>
         <Setter Property="StrokeThickness" Value="1"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=6}"/>
         <Setter Property="WidthRequest" Value="32"/>
         <Setter Property="HeightRequest" Value="32"/>
         <Setter Property="VerticalOptions" Value="Center"/>
@@ -328,15 +323,15 @@
 
     <Style x:Key="HeaderIconButton" TargetType="Border" BasedOn="{StaticResource IconChip}">
         <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
-        <Setter Property="WidthRequest" Value="42"/>
-        <Setter Property="HeightRequest" Value="42"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=6}"/>
+        <Setter Property="WidthRequest" Value="38"/>
+        <Setter Property="HeightRequest" Value="38"/>
     </Style>
 
     <Style x:Key="RowAction" TargetType="Border" BasedOn="{StaticResource IconHit}">
         <Setter Property="WidthRequest" Value="32"/>
         <Setter Property="HeightRequest" Value="32"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=6}"/>
     </Style>
 
     <Style x:Key="LegendDot" TargetType="Border">
@@ -344,13 +339,11 @@
         <Setter Property="HeightRequest" Value="8"/>
         <Setter Property="Stroke" Value="Transparent"/>
         <Setter Property="StrokeThickness" Value="0"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=4}"/>
         <Setter Property="VerticalOptions" Value="Center"/>
     </Style>
 
-    <Style x:Key="SectionHeader" TargetType="Label" BasedOn="{StaticResource Overline}">
-        <Setter Property="TextColor" Value="{DynamicResource Accent}"/>
-    </Style>
+    <Style x:Key="SectionHeader" TargetType="Label" BasedOn="{StaticResource Title1}"/>
 
     <Style x:Key="Sheet" TargetType="Border">
         <Setter Property="Background"
@@ -358,7 +351,7 @@
         <Setter Property="Stroke"
                 Value="{DynamicResource BorderBrush}"/>
         <Setter Property="StrokeThickness" Value="1"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=12}"/>
         <Setter Property="Shadow">
             <Shadow Brush="Black" Offset="0,12" Radius="28" Opacity="0.28"/>
         </Setter>
@@ -376,9 +369,9 @@
         <Setter Property="TextColor" Value="#FFFFFF"/>
         <Setter Property="BackgroundColor" Value="{DynamicResource Accent}"/>
         <Setter Property="BorderWidth" Value="0"/>
-        <Setter Property="CornerRadius" Value="2"/>
-        <Setter Property="Padding" Value="18,12"/>
-        <Setter Property="MinimumHeightRequest" Value="42"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="16,8"/>
+        <Setter Property="MinimumHeightRequest" Value="38"/>
         <Setter Property="HorizontalOptions" Value="Start"/>
         <Setter Property="behaviors:Hover.Cursor" Value="True"/>
         <Setter Property="VisualStateManager.VisualStateGroups">
@@ -417,9 +410,9 @@
     <Style x:Key="ButtonSecondary" TargetType="Button">
         <Setter Property="FontFamily" Value="{StaticResource FontSemibold}"/>
         <Setter Property="FontSize" Value="14"/>
-        <Setter Property="CornerRadius" Value="2"/>
-        <Setter Property="Padding" Value="18,12"/>
-        <Setter Property="MinimumHeightRequest" Value="42"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="16,8"/>
+        <Setter Property="MinimumHeightRequest" Value="38"/>
         <Setter Property="HorizontalOptions" Value="Start"/>
         <Setter Property="BorderWidth" Value="1"/>
         <Setter Property="BorderColor"
@@ -466,9 +459,9 @@
         <Setter Property="BackgroundColor"
                 Value="{StaticResource DangerSolid}"/>
         <Setter Property="BorderWidth" Value="0"/>
-        <Setter Property="CornerRadius" Value="2"/>
-        <Setter Property="Padding" Value="18,12"/>
-        <Setter Property="MinimumHeightRequest" Value="42"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="16,8"/>
+        <Setter Property="MinimumHeightRequest" Value="38"/>
         <Setter Property="HorizontalOptions" Value="Start"/>
         <Setter Property="behaviors:Hover.Cursor" Value="True"/>
         <Setter Property="VisualStateManager.VisualStateGroups">
@@ -507,9 +500,9 @@
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="BackgroundColor" Value="Transparent"/>
         <Setter Property="BorderWidth" Value="0"/>
-        <Setter Property="CornerRadius" Value="2"/>
+        <Setter Property="CornerRadius" Value="6"/>
         <Setter Property="Padding" Value="12,10"/>
-        <Setter Property="TextColor" Value="{DynamicResource Accent}"/>
+        <Setter Property="TextColor" Value="{DynamicResource AccentText}"/>
         <Setter Property="HorizontalOptions" Value="Start"/>
         <Setter Property="behaviors:Hover.Cursor" Value="True"/>
         <Setter Property="VisualStateManager.VisualStateGroups">
@@ -518,7 +511,7 @@
                     <VisualState x:Name="Normal"/>
                     <VisualState x:Name="PointerOver">
                         <VisualState.Setters>
-                            <Setter Property="TextColor" Value="{DynamicResource AccentHover}"/>
+                            <Setter Property="TextColor" Value="{DynamicResource Text}"/>
                         </VisualState.Setters>
                     </VisualState>
                     <VisualState x:Name="Disabled">
@@ -541,7 +534,7 @@
         <Setter Property="BackgroundColor" Value="Transparent"/>
         <Setter Property="BorderColor" Value="Transparent"/>
         <Setter Property="BorderWidth" Value="0"/>
-        <Setter Property="CornerRadius" Value="2"/>
+        <Setter Property="CornerRadius" Value="6"/>
         <Setter Property="behaviors:Hover.Cursor" Value="True"/>
         <Setter Property="behaviors:Hover.Opacity" Value="0.65"/>
     </Style>
@@ -557,6 +550,7 @@
         <Setter Property="Margin" Value="14,0"/>
         <Setter Property="HorizontalOptions" Value="Fill"/>
         <Setter Property="VerticalOptions" Value="Center"/>
+        <Setter Property="behaviors:FieldFocus.Enabled" Value="True"/>
     </Style>
 
     <Style x:Key="Field" TargetType="Border">
@@ -565,8 +559,8 @@
         <Setter Property="Stroke"
                 Value="{DynamicResource BorderControl}"/>
         <Setter Property="StrokeThickness" Value="1"/>
-        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=2}"/>
-        <Setter Property="HeightRequest" Value="46"/>
+        <Setter Property="StrokeShape" Value="{RoundRectangle CornerRadius=6}"/>
+        <Setter Property="HeightRequest" Value="40"/>
         <Setter Property="HorizontalOptions" Value="Fill"/>
     </Style>
 

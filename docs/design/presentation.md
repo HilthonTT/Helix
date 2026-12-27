@@ -162,11 +162,14 @@ the countdown. The events are raised after the lock is released.
 
 ## What the dashboard gives room to
 
-The dashboard has two tabs under its header, **Overview** and **Drives**, in the same
-section-button style as the Files page. The choice is remembered in MAUI `Preferences`
-(`Dashboard.Tab`); Ctrl+F switches to Drives before it focuses the search box, since the box
-only exists there. Both tabs bind to the one `HomeViewModel`; the overview's properties live
-in `HomeViewModel.Overview.cs` and its view in `Views/Drives/DashboardOverview`.
+**Dashboard** and **Drives** are two items in the sidebar and one page: both show `HomePage`, which
+draws either the overview or the list. They were tabs under the dashboard's header, and the drive list,
+the thing most people open Helix for, was a second click away behind a name that did not mention it.
+It stays one page because both bind to the one `HomeViewModel`; two pages would load the drives twice.
+The sidebar sends `ShowHomeSectionMessage`, the page answers with `HomeSectionChangedMessage` so the right
+item is highlighted, and the choice is remembered in MAUI `Preferences` (`Dashboard.Tab`). Ctrl+F switches
+to Drives before it focuses the search box, since the box only exists there. The overview's properties
+live in `HomeViewModel.Overview.cs` and its view in `Views/Drives/DashboardOverview`.
 
 The overview is one three-column grid of Helix's own cards and tokens, two rows deep:
 
@@ -216,15 +219,15 @@ The estate numbers (counts, volumes) come from `RefreshEstateAsync`, the same si
 the drive list uses (`lists.md`), so the overview and the list never disagree. The audit-backed
 figures (reliability, trend, recent events) are read by `FetchOverviewAsync`, three handlers in
 one `Task.Run`, throttled to once per 15 s after an estate refresh and forced when the page
-appears or a drive is added or deleted. An estate refresh skips them while the Drives tab is showing;
+appears or a drive is added or deleted. An estate refresh skips them while the Drives section is showing;
 switching to the overview asks again. A volume that measured nothing reads `–`, never `0 B`.
 
 While the overview is showing and there are drives, the header carries a **Connect all** chip
 beside Add Drive (the same `ConnectDrivesCommand` as the chip on the drive card), so the most
-common action is one click from where the app opens. It hides on the Drives tab, where the
+common action is one click from where the app opens. It hides on the Drives section, where the
 card's own chip is in view, and while there are no drives.
 
-Tabs and other one-of-many switches (dashboard tabs, Files sections, Insights ranges) are
+Tabs and other one-of-many switches (Files sections, Insights ranges) are
 `Segment` borders with a `SegmentLabel`, **not** `Button`s. `ButtonSecondary`'s PointerOver
 state paints `SurfaceHover` and its Pressed state scales to 0.98, and both outrank the
 `DataTrigger` that paints the selected segment: the segment you just clicked kept
@@ -236,9 +239,9 @@ solid accent: a filled tab looked the same as **Add Drive**, and the page's one 
 had to compete with it. `SegmentTemplate` on the settings page matches it. Each segment also sets
 `Tap.Selected`, so a screen reader hears which one is chosen (see **Tappable borders**).
 
-The Drives tab is the drive-group strip and the drive card at full width. It no longer carries
+The Drives section is the drive-group strip and the drive card at full width. It no longer carries
 the connection and storage stat cards or the right-hand donut column: they are on the
-overview, and the list — what that tab is for — gets the whole width.
+overview, and the list — what that section is for — gets the whole width.
 
 Import and export are icon buttons beside **Add Drive** rather than buttons of equal weight:
 they are used once per machine, and they are also in the menu bar with Ctrl+I and Ctrl+E. The
@@ -413,6 +416,13 @@ The tray menu carries **Open folder**, a submenu of the drives that are mounted 
 share. `TrayMenuItem.Children` is what makes a submenu; `WindowsTrayIcon` numbers every leaf
 of the tree in one sequence as it builds the popup, so a selection still maps back to one
 item id. Only mounted drives are listed — a folder that is not there is not a menu item.
+
+## A focused field
+
+The `Field` border is the field; the `Entry` inside it has no chrome. WinUI draws its own on focus all the same: a second
+box with an underline in the system's accent, inside ours. `Platforms/Windows/App.xaml` overrides those
+resources (setting them on the control from `ModifyEntry` throws, since it is already live), and
+`Behaviors/FieldFocus`, set by the `Entry` style, paints the border around it in `Accent` instead, on both heads.
 
 ## A sheet that is busy cannot be dismissed
 

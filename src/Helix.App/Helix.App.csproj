@@ -54,13 +54,12 @@
 
 	<ItemGroup>
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'" />
-		<MauiIcon Include="Resources\AppIcon\appicon.svg" Color="#050505" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'windows'" />
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" Color="#2C64E3" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'windows'" />
 
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#050505" BaseSize="128,128" />
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#0F141C" BaseSize="128,128" />
 
 		<MauiImage Include="Resources\Images\*" />
 		<MauiImage Update="Resources\Images\helix_logo.svg" BaseSize="128,128" />
-		<MauiImage Update="Resources\Images\helix_logo_on_dark.svg" BaseSize="128,128" />
 
 		<MauiFont Include="Resources\Fonts\*" />
 	</ItemGroup>

@@ -4,18 +4,18 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <Color x:Key="BrandSoft">#FF4D67</Color>
-    <Color x:Key="Brand">#F0193D</Color>
-    <Color x:Key="BrandDeep">#9E1028</Color>
-    <Color x:Key="BrandInk">#050505</Color>
+    <Color x:Key="BrandSoft">#82AEFF</Color>
+    <Color x:Key="Brand">#2F6BE8</Color>
+    <Color x:Key="BrandDeep">#1D4ED0</Color>
+    <Color x:Key="BrandInk">#0E1116</Color>
 
-    <Color x:Key="DangerSolid">#DC2626</Color>
-    <Color x:Key="DangerSolidHover">#B91C1C</Color>
+    <Color x:Key="DangerSolid">#C8322D</Color>
+    <Color x:Key="DangerSolidHover">#AD2824</Color>
     <Color x:Key="OnAccent">#FFFFFF</Color>
-    <Color x:Key="Black">#050505</Color>
+    <Color x:Key="Black">#0E1116</Color>
     <Color x:Key="ScrimColor">#B3000000</Color>
 
-    <Color x:Key="BrandPanel">#0C0A0B</Color>
-    <Color x:Key="BrandLabel">#A39A95</Color>
+    <Color x:Key="BrandPanel">#0F141C</Color>
+    <Color x:Key="BrandLabel">#A7B1BF</Color>
 
 </ResourceDictionary>

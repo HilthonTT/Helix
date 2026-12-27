@@ -150,9 +150,18 @@ internal sealed partial class HomeViewModel
         OnPropertyChanged(nameof(ActivityWindow));
     }
 
+    partial void OnShowOverviewChanged(bool value) =>
+        WeakReferenceMessenger.Default.Send(new HomeSectionChangedMessage(value));
+
     private void InitializeOverview()
     {
         ShowOverview = ReadTabPreference();
+
+        WeakReferenceMessenger.Default.Send(new HomeSectionChangedMessage(ShowOverview));
+
+        WeakReferenceMessenger.Default.Register<ShowHomeSectionMessage>(this, (r, m) =>
+            ((HomeViewModel)r).ShowTab(m.ShowOverview ? OverviewTab : DrivesTab));
+
         ConnectivitySegments = [];
         ConnectedShare = "–";
         StorageSegments = [];
@@ -299,7 +308,7 @@ internal sealed partial class HomeViewModel
         [
             new ChartSegment(connected, "Success", AppResources.Connected),
             new ChartSegment(AttentionCount, "Danger", AppResources.NeedsAttention),
-            new ChartSegment(IdleCount, "TextFaint", AppResources.Disconnected),
+            new ChartSegment(IdleCount, "BorderStrong", AppResources.Disconnected),
         ]);
 
         ConnectedShare = total == 0 ? "–" : Share(connected, total);

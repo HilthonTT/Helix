@@ -10,6 +10,8 @@ public static class PageNames
 
     public const string HomePage = "dashboard";
 
+    public const string DrivesSection = "drives";
+
     public const string SettingsPage = "settings";
 
     public const string AuditlogsPage = "auditlogs";

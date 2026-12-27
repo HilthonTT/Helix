@@ -6,26 +6,22 @@ from PIL import Image, ImageDraw
 
 REPO = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2]
 
-CRIMSON = "#F0193D"
-INK = "#0B0A0B"
-MONO = "'Space Mono', ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace"
+TILE_TOP = "#3B7BF6"
+TILE_BOTTOM = "#1D4ED0"
+STEM = "#FFFFFF"
+STEM_FAR = "#BBD2FF"
 SANS = "'Open Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 TAGLINE = "Your NAS drives, connected and kept that way."
 
-MARK_COLORS = {
-    "dark": dict(front=CRIMSON, back="#7A1A2B", rung="#5C1824"),
-    "light": dict(front=CRIMSON, back="#F2A7B5", rung="#F6C4CE"),
-    "taskbar-dark": dict(front="#FF4D67", back="#9A2238", rung="#7A1A2B"),
-    "taskbar-light": dict(front="#D21A3A", back="#EE8496", rung="#F2A7B5"),
-}
-
 SCENE = {
-    "dark": dict(top="#0E0B0C", bottom="#170709", glow=CRIMSON, glow_opacity=0.16, grid=CRIMSON, minor=0.06, major=0.12,
-                 front=CRIMSON, back="#6E1627", pair=("#6E1627", "#4A1019"), node=INK, word="#FFFFFF", text="#C9BFC1",
-                 label="#8A7F82", leader="#A39A95"),
-    "light": dict(top="#FFFFFF", bottom="#FBEFF1", glow=CRIMSON, glow_opacity=0.08, grid=CRIMSON, minor=0.05, major=0.1,
-                  front=CRIMSON, back="#F2A7B5", pair=("#F6C4CE", "#F9D9DF"), node="#FFFFFF", word="#0B0A0B", text="#3B3B40",
-                  label="#6E6E75", leader="#8A7F82"),
+    "dark": dict(top="#121822", bottom="#0C1016", glow="#2F6BE8", glow_opacity=0.22, near="#5B8FF5", far="#33507F",
+                 rung="#2A3D5E", word="#FFFFFF", text="#C3CCD9", label="#8B97A8", card="#171E28", edge="#2A3442",
+                 track="#28323F", tile="#1F2B3D", letter="#8FB4FF", ok="#4CC38A", ok_wash="#17352A", idle="#8B97A8",
+                 idle_wash="#232B36"),
+    "light": dict(top="#FFFFFF", bottom="#EDF2FA", glow="#2F6BE8", glow_opacity=0.10, near="#6E9BF2", far="#C3D3F0",
+                  rung="#D6E1F5", word="#131A24", text="#3F4A5A", label="#66717F", card="#FFFFFF", edge="#D9E0EA",
+                  track="#E6EBF2", tile="#E8EFFD", letter="#1F52C9", ok="#12805C", ok_wash="#E0F2EA", idle="#66717F",
+                  idle_wash="#EDF0F4"),
 }
 
 
@@ -38,101 +34,87 @@ def lin(a, b, n):
     return [a + (b - a) * i / n for i in range(n + 1)]
 
 
-def helix(length, amp, turns, steps_per_turn=96):
-    total = 2 * math.pi * turns
-    fronts, backs = [], []
-    for side in (1, -1):
-        k = 0
-        while k * math.pi < total - 1e-9:
-            a, b = k * math.pi, min((k + 1) * math.pi, total)
-            n = max(2, round(steps_per_turn * (b - a) / (2 * math.pi)))
-            pts = [(side * amp * math.cos(t), length * t / total) for t in lin(a, b, n)]
-            (fronts if side * math.sin((a + b) / 2) > 0 else backs).append(pts)
-            k += 1
-    return fronts, backs
+def rgb(color):
+    return tuple(int(color[i:i + 2], 16) for i in (1, 3, 5))
 
 
-def rungs(length, amp, turns, count, min_span):
-    total = 2 * math.pi * turns
-    out = []
-    for i in range(1, count):
-        t = total * i / count
-        x = amp * math.cos(t)
-        if abs(2 * x) > min_span:
-            out.append((length * t / total, x, -x, math.sin(t)))
-    return out
+GLYPH = {
+    "stem": 3.2,
+    "bar": 2.8,
+    "near": ((8.5, 7), (15.3, 16), (8.5, 25)),
+    "far": ((23.5, 7), (16.7, 16), (23.5, 25)),
+    "cross": ((12.4, 16), (19.6, 16)),
+}
 
 
-def path_d(points):
-    return "M" + " L".join(f"{num(x)} {num(y)}" for x, y in points)
+def curve_d(points):
+    (x0, y0), (cx, cy), (x1, y1) = points
+    return f"M{num(x0)} {num(y0)} Q{num(cx)} {num(cy)} {num(x1)} {num(y1)}"
 
 
-def line(points, width, color):
-    return (f'<path d="{path_d(points)}" fill="none" stroke="{color}" stroke-width="{num(width)}" '
-            f'stroke-linecap="round" stroke-linejoin="round"/>')
+def glyph_elements():
+    (ax, ay), (bx, by) = GLYPH["cross"]
+    stroke = 'fill="none" stroke-linecap="round"'
+    return [
+        f'<path d="{curve_d(GLYPH["far"])}" {stroke} stroke="{STEM_FAR}" stroke-width="{GLYPH["stem"]}"/>',
+        f'<path d="M{num(ax)} {num(ay)} L{num(bx)} {num(by)}" {stroke} stroke="{STEM}" stroke-width="{GLYPH["bar"]}"/>',
+        f'<path d="{curve_d(GLYPH["near"])}" {stroke} stroke="{STEM}" stroke-width="{GLYPH["stem"]}"/>',
+    ]
 
 
-def mark_parts(variant):
-    c = MARK_COLORS[variant]
-    cx, top, length, amp = 16, 4, 24, 7
-    fronts, backs = helix(length, amp, 1)
-
-    def move(pts):
-        return [(cx + x, top + y) for x, y in pts]
-
-    parts = [("line", [(cx + x1, top + y), (cx + x2, top + y)], 1.3, c["rung"]) for y, x1, x2, _ in rungs(length, amp, 1, 8, 3)]
-    parts += [("line", move(p), 2.2, c["back"]) for p in backs]
-    parts += [("line", move(p), 2.4, c["front"]) for p in fronts]
-    parts += [("dot", (cx + x, top + y), 2.1, c["front"]) for y in (0, length) for x in (-amp, amp)]
-    return parts
+def tile_gradient(key):
+    return (f'<defs><linearGradient id="{key}" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="{TILE_TOP}"/><stop offset="1" stop-color="{TILE_BOTTOM}"/></linearGradient></defs>')
 
 
-def mark_elements(variant):
-    out = []
-    for kind, geo, w, color in mark_parts(variant):
-        if kind == "line":
-            out.append(line(geo, w, color))
-        else:
-            out.append(f'<circle cx="{num(geo[0])}" cy="{num(geo[1])}" r="{num(w)}" fill="{color}"/>')
-    return out
+def mark_elements(key="tile"):
+    return [tile_gradient(key), f'<rect width="32" height="32" rx="7.5" fill="url(#{key})"/>', *glyph_elements()]
 
 
-def mark_svg(variant, size=128, background=None):
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="{size}" height="{size}">']
-    if background:
-        out.append(f'<rect width="32" height="32" rx="7" fill="{background}"/>')
-    out += mark_elements(variant)
-    out.append("</svg>")
+def mark_svg(size=128):
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="{size}" height="{size}">', *mark_elements(), "</svg>"]
     return "\n".join(out) + "\n"
 
 
-def mark_png(variant, px):
+def mark_png(px):
     k = 8
-    scale = px * k / 32
-    im = Image.new("RGBA", (px * k, px * k), (0, 0, 0, 0))
+    side = px * k
+    s = side / 32
+    top, bottom = rgb(TILE_TOP), rgb(TILE_BOTTOM)
+    ramp = Image.linear_gradient("L").resize((side, side))
+    ramp = Image.blend(ramp, ramp.transpose(Image.Transpose.ROTATE_90).transpose(Image.Transpose.FLIP_LEFT_RIGHT), 0.5)
+    fill = Image.composite(Image.new("RGB", (side, side), bottom), Image.new("RGB", (side, side), top), ramp)
+    mask = Image.new("L", (side, side), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, side - 1, side - 1], 7.5 * s, fill=255)
+    im = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    im.paste(fill, (0, 0), mask)
     draw = ImageDraw.Draw(im)
-    for kind, geo, w, color in mark_parts(variant):
-        if kind == "line":
-            if px < 24 and w < 2:
-                continue
-            width = max(k, round(w * scale))
-            pts = [(x * scale, y * scale) for x, y in geo]
-            draw.line(pts, fill=color, width=width, joint="curve")
-            for x, y in (pts[0], pts[-1]):
-                draw.ellipse([x - width / 2, y - width / 2, x + width / 2, y + width / 2], fill=color)
-        else:
-            x, y, r = geo[0] * scale, geo[1] * scale, w * scale
-            draw.ellipse([x - r, y - r, x + r, y + r], fill=color)
+    heavier = 1.12 if px < 24 else 1
+
+    def dots(points, width, color):
+        r = width * heavier * s / 2
+        for x, y in points:
+            draw.ellipse([x * s - r, y * s - r, x * s + r, y * s + r], fill=color)
+
+    def curve(points):
+        (x0, y0), (cx, cy), (x1, y1) = points
+        return [((1 - t) ** 2 * x0 + 2 * t * (1 - t) * cx + t * t * x1,
+                 (1 - t) ** 2 * y0 + 2 * t * (1 - t) * cy + t * t * y1) for t in lin(0, 1, side)]
+
+    (ax, ay), (bx, by) = GLYPH["cross"]
+    dots(curve(GLYPH["far"]), GLYPH["stem"], STEM_FAR)
+    dots([(ax + (bx - ax) * t, ay + (by - ay) * t) for t in lin(0, 1, side)], GLYPH["bar"], STEM)
+    dots(curve(GLYPH["near"]), GLYPH["stem"], STEM)
     return im.resize((px, px), Image.LANCZOS)
 
 
-def write_ico(variant, path):
+def write_ico(path):
     sizes = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256]
-    images = [mark_png(variant, s) for s in sizes]
+    images = [mark_png(s) for s in sizes]
     images[-1].save(path, format="ICO", sizes=[(s, s) for s in sizes], append_images=images[:-1])
 
 
-def fade(key, color, x1, y1, x2, y2, edge=0.14):
+def fade(key, color, x1, y1, x2, y2, edge=0.22):
     return (f'<linearGradient id="{key}" gradientUnits="userSpaceOnUse" x1="{num(x1)}" y1="{num(y1)}" x2="{num(x2)}" y2="{num(y2)}">'
             f'<stop offset="0" stop-color="{color}" stop-opacity="0"/>'
             f'<stop offset="{edge}" stop-color="{color}" stop-opacity="1"/>'
@@ -140,46 +122,26 @@ def fade(key, color, x1, y1, x2, y2, edge=0.14):
             f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient>')
 
 
-def big_helix(theme, length, amp, turns, place, span, key, labels=()):
+def line(points, width, color):
+    d = "M" + " L".join(f"{num(x)} {num(y)}" for x, y in points)
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{num(width)}" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def big_helix(theme, length, amp, turns, place, span, key, width=7):
     th = SCENE[theme]
-    fronts, backs = helix(length, amp, turns)
-    pairs = rungs(length, amp, turns, round(turns * 14), amp * 0.5)
     (ax, ay), (bx, by) = span
-    defs = "".join(fade(f"{key}-{name}", color, ax, ay, bx, by) for name, color in (
-        ("front", th["front"]), ("back", th["back"]), ("p0", th["pair"][0]), ("p1", th["pair"][1]), ("node", th["node"])))
-    out = [f"<defs>{defs}</defs>"]
-    gap = 5
-    for y, x1, x2, _ in pairs:
-        lo, hi = sorted((x1, x2))
-        mid = (lo + hi) / 2
-        out.append(line([place(lo, y), place(mid - gap, y)], 4, f"url(#{key}-p0)"))
-        out.append(line([place(mid + gap, y), place(hi, y)], 4, f"url(#{key}-p1)"))
-    out += [line([place(x, y) for x, y in p], 4, f"url(#{key}-back)") for p in backs]
-    for y, x1, x2, depth in pairs:
-        px, py = place(x1 if depth < 0 else x2, y)
-        out.append(f'<circle cx="{num(px)}" cy="{num(py)}" r="4" fill="url(#{key}-node)" stroke="url(#{key}-back)" stroke-width="2"/>')
-    out += [line([place(x, y) for x, y in p], 5.5, f"url(#{key}-front)") for p in fronts]
-    for i, (y, x1, x2, depth) in enumerate(pairs):
-        px, py = place(x2 if depth < 0 else x1, y)
-        fill = f"url(#{key}-front)" if i % 4 == 1 else f"url(#{key}-node)"
-        out.append(f'<circle cx="{num(px)}" cy="{num(py)}" r="5.5" fill="{fill}" stroke="url(#{key}-front)" stroke-width="2.5"/>')
-    anchors = []
-    for index in labels:
-        y, x1, x2, depth = pairs[index]
-        anchors.append(place(x2 if depth < 0 else x1, y))
-    return out, anchors
-
-
-def grid(theme, w, h, key, minor=28, major=140):
-    th = SCENE[theme]
-    return [
-        f'<defs><pattern id="{key}-minor" width="{minor}" height="{minor}" patternUnits="userSpaceOnUse">'
-        f'<path d="M{minor} 0H0V{minor}" fill="none" stroke="{th["grid"]}" stroke-opacity="{th["minor"]}" stroke-width="1"/></pattern>'
-        f'<pattern id="{key}-major" width="{major}" height="{major}" patternUnits="userSpaceOnUse">'
-        f'<path d="M{major} 0H0V{major}" fill="none" stroke="{th["grid"]}" stroke-opacity="{th["major"]}" stroke-width="1"/></pattern></defs>',
-        f'<rect width="{w}" height="{h}" fill="url(#{key}-minor)"/>',
-        f'<rect width="{w}" height="{h}" fill="url(#{key}-major)"/>',
-    ]
+    total = 2 * math.pi * turns
+    out = ["<defs>" + "".join(fade(f"{key}-{name}", th[name], ax, ay, bx, by) for name in ("near", "far", "rung")) + "</defs>"]
+    count = round(turns * 10)
+    for i in range(1, count):
+        t = total * i / count
+        x = amp * math.cos(t)
+        if abs(x) > amp * 0.3:
+            out.append(line([place(-x, length * i / count), place(x, length * i / count)], width * 0.5, f"url(#{key}-rung)"))
+    for name, side in (("far", -1), ("near", 1)):
+        points = [place(side * amp * math.cos(t), length * t / total) for t in lin(0, total, round(turns * 72))]
+        out.append(line(points, width, f"url(#{key}-{name})"))
+    return out
 
 
 def backdrop(theme, w, h, key, glow=(0.5, 0.45)):
@@ -191,9 +153,32 @@ def backdrop(theme, w, h, key, glow=(0.5, 0.45)):
         f'<stop offset="0" stop-color="{th["glow"]}" stop-opacity="{th["glow_opacity"]}"/>'
         f'<stop offset="1" stop-color="{th["glow"]}" stop-opacity="0"/></radialGradient></defs>',
         f'<rect width="{w}" height="{h}" fill="url(#{key}-sky)"/>',
-        *grid(theme, w, h, key),
         f'<rect width="{w}" height="{h}" fill="url(#{key}-glow)"/>',
     ]
+
+
+def drive_card(theme, x, y, letter, name, address, used, connected):
+    th = SCENE[theme]
+    w, h = 600, 116
+    color, wash, status = (th["ok"], th["ok_wash"], "Connected") if connected else (th["idle"], th["idle_wash"], "Asleep")
+    pill = 132 if connected else 106
+    left = w - 28 - pill
+    out = [
+        f'<g transform="translate({x} {y})">',
+        f'<rect width="{w}" height="{h}" rx="14" fill="{th["card"]}" stroke="{th["edge"]}" stroke-width="1.5"/>',
+        f'<rect x="24" y="28" width="60" height="60" rx="12" fill="{th["tile"]}"/>',
+        f'<text x="54" y="67" text-anchor="middle" font-family="{SANS}" font-size="26" font-weight="600" fill="{th["letter"]}">{letter}</text>',
+        f'<text x="108" y="49" font-family="{SANS}" font-size="22" font-weight="600" fill="{th["word"]}">{name}</text>',
+        f'<text x="108" y="75" font-family="{SANS}" font-size="16" fill="{th["label"]}">{address}</text>',
+        f'<rect x="{left}" y="24" width="{pill}" height="32" rx="16" fill="{wash}"/>',
+        f'<circle cx="{left + 18}" cy="40" r="4.5" fill="{color}"/>',
+        f'<text x="{left + 31}" y="45.5" font-family="{SANS}" font-size="15.5" font-weight="600" fill="{color}">{status}</text>',
+        f'<rect x="108" y="88" width="{w - 136}" height="6" rx="3" fill="{th["track"]}"/>',
+    ]
+    if connected:
+        out.append(f'<rect x="108" y="88" width="{num((w - 136) * used)}" height="6" rx="3" fill="#2F6BE8"/>')
+    out.append("</g>")
+    return out
 
 
 def banner(theme):
@@ -202,31 +187,26 @@ def banner(theme):
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="Helix: {TAGLINE}">',
         f"<title>Helix: {TAGLINE}</title>",
-        f'<defs><clipPath id="card"><rect width="{w}" height="{h}" rx="36"/></clipPath></defs>',
+        f'<defs><clipPath id="card"><rect width="{w}" height="{h}" rx="28"/></clipPath></defs>',
         '<g clip-path="url(#card)">',
     ]
-    out += backdrop(theme, w, h, "bg", glow=(0.72, 0.5))
-    x0, cy, length = 830, 330, 960
-    art, anchors = big_helix(theme, length, 112, 2.2, lambda x, y: (x0 + y, cy + x), ((x0, 0), (x0 + length, 0)), "hx",
-                             labels=(5, 11, 17))
-    out += art
-    for (ax, ay), label in zip(anchors, ("SMB", "WEBDAV", "NFS")):
-        above = ay < cy
-        ty = 74 if above else h - 62
-        end = ty + 14 if above else ty - 26
-        out += [
-            f'<line x1="{num(ax)}" y1="{num(ay + (-9 if above else 9))}" x2="{num(ax)}" y2="{end}" stroke="{th["leader"]}" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="3 5"/>',
-            f'<text x="{num(ax)}" y="{ty}" text-anchor="middle" font-family="{MONO}" font-size="18" letter-spacing="4" fill="{th["leader"]}">{label}</text>',
-        ]
-    out.append("</g>")
-    out.append('<g transform="translate(96 196) scale(3.4)">')
-    out += mark_elements(theme)
-    out.append("</g>")
+    out += backdrop(theme, w, h, "bg", glow=(0.75, 0.5))
+    x0, cy, length = 760, 320, 960
+    out += ['<g opacity="0.55">']
+    out += big_helix(theme, length, 210, 1.5, lambda x, y: (x0 + y, cy + x), ((x0, 0), (x0 + length, 0)), "hx", width=8)
+    out += ["</g>"]
+    out += drive_card(theme, 900, 116, "M", "Media Vault", "nas.local / media", 0.62, True)
+    out += drive_card(theme, 900, 262, "P", "Photo Archive", "nas.local / photos", 0.38, True)
+    out += drive_card(theme, 900, 408, "B", "Backups", "backup.local / nightly", 0, False)
     out += [
-        f'<text x="226" y="282" font-family="{SANS}" font-size="84" font-weight="300" letter-spacing="26" fill="{th["word"]}">HELIX</text>',
-        f'<text x="100" y="384" font-family="{SANS}" font-size="30" font-weight="500" fill="{th["text"]}">{TAGLINE}</text>',
-        f'<text x="100" y="446" font-family="{MONO}" font-size="18" letter-spacing="4" fill="{th["label"]}">RECONNECT · WAKE-ON-LAN · DIAGNOSE</text>',
-        f'<rect x="100" y="478" width="56" height="4" fill="{CRIMSON}"/>',
+        "</g>",
+        '<g transform="translate(96 170) scale(3)">', *mark_elements(), "</g>",
+        f'<text x="220" y="247" font-family="{SANS}" font-size="84" font-weight="700" letter-spacing="-2" fill="{th["word"]}">Helix</text>',
+        f'<text x="96" y="350" font-family="{SANS}" font-size="31" font-weight="600" fill="{th["word"]}">{TAGLINE}</text>',
+        f'<text x="96" y="396" font-family="{SANS}" font-size="22" fill="{th["text"]}">Map, watch and reconnect network shares</text>',
+        f'<text x="96" y="428" font-family="{SANS}" font-size="22" fill="{th["text"]}">on Windows and macOS.</text>',
+        f'<text x="96" y="484" font-family="{SANS}" font-size="18" font-weight="600" fill="{th["label"]}">SMB  ·  WebDAV  ·  NFS</text>',
+        f'<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="28" fill="none" stroke="{th["edge"]}" stroke-width="1.5"/>',
         "</svg>",
     ]
     return "\n".join(out) + "\n"
@@ -240,11 +220,10 @@ def sign_in_field():
     return "\n".join(out) + "\n"
 
 
-def tall_helix(length=1500, amp=118, turns=2.6, pad=16):
+def tall_helix(length=1500, amp=150, turns=1.9, pad=16):
     w = 2 * amp + 2 * pad
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {length}" width="{w}" height="{length}">']
-    art, _ = big_helix("dark", length, amp, turns, lambda x, y: (w / 2 + x, y), ((0, 0), (0, length)), "hx")
-    out += art
+    out += big_helix("dark", length, amp, turns, lambda x, y: (w / 2 + x, y), ((0, 0), (0, length)), "hx")
     out.append("</svg>")
     return "\n".join(out) + "\n"
 
@@ -261,17 +240,16 @@ for theme in SCENE:
 app = REPO / "src" / "Helix.App" / "Resources"
 write(app / "Images" / "brand_background.svg", sign_in_field())
 write(app / "Images" / "brand_helix.svg", tall_helix())
-write(app / "Images" / "helix_logo.svg", mark_svg("light"))
-write(app / "Images" / "helix_logo_on_dark.svg", mark_svg("dark"))
-write(app / "AppIcon" / "appicon.svg", mark_svg("dark"))
-write(app / "Splash" / "splash.svg", mark_svg("dark"))
+write(app / "Images" / "helix_logo.svg", mark_svg())
+write(app / "AppIcon" / "appicon.svg", mark_svg())
+write(app / "Splash" / "splash.svg", mark_svg())
 
 icons = REPO / "src" / "Helix.Infrastructure" / "Desktop" / "Icons"
-write_ico("taskbar-dark", icons / "helix-dark-taskbar.ico")
-write_ico("taskbar-light", icons / "helix-light-taskbar.ico")
+write_ico(icons / "helix-dark-taskbar.ico")
+write_ico(icons / "helix-light-taskbar.ico")
 
 site = REPO / "website" / "public"
-write(site / "logo.svg", mark_svg("dark"))
-write(site / "favicon.svg", mark_svg("dark", size=32, background=INK).replace(' width="32" height="32">', ">", 1))
-write(site / "helix-hero.svg", tall_helix(length=1100, amp=110, turns=1.9))
-mark_png("dark", 256).save(REPO / "docs" / "logo.png")
+write(site / "logo.svg", mark_svg())
+write(site / "favicon.svg", mark_svg(size=32))
+write(site / "helix-hero.svg", tall_helix(length=1100, amp=130, turns=1.5))
+mark_png(256).save(REPO / "docs" / "logo.png")

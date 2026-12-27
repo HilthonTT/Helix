@@ -82,6 +82,8 @@ public sealed partial class AppShell : Shell
 
     private bool _syncingSelection;
 
+    private string _homeSection = PageNames.HomePage;
+
     private string _username = string.Empty;
 
     public string Username
@@ -344,14 +346,30 @@ public sealed partial class AppShell : Shell
 
         Shell? shell = Current;
 
-        if (shell is null || shell.CurrentItem?.Route == _selectedRoute)
+        if (shell is null)
+        {
+            return;
+        }
+
+        string route = _selectedRoute;
+
+        if (route is PageNames.HomePage or PageNames.DrivesSection)
+        {
+            _homeSection = route;
+
+            WeakReferenceMessenger.Default.Send(new ShowHomeSectionMessage(route == PageNames.HomePage));
+
+            route = PageNames.HomePage;
+        }
+
+        if (shell.CurrentItem?.Route == route)
         {
             return;
         }
 
         try
         {
-            await shell.GoToAsync($"//{_selectedRoute}");
+            await shell.GoToAsync($"//{route}");
         }
         catch (Exception ex)
         {
@@ -440,7 +458,7 @@ public sealed partial class AppShell : Shell
         {
             FlyoutBehavior = FlyoutBehavior.Locked;
 
-            SyncSelection(currentItem.Route);
+            SyncSelection(currentItem.Route == PageNames.HomePage ? _homeSection : currentItem.Route);
 
             Username = _loggedInUser.Username;
 
@@ -559,6 +577,16 @@ public sealed partial class AppShell : Shell
         WeakReferenceMessenger.Default.Register<PageChangedMessage>(this, (r, m) =>
         {
             SelectedRoute = m.PageName;
+        });
+
+        WeakReferenceMessenger.Default.Register<HomeSectionChangedMessage>(this, (r, m) =>
+        {
+            _homeSection = m.ShowOverview ? PageNames.HomePage : PageNames.DrivesSection;
+
+            if (CurrentItem?.Route == PageNames.HomePage)
+            {
+                SyncSelection(_homeSection);
+            }
         });
 
         WeakReferenceMessenger.Default.Register<UsernameUpdatedMessage>(this, (r, m) =>

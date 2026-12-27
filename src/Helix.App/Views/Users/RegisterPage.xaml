@@ -42,7 +42,7 @@
                                      WidthRequest="360"
                                      Spacing="0">
 
-                    <Image Source="{DynamicResource LogoImage}"
+                    <Image Source="helix_logo.png"
                            Aspect="AspectFit"
                            WidthRequest="52"
                            HeightRequest="52"
@@ -88,7 +88,7 @@
                                         <Label Text="{x:Static icons:IconFont.EyeSlash}"
                                                Style="{StaticResource IconSm}"
                                                IsVisible="{Binding HidePassword, Converter={StaticResource InvertedBoolConverter}}"
-                                               TextColor="{DynamicResource Accent}"/>
+                                               TextColor="{DynamicResource AccentText}"/>
                                     </Grid>
                                 </Border>
                             </Grid>
@@ -121,7 +121,7 @@
                                         <Label Text="{x:Static icons:IconFont.EyeSlash}"
                                                Style="{StaticResource IconSm}"
                                                IsVisible="{Binding HideConfirmedPassword, Converter={StaticResource InvertedBoolConverter}}"
-                                               TextColor="{DynamicResource Accent}"/>
+                                               TextColor="{DynamicResource AccentText}"/>
                                     </Grid>
                                 </Border>
                             </Grid>
@@ -169,7 +169,7 @@
         <Grid IsVisible="{Binding IsLoading}"
               Background="{DynamicResource CanvasBrush}">
             <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="16">
-                <Image Source="{DynamicResource LogoImage}" Aspect="AspectFit" WidthRequest="44" HeightRequest="44"/>
+                <Image Source="helix_logo.png" Aspect="AspectFit" WidthRequest="44" HeightRequest="44"/>
                 <ActivityIndicator IsRunning="{Binding IsLoading}" WidthRequest="28" HeightRequest="28"/>
             </VerticalStackLayout>
         </Grid>

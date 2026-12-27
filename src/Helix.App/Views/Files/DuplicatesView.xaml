@@ -129,7 +129,7 @@
                                                         <Label Grid.Column="1"
                                                                Text="{Binding Path}"
                                                                Style="{StaticResource Caption}"
-                                                               FontFamily="{StaticResource FontMono}"
+
                                                                LineBreakMode="MiddleTruncation"
                                                                MaxLines="1"
                                                                VerticalOptions="Center"/>

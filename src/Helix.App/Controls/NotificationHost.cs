@@ -228,7 +228,7 @@ internal sealed class NotificationHost : ContentView
             (string glyph, string colorKey) = Appearance(kind);
 
             StrokeThickness = 1;
-            StrokeShape = new RoundRectangle { CornerRadius = 2 };
+            StrokeShape = new RoundRectangle { CornerRadius = 8 };
             Padding = new Thickness(14, 12);
 
             this.SetDynamicResource(BackgroundColorProperty, "Surface");
@@ -273,7 +273,7 @@ internal sealed class NotificationHost : ContentView
                 Background = Brush.Transparent,
                 Stroke = Brush.Transparent,
                 StrokeThickness = 0,
-                StrokeShape = new RoundRectangle { CornerRadius = 2 },
+                StrokeShape = new RoundRectangle { CornerRadius = 8 },
                 WidthRequest = 22,
                 HeightRequest = 22,
                 VerticalOptions = LayoutOptions.Start,
@@ -344,7 +344,7 @@ internal sealed class NotificationHost : ContentView
             NotificationKind.Success => (IconFont.CheckCircle, "Success"),
             NotificationKind.Warning => (IconFont.ExclamationTriangle, "Warning"),
             NotificationKind.Error => (IconFont.ExclamationCircle, "Danger"),
-            _ => (IconFont.InfoCircle, "Accent")
+            _ => (IconFont.InfoCircle, "AccentText")
         };
 
         private static string IconFontFamily =>

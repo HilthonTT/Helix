@@ -11,7 +11,7 @@
                     HeightRequest="28"
                     Stroke="Transparent"
                     StrokeThickness="0"
-                    StrokeShape="{RoundRectangle CornerRadius=2}"
+                    StrokeShape="{RoundRectangle CornerRadius=6}"
                     Background="{DynamicResource SurfaceAltBrush}"
                     VerticalOptions="Center">
                 <Label Text="{Binding Glyph}"
@@ -20,7 +20,7 @@
                        TextColor="{DynamicResource TextMuted}">
                     <Label.Triggers>
                         <DataTrigger TargetType="Label" Binding="{Binding Tone}" Value="accent">
-                            <Setter Property="TextColor" Value="{DynamicResource Accent}"/>
+                            <Setter Property="TextColor" Value="{DynamicResource AccentText}"/>
                         </DataTrigger>
                         <DataTrigger TargetType="Label" Binding="{Binding Tone}" Value="success">
                             <Setter Property="TextColor" Value="{DynamicResource Success}"/>
@@ -45,7 +45,7 @@
             <Label Grid.Column="2"
                    Text="{Binding Timestamp}"
                    Style="{StaticResource Caption}"
-                   FontFamily="{StaticResource FontMono}"
+
                    HorizontalTextAlignment="End"
                    VerticalOptions="Center"
                    ToolTipProperties.Text="{Binding UtcTimestamp}"/>

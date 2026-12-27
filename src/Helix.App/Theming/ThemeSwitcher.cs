@@ -9,9 +9,9 @@ public static class ThemeSwitcher
 
     public static event EventHandler? Changed;
 
-    public static ThemeChoice Current { get; private set; } = ThemeChoice.Crimson;
+    public static ThemeChoice Current { get; private set; } = ThemeChoice.Dark;
 
-    public static ThemePalette Palette { get; private set; } = ThemePalettes.Crimson;
+    public static ThemePalette Palette { get; private set; } = ThemePalettes.Dark;
 
     public static void Initialize(AppBase app)
     {
@@ -53,16 +53,16 @@ public static class ThemeSwitcher
     {
         try
         {
-            return Enum.TryParse(Preferences.Default.Get(PreferenceKey, nameof(ThemeChoice.Crimson)), out ThemeChoice choice)
+            return Enum.TryParse(Preferences.Default.Get(PreferenceKey, nameof(ThemeChoice.Dark)), out ThemeChoice choice)
                 && Enum.IsDefined(choice)
                 ? choice
-                : ThemeChoice.Crimson;
+                : ThemeChoice.Dark;
         }
         catch (Exception ex)
         {
-            AppLog.For(typeof(ThemeSwitcher)).LogWarning(ex, "The saved theme could not be read; using Crimson.");
+            AppLog.For(typeof(ThemeSwitcher)).LogWarning(ex, "The saved theme could not be read; using Dark.");
 
-            return ThemeChoice.Crimson;
+            return ThemeChoice.Dark;
         }
     }
 
@@ -100,6 +100,7 @@ public static class ThemeSwitcher
         resources["Accent"] = palette.Accent;
         resources["AccentHover"] = palette.AccentHover;
         resources["AccentPressed"] = palette.AccentPressed;
+        resources["AccentText"] = palette.AccentText;
         resources["AccentSoft"] = palette.AccentSoft;
 
         for (int i = 0; i < palette.Series.Count; i++)
@@ -117,8 +118,6 @@ public static class ThemeSwitcher
         resources["SuccessWashBrush"] = new SolidColorBrush(palette.Success.WithAlpha(palette.StatusWashAlpha));
         resources["DangerWashBrush"] = new SolidColorBrush(palette.Danger.WithAlpha(palette.StatusWashAlpha));
         resources["WarningWashBrush"] = new SolidColorBrush(palette.Warning.WithAlpha(palette.StatusWashAlpha));
-
-        resources["LogoImage"] = ImageSource.FromFile(palette.LogoImage);
 
         Changed?.Invoke(null, EventArgs.Empty);
     }

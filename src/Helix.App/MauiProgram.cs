@@ -58,7 +58,6 @@ public static class MauiProgram
                 fonts.AddFont("fa_solid.ttf", "FontAwesome");
 
                 fonts.AddFont("SpaceMono-Regular.ttf", "SpaceMonoRegular");
-                fonts.AddFont("SpaceMono-Bold.ttf", "SpaceMonoBold");
             })
             .ConfigureMauiHandlers(handlers =>
             {

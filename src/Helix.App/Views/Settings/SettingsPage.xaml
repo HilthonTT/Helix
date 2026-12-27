@@ -240,7 +240,7 @@
                                                             Background="Transparent"
                                                             Stroke="{DynamicResource BorderBrush}"
                                                             StrokeThickness="2"
-                                                            StrokeShape="{RoundRectangle CornerRadius=2}"
+                                                            StrokeShape="{RoundRectangle CornerRadius=6}"
                                                             SemanticProperties.Description="{Binding Name}"
                                                             ToolTipProperties.Text="{Binding Name}"
                                                             behaviors:Tap.Selected="{Binding IsSelected}"
@@ -261,22 +261,22 @@
                                                                     Padding="8"
                                                                     Background="{Binding CanvasBrush}"
                                                                     StrokeThickness="0"
-                                                                    StrokeShape="{RoundRectangle CornerRadius=2}">
+                                                                    StrokeShape="{RoundRectangle CornerRadius=6}">
                                                                 <Grid RowDefinitions="*,Auto" RowSpacing="6">
                                                                     <Border Background="{Binding SurfaceBrush}"
                                                                             StrokeThickness="0"
-                                                                            StrokeShape="{RoundRectangle CornerRadius=1}"/>
+                                                                            StrokeShape="{RoundRectangle CornerRadius=3}"/>
                                                                     <HorizontalStackLayout Grid.Row="1" Spacing="4">
                                                                         <Border WidthRequest="26"
                                                                                 HeightRequest="8"
                                                                                 Background="{Binding AccentBrush}"
                                                                                 StrokeThickness="0"
-                                                                                StrokeShape="{RoundRectangle CornerRadius=1}"/>
+                                                                                StrokeShape="{RoundRectangle CornerRadius=3}"/>
                                                                         <Border WidthRequest="8"
                                                                                 HeightRequest="8"
                                                                                 Background="{Binding SoftBrush}"
                                                                                 StrokeThickness="0"
-                                                                                StrokeShape="{RoundRectangle CornerRadius=1}"/>
+                                                                                StrokeShape="{RoundRectangle CornerRadius=3}"/>
                                                                     </HorizontalStackLayout>
                                                                 </Grid>
                                                             </Border>
@@ -289,7 +289,7 @@
                                                                 <Label Grid.Column="1"
                                                                        Text="{x:Static icons:IconFont.Check}"
                                                                        Style="{StaticResource IconSm}"
-                                                                       TextColor="{DynamicResource Accent}"
+                                                                       TextColor="{DynamicResource AccentText}"
                                                                        IsVisible="{Binding IsSelected}"/>
                                                             </Grid>
                                                         </VerticalStackLayout>
@@ -423,7 +423,7 @@
 
                                             <Label Text="{Binding UpdateStatus}"
                                                    Style="{StaticResource Caption}"
-                                                   FontFamily="{StaticResource FontMono}"
+
                                                    IsVisible="{Binding HasUpdateStatus}"/>
                                         </VerticalStackLayout>
                                         <Button Grid.Column="1"

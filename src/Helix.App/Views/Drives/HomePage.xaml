@@ -64,7 +64,7 @@
 
     <Grid>
 
-        <Grid RowDefinitions="Auto,Auto,*"
+        <Grid RowDefinitions="Auto,*"
               RowSpacing="20"
               Padding="28,24">
 
@@ -73,7 +73,8 @@
                   RowDefinitions="Auto,Auto"
                   VerticalOptions="Center">
                 <VerticalStackLayout Spacing="2">
-                    <Label Text="{l10n:Translate Dashboard}" Style="{StaticResource Display}"/>
+                    <Label Text="{l10n:Translate Dashboard}" Style="{StaticResource Display}" IsVisible="{Binding ShowOverview}"/>
+                    <Label Text="{l10n:Translate Drives}" Style="{StaticResource Display}" IsVisible="{Binding ShowDrivesTab}"/>
                     <Label Style="{StaticResource Muted}"
                            Text="{Binding Source={x:Static l10n:LocalizationResourceManager.Instance}, Path=CurrentDate, x:DataType=l10n:LocalizationResourceManager}"/>
                 </VerticalStackLayout>
@@ -87,10 +88,10 @@
                             <Label Text="{x:Static icons:IconFont.Clock}"
                                    Style="{StaticResource IconSm}"
                                    VerticalOptions="Center"
-                                   TextColor="{DynamicResource AccentHover}"/>
+                                   TextColor="{DynamicResource AccentText}"/>
 
                             <Label Text="{Binding CountdownDisplay}"
-                                   Style="{StaticResource Mono}"
+                                   Style="{StaticResource Figure}"
                                    FontSize="13"
                                    VerticalOptions="Center"/>
 
@@ -152,7 +153,7 @@
 
                     <ContentView IsVisible="{Binding ShowNoDrives, Converter={StaticResource InvertedBoolConverter}}">
                         <Border Style="{StaticResource Chip}"
-                                HeightRequest="42"
+                                HeightRequest="38"
                                 Padding="16,0"
                                 IsVisible="{Binding ShowOverview}"
                                 IsEnabled="{Binding IsNotBusy}"
@@ -188,50 +189,11 @@
                 </HorizontalStackLayout>
             </Grid>
 
-            <HorizontalStackLayout Grid.Row="1" Spacing="6">
-                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Overview}" behaviors:Tap.Selected="{Binding ShowOverview}">
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding ShowTabCommand}" CommandParameter="overview"/>
-                    </Border.GestureRecognizers>
-                    <Border.Triggers>
-                        <DataTrigger TargetType="Border" Binding="{Binding ShowOverview}" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource AccentWashBrush}"/>
-                            <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
-                        </DataTrigger>
-                    </Border.Triggers>
-                    <Label Text="{l10n:Translate Overview}" Style="{StaticResource SegmentLabel}">
-                        <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding ShowOverview}" Value="True">
-                                <Setter Property="TextColor" Value="{DynamicResource Accent}"/>
-                            </DataTrigger>
-                        </Label.Triggers>
-                    </Label>
-                </Border>
-                <Border Style="{StaticResource Segment}" SemanticProperties.Description="{l10n:Translate Drives}" behaviors:Tap.Selected="{Binding ShowDrivesTab}">
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding ShowTabCommand}" CommandParameter="drives"/>
-                    </Border.GestureRecognizers>
-                    <Border.Triggers>
-                        <DataTrigger TargetType="Border" Binding="{Binding ShowDrivesTab}" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource AccentWashBrush}"/>
-                            <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
-                        </DataTrigger>
-                    </Border.Triggers>
-                    <Label Text="{l10n:Translate Drives}" Style="{StaticResource SegmentLabel}">
-                        <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding ShowDrivesTab}" Value="True">
-                                <Setter Property="TextColor" Value="{DynamicResource Accent}"/>
-                            </DataTrigger>
-                        </Label.Triggers>
-                    </Label>
-                </Border>
-            </HorizontalStackLayout>
-
-            <ScrollView Grid.Row="2" Margin="0,0,-28,-24" IsVisible="{Binding ShowOverview}">
+            <ScrollView Grid.Row="1" Margin="0,0,-28,-24" IsVisible="{Binding ShowOverview}">
                 <views:DashboardOverview x:Name="Overview" Padding="0,0,28,24"/>
             </ScrollView>
 
-            <Grid Grid.Row="2" RowDefinitions="Auto,*" IsVisible="{Binding ShowDrivesTab}">
+            <Grid Grid.Row="1" RowDefinitions="Auto,*" IsVisible="{Binding ShowDrivesTab}">
 
                 <Border Style="{StaticResource Card}"
                         Padding="20,14"
@@ -265,7 +227,7 @@
                             <Border Grid.Column="1" Style="{StaticResource PillNeutral}" Padding="9,3">
                                 <Label Text="{Binding Drives.Count}"
                                        Style="{StaticResource Caption}"
-                                       FontFamily="{StaticResource FontMonoBold}"/>
+                                       FontFamily="{StaticResource FontSemibold}"/>
                             </Border>
 
                             <Border Grid.Column="2"
@@ -361,7 +323,7 @@
                                         <HorizontalStackLayout Spacing="9" InputTransparent="True">
                                             <Label Text="{x:Static icons:IconFont.Unlink}"
                                                    Style="{StaticResource IconSm}"
-                                                   TextColor="{DynamicResource Danger}"/>
+                                                   TextColor="{DynamicResource TextMuted}"/>
                                             <Label Text="{l10n:Translate DisconnectAll}"
                                                    FontSize="13"
                                                    VerticalOptions="Center"
@@ -415,7 +377,7 @@
                                     <HorizontalStackLayout Spacing="9" InputTransparent="True">
                                         <Label Text="{x:Static icons:IconFont.Unlink}"
                                                Style="{StaticResource IconSm}"
-                                               TextColor="{DynamicResource Danger}"/>
+                                               TextColor="{DynamicResource TextMuted}"/>
                                         <Label Text="{l10n:Translate Disconnect}" FontSize="13" VerticalOptions="Center"/>
                                     </HorizontalStackLayout>
                                 </Border>
@@ -570,7 +532,7 @@
                                     HorizontalOptions="Center">
                                 <Label Text="{x:Static icons:IconFont.Server}"
                                        Style="{StaticResource IconLg}"
-                                       TextColor="{DynamicResource Accent}"/>
+                                       TextColor="{DynamicResource AccentText}"/>
                             </Border>
 
                             <Label Text="{l10n:Translate NoDrivesTitle}"

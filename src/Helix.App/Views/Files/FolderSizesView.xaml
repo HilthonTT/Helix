@@ -77,7 +77,7 @@
                     <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
                         <Label Text="{Binding Location}"
                                Style="{StaticResource BodyStrong}"
-                               FontFamily="{StaticResource FontMono}"
+
                                LineBreakMode="MiddleTruncation"
                                MaxLines="1"/>
                         <Label Text="{Binding Summary}" Style="{StaticResource Caption}"/>
@@ -113,7 +113,7 @@
                                     <Label Text="{x:Static icons:IconFont.Folder}"
                                            Style="{StaticResource IconSm}"
                                            VerticalOptions="Center"
-                                           TextColor="{DynamicResource Accent}">
+                                           TextColor="{DynamicResource AccentText}">
                                         <Label.Triggers>
                                             <DataTrigger TargetType="Label" Binding="{Binding IsLooseFiles}" Value="True">
                                                 <Setter Property="Text" Value="{x:Static icons:IconFont.File}"/>
@@ -130,7 +130,7 @@
                                     <Label Grid.Column="2"
                                            Text="{Binding Size}"
                                            Style="{StaticResource Caption}"
-                                           FontFamily="{StaticResource FontMonoBold}"
+                                           FontFamily="{StaticResource FontSemibold}"
                                            HorizontalTextAlignment="End"
                                            VerticalOptions="Center"/>
                                     <Label Grid.Column="3"

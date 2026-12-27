@@ -33,7 +33,13 @@
                             Text="{l10n:Translate NasSearchAgain}"
                             Command="{Binding SearchAgainCommand}"
                             IsEnabled="{Binding IsNotDetecting}"
-                            IsVisible="{Binding IsEditing, Converter={StaticResource InvertedBoolConverter}}"/>
+                            IsVisible="{Binding IsEditing, Converter={StaticResource InvertedBoolConverter}}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding ShowEmpty}" Value="True">
+                                <Setter Property="IsVisible" Value="False"/>
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
                 </Grid>
 
                 <HorizontalStackLayout Spacing="8"
@@ -50,7 +56,6 @@
                                 <Border.Triggers>
                                     <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
                                         <Setter Property="Background" Value="{DynamicResource AccentWashBrush}"/>
-                                        <Setter Property="Stroke" Value="{DynamicResource AccentBrush}"/>
                                     </DataTrigger>
                                 </Border.Triggers>
                                 <HorizontalStackLayout Spacing="6" InputTransparent="True">
@@ -151,7 +156,7 @@
                         <Label Text="{x:Static icons:IconFont.Server}"
                                Style="{StaticResource IconLg}"
                                HorizontalOptions="Center"
-                               TextColor="{DynamicResource Accent}"/>
+                               TextColor="{DynamicResource AccentText}"/>
                         <Label Text="{l10n:Translate NasEmptyTitle}"
                                Style="{StaticResource Title2}"
                                HorizontalTextAlignment="Center"/>
@@ -215,7 +220,7 @@
                             <Border Style="{StaticResource IconTile}" WidthRequest="44" HeightRequest="44" VerticalOptions="Center">
                                 <Label Text="{x:Static icons:IconFont.Server}"
                                        Style="{StaticResource Icon}"
-                                       TextColor="{DynamicResource Accent}"/>
+                                       TextColor="{DynamicResource AccentText}"/>
                             </Border>
 
                             <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
@@ -258,7 +263,7 @@
                             <Label Text="{x:Static icons:IconFont.CloudDownloadAlt}"
                                    Style="{StaticResource IconSm}"
                                    VerticalOptions="Center"
-                                   TextColor="{DynamicResource Accent}"/>
+                                   TextColor="{DynamicResource AccentText}"/>
                             <Label Text="{Binding FirmwareText}" Style="{StaticResource Caption}" VerticalOptions="Center"/>
                         </HorizontalStackLayout>
                     </Border>
@@ -269,7 +274,7 @@
                             <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8">
                                 <HorizontalStackLayout Spacing="8">
                                     <Label Text="{x:Static icons:IconFont.Microchip}" Style="{StaticResource IconSm}"
-                                           VerticalOptions="Center" TextColor="{DynamicResource Accent}"/>
+                                           VerticalOptions="Center" TextColor="{DynamicResource AccentText}"/>
                                     <Label Text="{l10n:Translate NasCpu}" Style="{StaticResource Overline}" VerticalOptions="Center"/>
                                 </HorizontalStackLayout>
                                 <Grid Grid.Row="1" Grid.RowSpan="2" ColumnDefinitions="*,Auto" ColumnSpacing="10">
@@ -313,13 +318,13 @@
                             <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
                                 <HorizontalStackLayout Spacing="8">
                                     <Label Text="{x:Static icons:IconFont.NetworkWired}" Style="{StaticResource IconSm}"
-                                           VerticalOptions="Center" TextColor="{DynamicResource AccentSoft}"/>
+                                           VerticalOptions="Center" TextColor="{DynamicResource AccentText}"/>
                                     <Label Text="{l10n:Translate NasNetwork}" Style="{StaticResource Overline}" VerticalOptions="Center"/>
                                 </HorizontalStackLayout>
                                 <Label Grid.Row="1" Text="{Binding DownloadText}" Style="{StaticResource BodyStrong}"
-                                       FontFamily="{StaticResource FontMonoBold}" FontSize="17"/>
+                                       FontFamily="{StaticResource FontSemibold}" FontSize="17"/>
                                 <Label Grid.Row="2" Text="{Binding UploadText}" Style="{StaticResource BodyStrong}"
-                                       FontFamily="{StaticResource FontMonoBold}" FontSize="17"/>
+                                       FontFamily="{StaticResource FontSemibold}" FontSize="17"/>
                             </Grid>
                         </Border>
 
@@ -422,7 +427,7 @@
                                             </Grid>
                                             <controls:Meter Grid.Row="1" FillKey="{Binding MeterKey}" Progress="{Binding UsedFraction}"/>
                                             <Label Grid.Row="2" Text="{Binding Usage}" Style="{StaticResource Caption}"
-                                                   FontFamily="{StaticResource FontMono}"/>
+/>
                                         </Grid>
                                     </DataTemplate>
                                 </BindableLayout.ItemTemplate>
@@ -460,7 +465,7 @@
                                                            FontSize="11" VerticalOptions="Center"/>
                                                 </HorizontalStackLayout>
                                                 <Label Grid.Column="3" Text="{Binding Temperature}" Style="{StaticResource Caption}"
-                                                       FontFamily="{StaticResource FontMonoBold}" VerticalOptions="Center"
+                                                       FontFamily="{StaticResource FontSemibold}" VerticalOptions="Center"
                                                        IsVisible="{Binding HasTemperature}">
                                                     <Label.Triggers>
                                                         <DataTrigger TargetType="Label" Binding="{Binding IsHot}" Value="True">
@@ -499,7 +504,7 @@
                                                 </Label>
                                                 <Label Text="{Binding Title}" Style="{StaticResource BodyStrong}" VerticalOptions="Center"/>
                                                 <Label Text="{Binding Speed}" Style="{StaticResource Caption}"
-                                                       FontFamily="{StaticResource FontMono}" VerticalOptions="Center"/>
+                                                       VerticalOptions="Center"/>
                                             </HorizontalStackLayout>
                                         </Border>
                                     </DataTemplate>

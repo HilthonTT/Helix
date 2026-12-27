@@ -17,6 +17,7 @@ public sealed record ThemePalette(
     Color Accent,
     Color AccentHover,
     Color AccentPressed,
+    Color AccentText,
     Color AccentSoft)
 {
     public Color SurfaceRaised => IsDark ? SurfaceAlt : Surface;
@@ -26,8 +27,6 @@ public sealed record ThemePalette(
     public float AccentWashAlpha => IsDark ? 0.14f : 0.086f;
 
     public float StatusWashAlpha => IsDark ? 0.15f : 0.12f;
-
-    public string LogoImage => IsDark ? "helix_logo_on_dark.png" : "helix_logo.png";
 
     public IReadOnlyList<Color> Series => IsDark ? DarkSeries : LightSeries;
 
