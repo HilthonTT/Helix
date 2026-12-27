@@ -13,5 +13,7 @@ public sealed partial class CreateRecoveryKeyModal : ContentView
         BindingContext = _viewModel;
     }
 
+    public bool IsCreating => _viewModel.IsBusy;
+
     public void Reset() => _viewModel.Reset();
 }

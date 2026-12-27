@@ -51,7 +51,10 @@ that stopped working the moment nobody was at the keyboard would have it exactly
 
 `IIdleTimeProvider` reports **system-wide** idle time, not this app's: someone working in
 another window is at their desk. Where it cannot tell, it answers zero — "someone is here" —
-because a lock nobody asked for is worse than one that failed to happen.
+because a lock nobody asked for is worse than one that failed to happen. On Windows the last input
+is subtracted from `GetTickCount`, the clock it was stamped with, never from `Environment.TickCount`:
+since .NET 11 that one leaves out the time the machine slept, so after a resume the difference went
+negative, wrapped to about 49 days, and the session locked with the user at the keyboard.
 
 `LockPage` is its own Shell route, and `AppShell.OnNavigated` groups it with the sign-in
 pages when it disables the flyout. A locked session that still showed the sidebar would be

@@ -26,13 +26,15 @@ internal sealed class ModalHost
         if (_scrim is View scrimView)
         {
             var dismiss = new TapGestureRecognizer();
-            dismiss.Tapped += (_, _) => _ = HideCurrentAsync();
+            dismiss.Tapped += (_, _) => _ = DismissCurrentAsync();
 
             scrimView.GestureRecognizers.Add(dismiss);
         }
     }
 
     public event Action<string>? Hidden;
+
+    public Func<string, bool>? CanDismiss { get; set; }
 
     public string? Current => _current;
 
@@ -123,6 +125,11 @@ internal sealed class ModalHost
         return _current is string open ? HideAsync(open) : Task.CompletedTask;
     }
 
+    private Task DismissCurrentAsync()
+    {
+        return _current is string open && CanDismiss?.Invoke(open) != false ? HideAsync(open) : Task.CompletedTask;
+    }
+
     public Task ToggleAsync(string key, bool show)
     {
         if (show)
@@ -163,7 +170,7 @@ internal sealed class ModalHost
 
         e.Handled = true;
 
-        _ = HideCurrentAsync();
+        _ = DismissCurrentAsync();
     }
 #else
     public void AttachEscapeToDismiss(Page page)

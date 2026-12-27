@@ -24,7 +24,7 @@ internal sealed partial class WindowsIdleTimeProvider(ILogger<WindowsIdleTimePro
             return TimeSpan.Zero;
         }
 
-        uint elapsed = unchecked((uint)Environment.TickCount - info.dwTime);
+        uint elapsed = unchecked(GetTickCount() - info.dwTime);
 
         return TimeSpan.FromMilliseconds(elapsed);
     }
@@ -35,6 +35,9 @@ internal sealed partial class WindowsIdleTimeProvider(ILogger<WindowsIdleTimePro
         public uint cbSize;
         public uint dwTime;
     }
+
+    [LibraryImport("kernel32.dll")]
+    private static partial uint GetTickCount();
 
     [LibraryImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]

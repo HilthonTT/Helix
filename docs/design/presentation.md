@@ -31,7 +31,9 @@ announce "still running in the tray" over a window that never moved.
 The menu also rebuilds on `CheckDrivesStatusMessage`. A connect from the window holds a
 suppression, so the monitor never reports it, and the tray kept offering "Connect Z:" for a
 drive the row had just mounted — and `ToggleDriveAsync`, which reads the live state, then
-*disconnected* it under that label.
+*disconnected* it under that label. Rebuilds run at the same time as each other, and one that waits
+out a host lookup can finish after a newer one, so each takes a number and one that is older than
+the menu already shown is dropped.
 
 Every tray-menu action reports its failure through the balloon (`TrayIconService.Report`)
 and a warning in the log; the tray is used while the window is away, so there is no banner
@@ -412,6 +414,11 @@ share. `TrayMenuItem.Children` is what makes a submenu; `WindowsTrayIcon` number
 of the tree in one sequence as it builds the popup, so a selection still maps back to one
 item id. Only mounted drives are listed — a folder that is not there is not a menu item.
 
+## A sheet that is busy cannot be dismissed
+
+`ModalHost.CanDismiss` lets a sheet refuse Escape and a click outside. The recovery-key sheet uses it while
+the key is being created: the key is shown once, and closing the sheet at that moment stored a key nobody had seen.
+
 ## Platform-specific presentation code
 
 The XAML, viewmodels, converters and behaviours are shared verbatim; only these carry an
@@ -511,6 +518,13 @@ above it. A larger `LineHeight` adds its room above the glyph instead, and at 1.
 `LineHeight="1"` looks like the neutral value and is the worst one: it cuts the line from the top. The
 `Icon` style sets 1.45 on Windows only; macOS centres the glyph by itself, and there a line height
 would push it down. Icons made in code take the `IconSm` style rather than repeating the font.
+
+## Text built in code follows the language
+
+The app starts in the language of the operating system and switches to the account's language only
+after sign-in, when the drive rows already exist. `{l10n:Translate}` follows a switch by itself; text
+built in a model does not. `HomeViewModel` therefore refreshes its rows' text and totals on every culture
+change. It also refreshes the date in the header once a minute, because the window can stay open for days.
 
 ## A `Picker` bound to a value needs its items first
 

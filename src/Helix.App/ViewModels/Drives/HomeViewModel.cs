@@ -8,6 +8,7 @@ using Helix.App.Messaging.Schedules;
 using Helix.App.Messaging.Storage;
 using Helix.App.Icons;
 using Helix.App.Models;
+using Helix.Application.Abstractions.Authentication;
 using Helix.Application.Core.Sorting;
 using Microsoft.Extensions.Logging;
 using Helix.Application.Abstractions.Connector;
@@ -52,11 +53,48 @@ internal sealed partial class HomeViewModel : BaseViewModel
         InitializeCountdownEvents();
         InitializeOverview();
 
-        LocalizationResourceManager.Instance.PropertyChanged += (_, _) =>
+        LocalizationResourceManager.Instance.PropertyChanged += (_, e) =>
         {
             DescribeStorageForecasts();
             OnOverviewCultureChanged();
+
+            if (string.IsNullOrEmpty(e.PropertyName))
+            {
+                RefreshRowText();
+            }
         };
+
+        StartDateRefresh();
+    }
+
+    private void RefreshRowText()
+    {
+        foreach (DriveDisplay drive in _allDrives)
+        {
+            drive.RefreshLocalizedText();
+        }
+
+        OnPropertyChanged(nameof(SelectionSummary));
+
+        if (App.ServiceProvider.GetRequiredService<ILoggedInUser>().IsLoggedIn)
+        {
+            _ = RefreshTotalsAsync();
+        }
+    }
+
+    private static void StartDateRefresh()
+    {
+        if (Microsoft.Maui.Controls.Application.Current?.Dispatcher is not IDispatcher dispatcher)
+        {
+            return;
+        }
+
+        dispatcher.StartTimer(TimeSpan.FromMinutes(1), () =>
+        {
+            LocalizationResourceManager.Instance.RefreshCurrentDate();
+
+            return true;
+        });
     }
 
     private void WatchSelection(ObservableCollection<DriveDisplay> drives)

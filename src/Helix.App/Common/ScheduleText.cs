@@ -57,7 +57,7 @@ internal static class ScheduleText
         {
             0 => AppResources.ScheduleToday,
             1 => AppResources.ScheduleTomorrow,
-            < 7 => Culture.DateTimeFormat.GetDayName(local.DayOfWeek),
+            < 7 => DayName(local.DayOfWeek),
             _ => local.ToString("d", CultureInfo.CurrentCulture),
         };
 
@@ -88,6 +88,9 @@ internal static class ScheduleText
 
     public static string ShortName(DayOfWeek day) =>
         Culture.DateTimeFormat.GetAbbreviatedDayName(day);
+
+    public static string DayName(DayOfWeek day) =>
+        Culture.DateTimeFormat.GetDayName(day);
 
     private static DateTime ToLocal(DateTime utc, TimeZoneInfo zone) =>
         TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), zone);

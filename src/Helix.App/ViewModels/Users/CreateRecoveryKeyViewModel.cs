@@ -60,6 +60,11 @@ internal sealed partial class CreateRecoveryKeyViewModel : BaseViewModel
     [RelayCommand]
     private void Close()
     {
+        if (IsBusy)
+        {
+            return;
+        }
+
         WeakReferenceMessenger.Default.Send(new CreateRecoveryKeyMessage(false));
 
         Reset();

@@ -21,12 +21,12 @@ internal static class DriveGroupActions
 
         try
         {
+            group.IsBusy = true;
+
             if (disconnect && !await DisconnectConfirmation.ConfirmAsync(await MountedLettersAsync(group)))
             {
                 return;
             }
-
-            group.IsBusy = true;
 
             var request = new ConnectDriveGroup.Request(group.Id, disconnect);
 

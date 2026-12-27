@@ -1,3 +1,4 @@
+using Helix.App.Common;
 using Helix.App.Controls;
 using Helix.App.Resources.Languages;
 using Helix.Application.Features.Auditlogs.Contracts;
@@ -18,12 +19,12 @@ public sealed class DropPatternDisplay
         DayOfWeek[] days = [.. Enumerable.Range(0, 7).Select(offset => (DayOfWeek)(((int)format.FirstDayOfWeek + offset) % 7))];
 
         Window = string.Format(culture, AppResources.PastDays, pattern.WindowDays);
-        RowLabels = [.. days.Select(format.GetAbbreviatedDayName)];
+        RowLabels = [.. days.Select(ScheduleText.ShortName)];
         ColumnLabels = [.. Enumerable.Range(0, HoursPerDay).Select(hour => hour % HoursPerLabel == 0 ? TimeOf(hour) : string.Empty)];
         Cells = [.. days.SelectMany(day => Enumerable.Range(0, HoursPerDay).Select(hour => CellFor(pattern, day, hour)))];
 
         Peak = pattern.Peak is { } peak
-            ? string.Format(culture, AppResources.DropPatternPeak, format.GetDayName(peak.Day), TimeOf(peak.Hour))
+            ? string.Format(culture, AppResources.DropPatternPeak, ScheduleText.DayName(peak.Day), TimeOf(peak.Hour))
             : string.Empty;
     }
 
@@ -42,7 +43,7 @@ public sealed class DropPatternDisplay
     private static ChartCell CellFor(DropPattern pattern, DayOfWeek day, int hour)
     {
         int count = pattern.Count(day, hour);
-        string name = CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(day);
+        string name = ScheduleText.DayName(day);
 
         return new ChartCell(
             count,

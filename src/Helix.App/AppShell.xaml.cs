@@ -225,6 +225,8 @@ public sealed partial class AppShell : Shell
             return;
         }
 
+        Guid userId = _loggedInUser.UserId;
+
         try
         {
             Result<List<DriveGroup>> groups = await Task.Run(() => ScopedHandler.HandleAsync((GetDriveGroups h) => h.Handle()));
@@ -241,6 +243,11 @@ public sealed partial class AppShell : Shell
 
             await MainThread.InvokeOnMainThreadAsync(() =>
             {
+                if (!_sessionStarted || _loggedInUser.UserId != userId)
+                {
+                    return;
+                }
+
                 Groups.Clear();
 
                 foreach (DriveGroup group in groups.Value)
@@ -541,6 +548,14 @@ public sealed partial class AppShell : Shell
 
     private void RegisterMessages()
     {
+        LocalizationResourceManager.Instance.PropertyChanged += (_, e) =>
+        {
+            if (string.IsNullOrEmpty(e.PropertyName))
+            {
+                _ = RefreshGroupsAsync();
+            }
+        };
+
         WeakReferenceMessenger.Default.Register<PageChangedMessage>(this, (r, m) =>
         {
             SelectedRoute = m.PageName;

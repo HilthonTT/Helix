@@ -308,7 +308,8 @@ sees it, including space no share exposes.
   keeps running behind the lock screen, like the watchdog.
 
 A check asked for while one is running (a drive was added, a NAS changed) runs once more afterwards, because the running
-one may already have read the drives.
+one may already have read the drives. The first check of a session asks the same way: one left over from the session before can
+still be waiting for a slow NAS, and giving way to it left the dashboard with the last account's figures for two minutes.
 
 ## Power actions
 

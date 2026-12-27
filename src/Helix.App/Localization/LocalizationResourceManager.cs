@@ -22,7 +22,7 @@ internal sealed partial class LocalizationResourceManager : INotifyPropertyChang
     public void SetCulture(CultureInfo culture)
     {
         AppResources.Culture = culture;
-        UpdateCurrentDate();
+        RefreshCurrentDate();
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(null));
     }
 
@@ -40,7 +40,7 @@ internal sealed partial class LocalizationResourceManager : INotifyPropertyChang
         }
     }
 
-    private void UpdateCurrentDate()
+    public void RefreshCurrentDate()
     {
         CurrentDate = FormatCurrentDate();
     }

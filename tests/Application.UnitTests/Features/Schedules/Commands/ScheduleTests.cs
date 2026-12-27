@@ -192,6 +192,25 @@ public class ScheduleTests
     }
 
     [Fact]
+    public void DueOccurrence_Should_StillBeDue_WhenTheClocksGoBackJustAfterIt()
+    {
+        Schedule schedule = GivenSchedule("02:55", ScheduleDays.Sunday);
+
+        DateTime fiveToThree = FirstHalfPastTwo.AddMinutes(25);
+        DateTime secondPassAtTwoPastTwo = fiveToThree.AddMinutes(7);
+
+        schedule.DueOccurrence(secondPassAtTwoPastTwo, CentralEurope, Grace).Should().Be(fiveToThree);
+    }
+
+    [Fact]
+    public void DueOccurrence_Should_BeNothing_InTheFirstPass_BeforeTheTime()
+    {
+        Schedule schedule = GivenSchedule("02:55", ScheduleDays.Sunday);
+
+        schedule.DueOccurrence(FirstHalfPastTwo, CentralEurope, Grace).Should().BeNull();
+    }
+
+    [Fact]
     public void DueOccurrence_Should_BeNothing_WhenSavedAfterTheFirstPass_OfATimeTheClocksRepeat()
     {
         Schedule schedule = GivenSchedule("02:30", ScheduleDays.Sunday, createdOnUtc: FirstHalfPastTwo.AddMinutes(10));

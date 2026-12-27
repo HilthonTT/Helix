@@ -43,6 +43,9 @@ internal sealed class TrayIconService
     private bool _running;
     private bool _announcedHiding;
 
+    private int _refreshStarted;
+    private int _refreshShown;
+
     private static readonly TimeSpan ShowRetryInterval = TimeSpan.FromSeconds(10);
     private const int ShowRetryAttempts = 18;
 
@@ -204,6 +207,8 @@ internal sealed class TrayIconService
             return;
         }
 
+        int refresh = Interlocked.Increment(ref _refreshStarted);
+
         Result<List<Drive>> result = await ScopedHandler.HandleAsync((GetDrives h) => h.Handle());
         if (result.IsFailure)
         {
@@ -218,20 +223,24 @@ internal sealed class TrayIconService
 
         HashSet<string> connected = _nasConnector.GetConnectedLetters();
 
+        List<TrayMenuItem> menu = BuildMenu(drives, groups, connected, _nasConnector);
+        int connectedCount = CountConnected(drives, connected, _nasConnector);
+
         lock (_gate)
         {
-            if (!_running)
+            if (!_running || refresh < _refreshShown)
             {
                 return;
             }
 
+            _refreshShown = refresh;
             _drives = drives;
             _groups = groups;
         }
 
-        _trayIcon.SetMenu(BuildMenu(drives, groups, connected, _nasConnector));
+        _trayIcon.SetMenu(menu);
 
-        bool shown = _trayIcon.Show($"{AppInfo.Current.Name} — {CountConnected(drives, connected, _nasConnector)}/{drives.Count}");
+        bool shown = _trayIcon.Show($"{AppInfo.Current.Name} — {connectedCount}/{drives.Count}");
         bool stopped;
 
         lock (_gate)

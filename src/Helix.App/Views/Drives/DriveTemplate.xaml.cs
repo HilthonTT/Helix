@@ -100,6 +100,11 @@ public sealed partial class DriveTemplate : ContentView, IRowKeys
             return;
         }
 
+        if (drive.IsBusy)
+        {
+            return;
+        }
+
         object request = drive.Connected
             ? new DisconnectDrive.Request(drive.Id)
             : new ConnectDrive.Request(drive.Id);

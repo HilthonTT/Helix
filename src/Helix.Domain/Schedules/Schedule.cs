@@ -111,8 +111,9 @@ public sealed class Schedule : Entity, IAuditable
 
     public DateTime? LatestOccurrence(DateTime utcNow, TimeZoneInfo zone)
     {
+        DateTime utc = DateTime.SpecifyKind(utcNow, DateTimeKind.Utc);
         DateTime localNow = DateTime.SpecifyKind(
-            TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utcNow, DateTimeKind.Utc), zone),
+            TimeZoneInfo.ConvertTimeFromUtc(utc, zone),
             DateTimeKind.Unspecified);
 
         for (int daysBack = 0; daysBack <= 7; daysBack++)
@@ -124,12 +125,13 @@ public sealed class Schedule : Entity, IAuditable
             }
 
             DateTime local = date + TimeOfDay.ToTimeSpan();
-            if (local > localNow)
+            DateTime occurrence = ToUtc(local, zone);
+            if (occurrence > utc)
             {
                 continue;
             }
 
-            return ToUtc(local, zone);
+            return occurrence;
         }
 
         return null;

@@ -1,4 +1,5 @@
 using Helix.Application.Abstractions.Diagnostics;
+using System.Globalization;
 using System.IO.Compression;
 
 namespace Helix.Infrastructure.Diagnostics;
@@ -36,7 +37,9 @@ internal sealed class DiagnosticsLog : IDiagnosticsLog
             return Result.Failure<string>(DiagnosticsErrors.NoLogs);
         }
 
-        string path = Path.Combine(targetDirectory, $"{ExportPrefix}{DateTime.UtcNow:yyyyMMdd-HHmmss}.zip");
+        string path = Path.Combine(
+            targetDirectory,
+            string.Create(CultureInfo.InvariantCulture, $"{ExportPrefix}{DateTime.UtcNow:yyyyMMdd-HHmmss}.zip"));
 
         bool created = false;
 

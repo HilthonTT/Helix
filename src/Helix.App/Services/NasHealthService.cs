@@ -136,6 +136,8 @@ internal sealed class NasHealthService
         {
             await Task.Delay(FirstCheckDelay, cancellationToken);
 
+            _checkAgain = true;
+
             await CheckGuardedAsync();
 
             using var timer = new PeriodicTimer(CheckInterval);

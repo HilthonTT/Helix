@@ -86,7 +86,7 @@ as a fault in Crimson.
 hour (`Controls/HeatmapChart`). A list of drops says how often; only the grid shows that they all fall
 at three on a Tuesday morning, which is what points at a backup, a router restart or a disk going to
 sleep. The window is whole weeks so that no weekday gets one more chance than another, and days and
-hours are local. The line under the grid names the worst hour only when it has at least
+hours are local. The weekday names come from `ScheduleText`, so they are in Helix's language and not the system's. The line under the grid names the worst hour only when it has at least
 `MinimumPeak` drops and no other hour ties with it: two drops in the same hour are a coincidence. The
 card is hidden while there are no drops. Each cell carries its number, so the shade is never the only
 way to read it.

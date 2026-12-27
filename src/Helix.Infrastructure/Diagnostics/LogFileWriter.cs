@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text;
 
 namespace Helix.Infrastructure.Diagnostics;
@@ -156,7 +157,9 @@ internal sealed class LogFileWriter : IDisposable
     {
         string suffix = sequence == 0 ? string.Empty : $"-{sequence}";
 
-        return Path.Combine(directory, $"{FilePrefix}{day:yyyyMMdd}{suffix}{FileExtension}");
+        return Path.Combine(
+            directory,
+            string.Create(CultureInfo.InvariantCulture, $"{FilePrefix}{day:yyyyMMdd}{suffix}{FileExtension}"));
     }
 
     private static bool IsFull(string path)

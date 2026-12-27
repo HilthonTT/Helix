@@ -9,6 +9,17 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+### Fixed
+
+- **Windows: Helix could lock itself while you were using it** after the computer had been asleep.
+- A schedule could be skipped in the hour that repeats when the clocks go back.
+- The drive list and weekday names kept the old language after you changed it.
+- Double-clicking a group could start it twice, and a drive could be acted on twice while a question was open.
+- After switching accounts, the dashboard could show the previous account's NAS health for two minutes.
+- The tray menu could briefly go back to an older state.
+- The recovery key window could be closed before the key was shown.
+- Log file dates were wrong with some regional calendars.
+
 ## [2.6.1] - 2026-12-24
 
 Clearer storage and drop charts, and fixes for sync jobs, NAS checks and the Mac app.

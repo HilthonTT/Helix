@@ -28,6 +28,7 @@ public sealed partial class SettingsPage : ContentPage
         _modals.Register(UpdateUsername, UpdateUsernameLayout, UpdateUsernameView);
         _modals.Register(UpdatePassword, UpdatePasswordLayout, UpdatePasswordView);
         _modals.Register(CreateRecoveryKey, CreateRecoveryKeyLayout, CreateRecoveryKeyView);
+        _modals.CanDismiss = key => key != CreateRecoveryKey || !CreateRecoveryKeyView.IsCreating;
         _modals.AttachEscapeToDismiss(this);
 
         RegisterMessages();

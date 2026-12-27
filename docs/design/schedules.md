@@ -43,7 +43,9 @@ so a minute step lands on the end exactly, where a larger step overshot it and a
 just after the gap could come out later than its edit stamp and fire. In the hour a **fall-back
 repeats**, `ConvertTimeToUtc` picks the later instant; the earlier one is taken instead, since
 that is when the wall clock first showed the time, and taking the later let a schedule saved
-after its time in that hour fire at once.
+after its time in that hour fire at once. `LatestOccurrence` compares instants, not wall-clock times:
+at 02:02 in the second pass the clock reads earlier than 02:55, and comparing the readings skipped a
+02:55 run that was only seven minutes old.
 
 `Common/ScheduleText` names the weekdays from `AppResources.Culture`, not the thread's culture:
 that is where `CultureSwitcher` puts the language Helix is set to.
