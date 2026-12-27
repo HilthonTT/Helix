@@ -4,10 +4,11 @@ Windows only. Publishes Helix under a separate company and title so its data
 lives in %LOCALAPPDATA%\\HelixMedia rather than beside a real install, registers
 a throwaway account, adds drives on RFC 5737 documentation addresses (they reach
 nothing, on any network), and drives the window through UI Automation while
-PrintWindow captures frames. Stop any running Helix first: the single-instance
+PrintWindow captures frames. The terminal interface is then recorded in a pseudo-terminal
+(terminal.py) against the same throwaway data. Stop any running Helix first: the single-instance
 mutex would hand the launch to it.
 
-    python -m venv .venv && .venv\\Scripts\\pip install pywinauto pillow
+    python -m venv .venv && .venv\\Scripts\\pip install pywinauto pillow pywinpty pyte
     .venv\\Scripts\\python website\\scripts\\record-media.py
 
 A few steps click with the real mouse (the drive rows' chips are tap targets
@@ -30,9 +31,12 @@ import pywinauto.mouse as mouse
 from PIL import Image, ImageStat
 from pywinauto import Application
 
+from terminal import Terminal
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "website" / "public" / "media"
 APP_DIR = Path(tempfile.gettempdir()) / "helix-media-app"
+TUI_DIR = Path(tempfile.gettempdir()) / "helix-media-tui"
 SOURCE_DIR = Path(tempfile.gettempdir()) / "helix-media-source"
 DATA_DIR = Path(os.environ["LOCALAPPDATA"]) / "HelixMedia"
 
@@ -50,14 +54,16 @@ DRIVES = [
 GIF_WIDTH = 1100
 PNG_WIDTH = 1600
 
-LINK_KEY = r"Software\Classes\helix\shell\open\command"
+LINK_KEYS = (r"Software\Classes\helix\shell\open\command", r"Software\Classes\helix\DefaultIcon")
 
 app = None
 
 user32 = ctypes.windll.user32
 gdi32 = ctypes.windll.gdi32
 user32.SetProcessDPIAware()
+user32.SetWindowPos.argtypes = [wt.HWND, wt.HWND] + [ctypes.c_int] * 4 + [wt.UINT]
 SCALE = user32.GetDpiForSystem() / 96
+TYPING = threading.Lock()
 
 
 class BITMAPINFOHEADER(ctypes.Structure):
@@ -87,6 +93,7 @@ def copy_source():
 
 def publish():
     shutil.rmtree(APP_DIR, ignore_errors=True)
+    shutil.rmtree(TUI_DIR, ignore_errors=True)
     copy_source()
     subprocess.run(
         [
@@ -95,6 +102,14 @@ def publish():
             "-p:RuntimeIdentifierOverride=win-x64",
             "-p:Company=HelixMedia", "-p:AssemblyTitle=HelixMedia",
             "-o", str(APP_DIR), "-v", "q", "-nologo", "-clp:ErrorsOnly",
+        ],
+        check=True,
+    )
+    subprocess.run(
+        [
+            "dotnet", "publish", str(SOURCE_DIR / "src" / "Helix.Tui" / "Helix.Tui.csproj"),
+            "-c", "Release", "-p:Company=HelixMedia", "-p:AssemblyTitle=HelixMedia",
+            "-o", str(TUI_DIR), "-v", "q", "-nologo", "-clp:ErrorsOnly",
         ],
         check=True,
     )
@@ -113,19 +128,26 @@ def launch():
         raise SystemExit(f"Helix did not use {DATA_DIR}: stopping before it writes to a real data folder.")
 
 
-def stop():
+def quit_app():
     if app is not None and app.poll() is None:
         app.kill()
         app.wait()
     time.sleep(2)
+
+
+def stop():
+    quit_app()
     shutil.rmtree(DATA_DIR, ignore_errors=True)
 
 
-def link_command():
-    try:
-        return winreg.QueryValue(winreg.HKEY_CURRENT_USER, LINK_KEY)
-    except OSError:
-        return None
+def link_values():
+    values = {}
+    for key in LINK_KEYS:
+        try:
+            values[key] = winreg.QueryValue(winreg.HKEY_CURRENT_USER, key)
+        except OSError:
+            pass
+    return values
 
 
 def win():
@@ -195,19 +217,25 @@ def invoke(control):
 def type_into(control, text, delay=0.06):
     control.set_focus()
     for i in range(1, len(text) + 1):
-        control.iface_value.SetValue(text[:i])
+        # A password shows as plain text until Helix has painted the dots over it.
+        with TYPING:
+            control.iface_value.SetValue(text[:i])
+            time.sleep(0.05 if delay else 0)
         if delay:
             time.sleep(delay)
 
 
 class Recorder:
-    def __init__(self, fps=8):
+    def __init__(self, fps=8, source=None):
         self.fps = fps
+        self.source = source
         self.frames = []
         self._stop = False
 
     def __enter__(self):
-        self.hwnd = win().handle
+        if self.source is None:
+            hwnd = win().handle
+            self.source = lambda: grab(hwnd)
         self.thread = threading.Thread(target=self._run, daemon=True)
         self.thread.start()
         return self
@@ -215,7 +243,8 @@ class Recorder:
     def _run(self):
         while not self._stop:
             started = time.time()
-            self.frames.append(grab(self.hwnd))
+            with TYPING:
+                self.frames.append(self.source())
             time.sleep(max(0, 1 / self.fps - (time.time() - started)))
 
     def __exit__(self, *exc):
@@ -275,24 +304,6 @@ def add_drive(name, host, delay=0.0):
     time.sleep(2.5)
 
 
-def row_letters(count):
-    """The first drive letters in the list; which letters Helix assigns depends on the machine."""
-    r = win().rectangle()
-    hits = [
-        c.element_info for c in win().descendants()
-        if c.element_info.control_type == "Text"
-        and len(c.element_info.name) == 1 and c.element_info.name.isupper()
-        and c.element_info.rectangle.width()
-        and c.element_info.rectangle.left > r.left + r.width() // 5
-    ]
-    return [e.name for e in sorted(hits, key=lambda e: e.rectangle.top)[:count]]
-
-
-def click_row_checkbox(letter):
-    r = find(letter, "Text").rectangle()
-    mouse.click(coords=(r.left - round(37 * SCALE), (r.top + r.bottom) // 2))
-
-
 def register():
     invoke(find("Don't have an account?", "Button"))
     time.sleep(1.5)
@@ -332,18 +343,22 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     if "--no-publish" not in sys.argv:
         publish()
-    previous_link = link_command()
+    previous_link = link_values()
     try:
         record()
+        quit_app()
+        record_terminal()
     finally:
         stop()
-        if previous_link:
-            winreg.SetValue(winreg.HKEY_CURRENT_USER, LINK_KEY, winreg.REG_SZ, previous_link)
+        for key, value in previous_link.items():
+            winreg.SetValue(winreg.HKEY_CURRENT_USER, key, winreg.REG_SZ, value)
 
 
 def record():
     launch()
     win().set_focus()
+    # The mouse clicks land on whatever is on top.
+    user32.SetWindowPos(win().handle, -1, 0, 0, 0, 0, 0x0003)
 
     register()
     for name, host in DRIVES:
@@ -359,7 +374,7 @@ def record():
 
     with Recorder() as r:
         time.sleep(1)
-        find("Diagnose").click_input()
+        invoke(find("Diagnose", "Button"))
         time.sleep(9)
     save_gif(r.frames, "diagnose.gif", hold_last=2.5)
     save_png(r.frames[-1], "diagnose.png")
@@ -385,16 +400,17 @@ def record():
     w, h = r.frames[0].size
     save_gif(deblank(r.frames, (int(w * 0.21), int(h * 0.35), int(w * 0.6), int(h * 0.5))), "search.gif")
 
-    letters = row_letters(3)
     with Recorder() as r:
         time.sleep(1)
-        for letter in letters:
-            click_row_checkbox(letter)
+        for row in range(3):
+            find("Select drive", idx=row).click_input()
             time.sleep(1.3)
         time.sleep(2)
     save_gif(r.frames, "selection.gif")
     find("Clear", "Text").click_input()
     time.sleep(1)
+
+    snap("drives.png")
 
     find("Groups", "Button").click_input()
     time.sleep(1.5)
@@ -404,9 +420,10 @@ def record():
     invoke(find("Close", "Button", idx=1))
     time.sleep(1)
 
-    find("Audit log", "RadioButton").click_input()
-    time.sleep(3)
-    snap("audit-log.png")
+    for page, name in (("Files", "files.png"), ("Insights", "insights.png"), ("Audit log", "audit-log.png")):
+        find(page, "RadioButton").click_input()
+        time.sleep(3)
+        snap(name)
 
     find("Settings", "RadioButton").click_input()
     time.sleep(3)
@@ -417,7 +434,7 @@ def record():
     time.sleep(1.5)
     with Recorder() as rec:
         time.sleep(1.2)
-        for theme in ("Light", "Midnight", "Amethyst", "Sand", "Glacier", "Dark", "Crimson"):
+        for theme in ("Light", "Midnight", "Amethyst", "Sand", "Glacier", "Crimson", "Dark"):
             find(theme, "RadioButton").click_input()
             time.sleep(1.6)
         time.sleep(0.5)
@@ -425,7 +442,7 @@ def record():
 
     find("Dashboard", "RadioButton").click_input()
     time.sleep(2)
-    show_tab("Overview", "Recent events")
+    show_tab("Dashboard", "Recent events")
     time.sleep(3)
     snap("dashboard.png")
     find("Logout").click_input()
@@ -440,10 +457,46 @@ def record():
         time.sleep(0.6)
         invoke(find("Login", "Button"))
         time.sleep(5)
-        for page, wait in (("Audit log", 2.8), ("Settings", 2.5), ("Dashboard", 2.5)):
+        for page, wait in (("Drives", 2.8), ("Files", 2.5), ("Audit log", 2.8), ("Settings", 2.5), ("Dashboard", 2.5)):
             find(page, "RadioButton").click_input()
             time.sleep(wait)
     save_gif(r.frames, "overview.gif", hold_last=1.0)
+
+
+
+def record_terminal():
+    terminal = Terminal([str(TUI_DIR / "helix-tui.exe")])
+    try:
+        terminal.wait_for("Password")
+        time.sleep(1)
+        with Recorder(source=terminal.grab) as r:
+            time.sleep(1)
+            terminal.type(USERNAME, 0.12)
+            terminal.press("enter")
+            terminal.type(PASSWORD, 0.05)
+            terminal.press("enter")
+            terminal.wait_for("Media Vault")
+            time.sleep(1.5)
+            save_png(terminal.grab(), "tui.png")
+            terminal.press("down", "down", "down", delay=0.5)
+            time.sleep(0.6)
+            terminal.press("?")
+            time.sleep(2.5)
+            terminal.press("esc")
+            time.sleep(0.8)
+            terminal.press("i")
+            terminal.wait_for("√")
+            time.sleep(3)
+            save_png(terminal.grab(), "tui-diagnose.png")
+            terminal.press("enter")
+            time.sleep(0.8)
+            terminal.press("g")
+            time.sleep(2)
+            terminal.press("esc")
+            time.sleep(1)
+        save_gif(r.frames, "tui.gif")
+    finally:
+        terminal.close()
 
 
 if __name__ == "__main__":

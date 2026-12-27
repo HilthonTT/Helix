@@ -18,7 +18,7 @@ export function SiteHeader() {
         <Link href="/" aria-label="Helix home">
           <Logo />
         </Link>
-        <nav className="flex items-center gap-1 font-mono text-xs uppercase tracking-widest text-label">
+        <nav className="flex items-center gap-1 text-sm font-semibold text-label">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -30,7 +30,7 @@ export function SiteHeader() {
           ))}
           <a
             href={site.repo}
-            className="ml-2 flex items-center gap-2 border border-ink-600 px-3 py-2 transition hover:border-paper hover:text-paper"
+            className="ml-2 flex items-center gap-2 rounded-md border border-ink-600 px-3 py-2 transition hover:border-paper hover:text-paper"
           >
             <GithubIcon />
             <span className="hidden sm:inline">GitHub</span>

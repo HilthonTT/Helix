@@ -52,7 +52,7 @@ export function DownloadButton({
       <a
         href={primary?.url ?? site.releases}
         download={primary ? "" : undefined}
-        className="inline-flex items-center gap-2 bg-signal px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-signal-soft"
+        className="inline-flex items-center gap-2 bg-signal rounded-md px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
       >
         <Download className="size-4" /> {label}
       </a>

@@ -6,8 +6,8 @@ import { Check, Copy } from "lucide-react";
 export function CopyCommand({ command }: { command: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className="group flex w-full max-w-3xl items-center gap-3 border border-ink-600 bg-ink-950 py-2 pr-2 pl-4 font-mono text-[0.8rem] sm:text-sm">
-      <span className="select-none text-signal">$</span>
+    <div className="group flex w-full max-w-3xl items-center gap-3 rounded-lg border border-ink-600 bg-ink-950 py-2 pr-2 pl-4 font-mono text-[0.8rem] sm:text-sm">
+      <span className="select-none text-signal-soft">$</span>
       <code className="flex-1 overflow-x-auto whitespace-nowrap text-left text-mist-100 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {command}
       </code>

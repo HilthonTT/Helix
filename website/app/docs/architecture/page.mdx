@@ -25,6 +25,7 @@ SharedKernel            Result, Error, Entity, Enumeration — framework-free
 | `Helix.Application` | `Features/` (one folder per feature, split into `Commands` and `Queries`), `Abstractions/` (interfaces only), `Core/` (cross-feature helpers) | Infrastructure, MAUI |
 | `Helix.Infrastructure` | the database, repositories, cryptography and every platform service | the presentation layer |
 | `Helix.App` | XAML pages, viewmodels, background services, tray, localization | — |
+| `Helix.Tui` | the [terminal interface](/docs/terminal/), Windows only; shares the app's translations and calls the same handlers | `Helix.App` |
 
 Things that need a person to answer — file and folder pickers, the passphrase prompt — are interfaces in `Application/Abstractions/Desktop` implemented in the presentation layer, which keeps every handler unit-testable on any OS.
 

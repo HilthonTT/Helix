@@ -7,12 +7,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HilthonTT/Helix/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/HilthonTT/Helix/ci.yml?branch=main&label=CI&style=flat&labelColor=0C0A0B"></a>
-  <a href="https://github.com/HilthonTT/Helix/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/HilthonTT/Helix/codeql.yml?branch=main&label=CodeQL&style=flat&labelColor=0C0A0B"></a>
-  <a href="https://github.com/HilthonTT/Helix/releases"><img alt="Release" src="https://img.shields.io/github/v/release/HilthonTT/Helix?label=release&color=F0193D&style=flat&labelColor=0C0A0B"></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%C2%B7%20macOS-F0193D?style=flat&labelColor=0C0A0B">
-  <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-F0193D?style=flat&labelColor=0C0A0B">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-F0193D?style=flat&labelColor=0C0A0B"></a>
+  <a href="https://github.com/HilthonTT/Helix/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/HilthonTT/Helix/ci.yml?branch=main&label=CI&style=flat&labelColor=151A21"></a>
+  <a href="https://github.com/HilthonTT/Helix/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://img.shields.io/github/actions/workflow/status/HilthonTT/Helix/codeql.yml?branch=main&label=CodeQL&style=flat&labelColor=151A21"></a>
+  <a href="https://github.com/HilthonTT/Helix/releases"><img alt="Release" src="https://img.shields.io/github/v/release/HilthonTT/Helix?label=release&color=2F6BE8&style=flat&labelColor=151A21"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-Windows%20%C2%B7%20macOS-2F6BE8?style=flat&labelColor=151A21">
+  <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-2F6BE8?style=flat&labelColor=151A21">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2F6BE8?style=flat&labelColor=151A21"></a>
 </p>
 
 <p align="center">
@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="website/public/media/overview.gif" alt="Signing in to Helix, then visiting the dashboard, the audit log and the settings" width="900" />
+  <img src="website/public/media/overview.gif" alt="Signing in to Helix, then visiting the drives, files, audit log and settings" width="900" />
 </p>
 
 ## What it does
@@ -43,10 +43,15 @@ running Samba, or a plain Windows share.
   AES-256-GCM vault exports.
 - **See trends**: storage use over time for each volume, and which drives keep dropping,
   on the Insights page.
-- **Make it yours**: eight themes (Crimson by default) and six languages.
+- **Make it yours**: eight themes (Dark by default) and six languages.
+- **Work from the terminal**: `helix-tui` shows and controls the same drives from the keyboard (Windows, built from source).
 
 <div align="center">
   <img src="website/public/media/diagnose.gif" alt="Running the connection check on a drive whose server does not answer" width="900" />
+</div>
+
+<div align="center">
+  <img src="website/public/media/tui.gif" alt="Signing in to helix-tui, checking a drive and opening the groups" width="900" />
 </div>
 
 ## Install

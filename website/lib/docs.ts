@@ -25,6 +25,7 @@ export const docs: DocSection[] = [
       { title: "Away from home", href: "/docs/away-from-home/" },
       { title: "Tray & shortcuts", href: "/docs/tray-and-shortcuts/" },
       { title: "Command line", href: "/docs/command-line/" },
+      { title: "Terminal", href: "/docs/terminal/" },
       { title: "Import & export", href: "/docs/import-export/" },
       { title: "Settings & themes", href: "/docs/settings/" },
     ],

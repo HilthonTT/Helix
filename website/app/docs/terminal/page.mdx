@@ -1,0 +1,52 @@
+export const metadata = { title: "Terminal" };
+
+# Terminal
+
+`helix-tui` is Helix in a terminal window: the same account, the same drives, all from the keyboard. Use it when you would rather not leave the shell.
+
+<Media src="tui.gif" alt="Signing in to helix-tui, checking a drive and opening the groups" caption="Signing in, checking a drive, and opening the groups." />
+
+<Callout>
+`helix-tui` is Windows only for now. It is not part of the Helix download yet: build it from source as shown below.
+</Callout>
+
+## Building it
+
+You need the [.NET 11 SDK and the MAUI workload](/docs/development/).
+
+```powershell
+./scripts/publish.ps1 -Tui
+./publish/tui-win-x64/helix-tui.exe
+```
+
+Start Helix once and create an account before the first run. `helix-tui` opens the data the installed app uses and never creates its own.
+
+## Keys
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> | connect or disconnect the selected drive |
+| <Kbd>C</Kbd> / <Kbd>D</Kbd> | connect / disconnect |
+| <Kbd>Shift</Kbd>+<Kbd>C</Kbd> / <Kbd>Shift</Kbd>+<Kbd>D</Kbd> | connect / disconnect every drive |
+| <Kbd>G</Kbd> | [groups](/docs/groups/) |
+| <Kbd>N</Kbd> | add a drive |
+| <Kbd>Del</Kbd> | delete the drive |
+| <Kbd>I</Kbd> | run the [connection check](/docs/diagnosing/) |
+| <Kbd>W</Kbd> | wake its NAS |
+| <Kbd>O</Kbd> | open its folder |
+| <Kbd>L</Kbd> | audit log |
+| <Kbd>R</Kbd> | refresh |
+| <Kbd>?</Kbd> | show these keys |
+| <Kbd>X</Kbd> / <Kbd>Q</Kbd> | log out / quit |
+
+Disconnecting asks first when files are still open on the drive, and always for a group or for every drive.
+
+<Media src="tui-diagnose.png" alt="The connection check in helix-tui, showing that the server does not answer" caption="The connection check." />
+
+## Together with the app
+
+While Helix is open, `helix-tui` hands connects and disconnects to it. Otherwise Helix would see the drive go and bring it straight back. Both have to be signed in to the same account, and Helix has to be unlocked.
+
+With Helix closed, `helix-tui` does the work itself. It does not reconnect dropped drives or run [schedules](/docs/schedules/); for that, keep Helix running.
+
+It follows your language and your idle lock: after the time set in [Settings](/docs/settings/), it signs you out.

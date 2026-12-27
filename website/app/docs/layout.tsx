@@ -13,7 +13,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
           </div>
         </aside>
         <main className="min-w-0 py-10 lg:py-14 lg:pl-12">
-          <details className="mb-8 border border-ink-700 p-4 lg:hidden">
+          <details className="mb-8 rounded-lg border border-ink-700 p-4 lg:hidden">
             <summary className="label cursor-pointer">Documentation menu</summary>
             <div className="mt-4">
               <DocsSidebar />

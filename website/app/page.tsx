@@ -44,7 +44,7 @@ function Section({
   return (
     <section id={id} className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24">
       <div className="label flex items-center gap-3 border-t border-ink-700 pt-6">
-        <span className="size-2 bg-signal" />
+        <span className="size-2 rounded-full bg-signal" />
         <span className="text-paper">{index}</span>
         <span>/</span>
         <span>{eyebrow}</span>
@@ -76,12 +76,12 @@ function Showcase({
   return (
     <div className="group flex flex-col bg-panel">
       <div className="p-7 pb-0">
-        <Icon className="size-5 text-signal" />
+        <Icon className="size-5 text-signal-soft" />
         <h3 className="mt-4 text-lg font-semibold text-paper">{title}</h3>
         <p className="mt-1.5 text-sm leading-relaxed text-mist-300">{text}</p>
         <Link
           href={href}
-          className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-widest text-signal-soft hover:text-paper"
+          className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-signal-soft hover:text-paper"
         >
           Read more <ArrowRight className="size-3.5" />
         </Link>
@@ -143,17 +143,14 @@ function Hero() {
         <div className="px-5 pt-16 pb-14 sm:pt-24 lg:pr-14 lg:pb-20">
           <a
             href={site.releases}
-            className="label inline-flex items-center gap-2 border border-ink-700 px-3 py-1.5 transition hover:border-ink-600 hover:text-paper"
+            className="label inline-flex items-center gap-2 rounded-full border border-ink-700 px-3 py-1.5 transition hover:border-ink-600 hover:text-paper"
           >
-            <span className="size-1.5 bg-success" />
+            <span className="size-1.5 rounded-full bg-success" />
             Windows 10+ and macOS 15+
             <ArrowRight className="size-3" />
           </a>
           <h1 className="mt-10">
-            <span className="flex items-end gap-3">
-              <span className="wordmark text-8xl text-paper sm:text-[9.5rem]">helix</span>
-              <span className="mb-2 size-6 bg-signal sm:mb-3 sm:size-9" />
-            </span>
+            <span className="wordmark block text-8xl text-paper sm:text-[9.5rem]">Helix</span>
             <span className="mt-8 block max-w-xl text-2xl font-semibold tracking-tight text-balance text-paper sm:text-3xl">
               Your NAS drives, connected and kept that way.
             </span>
@@ -166,13 +163,13 @@ function Hero() {
             <DownloadButton align="start" />
             <Link
               href="/docs/quick-start/"
-              className="inline-flex items-center gap-2 border border-ink-600 px-5 py-2.5 text-sm font-semibold text-paper transition hover:border-mist-400"
+              className="inline-flex items-center gap-2 rounded-md border border-ink-600 px-5 py-2.5 text-sm font-semibold text-paper transition hover:border-mist-400"
             >
               Get started <ArrowRight className="size-4" />
             </Link>
             <a
               href={site.repo}
-              className="inline-flex items-center gap-2 border border-ink-600 px-5 py-2.5 text-sm font-semibold text-paper transition hover:border-mist-400"
+              className="inline-flex items-center gap-2 rounded-md border border-ink-600 px-5 py-2.5 text-sm font-semibold text-paper transition hover:border-mist-400"
             >
               <GithubIcon /> Star on GitHub
             </a>
@@ -194,7 +191,7 @@ function Hero() {
         <div className="bg-dots relative hidden items-center justify-center overflow-hidden border-l border-ink-700 lg:flex">
           <div
             aria-hidden
-            className="absolute inset-0 bg-[radial-gradient(circle_at_55%_45%,rgb(240_25_61/0.16),transparent_60%)]"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_55%_45%,rgb(47_107_232/0.16),transparent_60%)]"
           />
           <HeroHelix className="relative h-[34rem] w-auto" />
         </div>
@@ -213,7 +210,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-5 pt-16">
           <Media
             src="overview.gif"
-            alt="Signing in to Helix, then visiting the dashboard, the audit log and the settings"
+            alt="Signing in to Helix, then visiting the drives, files, audit log and settings"
             priority
           />
         </div>
@@ -225,7 +222,7 @@ export default function Home() {
           title="Built for the drives you actually have."
           intro="Thirteen shares on one NAS, a laptop that leaves the house, a server that sleeps at night. Helix is written around that, on the Win32 WNet API on Windows and NetFS on macOS."
         >
-          <div className="grid gap-px border border-ink-700 bg-ink-700 lg:grid-cols-2">
+          <div className="grid gap-px overflow-hidden rounded-t-lg border border-ink-700 bg-ink-700 lg:grid-cols-2">
             <Showcase
               icon={FolderSync}
               title="Add a drive in seconds"
@@ -253,17 +250,17 @@ export default function Home() {
             <Showcase
               icon={Palette}
               title="Make it yours"
-              text="Crimson by default, plus System, Light, Dark, Midnight, Amethyst, Sand and Glacier."
+              text="Dark by default, plus System, Light, Midnight, Amethyst, Sand, Glacier and Crimson."
               media="themes.gif"
               alt="Switching between Helix's themes in Settings"
               href="/docs/settings/"
             />
           </div>
 
-          <div className="grid gap-px border-x border-b border-ink-700 bg-ink-700 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-px overflow-hidden rounded-b-lg border-x border-b border-ink-700 bg-ink-700 sm:grid-cols-2 lg:grid-cols-4">
             {capabilities.map(({ icon: Icon, title, text }) => (
               <div key={title} className="bg-panel p-7 transition hover:bg-ink-850">
-                <Icon className="size-5 text-signal" />
+                <Icon className="size-5 text-signal-soft" />
                 <h3 className="mt-4 font-semibold text-paper">{title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-mist-300">{text}</p>
               </div>
@@ -283,32 +280,47 @@ export default function Home() {
 
         <Section
           index="03"
+          eyebrow="Terminal"
+          title="The same drives, without leaving the terminal."
+          intro="helix-tui signs in to the same account and works from the keyboard. While Helix is open it passes your changes to it, so the two never disagree."
+        >
+          <Media src="tui.gif" alt="Signing in to helix-tui, checking a drive and opening the groups" />
+          <Link
+            href="/docs/terminal/"
+            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-signal-soft hover:text-paper"
+          >
+            Read more <ArrowRight className="size-3.5" />
+          </Link>
+        </Section>
+
+        <Section
+          index="04"
           eyebrow="Security"
           title="Credentials that stay where they belong."
           intro="Helix holds the passwords to your NAS, so it treats them that way."
         >
           <div className="grid items-start gap-10 lg:grid-cols-2">
-            <div className="border border-ink-700">
+            <div className="overflow-hidden rounded-lg border border-ink-700">
               <div className="flex items-center justify-between border-b border-ink-700 px-5 py-3">
                 <span className="label">PowerShell</span>
                 <span className="flex gap-1.5">
-                  <span className="size-2 bg-ink-600" />
-                  <span className="size-2 bg-ink-600" />
-                  <span className="size-2 bg-signal" />
+                  <span className="size-2 rounded-full bg-ink-600" />
+                  <span className="size-2 rounded-full bg-ink-600" />
+                  <span className="size-2 rounded-full bg-signal" />
                 </span>
               </div>
               <pre className="overflow-x-auto bg-ink-950 p-6 font-mono text-[0.85rem] leading-7 text-mist-300">
                 <code>
                   <span className="text-mist-400"># drive the running app from a script</span>
                   {"\n"}
-                  <span className="text-signal">Helix.App.exe</span> --connect-group{" "}
+                  <span className="text-signal-soft">Helix.App.exe</span> --connect-group{" "}
                   <span className="text-success">&quot;Office&quot;</span>
                   {"\n"}
-                  <span className="text-signal">Helix.App.exe</span> --wake Z{"\n"}
-                  <span className="text-signal">Helix.App.exe</span> --status{"\n\n"}
+                  <span className="text-signal-soft">Helix.App.exe</span> --wake Z{"\n"}
+                  <span className="text-signal-soft">Helix.App.exe</span> --status{"\n\n"}
                   <span className="text-mist-400"># PowerShell waits only when asked</span>
                   {"\n"}
-                  <span className="text-signal">Start-Process</span> Helix.App.exe -ArgumentList{" "}
+                  <span className="text-signal-soft">Start-Process</span> Helix.App.exe -ArgumentList{" "}
                   <span className="text-success">&apos;--disconnect-all&apos;</span> -Wait
                 </code>
               </pre>
@@ -321,7 +333,7 @@ export default function Home() {
                 ["Verified updates", "A downloaded release is checked against the digest GitHub publishes before anything is replaced."],
               ].map(([title, text]) => (
                 <li key={title} className="flex gap-4 py-4">
-                  <span className="mt-2 size-2 shrink-0 bg-signal" />
+                  <span className="mt-2 size-2 shrink-0 rounded-full bg-signal" />
                   <span>
                     <span className="font-semibold text-paper">{title}.</span> {text}
                   </span>
@@ -330,7 +342,7 @@ export default function Home() {
               <li className="py-4">
                 <Link
                   href="/docs/security/"
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-signal-soft hover:text-paper"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-signal-soft hover:text-paper"
                 >
                   <LockKeyhole className="size-4" /> Read the security notes <ArrowRight className="size-4" />
                 </Link>
@@ -340,13 +352,13 @@ export default function Home() {
         </Section>
 
         <section className="mx-auto max-w-7xl px-5 pb-28">
-          <div className="bg-dots relative overflow-hidden border border-ink-700 px-8 py-16 text-center">
+          <div className="bg-dots relative overflow-hidden rounded-lg border border-ink-700 px-8 py-16 text-center">
             <div
               aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgb(240_25_61/0.14),transparent_65%)]"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgb(47_107_232/0.14),transparent_65%)]"
             />
             <h2 className="relative text-4xl font-extrabold tracking-tight text-balance text-paper sm:text-5xl">
-              Unzip it, register, add a drive<span className="text-signal">.</span>
+              Unzip it, register, add a drive<span className="text-signal-soft">.</span>
             </h2>
             <p className="relative mx-auto mt-4 max-w-xl text-pretty text-mist-300">
               Releases are self-contained: nothing to install beside them. Or build it yourself with the .NET 11 SDK and

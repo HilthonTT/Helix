@@ -18,7 +18,7 @@ export function DocsSidebar() {
       {docs.map((section) => (
         <div key={section.title}>
           <p className="label mb-3 flex items-center gap-2">
-            <span className="size-1.5 bg-signal" />
+            <span className="size-1.5 rounded-full bg-signal" />
             {section.title}
           </p>
           <ul className="border-l border-ink-700">
@@ -53,7 +53,7 @@ export function DocsPager() {
   const next =
     index >= 0 && index < allDocs.length - 1 ? allDocs[index + 1] : undefined;
   return (
-    <div className="mt-16 grid divide-y divide-ink-700 border border-ink-700 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+    <div className="mt-16 grid divide-y divide-ink-700 overflow-hidden rounded-lg border border-ink-700 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
       {prev ? (
         <Link
           href={prev.href}

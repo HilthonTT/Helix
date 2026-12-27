@@ -16,16 +16,17 @@ The recordings run against a throwaway account with invented drives. Their addre
 2. starts it, stops at once if that folder is not the one in use, registers the demo account and adds the demo drives and groups,
 3. drives the window through Windows UI Automation, and captures it with `PrintWindow`, so other windows on the desktop never end up in a frame,
 4. assembles the frames into GIFs with Pillow and saves the stills as PNGs in `website/public/media`,
-5. stops the app, deletes the demo data folder and puts the `helix://` link handler back.
+5. closes the app and records `helix-tui` against the same demo data, in a pseudo-terminal drawn by `terminal.py`,
+6. deletes the demo data folder and puts the `helix://` link handler back.
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\pip install pywinauto pillow
+.venv\Scripts\pip install pywinauto pillow pywinpty pyte
 .venv\Scripts\python website\scripts\record-media.py
 ```
 
 <Callout type="warn">
-Quit any running Helix first: the single-instance check would hand the launch to it. A few steps click with the real mouse, because the drive rows' chips have no UI Automation pattern to invoke, so leave the machine alone while it runs.
+Quit any running Helix first: the single-instance check would hand the launch to it. A few steps click with the real mouse, so leave the machine alone while it runs.
 </Callout>
 
 Pass `--no-publish` to reuse the last published build.

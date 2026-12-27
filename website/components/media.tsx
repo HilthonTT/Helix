@@ -16,7 +16,7 @@ export function Media({ src, alt, caption, className = "", priority }: MediaProp
       src={asset(src.startsWith("/") ? src : `/media/${src}`)}
       alt={alt}
       loading={priority ? "eager" : "lazy"}
-      className={`w-full border border-ink-600 shadow-2xl shadow-black/50 ${className}`}
+      className={`w-full rounded-lg border border-ink-600 shadow-2xl shadow-black/50 ${className}`}
     />
   );
   if (!caption) return img;

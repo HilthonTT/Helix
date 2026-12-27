@@ -2,28 +2,28 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  /* Crimson on near-black, like the app's default theme. */
-  --color-ink-950: #020202;
-  --color-ink-900: #050505;
-  --color-ink-850: #0a0a0a;
-  --color-ink-800: #0d0d0d;
-  --color-ink-700: #1c1819;
-  --color-ink-600: #2c2627;
-  --color-mist-400: #858585;
-  --color-mist-300: #cccccc;
-  --color-mist-100: #f7f7f7;
-  --color-signal: #f0193d;
-  --color-signal-soft: #ff4d67;
-  --color-signal-deep: #620e1c;
-  --color-paper: #f4efea;
-  --color-panel: #0c0a0b;
-  --color-label: #a39a95;
-  --color-dot: #262022;
-  --color-warning: #f9b81f;
-  --color-success: #2ecc70;
+  /* Cobalt on slate, like the app's default Dark theme. */
+  --color-ink-950: #0a0d12;
+  --color-ink-900: #0e1116;
+  --color-ink-850: #131820;
+  --color-ink-800: #151a21;
+  --color-ink-700: #232b36;
+  --color-ink-600: #36414f;
+  --color-mist-400: #8390a0;
+  --color-mist-300: #c3ccd9;
+  --color-mist-100: #f0f3f7;
+  --color-signal: #2f6be8;
+  --color-signal-soft: #82aeff;
+  --color-signal-deep: #1d3f8a;
+  --color-paper: #f0f3f7;
+  --color-panel: #0f141c;
+  --color-label: #9aa6b6;
+  --color-dot: #1f2733;
+  --color-warning: #e3a63b;
+  --color-success: #46be86;
 }
 
 :root {
@@ -41,7 +41,7 @@ body {
 
 ::selection {
   background: var(--color-signal);
-  color: var(--color-ink-900);
+  color: #ffffff;
 }
 
 @layer components {
@@ -51,10 +51,8 @@ body {
   }
 
   .label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    font-weight: 600;
     color: var(--color-label);
   }
 
@@ -69,8 +67,7 @@ body {
 .prose pre {
   background: var(--color-ink-950) !important;
   border: 1px solid var(--color-ink-700);
-  border-left: 3px solid var(--color-signal);
-  border-radius: 0;
+  border-radius: 0.5rem;
   padding: 1rem 1.1rem;
   font-size: 0.85rem;
   line-height: 1.65;
@@ -79,7 +76,7 @@ body {
 .prose :not(pre) > code {
   background: var(--color-ink-800);
   border: 1px solid var(--color-ink-700);
-  border-radius: 0.125rem;
+  border-radius: 0.25rem;
   padding: 0.1rem 0.35rem;
   font-weight: 500;
 }
@@ -103,26 +100,13 @@ body {
   padding-top: 1.75rem;
 }
 
-.prose h2::before {
-  content: "";
-  display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
-  margin-right: 0.6em;
-  vertical-align: 0.12em;
-  background: var(--color-signal);
-}
-
 .prose thead {
   border-bottom-color: var(--color-ink-600);
 }
 
 .prose thead th {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--color-label);
 }
 
