@@ -16,6 +16,7 @@ Releases before 2.5.0 are described on the
 - The sign-in page now slows down repeated wrong passwords, like the lock screen. Signing out of the lock
   screen used to get around the delay.
 - A copied recovery key is not synced to your other devices, and on Windows stays out of the clipboard history.
+- macOS: opening a folder on a share can no longer start an app disguised as a folder.
 
 ## [2.7.0] - 2026-12-27
 

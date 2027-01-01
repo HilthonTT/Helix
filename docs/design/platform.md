@@ -262,3 +262,10 @@ page, so a profile folder such as `Łukasz` could not be saved to, or was saved 
 **Tray menus.** Never call `ITrayIcon` while holding `TrayIconService`'s lock: on macOS it waits for the main thread, which may
 be waiting for that lock. A macOS menu item carries its own id (`representedObject`), because a menu that is still open outlives
 the refresh that replaced it. Windows menu text doubles `&`, which Win32 otherwise takes as a shortcut key.
+
+## Opening a folder
+
+`FileBrowser` hands a path to the shell, and the folders under a share are named by whoever can write
+to it. On Windows the path always ends in a separator, so it can only mean the folder and never a
+`setup.exe` beside a folder called `setup`. On macOS a folder called `Photos.app` *is* a program and
+`open` would start it, so a folder with an extension is revealed in Finder (`open -R`) instead of opened.

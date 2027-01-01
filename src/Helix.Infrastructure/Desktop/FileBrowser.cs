@@ -16,7 +16,7 @@ internal sealed class FileBrowser(ILogger<FileBrowser> logger) : IFileBrowser
 
         try
         {
-            using Process? _ = Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+            using Process? _ = Process.Start(FolderStart(path));
 
             return Result.Success();
         }
@@ -26,5 +26,30 @@ internal sealed class FileBrowser(ILogger<FileBrowser> logger) : IFileBrowser
 
             return Result.Failure(DriveErrors.MountNotOpened(ex.Message));
         }
+    }
+
+    internal static ProcessStartInfo FolderStart(string path)
+    {
+        string folder = Path.TrimEndingDirectorySeparator(path);
+
+        if (!OperatingSystem.IsMacCatalyst() && !OperatingSystem.IsMacOS())
+        {
+            return new ProcessStartInfo(
+                Path.EndsInDirectorySeparator(folder) ? folder : folder + Path.DirectorySeparatorChar)
+            {
+                UseShellExecute = true,
+            };
+        }
+
+        var start = new ProcessStartInfo("/usr/bin/open") { UseShellExecute = false };
+
+        if (Path.HasExtension(folder))
+        {
+            start.ArgumentList.Add("-R");
+        }
+
+        start.ArgumentList.Add(folder);
+
+        return start;
     }
 }
