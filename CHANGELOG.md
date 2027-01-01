@@ -9,6 +9,11 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+## [2.8.0] - 2027-01-01
+
+A security release. If your NAS is monitored over plain HTTP, monitoring pauses until you turn on HTTPS or accept the
+unencrypted connection.
+
 ### Security
 
 - **Updates can no longer take you back to an older version.** Helix refuses a download that holds an
@@ -428,7 +433,8 @@ Helix now watches the NAS itself, not only the drives mounted from it.
   and 9999 for UGREEN) is not found.
 - macOS builds are not attached to this release.
 
-[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.7.0...HEAD
+[Unreleased]: https://github.com/HilthonTT/Helix/compare/v2.8.0...HEAD
+[2.8.0]: https://github.com/HilthonTT/Helix/compare/v2.7.0...v2.8.0
 [2.7.0]: https://github.com/HilthonTT/Helix/compare/v2.6.1...v2.7.0
 [2.6.1]: https://github.com/HilthonTT/Helix/compare/v2.6.0...v2.6.1
 [2.6.0]: https://github.com/HilthonTT/Helix/compare/v2.5.6...v2.6.0
