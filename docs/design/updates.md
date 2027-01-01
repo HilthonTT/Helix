@@ -53,6 +53,20 @@ Both places that display the version go through it — the sidebar footer via
 never disagree about what is running.
 
 
+## A signed build can still be an old one
+
+The signature covers the archive's hash and nothing else; the manifest's asset names and the release's
+tag are not signed. Whoever took over the GitHub account without the signing key could therefore
+publish an old, genuinely signed archive as `v99.0.0` and move every install back to a version with a
+known hole. `UpdateInstaller` compares the version inside the unpacked `Helix.App.dll` with the one in
+the install folder and refuses an older one (`UpdateErrors.DownloadOutdated`).
+
+Both are read from the assembly the same way, rather than comparing the payload with the tag or with
+`AppInfo`: whatever a head stamps into it, the two sides are alike, so a correct update can never be
+refused over a formatting difference. An equal version is allowed for the same reason. A version that
+cannot be read is logged and let through; the archive is signed by then, so an attacker cannot be the
+one who made it unreadable.
+
 ## Installing an update
 
 `GitHubUpdateChecker` also reads the release's `assets` and picks the archive whose name

@@ -9,6 +9,11 @@ Releases before 2.5.0 are described on the
 
 ## [Unreleased]
 
+### Security
+
+- **Updates can no longer take you back to an older version.** Helix refuses a download that holds an
+  older build than the one installed, even if it is correctly signed.
+
 ## [2.7.0] - 2026-12-27
 
 A new look, a terminal interface, and fixes for the idle lock and schedules.

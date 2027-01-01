@@ -5,6 +5,8 @@ using Microsoft.Extensions.Logging.Abstractions;
 using System.Diagnostics;
 using System.IO.Compression;
 using System.Net;
+using System.Reflection;
+using System.Reflection.Emit;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -656,6 +658,71 @@ public sealed class UpdateInstallerTests : IDisposable
         Func<Task> act = () => installer.StageAsync(Update(signatureUrl: ManifestUrl), null, cancellation.Token);
 
         await act.Should().ThrowAsync<OperationCanceledException>();
+    }
+
+    [Theory]
+    [InlineData("2.5.0.0", false)]
+    [InlineData("2.7.0.0", true)]
+    [InlineData("2.8.0.0", true)]
+    public async Task StageAsync_Should_RefuseASignedBuild_OlderThanTheInstalledOne(string version, bool accepted)
+    {
+        File.WriteAllBytes(Path.Combine(InstallDirectory, "Helix.App.dll"), Build("2.7.0.0"));
+
+        byte[] archive = ZipBuild(Build(version));
+        (string publicKey, string signature) = Sign(archive);
+
+        UpdateInstaller installer = SigningInstaller(publicKey, archive, () => Manifest($"{AssetName} {signature}"));
+
+        Result<string> result = await installer.StageAsync(Update(signatureUrl: ManifestUrl));
+
+        result.IsSuccess.Should().Be(accepted);
+
+        if (!accepted)
+        {
+            result.Error.Should().Be(UpdateErrors.DownloadOutdated);
+            Directory.Exists(Path.Combine(StagingRoot, "v2.1.0")).Should().BeFalse();
+        }
+    }
+
+    [Fact]
+    public void BuildVersion_Should_ReadAMacBundle()
+    {
+        string bundle = Path.Combine(_root, "Helix.app");
+        string assemblies = Path.Combine(bundle, "Contents", "MonoBundle");
+        Directory.CreateDirectory(assemblies);
+        File.WriteAllBytes(Path.Combine(assemblies, "Helix.App.dll"), Build("2.7.0.0"));
+
+        UpdateInstaller.BuildVersion(bundle).Should().Be(new Version(2, 7, 0, 0));
+    }
+
+    private static byte[] Build(string version)
+    {
+        var name = new AssemblyName("Helix.App") { Version = Version.Parse(version) };
+        var assembly = new PersistedAssemblyBuilder(name, typeof(object).Assembly);
+        assembly.DefineDynamicModule("Helix.App");
+
+        using var stream = new MemoryStream();
+        assembly.Save(stream);
+
+        return stream.ToArray();
+    }
+
+    private static byte[] ZipBuild(byte[] assembly)
+    {
+        using var buffer = new MemoryStream();
+
+        using (var archive = new ZipArchive(buffer, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            using (Stream executable = archive.CreateEntry("Helix.App.exe").Open())
+            {
+                executable.Write("binary"u8);
+            }
+
+            using Stream managed = archive.CreateEntry("Helix.App.dll").Open();
+            managed.Write(assembly);
+        }
+
+        return buffer.ToArray();
     }
 
     [Fact]

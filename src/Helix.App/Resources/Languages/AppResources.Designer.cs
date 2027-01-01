@@ -4487,6 +4487,15 @@ namespace Helix.App.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The downloaded update is older than the Helix you are running, so it was not installed..
+        /// </summary>
+        internal static string Error_Update_DownloadOutdated {
+            get {
+                return ResourceManager.GetString("Error_Update_DownloadOutdated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Helix cannot replace its own files where it is installed. Update it by hand, or move it somewhere you own..
         /// </summary>
         internal static string Error_Update_NotWritable {

@@ -1496,6 +1496,9 @@
   <data name="Error_Update_SignatureInvalid" xml:space="preserve">
     <value>La signature de la mise à jour téléchargée ne correspond pas ; elle n'a donc pas été installée. Elle n'a pas été produite par l'éditeur de Helix.</value>
   </data>
+  <data name="Error_Update_DownloadOutdated" xml:space="preserve">
+    <value>La mise à jour téléchargée est plus ancienne que la version de Helix en cours d'exécution ; elle n'a donc pas été installée.</value>
+  </data>
   <data name="Error_Update_NotWritable" xml:space="preserve">
     <value>Helix ne peut pas remplacer ses propres fichiers à l'emplacement où il est installé. Mettez-le à jour manuellement ou déplacez-le dans un dossier qui vous appartient.</value>
   </data>

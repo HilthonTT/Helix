@@ -1496,6 +1496,9 @@
   <data name="Error_Update_SignatureInvalid" xml:space="preserve">
     <value>ダウンロードした更新プログラムの署名が一致しないため、インストールしませんでした。Helix の発行元によってビルドされたものではありません。</value>
   </data>
+  <data name="Error_Update_DownloadOutdated" xml:space="preserve">
+    <value>ダウンロードした更新プログラムは実行中の Helix より古いため、インストールしませんでした。</value>
+  </data>
   <data name="Error_Update_NotWritable" xml:space="preserve">
     <value>Helix はインストール先にある自身のファイルを置き換えられません。手動で更新するか、自分が所有する場所に移動してください。</value>
   </data>

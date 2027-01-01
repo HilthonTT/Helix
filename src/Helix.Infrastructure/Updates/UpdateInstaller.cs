@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Logging;
 using System.Diagnostics;
 using System.IO.Compression;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -12,6 +13,8 @@ internal sealed class UpdateInstaller : IUpdateInstaller
     private const string StagingDirectoryName = "updates";
 
     private const string WindowsExecutable = "Helix.App.exe";
+
+    private const string ManagedAssembly = "Helix.App.dll";
 
     private const int ExitWaitSeconds = 60;
 
@@ -183,6 +186,13 @@ internal sealed class UpdateInstaller : IUpdateInstaller
             TryDeleteDirectory(releaseDirectory);
 
             return Result.Failure<string>(UpdateErrors.DownloadNotHelix);
+        }
+
+        if (IsOlderThanInstalled(payload))
+        {
+            TryDeleteDirectory(releaseDirectory);
+
+            return Result.Failure<string>(UpdateErrors.DownloadOutdated);
         }
 
         TryDelete(archivePath);
@@ -472,6 +482,54 @@ internal sealed class UpdateInstaller : IUpdateInstaller
         }
 
         return null;
+    }
+
+    private bool IsOlderThanInstalled(string payload)
+    {
+        Version? staged = BuildVersion(payload);
+        Version? installed = BuildVersion(_installDirectory());
+
+        if (staged is null || installed is null)
+        {
+            _logger.LogWarning("The version of the downloaded build could not be compared with the installed one.");
+
+            return false;
+        }
+
+        if (staged >= installed)
+        {
+            return false;
+        }
+
+        _logger.LogError(
+            "The downloaded update holds version {Staged}, older than the installed {Installed}. It was discarded.",
+            staged,
+            installed);
+
+        return true;
+    }
+
+    internal static Version? BuildVersion(string directory)
+    {
+        string[] candidates =
+        [
+            Path.Combine(directory, ManagedAssembly),
+            Path.Combine(directory, "Contents", "MonoBundle", ManagedAssembly),
+        ];
+
+        if (candidates.FirstOrDefault(File.Exists) is not string assembly)
+        {
+            return null;
+        }
+
+        try
+        {
+            return AssemblyName.GetAssemblyName(assembly).Version;
+        }
+        catch (Exception ex) when (ex is BadImageFormatException or IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 
     private static bool LooksLikeHelix(string directory)

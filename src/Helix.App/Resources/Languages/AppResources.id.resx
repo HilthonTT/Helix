@@ -1496,6 +1496,9 @@
   <data name="Error_Update_SignatureInvalid" xml:space="preserve">
     <value>Tanda tangan pada pembaruan yang diunduh tidak cocok, jadi tidak dipasang. Pembaruan itu tidak dibuat oleh penerbit Helix.</value>
   </data>
+  <data name="Error_Update_DownloadOutdated" xml:space="preserve">
+    <value>Pembaruan yang diunduh lebih lama daripada Helix yang sedang berjalan, jadi tidak dipasang.</value>
+  </data>
   <data name="Error_Update_NotWritable" xml:space="preserve">
     <value>Helix tidak dapat mengganti filenya sendiri di lokasi pemasangannya. Perbarui secara manual, atau pindahkan ke lokasi milik Anda.</value>
   </data>

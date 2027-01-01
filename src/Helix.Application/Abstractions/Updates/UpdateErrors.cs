@@ -47,6 +47,10 @@ public static class UpdateErrors
         "Update.SignatureInvalid",
         "The signature on the downloaded update does not match, so it was not installed. It was not built by whoever publishes Helix.");
 
+    public static readonly Error DownloadOutdated = Error.Problem(
+        "Update.DownloadOutdated",
+        "The downloaded update is older than the Helix you are running, so it was not installed.");
+
     public static readonly Error NotWritable = Error.Problem(
         "Update.NotWritable",
         "Helix cannot replace its own files where it is installed. Update it by hand, or move it somewhere you own.");
