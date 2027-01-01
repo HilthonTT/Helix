@@ -84,6 +84,12 @@ skipped. `NasSessions` tries them in order and caches the one that worked.
 - Drive passwords are sent to the web interface of the **same host** the drive already
   signs in to. QNAP's sign-in is base64 rather than a challenge, which is why HTTPS ports
   are probed first.
+- **No sign-in over plain HTTP until the user accepts it** (`NasApiErrors.NotEncrypted`). A 3-second
+  HTTPS probe that timed out once used to record the NAS as HTTP for good, and every sweep then sent a
+  drive password in the clear. `NasSystemClient` refuses such an endpoint before any vendor client sees
+  it. Saving the sign-in settings with HTTPS off asks first and records `NasSystem.AllowsPlainHttp`.
+  Until then every detection probes that NAS again and moves it to HTTPS once the same vendor answers
+  there. NAS systems stored before this existed start out not accepted, so they ask once too.
 
 ## One client per vendor, one seam
 

@@ -22,6 +22,8 @@ Membaca status memerlukan akun **administrator**, dan pengguna share sering kali
 
 Kata sandinya disimpan di basis data Helix yang terenkripsi bersama kata sandi drive. Helix mengutamakan HTTPS jika NAS menawarkannya. Helix menerima sertifikat yang ditandatangani sendiri oleh NAS pada kali pertama dan mengingatnya. Jika kemudian NAS menampilkan sertifikat lain, Helix tidak mengirim apa pun dan bertanya kepada Anda dulu: pilih **Percayai sertifikat baru** hanya jika Anda memperbarui sertifikat atau mereset NAS.
 
+Helix tidak mengirim kata sandi melalui koneksi tanpa enkripsi dengan sendirinya. Jika NAS Anda hanya menawarkan HTTP, aktifkan HTTPS di NAS dan Helix akan beralih dengan sendirinya. Untuk tetap terhubung tanpa enkripsi, buka **Pengaturan masuk**, biarkan HTTPS nonaktif, simpan, lalu konfirmasi.
+
 ## Yang ditampilkan halaman ini
 
 Halaman diperbarui setiap lima detik selama terbuka:

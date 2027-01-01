@@ -22,6 +22,8 @@ La lecture de l’état nécessite un compte **administrateur**, ce que l’util
 
 Son mot de passe est conservé dans la base de données chiffrée de Helix, avec ceux des lecteurs. Helix préfère HTTPS quand le NAS le propose. Il accepte le certificat auto-signé du NAS la première fois et le mémorise. Si le NAS en présente un autre par la suite, Helix ne lui envoie rien et vous interroge d’abord : ne choisissez **Approuver le nouveau certificat** que si vous avez renouvelé le certificat ou réinitialisé le NAS.
 
+Helix n’envoie pas de mot de passe de lui-même sur une connexion non chiffrée. Si votre NAS ne propose que HTTP, activez HTTPS sur le NAS et Helix l’utilisera de lui-même. Pour vous connecter malgré tout sans chiffrement, ouvrez **Paramètres de connexion**, laissez HTTPS désactivé, enregistrez et confirmez.
+
 ## Ce que montre la page
 
 La page s’actualise toutes les cinq secondes tant qu’elle est ouverte :

@@ -22,6 +22,8 @@ Voor het lezen van de status is een **beheerdersaccount** nodig, en dat is een s
 
 Het wachtwoord wordt samen met de schijfwachtwoorden in de versleutelde database van Helix bewaard. Helix geeft de voorkeur aan HTTPS als de NAS dat aanbiedt. Het zelfondertekende certificaat van de NAS wordt de eerste keer geaccepteerd en onthouden. Toont de NAS later een ander certificaat, dan stuurt Helix niets en vraagt het eerst wat je wilt: kies **Nieuw certificaat vertrouwen** alleen als je het certificaat hebt vernieuwd of de NAS hebt gereset.
 
+Helix stuurt uit zichzelf geen wachtwoord over een onversleutelde verbinding. Biedt je NAS alleen HTTP aan, zet dan HTTPS aan op de NAS en Helix schakelt vanzelf over. Wil je toch zonder versleuteling verbinden, open dan **Aanmeldinstellingen**, laat HTTPS uit, sla op en bevestig.
+
 ## Wat de pagina toont
 
 De pagina wordt elke vijf seconden vernieuwd zolang hij open is:

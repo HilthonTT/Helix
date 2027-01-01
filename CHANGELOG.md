@@ -19,6 +19,8 @@ Releases before 2.5.0 are described on the
 - macOS: opening a folder on a share can no longer start an app disguised as a folder.
 - The NAS monitor limits how much a server can send and ignores malformed replies that could use up memory
   or stop the health check.
+- **The NAS monitor no longer signs in without encryption unless you accept it.** If your NAS only offers plain
+  HTTP, the NAS page asks you once. It switches to HTTPS by itself when the NAS offers it.
 - QNAP: a refused password is no longer repeated in a web address, where the NAS could log it.
 
 ## [2.7.0] - 2026-12-27

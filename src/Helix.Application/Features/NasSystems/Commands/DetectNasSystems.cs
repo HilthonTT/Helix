@@ -79,11 +79,47 @@ public sealed class DetectNasSystems(
             logger.LogInformation("Found a {Vendor} NAS behind a drive's server.", detection.Vendor);
         }
 
-        if (found.Count > 0 || orphans.Count > 0)
+        bool secured = await SwitchToHttpsAsync(known.Except(orphans), drives, request.Force, cancellationToken);
+
+        if (found.Count > 0 || orphans.Count > 0 || secured)
         {
             await unitOfWork.SaveChangesAsync(cancellationToken);
         }
 
         return new NasDetectionReport(found, orphans.Count);
+    }
+
+    private async Task<bool> SwitchToHttpsAsync(
+        IEnumerable<NasSystem> systems,
+        List<Drive> drives,
+        bool force,
+        CancellationToken cancellationToken)
+    {
+        NasSystem[] unencrypted = [.. systems.Where(system => !system.UseHttps && !system.AllowsPlainHttp)];
+
+        NasDetection?[] detections = await Task.WhenAll(unencrypted.Select(async system =>
+        {
+            string address = await NasRouting.AddressAsync(system.Host, drives, driveRouter, cancellationToken);
+
+            return await nasSystemClient.DetectAsync(address, force, cancellationToken);
+        }));
+
+        bool changed = false;
+
+        for (int i = 0; i < unencrypted.Length; i++)
+        {
+            if (detections[i] is not { UseHttps: true } detection || detection.Vendor != unencrypted[i].Vendor)
+            {
+                continue;
+            }
+
+            unencrypted[i].Reach(detection.Port, useHttps: true);
+            nasSystemClient.Forget(unencrypted[i].Id);
+            changed = true;
+
+            logger.LogInformation("A {Vendor} NAS now offers HTTPS, so Helix switched to it.", detection.Vendor);
+        }
+
+        return changed;
     }
 }

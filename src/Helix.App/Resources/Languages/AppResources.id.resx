@@ -2468,4 +2468,16 @@
   <data name="TuiQuit" xml:space="preserve">
     <value>Keluar</value>
   </data>
+  <data name="Error_NasApi_NotEncrypted" xml:space="preserve">
+    <value>NAS ini hanya menjawab tanpa enkripsi, jadi tidak ada kata sandi yang dikirim. Aktifkan HTTPS di NAS dan Helix akan beralih dengan sendirinya, atau terima koneksi tanpa enkripsi di pengaturan masuk.</value>
+  </data>
+  <data name="NasPlainHttpTitle" xml:space="preserve">
+    <value>Hubungkan tanpa enkripsi?</value>
+  </data>
+  <data name="NasPlainHttpConfirm" xml:space="preserve">
+    <value>Kata sandi NAS ini akan dikirim tanpa enkripsi, dan siapa pun di jaringan yang sama dapat membacanya. Terima hanya di jaringan yang Anda percayai.</value>
+  </data>
+  <data name="NasPlainHttpAccept" xml:space="preserve">
+    <value>Tetap hubungkan</value>
+  </data>
 </root>

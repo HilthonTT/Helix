@@ -59,6 +59,8 @@ public sealed class NasSystem : Entity, IAuditable
 
     public bool UseHttps { get; private set; }
 
+    public bool AllowsPlainHttp { get; private set; }
+
     public string Username { get; private set; }
 
     public string Password { get; private set; }
@@ -76,12 +78,13 @@ public sealed class NasSystem : Entity, IAuditable
 
     public bool Serves(string host) => string.Equals(Host, host.Trim(), StringComparison.OrdinalIgnoreCase);
 
-    public void Reach(int port, bool useHttps)
+    public void Reach(int port, bool useHttps, bool allowPlainHttp = false)
     {
         Ensure.MustBePositive(port, nameof(port));
 
         Port = port;
         UseHttps = useHttps;
+        AllowsPlainHttp = !useHttps && allowPlainHttp;
     }
 
     public string? TrustedCertificateFor(string host, int port)

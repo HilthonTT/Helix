@@ -2468,4 +2468,16 @@
   <data name="TuiQuit" xml:space="preserve">
     <value>Afsluiten</value>
   </data>
+  <data name="Error_NasApi_NotEncrypted" xml:space="preserve">
+    <value>Deze NAS antwoordde alleen zonder versleuteling, dus er is geen wachtwoord naartoe gestuurd. Zet HTTPS aan op de NAS, dan schakelt Helix vanzelf over, of accepteer de onversleutelde verbinding in de aanmeldinstellingen.</value>
+  </data>
+  <data name="NasPlainHttpTitle" xml:space="preserve">
+    <value>Verbinden zonder versleuteling?</value>
+  </data>
+  <data name="NasPlainHttpConfirm" xml:space="preserve">
+    <value>Het wachtwoord van deze NAS wordt dan onversleuteld verstuurd en iedereen op hetzelfde netwerk zou het kunnen lezen. Accepteer dit alleen op een netwerk dat je vertrouwt.</value>
+  </data>
+  <data name="NasPlainHttpAccept" xml:space="preserve">
+    <value>Toch verbinden</value>
+  </data>
 </root>

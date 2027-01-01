@@ -11,6 +11,10 @@ public static class NasApiErrors
         "The NAS is showing a different security certificate than before, so nothing was sent to it.",
         fingerprint);
 
+    public static readonly Error NotEncrypted = Error.Problem(
+        "NasApi.NotEncrypted",
+        "This NAS only answered without encryption, so no password was sent to it. Turn on HTTPS on the NAS and Helix switches to it by itself, or accept the unencrypted connection in the sign-in settings.");
+
     public static readonly Error SignInRejected = Error.Unauthorized(
         "NasApi.SignInRejected",
         "The NAS refused the user name or password.");

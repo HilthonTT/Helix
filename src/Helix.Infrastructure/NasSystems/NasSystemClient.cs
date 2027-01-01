@@ -64,6 +64,11 @@ internal sealed class NasSystemClient : INasSystemClient
             return Result.Failure<NasSystemStatus>(NasSystemErrors.UnknownVendor);
         }
 
+        if (!MaySignIn(endpoint))
+        {
+            return Result.Failure<NasSystemStatus>(NasApiErrors.NotEncrypted);
+        }
+
         ExpectCertificate(endpoint);
 
         Result<NasSystemStatus> status = await client.GetStatusAsync(endpoint, cancellationToken);
@@ -76,6 +81,11 @@ internal sealed class NasSystemClient : INasSystemClient
         if (!_clients.TryGetValue(endpoint.Vendor, out INasVendorClient? client))
         {
             return Result.Failure(NasSystemErrors.UnknownVendor);
+        }
+
+        if (!MaySignIn(endpoint))
+        {
+            return Result.Failure(NasApiErrors.NotEncrypted);
         }
 
         ExpectCertificate(endpoint);
@@ -95,6 +105,8 @@ internal sealed class NasSystemClient : INasSystemClient
             client.Forget(nasSystemId);
         }
     }
+
+    private static bool MaySignIn(NasEndpoint endpoint) => endpoint.UseHttps || endpoint.AllowsPlainHttp;
 
     private void ExpectCertificate(NasEndpoint endpoint)
     {

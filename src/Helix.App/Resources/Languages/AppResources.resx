@@ -2468,4 +2468,16 @@
   <data name="TuiQuit" xml:space="preserve">
     <value>Quit</value>
   </data>
+  <data name="Error_NasApi_NotEncrypted" xml:space="preserve">
+    <value>This NAS only answered without encryption, so no password was sent to it. Turn on HTTPS on the NAS and Helix switches to it by itself, or accept the unencrypted connection in the sign-in settings.</value>
+  </data>
+  <data name="NasPlainHttpTitle" xml:space="preserve">
+    <value>Connect without encryption?</value>
+  </data>
+  <data name="NasPlainHttpConfirm" xml:space="preserve">
+    <value>The password for this NAS is then sent without encryption, and anyone on the same network could read it. Only accept this on a network you trust.</value>
+  </data>
+  <data name="NasPlainHttpAccept" xml:space="preserve">
+    <value>Connect anyway</value>
+  </data>
 </root>

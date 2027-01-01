@@ -125,6 +125,12 @@ internal sealed partial class NasSystemsViewModel : BaseViewModel
     [NotifyPropertyChangedFor(nameof(CanUseOtherAccount))]
     public partial string? ChangedCertificate { get; set; }
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(EditAction))]
+    public partial bool IsNotEncrypted { get; set; }
+
+    public string EditAction => IsNotEncrypted ? AppResources.NasSignInSettings : AppResources.NasUseOtherAccount;
+
     public bool CanTrustCertificate => ChangedCertificate is not null;
 
     public bool CanUseOtherAccount => ChangedCertificate is null;
@@ -393,7 +399,7 @@ internal sealed partial class NasSystemsViewModel : BaseViewModel
         EditPort = system.Port == system.Vendor.DefaultPort(system.UseHttps)
             ? string.Empty
             : system.Port.ToString(CultureInfo.InvariantCulture);
-        EditUseDriveAccounts = !system.HasOwnCredentials && StatusError is null;
+        EditUseDriveAccounts = !system.HasOwnCredentials && (StatusError is null || IsNotEncrypted);
         EditUsername = system.Username;
         EditPassword = string.Empty;
         IsEditing = true;
@@ -426,12 +432,21 @@ internal sealed partial class NasSystemsViewModel : BaseViewModel
             port = parsed;
         }
 
+        if (!EditUseHttps && !editing.AllowsPlainHttp && !await Confirmation.AskAsync(
+            AppResources.NasPlainHttpTitle,
+            AppResources.NasPlainHttpConfirm,
+            AppResources.NasPlainHttpAccept,
+            AppResources.Cancel))
+        {
+            return;
+        }
+
         try
         {
             IsBusy = true;
 
             var request = new UpdateNasSystem.Request(
-                editing.Id, port, EditUseHttps, EditUseDriveAccounts, EditUsername, EditPassword);
+                editing.Id, port, EditUseHttps, EditUseDriveAccounts, EditUsername, EditPassword, AllowPlainHttp: !EditUseHttps);
 
             Result<NasSystem> result = await Task.Run(
                 () => ScopedHandler.HandleAsync((UpdateNasSystem h) => h.Handle(request)));
@@ -591,6 +606,7 @@ internal sealed partial class NasSystemsViewModel : BaseViewModel
 
         Report = null;
         ChangedCertificate = null;
+        IsNotEncrypted = false;
         StatusError = null;
         CpuChart = null;
         MemoryChart = null;
@@ -651,11 +667,13 @@ internal sealed partial class NasSystemsViewModel : BaseViewModel
                 ChangedCertificate = result.Error.Code == NasApiErrors.CertificateChanged(string.Empty).Code
                     ? result.Error.Arguments[0] as string
                     : null;
+                IsNotEncrypted = result.Error == NasApiErrors.NotEncrypted;
                 StatusError = ErrorText.For(result.Error);
                 return;
             }
 
             ChangedCertificate = null;
+            IsNotEncrypted = false;
             StatusError = null;
             Apply(result.Value);
         }

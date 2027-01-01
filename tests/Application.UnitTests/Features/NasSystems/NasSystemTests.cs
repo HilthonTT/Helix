@@ -92,6 +92,7 @@ public class NasSystemTests
     public async Task Detect_Should_NotProbeAServerThatIsAlreadyKnown()
     {
         NasSystem known = GivenSystem(host: "nas.local");
+        known.Reach(8080, useHttps: false, allowPlainHttp: true);
         _repository.GetAsync(UserId, Arg.Any<CancellationToken>()).Returns([known]);
         GivenDrives(DriveOn("NAS.LOCAL", "Z"));
 
@@ -101,6 +102,39 @@ public class NasSystemTests
         result.Value.Removed.Should().Be(0);
         await _client.DidNotReceiveWithAnyArgs().DetectAsync(default!, default, default);
         await _unitOfWork.DidNotReceiveWithAnyArgs().SaveChangesAsync(default);
+    }
+
+    [Theory]
+    [InlineData(NasVendor.Qnap, true, true)]
+    [InlineData(NasVendor.Qnap, false, false)]
+    [InlineData(NasVendor.Ugreen, true, false)]
+    public async Task Detect_Should_SwitchAnUnencryptedNasToHttps_WhenTheSameKindOffersIt(NasVendor vendor, bool offersHttps, bool switched)
+    {
+        NasSystem known = GivenSystem(host: "nas.local");
+        _repository.GetAsync(UserId, Arg.Any<CancellationToken>()).Returns([known]);
+        GivenDrives(DriveOn("nas.local", "Z"));
+        _client.DetectAsync("nas.local", false, Arg.Any<CancellationToken>())
+            .Returns(new NasDetection(vendor, offersHttps ? 443 : 8080, offersHttps));
+
+        await Detect().Handle(new DetectNasSystems.Request());
+
+        known.UseHttps.Should().Be(switched);
+        known.Port.Should().Be(switched ? 443 : 8080);
+        await _unitOfWork.Received(switched ? 1 : 0).SaveChangesAsync(Arg.Any<CancellationToken>());
+    }
+
+    [Theory]
+    [InlineData(false, true, true)]
+    [InlineData(false, false, false)]
+    [InlineData(true, true, false)]
+    public async Task Update_Should_AllowPlainHttp_OnlyWhenItWasAccepted(bool useHttps, bool accepted, bool allowed)
+    {
+        NasSystem system = GivenSystem();
+
+        await Update().Handle(new UpdateNasSystem.Request(system.Id, null, useHttps, true, null, null, accepted));
+
+        system.AllowsPlainHttp.Should().Be(allowed);
+        NasCredentials.EndpointFor(system, []).AllowsPlainHttp.Should().Be(allowed);
     }
 
     [Fact]

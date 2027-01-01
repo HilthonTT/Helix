@@ -22,6 +22,8 @@ Zum Lesen des Status ist ein **Administratorkonto** nötig, und der Benutzer ein
 
 Das Passwort wird zusammen mit den Laufwerkspasswörtern in der verschlüsselten Datenbank von Helix gespeichert. Helix bevorzugt HTTPS, wenn das NAS es anbietet. Das selbstsignierte Zertifikat des NAS akzeptiert Helix beim ersten Mal und merkt es sich. Zeigt das NAS später ein anderes, sendet Helix ihm nichts und fragt Sie zuerst: Wählen Sie **Neuem Zertifikat vertrauen** nur, wenn Sie das Zertifikat erneuert oder das NAS zurückgesetzt haben.
 
+Helix sendet von sich aus kein Passwort über eine unverschlüsselte Verbindung. Bietet Ihr NAS nur HTTP an, aktivieren Sie HTTPS auf dem NAS, dann wechselt Helix von selbst dorthin. Um trotzdem ohne Verschlüsselung zu verbinden, öffnen Sie **Anmeldeeinstellungen**, lassen HTTPS aus, speichern und bestätigen.
+
 ## Was die Seite zeigt
 
 Solange die Seite geöffnet ist, aktualisiert sie sich alle fünf Sekunden:

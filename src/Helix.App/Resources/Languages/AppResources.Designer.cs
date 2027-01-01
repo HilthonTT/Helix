@@ -7284,5 +7284,41 @@ namespace Helix.App.Resources.Languages {
                 return ResourceManager.GetString("TuiQuit", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This NAS only answered without encryption, so no password was sent to it. Turn on HTTPS on the NAS and Helix switches to it by itself, or accept the unencrypted connection in the sign-in settings..
+        /// </summary>
+        internal static string Error_NasApi_NotEncrypted {
+            get {
+                return ResourceManager.GetString("Error_NasApi_NotEncrypted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect without encryption?.
+        /// </summary>
+        internal static string NasPlainHttpTitle {
+            get {
+                return ResourceManager.GetString("NasPlainHttpTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The password for this NAS is then sent without encryption, and anyone on the same network could read it. Only accept this on a network you trust..
+        /// </summary>
+        internal static string NasPlainHttpConfirm {
+            get {
+                return ResourceManager.GetString("NasPlainHttpConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect anyway.
+        /// </summary>
+        internal static string NasPlainHttpAccept {
+            get {
+                return ResourceManager.GetString("NasPlainHttpAccept", resourceCulture);
+            }
+        }
     }
 }

@@ -198,7 +198,7 @@
                                 Style="{StaticResource ButtonSecondary}"
                                 VerticalOptions="Center"
                                 IsVisible="{Binding CanUseOtherAccount}"
-                                Text="{l10n:Translate NasUseOtherAccount}"
+                                Text="{Binding EditAction}"
                                 Command="{Binding EditCommand}"/>
                         <Button Grid.Column="2"
                                 Style="{StaticResource ButtonSecondary}"

@@ -60,6 +60,21 @@ public class NasSystemClientTests
         qnap.Probes.Should().Be(2);
     }
 
+    [Fact]
+    public async Task Client_Should_NotSignInWithoutEncryption_UntilItWasAccepted()
+    {
+        var qnap = new FakeVendor(NasProbe.Silent);
+        var client = new NasSystemClient(new Dictionary<NasVendor, INasVendorClient> { [NasVendor.Qnap] = qnap });
+        var endpoint = new NasEndpoint(
+            Guid.NewGuid(), NasVendor.Qnap, "192.0.2.10", 8080, false, [new NasCredential("admin", "secret")]);
+
+        (await client.GetStatusAsync(endpoint)).Error.Should().Be(NasApiErrors.NotEncrypted);
+        (await client.PowerAsync(endpoint, NasPowerAction.Restart)).Error.Should().Be(NasApiErrors.NotEncrypted);
+
+        Func<Task> accepted = () => client.GetStatusAsync(endpoint with { AllowsPlainHttp = true });
+        await accepted.Should().ThrowAsync<NotSupportedException>();
+    }
+
     private sealed class FakeVendor(NasProbe answer) : INasVendorClient
     {
         public int Probes { get; private set; }

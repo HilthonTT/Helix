@@ -2468,4 +2468,16 @@
   <data name="TuiQuit" xml:space="preserve">
     <value>終了</value>
   </data>
+  <data name="Error_NasApi_NotEncrypted" xml:space="preserve">
+    <value>この NAS は暗号化なしでしか応答しなかったため、パスワードは送信していません。NAS で HTTPS を有効にすると Helix が自動的に切り替えます。または、サインイン設定で暗号化されていない接続を許可してください。</value>
+  </data>
+  <data name="NasPlainHttpTitle" xml:space="preserve">
+    <value>暗号化せずに接続しますか?</value>
+  </data>
+  <data name="NasPlainHttpConfirm" xml:space="preserve">
+    <value>この NAS のパスワードが暗号化されずに送信され、同じネットワーク上の誰でも読み取れる可能性があります。信頼できるネットワークでのみ許可してください。</value>
+  </data>
+  <data name="NasPlainHttpAccept" xml:space="preserve">
+    <value>このまま接続</value>
+  </data>
 </root>

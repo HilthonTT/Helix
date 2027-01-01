@@ -20,7 +20,8 @@ public sealed class UpdateNasSystem(
         bool UseHttps,
         bool UseDriveCredentials,
         string? Username,
-        string? Password);
+        string? Password,
+        bool AllowPlainHttp = false);
 
     public async Task<Result<NasSystem>> Handle(Request request, CancellationToken cancellationToken = default)
     {
@@ -71,7 +72,7 @@ public sealed class UpdateNasSystem(
             system.UseCredentials(username, password);
         }
 
-        system.Reach(port, request.UseHttps);
+        system.Reach(port, request.UseHttps, request.AllowPlainHttp);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
