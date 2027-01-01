@@ -3,17 +3,13 @@ using CommunityToolkit.Mvvm.Input;
 using Helix.App.Resources.Languages;
 using Helix.App.Services;
 using Helix.Application.Abstractions.Authentication;
+using Helix.Application.Core.Security;
 using Helix.Application.Features.Users.Commands;
 
 namespace Helix.App.ViewModels.Users;
 
 internal sealed partial class LockViewModel : BaseViewModel
 {
-    private const int FreeAttempts = 3;
-    private const int MaxDelaySeconds = 30;
-
-    private static int _failures;
-
     private readonly ILoggedInUser _loggedInUser;
 
     public LockViewModel()
@@ -56,19 +52,14 @@ internal sealed partial class LockViewModel : BaseViewModel
             {
                 Password = string.Empty;
 
-                int failures = Interlocked.Increment(ref _failures);
-                if (failures > FreeAttempts)
-                {
-                    int seconds = (int)Math.Min(MaxDelaySeconds, Math.Pow(2, failures - FreeAttempts));
-                    await Task.Delay(TimeSpan.FromSeconds(seconds));
-                }
+                await Task.Delay(PasswordAttempts.Failed(Username));
 
                 Error = AppResources.LockWrongPassword;
 
                 return;
             }
 
-            Interlocked.Exchange(ref _failures, 0);
+            PasswordAttempts.Succeeded(Username);
             Password = string.Empty;
 
             await App.ServiceProvider.GetRequiredService<IdleLockService>().UnlockAsync();

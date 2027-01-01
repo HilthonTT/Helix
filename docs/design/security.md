@@ -73,8 +73,12 @@ rather than putting its confirmation up over it for whoever is at the keyboard t
 
 The lock is the one screen whose threat is somebody at the keyboard, so `LockViewModel` slows
 guessing: three wrong passwords are free, then each further one waits 2, 4, 8 … seconds (at
-most 30) before the error shows. The count is static, so leaving and re-entering the page does
-not reset it, and a correct password does.
+most 30) before the error shows. The count lives in `Core/Security/PasswordAttempts`, static and
+per username, so leaving and re-entering the page does not reset it, and a correct password does.
+`LoginViewModel` uses the same count: signing out of the lock lands on the sign-in page, and while
+that page answered at full speed the lock's delay was one click from being skipped. Per username,
+because one count for everybody would be reset by signing in to an account of one's own. It is kept
+in memory only, so restarting Helix clears it. It slows a person at the keyboard, nothing more.
 
 ## The audit log
 

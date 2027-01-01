@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using Helix.App.Resources.Languages;
 using Helix.App.Services;
+using Helix.Application.Core.Security;
 using Helix.Application.Features.Users.Commands;
 using Helix.Domain.Settings;
 using Helix.Domain.Users;
@@ -106,10 +107,17 @@ internal sealed partial class LoginViewModel : BaseViewModel
             Result<User> result = await Task.Run(() => ScopedHandler.HandleAsync((LoginUser h) => h.Handle(request)));
             if (result.IsFailure)
             {
+                if (result.Error == AuthenticationErrors.InvalidUsernameOrPassword)
+                {
+                    await Task.Delay(PasswordAttempts.Failed(request.Username));
+                }
+
                 IsLoading = false;
                 await DisplayErrorAsync(result.Error);
                 return;
             }
+
+            PasswordAttempts.Succeeded(request.Username);
 
             await Task.Delay(100);
 

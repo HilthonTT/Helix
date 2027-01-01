@@ -13,6 +13,8 @@ Releases before 2.5.0 are described on the
 
 - **Updates can no longer take you back to an older version.** Helix refuses a download that holds an
   older build than the one installed, even if it is correctly signed.
+- The sign-in page now slows down repeated wrong passwords, like the lock screen. Signing out of the lock
+  screen used to get around the delay.
 
 ## [2.7.0] - 2026-12-27
 
