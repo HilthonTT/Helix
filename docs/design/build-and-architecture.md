@@ -250,3 +250,10 @@ Outcomes flow through `Result` / `Result<T>` — handlers never throw for expect
 ## Localization
 
 UI strings live in `src/Helix.App/Resources/Languages/AppResources.resx` with translations for `de`, `fr`, `id`, `ja`, `nl`. Use `TranslateExtension` (the `{l10n:Translate}` XAML markup extension) and `LocalizationResourceManager` rather than hard-coding strings.
+
+## Workflow hardening
+
+Actions are pinned to a commit, with the version in a comment that Dependabot reads and updates. A tag
+can be moved to other code, and the release workflow builds and signs what every install runs. Checkouts use `persist-credentials: false`, so the
+token is not left in `.git/config` for build steps to read, and only the website's deploy job holds the
+Pages permissions, not the build that also runs for pull requests.
