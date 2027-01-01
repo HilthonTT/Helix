@@ -82,6 +82,14 @@ public sealed class NasCertificateTests
         server.Requests.Should().BeGreaterThan(first);
     }
 
+    [Fact]
+    public void CreateClient_Should_CapHowMuchAServerCanSend()
+    {
+        using HttpClient client = NasHttp.CreateClient(new NasCertificates());
+
+        client.MaxResponseContentBufferSize.Should().Be(NasHttp.MaxReplyBytes);
+    }
+
     private static NasSystemClient Client()
     {
         var certificates = new NasCertificates();

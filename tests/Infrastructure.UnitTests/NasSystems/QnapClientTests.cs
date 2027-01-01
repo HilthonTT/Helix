@@ -123,14 +123,14 @@ public class QnapClientTests
     }
 
     [Fact]
-    public async Task GetStatus_Should_ReportARejectedPassword_AfterTryingBothLoginForms()
+    public async Task GetStatus_Should_ReportARejectedPassword_AfterOneTry_WithoutPuttingItInTheAddress()
     {
         QnapClient client = Client((_, _) => Xml("<QDocRoot><authPassed>0</authPassed></QDocRoot>"));
 
         Result<NasSystemStatus> result = await client.GetStatusAsync(Endpoint, CancellationToken.None);
 
         result.Error.Should().Be(NasApiErrors.SignInRejected);
-        _logins.Should().HaveCount(2);
+        _logins.Should().ContainSingle().Which.Should().StartWith("user=admin");
     }
 
     [Fact]
@@ -142,7 +142,7 @@ public class QnapClientTests
         Result<NasSystemStatus> again = await client.GetStatusAsync(Endpoint, CancellationToken.None);
 
         again.Error.Should().Be(NasApiErrors.SignInRejected);
-        _logins.Should().HaveCount(2);
+        _logins.Should().ContainSingle();
     }
 
     [Fact]
@@ -164,7 +164,7 @@ public class QnapClientTests
 
         first.IsSuccess.Should().BeTrue();
         second.IsSuccess.Should().BeTrue();
-        _logins.Count(login => login.Contains("user=guest")).Should().Be(2);
+        _logins.Count(login => login.Contains("user=guest")).Should().Be(1);
         _logins.Count(login => login.Contains("user=admin")).Should().Be(1);
         _requests.Should().OnlyContain(path => path.EndsWith("&sid=admin-sid"));
     }

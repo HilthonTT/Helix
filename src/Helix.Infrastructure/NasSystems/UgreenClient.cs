@@ -21,6 +21,8 @@ internal sealed class UgreenClient(HttpClient http, ILogger<UgreenClient> logger
     private const string Reboot = "ugreen/v1/desktop/reboot";
     private const string PowerOff = "ugreen/v1/desktop/poweroff";
 
+    private const int MinimumKeyBits = 1024;
+
     private readonly NasSessions _sessions = new();
 
     private static readonly (bool UseHttps, int Port)[] ProbePorts = [(true, NasVendors.UgreenHttpsPort), (false, NasVendors.UgreenHttpPort)];
@@ -306,14 +308,21 @@ internal sealed class UgreenClient(HttpClient http, ILogger<UgreenClient> logger
     {
         using RSA rsa = RSA.Create();
 
-        if (!TryImport(rsa, publicKey))
+        if (!TryImport(rsa, publicKey) || rsa.KeySize < MinimumKeyBits)
         {
             return null;
         }
 
-        byte[] cipher = rsa.Encrypt(Encoding.UTF8.GetBytes(password), RSAEncryptionPadding.Pkcs1);
+        try
+        {
+            byte[] cipher = rsa.Encrypt(Encoding.UTF8.GetBytes(password), RSAEncryptionPadding.Pkcs1);
 
-        return Convert.ToBase64String(cipher);
+            return Convert.ToBase64String(cipher);
+        }
+        catch (CryptographicException)
+        {
+            return null;
+        }
     }
 
     private static bool TryImport(RSA rsa, string publicKey)

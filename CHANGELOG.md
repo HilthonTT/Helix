@@ -17,6 +17,9 @@ Releases before 2.5.0 are described on the
   screen used to get around the delay.
 - A copied recovery key is not synced to your other devices, and on Windows stays out of the clipboard history.
 - macOS: opening a folder on a share can no longer start an app disguised as a folder.
+- The NAS monitor limits how much a server can send and ignores malformed replies that could use up memory
+  or stop the health check.
+- QNAP: a refused password is no longer repeated in a web address, where the NAS could log it.
 
 ## [2.7.0] - 2026-12-27
 

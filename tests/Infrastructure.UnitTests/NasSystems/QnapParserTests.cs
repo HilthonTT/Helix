@@ -180,4 +180,17 @@ public class QnapParserTests
     {
         QnapParser.DiskState(health).Should().Be(expected);
     }
+
+    [Fact]
+    public void Load_Should_NotExpandEntities_ThatAServerDefines()
+    {
+        const string hostile = """
+            <!DOCTYPE QDocRoot [<!ENTITY a "aaaaaaaaaa"><!ENTITY b "&a;&a;&a;&a;">]>
+            <QDocRoot><authSid>&b;</authSid></QDocRoot>
+            """;
+
+        Action load = () => QnapParser.Load(hostile);
+
+        load.Should().Throw<System.Xml.XmlException>();
+    }
 }

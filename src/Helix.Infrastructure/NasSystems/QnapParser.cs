@@ -1,4 +1,5 @@
 using Helix.Application.Abstractions.NasSystems;
+using System.Xml;
 using System.Xml.Linq;
 
 namespace Helix.Infrastructure.NasSystems;
@@ -9,9 +10,19 @@ internal static class QnapParser
 
     private const long BytesPerMebibyte = 1024L * 1024;
 
+    private static readonly XmlReaderSettings ReaderSettings = new()
+    {
+        DtdProcessing = DtdProcessing.Ignore,
+        XmlResolver = null,
+        IgnoreWhitespace = true,
+    };
+
     public static XElement Load(string xml)
     {
-        XDocument document = XDocument.Parse(xml);
+        using var text = new StringReader(xml);
+        using XmlReader reader = XmlReader.Create(text, ReaderSettings);
+
+        XDocument document = XDocument.Load(reader);
 
         return document.Root is { Name.LocalName: "QDocRoot" } root
             ? root

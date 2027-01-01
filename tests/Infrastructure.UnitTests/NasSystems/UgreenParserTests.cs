@@ -143,4 +143,14 @@ public class UgreenParserTests
     {
         UgreenClient.Encrypt("not a key", "x").Should().BeNull();
     }
+
+    [Fact]
+    public void Encrypt_Should_GiveUp_WhenTheKeyIsWeak_OrTooSmallForThePassword()
+    {
+        using RSA weak = RSA.Create(512);
+        using RSA small = RSA.Create(1024);
+
+        UgreenClient.Encrypt(Convert.ToBase64String(weak.ExportSubjectPublicKeyInfo()), "x").Should().BeNull();
+        UgreenClient.Encrypt(Convert.ToBase64String(small.ExportSubjectPublicKeyInfo()), new string('x', 200)).Should().BeNull();
+    }
 }

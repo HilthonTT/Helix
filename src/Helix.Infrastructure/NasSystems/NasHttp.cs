@@ -14,6 +14,8 @@ internal static class NasHttp
 
     public static readonly TimeSpan ProbeTimeout = TimeSpan.FromSeconds(3);
 
+    public const int MaxReplyBytes = 16 * 1024 * 1024;
+
     public static HttpClient CreateClient(NasCertificates certificates)
     {
         var handler = new SocketsHttpHandler
@@ -30,6 +32,7 @@ internal static class NasHttp
         var client = new HttpClient(handler)
         {
             Timeout = Timeout.InfiniteTimeSpan,
+            MaxResponseContentBufferSize = MaxReplyBytes,
         };
 
         client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Helix", "1.0"));

@@ -205,23 +205,9 @@ internal sealed class QnapClient(HttpClient http, ILogger<QnapClient> logger) : 
             }),
         };
 
-        Result<XElement> first = await LoginReplyAsync(post, cancellationToken);
-        if (first.IsFailure)
-        {
-            return Result.Failure<string>(first.Error);
-        }
+        Result<XElement> reply = await LoginReplyAsync(post, cancellationToken);
 
-        Result<string> answer = Interpret(first.Value);
-        if (answer.IsSuccess || answer.Error == NasApiErrors.TwoStepVerification)
-        {
-            return answer;
-        }
-
-        Uri fallback = new(login, $"?user={Uri.EscapeDataString(credential.Username)}&pwd={Uri.EscapeDataString(password)}&remme=1");
-
-        Result<XElement> second = await LoginReplyAsync(new HttpRequestMessage(HttpMethod.Get, fallback), cancellationToken);
-
-        return second.IsFailure ? Result.Failure<string>(second.Error) : Interpret(second.Value);
+        return reply.IsFailure ? Result.Failure<string>(reply.Error) : Interpret(reply.Value);
     }
 
     private static bool IsQnapReply(string body)

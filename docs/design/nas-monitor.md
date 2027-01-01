@@ -102,7 +102,10 @@ the vendor in the `NasEmptyHint`/`NasHealthNone` strings and the website page, a
 ### QNAP (QTS / QuTS hero)
 
 - Sign-in is `POST /cgi-bin/authLogin.cgi` with `user` and `pwd` = base64 of the UTF-8
-  password, falling back to the same parameters as a GET, as `qnapstats` does. The session
+  password, and never as a GET. The client used to repeat a refused sign-in with the same parameters in
+  the address, as `qnapstats` does, which put the password in the NAS's web log and spent two of the few
+  attempts QNAP allows before it blocks an address. *To verify on old firmware*: that it reads the form.
+  If some does not, its sign-in now reads as refused. The session
   id is `QDocRoot/authSid` and goes on every later request as `&sid=`. `need_2sv=1` is
   reported as `NasApi.TwoStepVerification`: Helix cannot complete a 2-step login and does not
   try.
@@ -148,7 +151,7 @@ the vendor in the `NasEmptyHint`/`NasHealthNone` strings and the website page, a
   required one is `UnexpectedResponse`, a power action is `NotSupported`.
 - **Sign-in** is `SYNO.API.Auth` `method=login` with `format=sid`, sent as a **POST form**, so the
   password never sits in a URL (DSM, proxies and debug output log URLs). Only if DSM answers 101
-  or 103 (it did not read the body) is it repeated as a GET, as `QnapClient` does. Helix sends no
+  or 103 (it did not read the body) is it repeated as a GET. Helix sends no
   `enable_device_token`, `otp_code` or `device_name`: it does not do 2-step sign-in and must not
   register itself as a trusted device. The sid goes on every request as `_sid=`; no cookie and no
   `SynoToken` is needed when it is passed explicitly. Logout on `Forget` is not sent:
@@ -242,6 +245,12 @@ refusal it benched no credential, and the retry in `GetStatusAsync` never ended.
   - The first contact itself is not protected. That is the limit of trust on first use. Cookies and redirects are
   off: the session token travels explicitly, and a redirect to a captive portal must not
   carry it.
+- **Replies are untrusted until proven otherwise**: detection reads whatever answers on a drive's
+  host before anybody signed in. A body is capped at 16 MB (`NasHttp.MaxReplyBytes`, measured after
+  decompression, so a small compressed bomb is stopped too; `HttpClient` allows 2 GB by default),
+  `QnapParser.Load` ignores a DTD so a server cannot define entities that expand, and
+  `UgreenClient.Encrypt` refuses an RSA key under 1024 bits and gives up quietly on one too small for
+  the password, which used to throw out of the whole health check.
 - Every request has its own 12-second timeout, linked to the caller's token. A timeout is
   `NasApi.Unreachable`. A caller's own cancellation stays a cancellation.
 - Only the first reading of each vendor is **required** (QNAP `sysinfo`, UGREEN
