@@ -37,6 +37,11 @@ real check and answers no faster.
 The idle lock has no "forgot" path of its own: signing out of it lands on the sign-in page,
 which has.
 
+**Copying the key** goes through `Common/SecretClipboard`. On Windows an ordinary copy is kept in the
+clipboard history (Win+V) and may be synced to the user's other devices, which is no place for a
+second password, so the text is marked as neither. On macOS the copy is
+marked local-only, which keeps it off Universal Clipboard.
+
 ## The idle lock
 
 `Settings.IdleLockMinutes` asks for the password again after that many minutes without

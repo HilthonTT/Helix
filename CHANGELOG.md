@@ -15,6 +15,7 @@ Releases before 2.5.0 are described on the
   older build than the one installed, even if it is correctly signed.
 - The sign-in page now slows down repeated wrong passwords, like the lock screen. Signing out of the lock
   screen used to get around the delay.
+- A copied recovery key is not synced to your other devices, and on Windows stays out of the clipboard history.
 
 ## [2.7.0] - 2026-12-27
 

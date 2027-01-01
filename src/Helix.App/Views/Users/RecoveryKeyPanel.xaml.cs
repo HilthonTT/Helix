@@ -33,7 +33,7 @@ public sealed partial class RecoveryKeyPanel : ContentView
 
         try
         {
-            await Clipboard.Default.SetTextAsync(RecoveryKey);
+            await SecretClipboard.CopyAsync(RecoveryKey);
 
             Notifier.Success(AppResources.RecoveryKeyCopied);
         }

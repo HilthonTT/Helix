@@ -452,6 +452,8 @@ The XAML, viewmodels, converters and behaviours are shared verbatim; only these 
   nothing. The SharpHook startup is not: as of SharpHook 8 the package ships a Mac
   Catalyst assembly and the libuiohook natives for it, so the global hook runs on both
   heads.
+- `Common/SecretClipboard` — copies the recovery key. On Windows it keeps the text out of the
+  clipboard history and cloud sync; on macOS off Universal Clipboard (see `security.md`).
 - `App.CreateWindow` — Catalyst sizes its window here from `Common/WindowSizing`, the
   same rule the Windows lifecycle event applies through `AppWindow`. Change the rule in
   one place and both heads follow. The rule only knows the work area's size, so the Windows
