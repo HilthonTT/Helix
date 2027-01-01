@@ -51,6 +51,14 @@ Tun Sie das nur bei einem Build, den Sie von der Release-Seite von Helix herunte
 
 macOS verlangt den Zugriff auf die **Bedienungshilfen**, bevor eine App auf globale Tasten reagieren darf. Ohne ihn läuft Helix normal, aber die globalen Tastenkürzel und das Tastenkürzel Ctrl+Enter auf der Anmeldeseite bewirken nichts. Erteilen Sie ihn unter Systemeinstellungen, Datenschutz & Sicherheit, Bedienungshilfen.
 
+## Einen Download prüfen
+
+Versionen nach 2.7.0 tragen einen Herkunftsnachweis. Mit der [GitHub CLI](https://cli.github.com) können Sie prüfen, dass ein Archiv vom Helix-Repository gebaut und seitdem nicht verändert wurde:
+
+```sh
+gh attestation verify Helix-<tag>-win-x64.zip --repo HilthonTT/Helix
+```
+
 ## Wo Ihre Daten liegen
 
 Ihre Daten liegen nie neben der App. Wenn Sie den App-Ordner ersetzen oder verschieben, bleiben Laufwerke, Einstellungen und Verlauf also unberührt.

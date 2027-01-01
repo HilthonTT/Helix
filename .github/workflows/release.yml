@@ -148,6 +148,8 @@ jobs:
 
     permissions:
       contents: write
+      id-token: write
+      attestations: write
 
     steps:
       - name: Checkout
@@ -227,6 +229,13 @@ jobs:
             rm -f "$archive.der"
             echo "Signed $(basename "$archive")"
           done
+
+      # A signed statement that these archives came out of this workflow, for a first download,
+      # which no installed Helix is there to check: gh attestation verify <zip> --repo <repo>
+      - name: Attest the archives
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: artifacts/*.zip
 
       - name: Create or update release
         env:

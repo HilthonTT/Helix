@@ -51,6 +51,14 @@ Doe dit alleen voor een build die je van de releasepagina van Helix hebt gedownl
 
 macOS vraagt om toegang via **Toegankelijkheid** voordat een app naar globale toetsen mag luisteren. Zonder die toegang werkt Helix gewoon, maar doen de globale sneltoetsen en de sneltoets Ctrl+Enter op de aanmeldpagina niets. Je geeft toegang via Systeeminstellingen, Privacy en beveiliging, Toegankelijkheid.
 
+## Een download controleren
+
+Releases na 2.7.0 hebben een herkomstverklaring. Met de [GitHub CLI](https://cli.github.com) controleer je dat een archief door de Helix-repository is gebouwd en daarna niet is gewijzigd:
+
+```sh
+gh attestation verify Helix-<tag>-win-x64.zip --repo HilthonTT/Helix
+```
+
 ## Waar je gegevens staan
 
 Je gegevens worden nooit naast de app bewaard. Als je de appmap vervangt of verplaatst, blijven je schijven, instellingen en geschiedenis dus ongemoeid.

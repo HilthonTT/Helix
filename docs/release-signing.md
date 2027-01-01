@@ -88,3 +88,14 @@ The archives are not code-signed, so Windows SmartScreen and macOS Gatekeeper kn
 about them. This proves the update came from whoever holds the release key. A user
 downloading Helix for the first time from the releases page is trusting GitHub and the
 account, exactly as before.
+
+That first download can be checked by hand. The release workflow attests each archive
+(`actions/attest-build-provenance`), which records on GitHub that exactly these bytes came out of this
+repository's workflow:
+
+```bash
+gh attestation verify Helix-<tag>-win-x64.zip --repo HilthonTT/Helix
+```
+
+It needs no certificate and no secret of ours. It does not silence SmartScreen or Gatekeeper, which only
+a paid code-signing certificate and Apple's notarization do. Releases up to 2.7.0 carry no attestation.

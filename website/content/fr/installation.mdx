@@ -51,6 +51,14 @@ Ne faites cela que pour une version téléchargée depuis la page des versions d
 
 macOS demande l’autorisation **Accessibilité** avant qu’une application puisse écouter les touches globales. Sans elle, Helix fonctionne normalement, mais les raccourcis globaux et le raccourci Ctrl+Entrée de la page de connexion ne font rien. Accordez-la dans Réglages Système, Confidentialité et sécurité, Accessibilité.
 
+## Vérifier un téléchargement
+
+Les versions postérieures à 2.7.0 portent une attestation de provenance. Avec le [GitHub CLI](https://cli.github.com), vous pouvez vérifier qu’une archive a été produite par le dépôt Helix et n’a pas été modifiée depuis :
+
+```sh
+gh attestation verify Helix-<tag>-win-x64.zip --repo HilthonTT/Helix
+```
+
 ## Où se trouvent vos données
 
 Vos données ne sont jamais conservées à côté de l’application : remplacer ou déplacer son dossier ne touche donc ni à vos lecteurs, ni à vos paramètres, ni à votre historique.

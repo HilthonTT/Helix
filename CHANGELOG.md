@@ -22,6 +22,7 @@ Releases before 2.5.0 are described on the
 - **The NAS monitor no longer signs in without encryption unless you accept it.** If your NAS only offers plain
   HTTP, the NAS page asks you once. It switches to HTTPS by itself when the NAS offers it.
 - QNAP: a refused password is no longer repeated in a web address, where the NAS could log it.
+- Release downloads can be verified with `gh attestation verify`.
 
 ## [2.7.0] - 2026-12-27
 

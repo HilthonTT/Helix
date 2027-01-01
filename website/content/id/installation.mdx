@@ -51,6 +51,14 @@ Lakukan ini hanya untuk build yang Anda unduh dari halaman rilis Helix.
 
 macOS meminta akses **Aksesibilitas** sebelum sebuah aplikasi boleh mendengarkan tombol global. Tanpa akses itu Helix berjalan normal, tetapi pintasan global dan pintasan Ctrl+Enter di halaman masuk tidak berfungsi. Berikan aksesnya di Pengaturan Sistem, Privasi & Keamanan, Aksesibilitas.
 
+## Memeriksa unduhan
+
+Rilis setelah 2.7.0 membawa atestasi build. Dengan [GitHub CLI](https://cli.github.com) Anda dapat memeriksa bahwa arsip dibuat oleh repositori Helix dan tidak diubah sejak itu:
+
+```sh
+gh attestation verify Helix-<tag>-win-x64.zip --repo HilthonTT/Helix
+```
+
 ## Lokasi data Anda
 
 Data Anda tidak pernah disimpan di samping aplikasi, jadi mengganti atau memindahkan folder aplikasi tidak memengaruhi drive, pengaturan, atau riwayat Anda.
